@@ -992,7 +992,12 @@ html.noFull #full,html.noPip #pip{display:none}
  dialog.atlas{width:calc(100vw - var(--sal) - var(--sar) - 16px)!important;max-width:none}
  .navigation{grid-template-columns:minmax(0,1fr) minmax(220px,33%);gap:10px}
  #planner{min-height:0}
- .planBody{padding:8px 10px;gap:5px;font-size:13px}
+ .atlas #content{overflow:hidden;display:flex;flex-direction:column;min-height:0}
+ .navigation{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .navigation>section{overflow:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain}
+ .mapPaper{width:min(100%,calc((100dvh - var(--sat) - var(--sab) - 122px) * 1.786));margin-inline:auto}
+ .planBody{padding:8px 10px;gap:5px;font-size:13px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #shoal{flex:0 0 auto;overflow:visible}
  #cruise,#setRoute{min-height:34px}
  #groundSelect{font-size:16px;padding:5px 8px}#fishSearch{font-size:16px;padding:5px 8px}
  .mapKey{padding:7px 4px;gap:6px 12px;font-size:12px}
@@ -1001,15 +1006,16 @@ html.noFull #full,html.noPip #pip{display:none}
  .passage button{min-height:34px;font-size:13px}
  #chartWeather{font-size:.85rem}#chartWeather b{font-size:.95rem;padding-left:10px}
  /* aquário: o vidro 2:1 cabe inteiro na tela */
- dialog.aquatic{width:min(calc(100vw - var(--sal) - var(--sar) - 16px),calc(200dvh - 236px))!important}
+ dialog.aquatic{width:min(calc(100vw - var(--sal) - var(--sar) - 16px),calc(200dvh - 2 * var(--sat) - 2 * var(--sab) - 272px))!important}
  dialog.aquatic:has(#tankGrid.editing){width:calc(100vw - var(--sal) - var(--sar) - 16px)!important}
- .aquatic .heading{flex-wrap:wrap;row-gap:4px}
+ .aquatic .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t x" "c w";align-items:center;row-gap:2px}
+ .aquatic .heading h2{grid-area:t}.aquatic #close{grid-area:x}.aquatic #tankCount{grid-area:c;margin:0}.aquatic #otherTank{grid-area:w;margin:0;justify-self:end}
  #tankCount{font-size:13px;margin-right:4px}
  .waterTab{padding:5px 9px;font-size:13px}
  .tankFoot{padding:5px 2px;font-size:12px;line-height:1.25;gap:10px}
  #editReef{flex:none;min-width:96px;min-height:34px;padding:4px 12px}
- #tankGrid.editing{grid-template-columns:minmax(0,1fr) 220px;align-items:start}
- #tankMenu{max-height:calc(100dvh - var(--sat) - var(--sab) - 120px);overflow:auto;padding:8px}
+ #tankGrid.editing{grid-template-columns:minmax(0,calc(200dvh - 2 * var(--sat) - 2 * var(--sab) - 300px)) minmax(200px,1fr);align-items:start}
+ #tankMenu{max-height:calc(100dvh - var(--sat) - var(--sab) - 150px);overflow:auto;overscroll-behavior:contain;padding:8px}
  .reefItems{margin:8px 0}.reefItems button{min-height:62px}.reefItems canvas{width:48px;height:38px}
  #tankEmpty strong{font-size:20px}
  /* diário de bordo */
@@ -22219,7 +22225,7 @@ var Gh = () => ({
 	played: 0,
 	sound: !1,
 	volume: .42,
-	limit: 60,
+	limit: globalThis.mmTouch ? 120 : 60,
 	quality: "auto",
 	fps: !1
 }), Kh = .062, qh = (e) => e * e * e * (1 - .5 * e);
@@ -22512,7 +22518,7 @@ function xg() {
 	}
 }
 lm($), $.grain ??= !0;
-var Sg = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2, Cg = Wh(eg, $.gear, $.quality === "eco" || Sg && $.quality === "auto");
+var Sg = !globalThis.mmTouch && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2), Cg = Wh(eg, $.gear, $.quality === "eco" || Sg && $.quality === "auto");
 Cg.gpu && eg.after(ag);
 var wg = !Cg.gpu || Sg, Tg = 0, Eg = () => $.quality === "auto" && wg ? "eco" : $.quality;
 function Dg() {

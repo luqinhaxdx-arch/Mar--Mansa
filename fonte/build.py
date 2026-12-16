@@ -1,0 +1,51 @@
+import sys, pathlib
+
+here0 = pathlib.Path(__file__).parent
+src = sys.argv[1] if len(sys.argv) > 1 else str(here0 / 'original.html')
+dst = sys.argv[2] if len(sys.argv) > 2 else str(here0.parent / 'index.html')
+here = pathlib.Path(__file__).parent
+s = open(src, encoding='utf-8').read()
+
+def once(old, new):
+    global s
+    n = s.count(old)
+    assert n == 1, (old[:60], n)
+    s = s.replace(old, new)
+
+once('<title>Maré Mansa 7.1.0 · Passagem do Norte · Offline</title>',
+     '<title>Maré Mansa 7.1.0 · Passagem do Norte</title>\n'
+     '<meta name="claude:search" content="Jogo de pesca relaxante em que um barquinho pesca sozinho em alto-mar enquanto você acompanha. '
+     'Monte a coleção de espécies, decore o aquário, personalize o pescador e navegue pela carta náutica até o Ártico. '
+     'Visual ilustrado de mar azul-turquesa, feito para jogar no celular deitado ou no computador. Jogo idle, incremental, de coleção.">')
+once('</head>', (here / 'mobile.css').read_text(encoding='utf-8') + '</head>')
+once('<main>', (here / 'turn.html').read_text(encoding='utf-8') + '<main>')
+once('Edição portátil. Para continuar esta partida, abra o mesmo arquivo na mesma pasta e use o mesmo perfil do navegador.',
+     'Edição para celular e computador. A partida fica salva neste navegador: para continuar, abra sempre pelo mesmo link e no mesmo navegador.')
+T = 'globalThis.mmTouch'
+once('<meta name="viewport"', '<script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches;</script>\n<meta name="viewport"')
+once('"Passe o mouse sobre um peixe ou clique para acompanhá-lo."', '(' + T + ' ? "Toque em um peixe para acompanhá-lo." : "Passe o mouse sobre um peixe ou clique para acompanhá-lo.")')
+once('"Clique em Usar para confirmar."', '(' + T + ' ? "Toque em Usar para confirmar." : "Clique em Usar para confirmar.")')
+once('"Clique no baú para abrir",', '(' + T + ' ? "Toque no baú para abrir" : "Clique no baú para abrir"),')
+once('"Mais três cliques",', '(' + T + ' ? "Mais três toques" : "Mais três cliques"),')
+once('"Faltam dois cliques",', '(' + T + ' ? "Faltam dois toques" : "Faltam dois cliques"),')
+once('"Último clique!",', '(' + T + ' ? "Último toque!" : "Último clique!"),')
+once('"Você pescou um baú do mar. Clique no baú para abrir."', '"Você pescou um baú do mar. " + (' + T + ' ? "Toque" : "Clique") + " no baú para abrir."')
+once('Abra com 4 cliques para liberar', 'Abra com 4 ${' + T + ' ? "toques" : "cliques"} para liberar')
+# Correção do modo Automático: o Safari do iPhone esconde o número real de núcleos,
+# e o jogo achava que todo iPhone era fraco (modo Notebook, 24 FPS). No celular,
+# quem decide é o ajuste em tempo real, que mede o FPS e só reduz se precisar.
+once('var Sg = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2,',
+     'var Sg = !globalThis.mmTouch && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2),')
+once('limit: 60,', 'limit: globalThis.mmTouch ? 120 : 60,')
+# App na tela de início (iPhone/Android): abre em tela cheia, sem barra do navegador.
+once('<meta name="theme-color"', """<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maré Mansa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color\"""")
+i = s.rindex('</body>')
+s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + s[i:]
+open(dst, 'w', encoding='utf-8').write(s)
+print('ok', len(s.encode()))

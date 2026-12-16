@@ -1,0 +1,7 @@
+# Fonte da versão para celular
+
+- `original.html` — o jogo original (Maré Mansa 7.1.0, edição para computador), sem alterações.
+- `mobile.css`, `turn.html`, `mobile.js` — camada de adaptação para celular.
+- `build.py` — aplica a camada no original e gera o `index.html` da raiz (o que o site usa).
+
+Para gerar de novo: `python3 fonte/build.py`

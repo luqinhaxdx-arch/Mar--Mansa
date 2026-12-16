@@ -1,0 +1,135 @@
+<style id="mobile">
+/* ==== Maré Mansa · camada para celular ==== */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{-webkit-user-select:none;-webkit-touch-callout:none}
+button,select,input,a{touch-action:manipulation}
+/* recortes de tela (notch, barra do app, indicador de início) */
+header,#dock{left:max(var(--gap),calc(var(--sal) + 8px));right:max(var(--gap),calc(var(--sar) + 8px))}
+#aquarium{left:max(var(--gap),calc(var(--sal) + 8px))}
+#boxDock{right:max(var(--gap),calc(var(--sar) + 8px))}
+dialog{top:var(--sat);bottom:var(--sab);left:var(--sal);right:var(--sar)}
+/* correção: os cartões de medalha herdavam a altura fixa das medalhas do ranking */
+section.medal{height:auto;min-height:38px}
+/* recursos que o navegador não oferece */
+html.noFull #full,html.noPip #pip{display:none}
+/* toque: sem "pulo" de hover preso depois do toque */
+@media(hover:none){
+ .circle:enabled:hover,.entry:hover,.tile:not(.locked):hover,#aquarium:hover{filter:none;transform:none}
+ #map:hover{transform:translateX(-50%);color:inherit}
+}
+
+/* ---------- celular deitado (horizontal) ---------- */
+@media(max-height:500px){
+ header{top:max(10px,calc(var(--sat) + 6px))}
+ #dock{bottom:max(12px,calc(var(--sab) + 4px))}
+ h1 img{width:96px}
+ #tools .circle,#ranking{width:40px}
+ .entry,#zoom{height:44px}
+ #aquarium,#boxDock{bottom:calc(max(12px,calc(var(--sab) + 4px)) + 62px)}
+ #aquarium{width:clamp(150px,46vh,210px)}
+ .tankLabel{padding:4px 9px 5px;gap:7px}.tankLabel strong{font-size:13px}#residents{font-size:12px;white-space:nowrap}
+ #map{bottom:-3px}
+ /* janelas: aproveitar a altura */
+ dialog{max-height:calc(100dvh - var(--sat) - var(--sab) - 8px)!important;padding:4px;border-radius:20px 8px 20px 8px}
+ .heading{padding:6px 12px 6px 16px!important;gap:10px}
+ h2{font-size:1.12rem;gap:9px}h2 svg{width:28px;height:28px}
+ .atlas .heading h2,.aquatic .heading h2{font-size:1.02rem}
+ .atlas .heading h2 svg{width:30px;height:30px}
+ #close{width:34px}
+ #content{padding:10px 16px 14px}
+ .logbook #content,.aquatic #content,.atlas #content{padding:0 10px 8px}
+ .brief{margin-bottom:10px}.filters{margin-bottom:12px}
+ .option{margin:12px 0}
+ /* carta náutica: mapa grande, painel ao lado */
+ dialog.atlas{width:calc(100vw - var(--sal) - var(--sar) - 16px)!important;max-width:none}
+ .navigation{grid-template-columns:minmax(0,1fr) minmax(220px,33%);gap:10px}
+ #planner{min-height:0}
+ .atlas #content{overflow:hidden;display:flex;flex-direction:column;min-height:0}
+ .navigation{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .navigation>section{overflow:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain}
+ .mapPaper{width:min(100%,calc((100dvh - var(--sat) - var(--sab) - 122px) * 1.786));margin-inline:auto}
+ .planBody{padding:8px 10px;gap:5px;font-size:13px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #shoal{flex:0 0 auto;overflow:visible}
+ #cruise,#setRoute{min-height:34px}
+ #groundSelect{font-size:16px;padding:5px 8px}#fishSearch{font-size:16px;padding:5px 8px}
+ .mapKey{padding:7px 4px;gap:6px 12px;font-size:12px}
+ .shipStatus svg{width:30px;height:30px}.shipStatus strong{font-size:13px}
+ .passage{padding:6px 10px;gap:10px}.passage strong{font-size:16px}.passage small{font-size:12px}
+ .passage button{min-height:34px;font-size:13px}
+ #chartWeather{font-size:.85rem}#chartWeather b{font-size:.95rem;padding-left:10px}
+ /* aquário: o vidro 2:1 cabe inteiro na tela */
+ dialog.aquatic{width:min(calc(100vw - var(--sal) - var(--sar) - 16px),calc(200dvh - 2 * var(--sat) - 2 * var(--sab) - 272px))!important}
+ dialog.aquatic:has(#tankGrid.editing){width:calc(100vw - var(--sal) - var(--sar) - 16px)!important}
+ .aquatic .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t x" "c w";align-items:center;row-gap:2px}
+ .aquatic .heading h2{grid-area:t}.aquatic #close{grid-area:x}.aquatic #tankCount{grid-area:c;margin:0}.aquatic #otherTank{grid-area:w;margin:0;justify-self:end}
+ #tankCount{font-size:13px;margin-right:4px}
+ .waterTab{padding:5px 9px;font-size:13px}
+ .tankFoot{padding:5px 2px;font-size:12px;line-height:1.25;gap:10px}
+ #editReef{flex:none;min-width:96px;min-height:34px;padding:4px 12px}
+ #tankGrid.editing{grid-template-columns:minmax(0,calc(200dvh - 2 * var(--sat) - 2 * var(--sab) - 300px)) minmax(200px,1fr);align-items:start}
+ #tankMenu{max-height:calc(100dvh - var(--sat) - var(--sab) - 150px);overflow:auto;overscroll-behavior:contain;padding:8px}
+ .reefItems{margin:8px 0}.reefItems button{min-height:62px}.reefItems canvas{width:48px;height:38px}
+ #tankEmpty strong{font-size:20px}
+ /* diário de bordo */
+ .logNav{margin-bottom:8px;padding-bottom:8px}
+ .logTitle{margin-bottom:6px}.logTitle strong{font-size:20px}
+ .print canvas{max-height:150px;object-fit:cover}
+ .logPage{gap:5px;padding:8px}.logPage h3{font-size:20px}
+ .legendList{gap:5px}.legendList canvas{width:64px}.legendList button{padding:3px 8px 3px 4px}
+ .medal{padding:8px 10px}
+ /* personalizar, coleção, baú */
+ .parka{padding:6px 12px;margin-bottom:10px}.parka strong{font-size:17px}
+ .wearItems{gap:6px}.wearItems button{padding:6px 10px;min-height:36px}
+ .lootHint{margin-top:12px;padding-top:12px}
+ .detail canvas{max-height:46vh}
+ #strike{height:clamp(130px,46vh,215px)}
+ #gems{margin:2px 0 10px}
+ .reward .postcard{max-width:300px;margin:10px auto}
+}
+
+/* ---------- celular em pé (vertical) ---------- */
+@media(max-width:600px){
+ h1 img{width:86px}
+ #tools{gap:6px}
+ #tools .circle,#ranking{width:37px}
+ #pip{display:none}
+ .entry,#collection{width:48px}
+ #aquarium,#boxDock{bottom:calc(21px + var(--sab) + 140px)}
+ #aquarium{width:clamp(140px,42vw,190px)}
+ .tankLabel{padding:4px 9px 5px;gap:7px}.tankLabel strong{font-size:13px}#residents{font-size:12px;white-space:nowrap}
+ #dock{bottom:max(21px,calc(var(--sab) + 6px))}
+ header{top:max(16px,calc(var(--sat) + 8px))}
+ #content{padding:16px 14px 20px}
+ .heading{padding:12px 14px 12px 18px}
+ h2{font-size:1.22rem}
+ .seg{flex-wrap:wrap}.seg button{flex:1 1 auto}
+ .fitting{grid-template-columns:minmax(0,1fr)}
+ .parka{flex-wrap:wrap}
+ .aquatic .heading{flex-wrap:wrap;row-gap:6px}
+ #tankGrid.editing{grid-template-columns:minmax(0,1fr)}
+ #chronicle,.medalGrid{grid-template-columns:minmax(0,1fr)}
+ .logTitle{flex-wrap:wrap;gap:6px}
+ .medal small{white-space:normal;text-align:right}
+ .navigation{grid-template-columns:minmax(0,1fr)}
+ #planner{min-height:380px}
+ .atlas .heading{gap:8px;padding-right:10px}#chartWeather{gap:6px}#chartWeather b{padding-left:8px;margin-left:0}
+}
+
+/* ---------- aviso para girar o celular ---------- */
+#turn{display:none}
+@media(orientation:portrait) and (max-width:600px) and (pointer:coarse){
+ html:not(.portraitOk) #turn{display:flex}
+}
+#turn{position:fixed;inset:0;z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(24px + var(--sat)) 28px calc(24px + var(--sab));text-align:center;color:var(--paper);background:radial-gradient(ellipse at 45% 5%,#197c8e,#063750 67%,#041b32)}
+#turn svg{width:132px;height:132px;color:var(--gold);filter:drop-shadow(0 4px 0 #04192f8c)}
+#turn .tilt{transform-origin:60px 60px;animation:tilt 2.6s ease-in-out infinite}
+@keyframes tilt{0%,22%{transform:rotate(0)}48%,78%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#turn strong{font:400 1.7rem/1.1 Paytone,Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px #062030}
+#turn p{max-width:300px;color:#c6e5e7;font-weight:780}
+#turn button{min-height:48px;padding:0 22px;border-radius:15px 6px 15px 6px;font-weight:950}
+#turnFull{color:#112f39;background:linear-gradient(#ffe8a9,#f4b04d);border:1px solid #ffe5a4}
+#turnSkip{color:#c9e4e3;border:1px solid #589399;background:#092939}
+#turn [hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#turn .tilt{animation:none;transform:rotate(-90deg)}}
+</style>
