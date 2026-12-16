@@ -94,8 +94,10 @@ once('}, Og);', '}, Og);\nglobalThis.mmGame = Gg, globalThis.mmSpecies = p, glob
 once('var vf = {\n', 'var vf = {\n\tbottle: "<path d=\\"M9.6 1.6h4.8v2.7H9.6Z\\" fill=\\"#c98a4b\\" stroke=\\"#6b3d1c\\" stroke-width=\\".8\\"/><path d=\\"M10.2 4.3h3.6v3.6q4.6 1.7 4.6 6.7v5.6q0 1.6-1.6 1.6H7.2q-1.6 0-1.6-1.6v-5.6q0-5 4.6-6.7Z\\" fill=\\"#9fe3d9\\" stroke=\\"#0b4a5c\\" stroke-width=\\".9\\"/><path d=\\"M8.4 12.6h7.2v6.2H8.4Z\\" fill=\\"#fff1bc\\" stroke=\\"#a5401a\\" stroke-width=\\".6\\"/><path d=\\"M8.4 15.7h7.2\\" stroke=\\"#f15633\\" stroke-width=\\"1.1\\"/><path d=\\"M7.5 12.9q0-2.6 2.1-4\\" stroke=\\"#effffd\\" stroke-width=\\".9\\"/>",\n')
 once('<button class="entry" id="ranking"  aria-label="Recordes"><i data-icon="podium"></i><span>Recordes</span></button>',
      '<button class="entry" id="ranking"  aria-label="Recordes"><i data-icon="podium"></i><span>Recordes</span></button>\n    <button class="entry" id="bottles" aria-label="Garrafas" title="Garrafas com mensagem" hidden><i data-icon="bottle"></i><span>Garrafas</span><b id="bottleDot" hidden></b></button>')
+# Botão do mapa na barra de baixo (antes só dava para abrir tocando no nome do mar).
+once('  <div class="right">\n', '  <div class="right">\n   <button id="mapBtn" class="entry" aria-label="Abrir mapa" title="Mapa"><i data-icon="atlas"></i><span>Mapa</span></button>\n')
 i = s.rindex('</body>')
-s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + (here / 'extras.js').read_text(encoding='utf-8') + s[i:]
+s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + (here / 'extras.js').read_text(encoding='utf-8') + (here / 'tutorial.js').read_text(encoding='utf-8') + s[i:]
 import hashlib
 ver = hashlib.sha256(s.encode()).hexdigest()[:12]
 s = s.replace('const BUILD = "__BUILD__";', 'const BUILD = "' + ver + '";', 1)

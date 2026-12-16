@@ -62,4 +62,41 @@ dialog.mmBottles{max-width:min(92vw,620px)}
  #mmHook{width:66px;height:66px;margin:-33px 0 0 -33px}
 }
 @media(prefers-reduced-motion:reduce){#mmHook .mmRing,#mmHook .mmRing:after{animation:none}}
+
+/* ==== Botão do mapa ==== */
+#mapBtn i{transform:translateY(-54%) rotate(-8deg)}
+#dock .right{gap:clamp(9px,1vw,20px)}
+
+/* ==== Tutorial guiado (Benedita) ==== */
+#mmTut{position:fixed;inset:0;z-index:20;cursor:pointer;-webkit-user-select:none;user-select:none}
+#mmTut[hidden],#mmTut [hidden]{display:none}
+#mmTut .mmShade{position:absolute;inset:0;background:#00122cb8}
+#mmTut .mmSpot{position:absolute;box-shadow:0 0 0 200vmax #00122cb8;border:2px solid var(--gold);transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease,border-radius .35s;pointer-events:none}
+#mmTut .mmSpot:after{content:"";position:absolute;inset:-8px;border-radius:inherit;border:2px solid #ffda89a0;animation:mmWave 1.2s ease-out infinite}
+.mmAvatar{flex-shrink:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2b8fa3,#0a3550 70%);border:2px solid var(--gold);box-shadow:0 3px 0 #04192f8c,inset 0 0 0 3px #00243a65}
+.mmAvatar svg{width:70%;height:70%}
+#mmTut .mmBubble{position:absolute;display:flex;gap:12px;align-items:flex-start;padding:14px 16px 12px 12px;cursor:default;color:var(--paper);background:radial-gradient(ellipse at 40% -10%,#1b5867,transparent 65%),linear-gradient(165deg,#073349,#061d33);border:1px solid var(--gold);border-radius:24px 8px 24px 8px;box-shadow:0 14px 40px #001129ab,inset 0 0 0 4px #061f30,inset 0 0 0 5px #d3bf8070}
+#mmTut .mmBubble.in{animation:pop .25s ease-out}
+.mmSay{flex:1;min-width:0}
+.mmSay small,.mmTip small{display:block;font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mmSay p{margin:0 0 10px;font-size:.98rem;line-height:1.42;font-weight:780}
+.mmFoot{display:flex;align-items:center;gap:8px}
+.mmDots{flex:1;display:flex;gap:4px;flex-wrap:wrap}
+.mmDots i{width:7px;height:7px;border-radius:50%;background:#87bfbd66}
+.mmDots i.on{background:var(--gold);transform:scale(1.25)}
+.mmSkip{padding:8px 12px;font-weight:900;font-size:.88rem;color:#b8e0df}
+.mmNext{padding:8px 18px;border-radius:11px 4px 11px 4px;font-weight:950}
+/* Dica na primeira vez de cada janela */
+.mmTip{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 12px;color:var(--paper);background:linear-gradient(165deg,#164b5ef7,#082941f7 60%,#092139fa);border:1px solid var(--gold);border-radius:18px 6px 18px 6px;box-shadow:0 8px 26px #001129c0;animation:pop .3s ease-out}
+.mmTip>div{flex:1;min-width:0}
+.mmTip p{margin:0;font-size:.92rem;line-height:1.38;font-weight:760}
+.mmTip .mmAvatar{width:46px;height:46px}
+.mmTip .back{flex-shrink:0;padding:8px 16px}
+@media(max-height:500px){
+ html.mmTouch #mapBtn{width:54px;height:48px}
+ .mmAvatar{width:48px;height:48px}
+ #mmTut .mmBubble{padding:10px 12px 9px 10px}
+ .mmSay p{font-size:.92rem;line-height:1.36;margin-bottom:7px}
+ .mmTip{padding:7px 10px;left:8px;right:8px;bottom:8px}.mmTip p{font-size:.86rem}.mmTip .mmAvatar{width:38px;height:38px}
+}
 </style>
