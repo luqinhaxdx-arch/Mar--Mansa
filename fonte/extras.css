@@ -99,4 +99,17 @@ dialog.mmBottles{max-width:min(92vw,620px)}
  .mmSay p{font-size:.92rem;line-height:1.36;margin-bottom:7px}
  .mmTip{padding:7px 10px;left:8px;right:8px;bottom:8px}.mmTip p{font-size:.86rem}.mmTip .mmAvatar{width:38px;height:38px}
 }
+
+/* ==== Lendas: replay e aviso ==== */
+.mmReplay{margin-bottom:8px;gap:8px}
+.mmReplay svg{width:18px;height:18px}
+#mmReplayChip{position:absolute;z-index:3;left:20px;top:80px;display:flex;align-items:center;gap:7px;padding:4px 5px 4px 11px;color:var(--paper);font:400 12px/1 Paytone,Nunito,sans-serif;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(165deg,#164b5eec,#082941ed 60%,#092139ef);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a}
+#mmReplayChip[hidden],#mmLegendAlert[hidden]{display:none}
+#mmReplayChip .mmRec{width:9px;height:9px;border-radius:50%;background:#ff6a4a;box-shadow:0 0 8px #ff6a4a;animation:mmPulse .7s ease-in-out infinite alternate}
+#mmReplayChip button{width:26px;height:26px;border-radius:50%;font:900 20px/1 Nunito,sans-serif;color:var(--gold);background:#0423388a;border:1px solid #87bfbd73;position:relative}
+#mmReplayChip button:after{content:"";position:absolute;inset:-7px}
+#mmLegendAlert{position:fixed;z-index:30;left:50%;bottom:calc(var(--sab,0px) + 18px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 26px 11px;text-align:center;color:var(--paper);background:radial-gradient(ellipse at 50% -20%,#1b6a7a,transparent 70%),linear-gradient(165deg,#073349,#061d33);border:1px solid var(--gold);border-radius:22px 8px 22px 8px;box-shadow:0 10px 30px #001129c0,inset 0 0 0 4px #061f30,inset 0 0 0 5px #d3bf8070;animation:pop .3s ease-out}
+#mmLegendAlert small{font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+#mmLegendAlert strong{font:400 19px/1.15 Paytone,Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+#mmLegendAlert span{font-size:13px;font-weight:800;color:var(--pale)}
 </style>

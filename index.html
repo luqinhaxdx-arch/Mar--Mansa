@@ -1259,6 +1259,19 @@ dialog.mmBottles{max-width:min(92vw,620px)}
  .mmSay p{font-size:.92rem;line-height:1.36;margin-bottom:7px}
  .mmTip{padding:7px 10px;left:8px;right:8px;bottom:8px}.mmTip p{font-size:.86rem}.mmTip .mmAvatar{width:38px;height:38px}
 }
+
+/* ==== Lendas: replay e aviso ==== */
+.mmReplay{margin-bottom:8px;gap:8px}
+.mmReplay svg{width:18px;height:18px}
+#mmReplayChip{position:absolute;z-index:3;left:20px;top:80px;display:flex;align-items:center;gap:7px;padding:4px 5px 4px 11px;color:var(--paper);font:400 12px/1 Paytone,Nunito,sans-serif;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(165deg,#164b5eec,#082941ed 60%,#092139ef);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a}
+#mmReplayChip[hidden],#mmLegendAlert[hidden]{display:none}
+#mmReplayChip .mmRec{width:9px;height:9px;border-radius:50%;background:#ff6a4a;box-shadow:0 0 8px #ff6a4a;animation:mmPulse .7s ease-in-out infinite alternate}
+#mmReplayChip button{width:26px;height:26px;border-radius:50%;font:900 20px/1 Nunito,sans-serif;color:var(--gold);background:#0423388a;border:1px solid #87bfbd73;position:relative}
+#mmReplayChip button:after{content:"";position:absolute;inset:-7px}
+#mmLegendAlert{position:fixed;z-index:30;left:50%;bottom:calc(var(--sab,0px) + 18px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 26px 11px;text-align:center;color:var(--paper);background:radial-gradient(ellipse at 50% -20%,#1b6a7a,transparent 70%),linear-gradient(165deg,#073349,#061d33);border:1px solid var(--gold);border-radius:22px 8px 22px 8px;box-shadow:0 10px 30px #001129c0,inset 0 0 0 4px #061f30,inset 0 0 0 5px #d3bf8070;animation:pop .3s ease-out}
+#mmLegendAlert small{font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+#mmLegendAlert strong{font:400 19px/1.15 Paytone,Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+#mmLegendAlert span{font-size:13px;font-weight:800;color:var(--pale)}
 </style>
 </head>
 <body>
@@ -18742,7 +18755,7 @@ function wf(e, t, n) {
      <p class="clue">${u ? c.story : c.hint}</p>
      ${u ? `<div class="whenSeen">Primeiro encontro · ${r === "tusk" ? "Travessia" : Sf(u.area)}<br>${xf(u.first)}${u.count > 1 ? "<br>Mais recente · " + xf(u.last) : ""}</div>` : ""}
      <div class="bearing"><strong>${r === "tusk" ? "Passagem do Norte" : Sf(c.area)}</strong><span>${c.when}</span></div>
-     <button class="back" id="trackLegend">${yf("atlas")}${c.area == null ? "Abrir carta náutica" : "Localizar no mapa"}</button>
+     ${u ? `<button class="back mmReplay" data-replay="${r}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg>Rever no mar</button>` : ""}<button class="back" id="trackLegend">${yf("atlas")}${c.area == null ? "Abrir carta náutica" : "Localizar no mapa"}</button>
     </section>
     <div class="legendList">${o.map((t) => {
 			let n = e.legends[t.id];
@@ -22754,7 +22767,7 @@ var Gg = new Zh($, (e, t) => {
 		l_(), pg.scrollTop = e;
 	}
 }, Og);
-globalThis.mmGame = Gg, globalThis.mmSpecies = p, globalThis.mmSay = vg, globalThis.mmIcon = yf;
+globalThis.mmGame = Gg, globalThis.mmSpecies = p, globalThis.mmSay = vg, globalThis.mmIcon = yf, globalThis.mmLegends = du;
 Q("#boxDock").onclick = () => {
 	$.crates.length && (Ig = Ig.filter((e) => !e.loot), Ag?.data.loot && (Ag = null, ng.hidden = !0), jg = "treasure", fg.classList.add("narrow"), Bm({
 		book: $,
@@ -23076,7 +23089,7 @@ function R_() {
 	let e = performance.now(), t = (e - D_) * .001;
 	D_ = e;
 	let n = O_;
-	O_ = Gg.tick(t, _g()), !!$.north === O_.polar ? n?.crossing !== O_.crossing && (a_(), jg === "map" && o_()) : ($.north = O_.polar, a_(), Wg.arrive(), xg(), jg === "map" && o_(), vg($.north ? "Chegamos ao Ártico!" : "De volta ao Mar Aberto!")), Gg.sightings.length && (Ug.encounter(Gg.sightings.splice(0)), jg === "achievements" && i_()), L_(O_.weather), $.sound && Im(O_.weather);
+	O_ = globalThis.mmLegend ? globalThis.mmLegend(Gg.tick(t, _g())) : Gg.tick(t, _g()), !!$.north === O_.polar ? n?.crossing !== O_.crossing && (a_(), jg === "map" && o_()) : ($.north = O_.polar, a_(), Wg.arrive(), xg(), jg === "map" && o_(), vg($.north ? "Chegamos ao Ártico!" : "De volta ao Mar Aberto!")), Gg.sightings.length && (Ug.encounter(Gg.sightings.splice(0)), jg === "achievements" && i_()), L_(O_.weather), $.sound && Im(O_.weather);
 }
 var z_ = null, B_ = null;
 function V_(e) {
@@ -23366,7 +23379,7 @@ function J_() {
  });
 
  // ===== Atualização automática: se o GitHub tiver uma versão nova, recarrega sem esperar o cache =====
- const BUILD = "25536e960f66";
+ const BUILD = "383f1000ddb4";
  const checkUpdate = async () => {
   if (location.protocol === "file:" || d.hidden) return;
   try {
@@ -23664,8 +23677,65 @@ function J_() {
   x.bottles.push(n); x.last = now; save(); refresh();
   if (live) setTimeout(() => showToast(n), 5600);
  };
+
+ // ---------- Lendas: replay no mar e aviso ao vivo ----------
+ const DUR = { ship: 60, whale: 42, sirens: 54, stars: 57, isle: 60, kraken: 25, vortex: 39, tusk: 42, stag: 47, palace: 65, fox: 60, compass: 42, wyrm: 39, suns: 64 };
+ const pu = (v) => (v = Math.max(0, Math.min(1, v)), v * v * (3 - 2 * v));
+ const legendName = (id) => globalThis.mmLegends?.[id]?.name || "Lenda";
+ let replay = null, lastReal = "";
+ const chip = d.createElement("div");
+ chip.id = "mmReplayChip"; chip.hidden = true;
+ chip.innerHTML = '<span class="mmRec"></span><span class="mmTxt"></span><button type="button" aria-label="Parar replay">×</button>';
+ main.append(chip);
+ chip.querySelector("button").onclick = () => { replay = null; chip.hidden = true; };
+ const alertBox = d.createElement("button");
+ alertBox.id = "mmLegendAlert"; alertBox.type = "button"; alertBox.hidden = true;
+ let alertTimer;
+ function legendAlert(id) {
+  alertBox.innerHTML = "<small>✦ Lenda à vista ✦</small><strong></strong><span>" + (touch ? "Toque" : "Clique") + " para assistir</span>";
+  alertBox.querySelector("strong").textContent = legendName(id);
+  const host = [...d.querySelectorAll("dialog[open]")].pop() || main;
+  host.append(alertBox);
+  alertBox.hidden = false;
+  globalThis.mmHaptic?.(2);
+  clearTimeout(alertTimer); alertTimer = setTimeout(() => alertBox.hidden = true, 12000);
+ }
+ alertBox.onclick = () => { alertBox.hidden = true; d.querySelectorAll("dialog[open]").forEach((x) => x.close()); };
+ function startReplay(id) {
+  d.querySelectorAll("dialog[open]").forEach((x) => x.close());
+  if (d.getElementById("zoom")?.classList.contains("zoomed")) d.getElementById("resetZoom")?.click();
+  replay = { id, dur: Math.min(60, DUR[id] || 45), start: performance.now() };
+  chip.querySelector(".mmTxt").textContent = "Replay · " + legendName(id);
+  // fica embaixo do logo, longe dos avisos do topo
+  const logo = d.querySelector("h1 img")?.getBoundingClientRect();
+  if (logo) { chip.style.left = Math.max(8, logo.left) + "px"; chip.style.top = logo.bottom + 10 + "px"; }
+  chip.hidden = false;
+ }
+ globalThis.mmLegend = (o) => {
+  const real = o.legend;
+  if (real) {
+   const key = real.id + ":" + real.slot;
+   if (key !== lastReal && real.strength > .05) {
+    lastReal = key;
+    if (replay) { replay = null; chip.hidden = true; }
+    if (d.querySelector("dialog[open]") && !d.hidden) legendAlert(real.id);
+   }
+   return o;
+  }
+  if (!replay) return o;
+  const age = (performance.now() - replay.start) / 1e3;
+  if (age >= replay.dur) { replay = null; chip.hidden = true; return o; }
+  const strength = pu(age / 3) * pu((replay.dur - age) / 4);
+  const out = { ...o, legend: { id: replay.id, slot: -1, age, duration: replay.dur, strength } };
+  if (replay.id === "kraken") out.weather = { ...o.weather, apparition: strength, encounter: age };
+  return out;
+ };
+ d.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-replay]");
+  if (b) startReplay(b.dataset.replay);
+ });
  // Para testes: globalThis.mmExtras dá acesso ao estado das novidades.
- globalThis.mmExtras = { x, open, showToast, refresh, STORY };
+ globalThis.mmExtras = { x, open, showToast, refresh, STORY, startReplay, legendAlert };
 }
 </script>
 <script type="module">
@@ -23771,7 +23841,7 @@ function J_() {
   aquarium: tapWord + " em um peixe para acompanhá-lo nadando. Em Decorar, você muda as plantas, pedras e enfeites com o que ganhou nos baús.",
   map: tapWord + " numa ilha ou região para escolher o destino e depois em Pescar nesta região. Também dá para buscar uma espécie e descobrir onde ela vive." + (touch ? " Use dois dedos para aproximar a carta." : ""),
   collection: "Cada ficha é uma espécie. " + tapWord + " numa ficha para ver o peixe em 3D e o recorde de peso. Os filtros de cima separam por raridade.",
-  achievements: "As abas de cima trocam a página do diário: lendas avistadas, medalhas, descobertas, variantes e as últimas capturas.",
+  achievements: "As abas de cima trocam a página do diário: lendas, medalhas, descobertas, variantes e últimas capturas. Perdeu uma lenda? Em cada lenda já vista tem o botão Rever no mar.",
   wardrobe: "Escolha uma peça para vestir o pescador ou enfeitar o barco. Peças novas chegam abrindo baús.",
   ranking: "Aqui estão seus números no mar e as 5 maiores capturas. Tente bater os seus próprios recordes!",
   treasure: tapWord + " no baú quatro vezes para abrir. O que sair dele vai direto para Personalizar ou para o aquário.",

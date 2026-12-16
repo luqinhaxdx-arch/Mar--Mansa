@@ -101,7 +101,7 @@
   aquarium: tapWord + " em um peixe para acompanhá-lo nadando. Em Decorar, você muda as plantas, pedras e enfeites com o que ganhou nos baús.",
   map: tapWord + " numa ilha ou região para escolher o destino e depois em Pescar nesta região. Também dá para buscar uma espécie e descobrir onde ela vive." + (touch ? " Use dois dedos para aproximar a carta." : ""),
   collection: "Cada ficha é uma espécie. " + tapWord + " numa ficha para ver o peixe em 3D e o recorde de peso. Os filtros de cima separam por raridade.",
-  achievements: "As abas de cima trocam a página do diário: lendas avistadas, medalhas, descobertas, variantes e as últimas capturas.",
+  achievements: "As abas de cima trocam a página do diário: lendas, medalhas, descobertas, variantes e últimas capturas. Perdeu uma lenda? Em cada lenda já vista tem o botão Rever no mar.",
   wardrobe: "Escolha uma peça para vestir o pescador ou enfeitar o barco. Peças novas chegam abrindo baús.",
   ranking: "Aqui estão seus números no mar e as 5 maiores capturas. Tente bater os seus próprios recordes!",
   treasure: tapWord + " no baú quatro vezes para abrir. O que sair dele vai direto para Personalizar ou para o aquário.",

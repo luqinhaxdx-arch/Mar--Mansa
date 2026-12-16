@@ -277,7 +277,64 @@
   x.bottles.push(n); x.last = now; save(); refresh();
   if (live) setTimeout(() => showToast(n), 5600);
  };
+
+ // ---------- Lendas: replay no mar e aviso ao vivo ----------
+ const DUR = { ship: 60, whale: 42, sirens: 54, stars: 57, isle: 60, kraken: 25, vortex: 39, tusk: 42, stag: 47, palace: 65, fox: 60, compass: 42, wyrm: 39, suns: 64 };
+ const pu = (v) => (v = Math.max(0, Math.min(1, v)), v * v * (3 - 2 * v));
+ const legendName = (id) => globalThis.mmLegends?.[id]?.name || "Lenda";
+ let replay = null, lastReal = "";
+ const chip = d.createElement("div");
+ chip.id = "mmReplayChip"; chip.hidden = true;
+ chip.innerHTML = '<span class="mmRec"></span><span class="mmTxt"></span><button type="button" aria-label="Parar replay">×</button>';
+ main.append(chip);
+ chip.querySelector("button").onclick = () => { replay = null; chip.hidden = true; };
+ const alertBox = d.createElement("button");
+ alertBox.id = "mmLegendAlert"; alertBox.type = "button"; alertBox.hidden = true;
+ let alertTimer;
+ function legendAlert(id) {
+  alertBox.innerHTML = "<small>✦ Lenda à vista ✦</small><strong></strong><span>" + (touch ? "Toque" : "Clique") + " para assistir</span>";
+  alertBox.querySelector("strong").textContent = legendName(id);
+  const host = [...d.querySelectorAll("dialog[open]")].pop() || main;
+  host.append(alertBox);
+  alertBox.hidden = false;
+  globalThis.mmHaptic?.(2);
+  clearTimeout(alertTimer); alertTimer = setTimeout(() => alertBox.hidden = true, 12000);
+ }
+ alertBox.onclick = () => { alertBox.hidden = true; d.querySelectorAll("dialog[open]").forEach((x) => x.close()); };
+ function startReplay(id) {
+  d.querySelectorAll("dialog[open]").forEach((x) => x.close());
+  if (d.getElementById("zoom")?.classList.contains("zoomed")) d.getElementById("resetZoom")?.click();
+  replay = { id, dur: Math.min(60, DUR[id] || 45), start: performance.now() };
+  chip.querySelector(".mmTxt").textContent = "Replay · " + legendName(id);
+  // fica embaixo do logo, longe dos avisos do topo
+  const logo = d.querySelector("h1 img")?.getBoundingClientRect();
+  if (logo) { chip.style.left = Math.max(8, logo.left) + "px"; chip.style.top = logo.bottom + 10 + "px"; }
+  chip.hidden = false;
+ }
+ globalThis.mmLegend = (o) => {
+  const real = o.legend;
+  if (real) {
+   const key = real.id + ":" + real.slot;
+   if (key !== lastReal && real.strength > .05) {
+    lastReal = key;
+    if (replay) { replay = null; chip.hidden = true; }
+    if (d.querySelector("dialog[open]") && !d.hidden) legendAlert(real.id);
+   }
+   return o;
+  }
+  if (!replay) return o;
+  const age = (performance.now() - replay.start) / 1e3;
+  if (age >= replay.dur) { replay = null; chip.hidden = true; return o; }
+  const strength = pu(age / 3) * pu((replay.dur - age) / 4);
+  const out = { ...o, legend: { id: replay.id, slot: -1, age, duration: replay.dur, strength } };
+  if (replay.id === "kraken") out.weather = { ...o.weather, apparition: strength, encounter: age };
+  return out;
+ };
+ d.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-replay]");
+  if (b) startReplay(b.dataset.replay);
+ });
  // Para testes: globalThis.mmExtras dá acesso ao estado das novidades.
- globalThis.mmExtras = { x, open, showToast, refresh, STORY };
+ globalThis.mmExtras = { x, open, showToast, refresh, STORY, startReplay, legendAlert };
 }
 </script>
