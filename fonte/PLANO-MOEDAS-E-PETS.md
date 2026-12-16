@@ -1,5 +1,20 @@
 # Plano · Grande atualização: moedas, melhorias e pets
 
+> ## ⚠️ PRIMEIRO TÓPICO DA PRÓXIMA SESSÃO: desempenho no PC com GPU
+> - Notebook com RTX 3050 6 GB roda a **23–24 fps** e cai bastante. No Ultra era para rodar tudo no máximo e liso.
+> - **Investigar:**
+>   - O navegador pode estar usando a GPU integrada em vez da 3050 (notebook híbrido). Conferir `chrome://gpu` e mostrar um aviso dentro do jogo quando o renderer não for a GPU dedicada.
+>   - Resolução: devicePixelRatio alto × tela grande. Usar uma resolução interna adaptativa (render scale) que mira 60 fps.
+>   - Custo por frame:
+>     - sombras;
+>     - pós-processamento;
+>     - quantidade de peixes e partículas;
+>     - os canvas 2D de céu, neblina e aurora que adicionamos (redesenho por frame);
+>     - mapa e UI redesenhando sem necessidade.
+>   - Perfilar no Chrome DevTools (Performance) com GPU simulada e medir onde vai o tempo.
+>   - A qualidade automática hoje só olha o celular (`Sg = !mmTouch && ...`). Fazer uma detecção de PC com GPU boa e um ajuste dinâmico: baixa a qualidade se ficar abaixo de 50 fps e sobe se sobrar folga.
+> - **Meta:** 60 fps estáveis no Ultra numa 3050, sem perder visual. Depois seguir com moedas, melhorias e pets.
+
 Funciona no celular (deitado) e no PC. Mantém o visual do jogo: modelos 3D no mesmo estilo dos bichos e do pescador.
 
 ## 1. Como o jogo está hoje (medido no código)
