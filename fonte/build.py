@@ -81,5 +81,9 @@ once('var vf = {\n', 'var vf = {\n\ttank: "<path d=\\"M6.5 4.5h11l-.3 2.6Q21.8 9
 once('let n = e ? fm("tankScene") : E;', 'let n = e ? fm("tankScene") : null;')
 i = s.rindex('</body>')
 s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + s[i:]
+import hashlib
+ver = hashlib.sha256(s.encode()).hexdigest()[:12]
+s = s.replace('const BUILD = "__BUILD__";', 'const BUILD = "' + ver + '";', 1)
 open(dst, 'w', encoding='utf-8').write(s)
+open(pathlib.Path(dst).parent / 'version.txt', 'w').write(ver + '\n')
 print('ok', len(s.encode()))
