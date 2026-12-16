@@ -14,6 +14,10 @@
 >   - Perfilar no Chrome DevTools (Performance) com GPU simulada e medir onde vai o tempo.
 >   - A qualidade automática hoje só olha o celular (`Sg = !mmTouch && ...`). Fazer uma detecção de PC com GPU boa e um ajuste dinâmico: baixa a qualidade se ficar abaixo de 50 fps e sobe se sobrar folga.
 > - **Meta:** 60 fps estáveis no Ultra numa 3050, sem perder visual. Depois seguir com moedas, melhorias e pets.
+> - **ATUALIZAÇÃO:** a causa era o Chrome usando a GPU integrada. Com "Alto desempenho" no Windows, a 3050 rodou bem. O tópico deixa de ser urgente. Fica só:
+>   - o aviso dentro do jogo quando o renderer não for a GPU dedicada, explicando como trocar;
+>   - opcional: o ajuste dinâmico de qualidade.
+>   - Pode ir junto com a grande atualização.
 
 Funciona no celular (deitado) e no PC. Mantém o visual do jogo: modelos 3D no mesmo estilo dos bichos e do pescador.
 
