@@ -17,7 +17,7 @@ once('<title>Maré Mansa 7.1.0 · Passagem do Norte · Offline</title>',
      '<meta name="claude:search" content="Jogo de pesca relaxante em que um barquinho pesca sozinho em alto-mar enquanto você acompanha. '
      'Monte a coleção de espécies, decore o aquário, personalize o pescador e navegue pela carta náutica até o Ártico. '
      'Visual ilustrado de mar azul-turquesa, feito para jogar no celular deitado ou no computador. Jogo idle, incremental, de coleção.">')
-once('</head>', (here / 'mobile.css').read_text(encoding='utf-8') + '</head>')
+once('</head>', (here / 'mobile.css').read_text(encoding='utf-8') + (here / 'extras.css').read_text(encoding='utf-8') + '</head>')
 once('<main>', (here / 'turn.html').read_text(encoding='utf-8') + '<main>')
 once('Edição portátil. Para continuar esta partida, abra o mesmo arquivo na mesma pasta e use o mesmo perfil do navegador.',
      'Edição para celular e computador. A partida fica salva neste navegador: para continuar, abra sempre pelo mesmo link e no mesmo navegador.')
@@ -79,8 +79,23 @@ once('<span>Conquistas</span><b id="logDot" hidden></b></button>',
 once('var vf = {\n', 'var vf = {\n\ttank: "<path d=\\"M6.5 4.5h11l-.3 2.6Q21.8 9.5 21.4 14.6Q20.6 21 12 21.4Q3.4 21 2.6 14.6Q2.2 9.5 6.8 7.1Z\\" fill=\\"#c9f3f5\\" stroke=\\"#0b4a5c\\" stroke-width=\\".9\\"/><path d=\\"M3.1 11.2Q12 9.6 20.9 11.2Q21.6 14.8 20 17.6Q17 21 12 21Q7 21 4 17.6Q2.4 14.8 3.1 11.2Z\\" fill=\\"#26a4bb\\" stroke=\\"none\\"/><path d=\\"M4.4 18.3Q12 16.5 19.6 18.3Q17 20.9 12 21Q7 20.9 4.4 18.3Z\\" fill=\\"#ffd673\\" stroke=\\"none\\"/><path d=\\"M7.4 18.2Q6.5 15.6 7.9 13.4M8.6 18q1.1-2.5-.2-4.3\\" stroke=\\"#3fc77e\\" stroke-width=\\"1.2\\"/><path d=\\"M11 14.4q2.3-2.3 4.7 0-2.4 2.3-4.7 0Zm4.7 0 1.9-1.4v2.8Z\\" fill=\\"#ff8a3d\\" stroke=\\"#a5401a\\" stroke-width=\\".6\\"/><circle cx=\\"17.4\\" cy=\\"12.6\\" r=\\".7\\" stroke=\\"#e8fcff\\" stroke-width=\\".6\\"/><path d=\\"M5 12.6q.2 2.8 1.9 4.8\\" stroke=\\"#e8fcff\\" stroke-width=\\".9\\" opacity=\\".7\\"/><ellipse cx=\\"12\\" cy=\\"4.8\\" rx=\\"5.6\\" ry=\\"1.3\\" fill=\\"#e8fcff\\" stroke=\\"#0b4a5c\\" stroke-width=\\".9\\"/>",\n')
 # Sem miniatura na tela, o aquário só é desenhado quando está aberto (economiza bateria).
 once('let n = e ? fm("tankScene") : E;', 'let n = e ? fm("tankScene") : null;')
+# ===== Novidades: clima e céu, garrafas com história e fisgada no tempo certo (código em extras.js) =====
+# Ganchos pequenos no jogo; toda a lógica nova fica em extras.js e o save original não muda.
+once('f = Cl(e, t), p = ', 'f = globalThis.mmSky ? globalThis.mmSky(e, t, Cl(e, t)) : Cl(e, t), p = ')
+once('let d = wc(.63 * l + .27 * o.dusk + .24 * s);', 'let d = wc(.63 * l + .27 * o.dusk + .24 * s + (globalThis.mmMist?.(o) || 0));')
+once(', Ml(r, P, !1), P.cold', ', Ml(r, P, !1), globalThis.mmFog?.(r, P), P.cold')
+once('Z(e, "#cbeaf4", "M.38 -.925C.975 -.33 .72 .51 .19 .72Q-.15 .9 -.68 .72A1 1 0 0 0 .38 -.925");',
+     '(globalThis.mmMoon ? globalThis.mmMoon(e) : Z(e, "#cbeaf4", "M.38 -.925C.975 -.33 .72 .51 .19 .72Q-.15 .9 -.68 .72A1 1 0 0 0 .38 -.925"));')
+once('e.phase !== I_ && (I_ = e.phase, Q("#conditions").innerHTML = yf(e.icon), Q("#forecast").textContent = e.phase);',
+     '(globalThis.mmPhase?.(e) || e.phase) !== I_ && (I_ = globalThis.mmPhase?.(e) || e.phase, Q("#conditions").innerHTML = yf(e.icon), Q("#forecast").textContent = I_);')
+once('Vh(e, t, C, w, T, v), a && a(', 'Vh(e, t, C, w, T, v), globalThis.mmBob = [C, w, f], a && a(')
+once('var Gg = new Zh($, (e, t) => {\n\tif (Ug.check()', 'var Gg = new Zh($, (e, t) => {\n\tif (globalThis.mmOnCatch?.(e, t), Ug.check()')
+once('}, Og);', '}, Og);\nglobalThis.mmGame = Gg, globalThis.mmSpecies = p, globalThis.mmSay = vg, globalThis.mmIcon = yf;')
+once('var vf = {\n', 'var vf = {\n\tbottle: "<path d=\\"M9.6 1.6h4.8v2.7H9.6Z\\" fill=\\"#c98a4b\\" stroke=\\"#6b3d1c\\" stroke-width=\\".8\\"/><path d=\\"M10.2 4.3h3.6v3.6q4.6 1.7 4.6 6.7v5.6q0 1.6-1.6 1.6H7.2q-1.6 0-1.6-1.6v-5.6q0-5 4.6-6.7Z\\" fill=\\"#9fe3d9\\" stroke=\\"#0b4a5c\\" stroke-width=\\".9\\"/><path d=\\"M8.4 12.6h7.2v6.2H8.4Z\\" fill=\\"#fff1bc\\" stroke=\\"#a5401a\\" stroke-width=\\".6\\"/><path d=\\"M8.4 15.7h7.2\\" stroke=\\"#f15633\\" stroke-width=\\"1.1\\"/><path d=\\"M7.5 12.9q0-2.6 2.1-4\\" stroke=\\"#effffd\\" stroke-width=\\".9\\"/>",\n')
+once('<button class="entry" id="ranking"  aria-label="Recordes"><i data-icon="podium"></i><span>Recordes</span></button>',
+     '<button class="entry" id="ranking"  aria-label="Recordes"><i data-icon="podium"></i><span>Recordes</span></button>\n    <button class="entry" id="bottles" aria-label="Garrafas" title="Garrafas com mensagem" hidden><i data-icon="bottle"></i><span>Garrafas</span><b id="bottleDot" hidden></b></button>')
 i = s.rindex('</body>')
-s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + s[i:]
+s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + (here / 'extras.js').read_text(encoding='utf-8') + s[i:]
 import hashlib
 ver = hashlib.sha256(s.encode()).hexdigest()[:12]
 s = s.replace('const BUILD = "__BUILD__";', 'const BUILD = "' + ver + '";', 1)

@@ -1158,6 +1158,71 @@ html.mmTouch #close:focus-visible{outline:none}
  html.mmTouch #dock .right{margin-right:84px}
 }
 </style>
+<style id="extras">
+/* ==== Maré Mansa · novidades (fisgada, garrafas) no mesmo visual do jogo ==== */
+#bottles[hidden],#bottleDot[hidden],#mmHook[hidden],#mmToast[hidden]{display:none}
+#bottles i{transform:translateY(-54%) rotate(-8deg)}
+#bottleDot{position:absolute;top:-9px;right:-7px;min-width:21px;height:21px;padding:0 5px;display:grid;place-items:center;border-radius:11px;background:#e95536;border:1px solid var(--gold);font-weight:1000;font-size:.74rem;line-height:1;color:#fff}
+
+/* Fisgada: anel dourado sobre a boia */
+#mmHook{position:absolute;z-index:3;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;filter:drop-shadow(0 3px 0 #04192f8c) drop-shadow(0 5px 12px #0015264a)}
+#mmHook .mmRing{position:absolute;inset:10px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle,#082941e6 0 52%,#16495bcc 53% 64%,transparent 65%);animation:mmPulse .55s ease-in-out infinite alternate}
+#mmHook .mmRing:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #ffda89a0;animation:mmWave 1s ease-out infinite}
+#mmHook b{position:relative;font:400 30px/1 Paytone,Nunito,sans-serif;color:var(--gold);text-shadow:0 2px #052137;margin-top:-2px}
+#mmHook em{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:-2px;white-space:nowrap;font:400 13px/1 Paytone,Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--paper);text-shadow:0 2px 0 #052137,0 0 8px #052137}
+#mmHook.spoiled .mmRing{border-color:#8fb6c2;animation:none;opacity:.8}
+#mmHook.spoiled .mmRing:after{display:none}
+#mmHook.spoiled b{color:#b8e0df}
+@keyframes mmPulse{from{transform:scale(.9)}to{transform:scale(1.06)}}
+@keyframes mmWave{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.mmFloat{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);text-align:center;white-space:nowrap;animation:mmRise 1.9s ease-out forwards}
+.mmFloat strong{display:block;font:400 21px/1.1 Paytone,Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);text-shadow:0 2px 0 #052137,0 0 12px #052137b0}
+.mmFloat span{display:block;margin-top:3px;font:900 14px/1.1 Nunito,sans-serif;color:var(--paper);text-shadow:0 2px 0 #052137,0 0 8px #052137}
+@keyframes mmRise{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}12%{opacity:1;transform:translate(-50%,-100%) scale(1.08)}22%{transform:translate(-50%,-100%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-175%)}}
+
+/* Aviso de garrafa encontrada (mesmo painel dos avisos do jogo) */
+#mmToast{position:absolute;z-index:3;left:50%;bottom:calc(clamp(24px,4vh,54px) + 96px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;max-width:min(460px,calc(100vw - 32px));text-align:left;color:var(--paper);background:linear-gradient(165deg,#164b5eec,#082941ed 60%,#092139ef);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a,inset 0 0 0 3px #00243a65,inset 0 0 0 4px #8bbfbe35;animation:pop .3s ease-out}
+#mmToast i{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 3px 2px #0314269c);transform:rotate(-10deg)}
+#mmToast small{display:block;font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#mmToast strong{display:block;font:400 16px/1.2 Paytone,Nunito,sans-serif;letter-spacing:.03em}
+#mmToast span{display:block;font-size:13px;color:var(--pale);font-weight:800}
+
+/* Janela das garrafas */
+dialog.mmBottles{max-width:min(92vw,620px)}
+.mmBottles .mmClose{width:40px;flex-shrink:0;border-radius:50%}
+.mmBody{overflow:auto;padding:20px 24px 26px;scrollbar-color:#619c9d transparent;scrollbar-width:thin;overscroll-behavior:contain}
+.mmBottleGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.mmSlot{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:84px;padding:12px 12px 11px 54px;text-align:left;border-radius:18px 6px 18px 6px;background:radial-gradient(ellipse at 20% 40%,#388a8d86,transparent 62%),#072a40;border:1px solid #9aeddd69}
+.mmSlot i{position:absolute;left:8px;top:50%;width:40px;height:40px;transform:translateY(-50%) rotate(-10deg);filter:drop-shadow(0 3px 2px #0314269c)}
+.mmSlot small{color:#9bcac8;font-size:.74rem;letter-spacing:.08em;font-weight:900}
+.mmSlot strong{font-weight:940;font-size:.95rem;line-height:1.2}
+.mmSlot .mmNew{position:absolute;top:-8px;right:8px;padding:2px 8px;border-radius:8px 3px;background:linear-gradient(#ffe3a1,#f9bd56);color:#102e3a;font-size:.7rem;font-weight:1000;letter-spacing:.05em;text-transform:uppercase}
+.mmSlot.locked{background:#061e31a6;border-color:#6ab3bb30;color:#83abb3;cursor:default}
+.mmSlot.locked i{opacity:.35;filter:grayscale(1)}
+.mmSlot:not(.locked):active{filter:brightness(1.18)}
+.mmLetter{position:relative;margin:14px 0 18px;padding:22px 24px 20px;color:#2a3b49;border-radius:18px 6px 18px 6px;border:1px solid #ffd893;background:radial-gradient(ellipse at 15% 0,#fffdf0,transparent 60%),linear-gradient(170deg,#fff6dc,#f8e7bd 70%,#efd59f);box-shadow:inset 0 0 0 4px #ffffff55,inset 0 0 26px #c4914a40,0 6px 18px #00112960;-webkit-user-select:text;user-select:text}
+.mmLetter h3{font:400 1.22rem/1.15 Paytone,Nunito,sans-serif;letter-spacing:.03em;color:#0d4a5e;margin:0 0 10px}
+.mmLetter p{font-size:1.02rem;line-height:1.5;font-weight:760;margin:0 0 10px}
+.mmLetter .mmSign{text-align:right;font-style:italic;font-weight:900;color:#6b3d1c;margin:4px 0 0}
+.mmLetter .mmPlace{position:absolute;top:10px;right:14px;font-size:.72rem;font-weight:1000;letter-spacing:.08em;text-transform:uppercase;color:#a5701e}
+.mmNav{display:flex;gap:8px;flex-wrap:wrap}
+.mmNav .back{flex:1;justify-content:center}
+.mmNav .ghost{flex:1;padding:8px 15px;border-radius:11px 4px 11px 4px;border:1px solid #87bfbd73;background:#0423388a;font-weight:900;font-size:.94rem;color:#ddf5ef}
+.mmNav .ghost:disabled{opacity:.35}
+@media(max-height:500px){
+ html.mmTouch #bottles{width:50px;height:46px}
+ .mmBody{padding:10px 16px 14px}
+ .mmBottles .mmClose{width:38px}
+ .mmBottleGrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:8px}
+ .mmSlot{min-height:62px;padding:9px 10px 9px 48px}
+ .mmSlot i{width:34px;height:34px}
+ .mmLetter{margin:8px 0 12px;padding:16px 18px 14px}
+ .mmLetter p{font-size:.95rem;line-height:1.45}
+ #mmToast{padding:6px 14px 6px 8px;bottom:calc(max(12px,var(--sab) + 4px) + 74px)}#mmToast i{width:38px;height:38px}
+ #mmHook{width:66px;height:66px;margin:-33px 0 0 -33px}
+}
+@media(prefers-reduced-motion:reduce){#mmHook .mmRing,#mmHook .mmRing:after{animation:none}}
+</style>
 </head>
 <body>
 <section id="boarding">
@@ -1181,6 +1246,7 @@ html.mmTouch #close:focus-visible{outline:none}
   <div id="tools">
     <button class="entry" id="wardrobe" aria-label="Personalizar" title="Personalizar"><i data-icon="outfit"></i><span>Personalizar</span><b id="newLoot" hidden></b></button>
     <button class="entry" id="ranking"  aria-label="Recordes"><i data-icon="podium"></i><span>Recordes</span></button>
+    <button class="entry" id="bottles" aria-label="Garrafas" title="Garrafas com mensagem" hidden><i data-icon="bottle"></i><span>Garrafas</span><b id="bottleDot" hidden></b></button>
     <button class="circle" id="sound" aria-label="Ativar som" title="Ativar som" data-icon="muted"></button>
     <button class="circle" id="pip" aria-label="Janela flutuante" title="Janela flutuante (Picture-in-Picture)" data-icon="pip"></button>
     <button class="circle" id="full" aria-label="Tela cheia" title="Tela cheia" data-icon="full"></button>
@@ -16167,7 +16233,7 @@ function Cl(e, t) {
 			[.28, "#70cef987"],
 			[.63, "#53cffa24"],
 			[1, "#69caff00"]
-		]), e.translate(i, t), e.scale(p, p), J(e, "#edfefb", 0, 0, 1, 1), Z(e, "#cbeaf4", "M.38 -.925C.975 -.33 .72 .51 .19 .72Q-.15 .9 -.68 .72A1 1 0 0 0 .38 -.925");
+		]), e.translate(i, t), e.scale(p, p), J(e, "#edfefb", 0, 0, 1, 1), (globalThis.mmMoon ? globalThis.mmMoon(e) : Z(e, "#cbeaf4", "M.38 -.925C.975 -.33 .72 .51 .19 .72Q-.15 .9 -.68 .72A1 1 0 0 0 .38 -.925"));
 		for (let [t, n, r] of [
 			[
 				-.54,
@@ -16348,7 +16414,7 @@ function Fl(e, t) {
 			Y(e, a, t, 0, t + .16 * n, 0, t + .21 * n - s, r * 1.08, t - s - .074 * n, r * 1.08);
 		}
 	}
-	let d = wc(.63 * l + .27 * o.dusk + .24 * s);
+	let d = wc(.63 * l + .27 * o.dusk + .24 * s + (globalThis.mmMist?.(o) || 0));
 	if (d > .01) for (let a = 0; a < (t.budget ? 3 : 7); a++) {
 		let t = n * (q(a * .237 - i * .009, 1.49) - .25), o = r * (.935 + .031 * U(.54 * i + a));
 		e.save(), e.globalAlpha = d * (.38 + .18 * U(.65 * i + 3 * a)), e.translate(t, o), e.scale(n * .25, r * (.069 + .066 * l)), Vl(e, 0, 0, 1, [[0, "#e7ffffdc"], [1, "#e7ffff00"]]), e.restore();
@@ -16460,7 +16526,7 @@ function ql(e, t, n, r) {
 	e.save(), e.translate(t, n), e.scale(r, r), Z(e, "#367e81", "M-17 -5L15 -5 8 0H-13Z M-2 -6V-65H-1V-6Z"), Z(e, "#fffef1", "M-4 -7L-4 -61Q-29 -21 -21 -7Z M1 -56L20 -9H1Z"), Z(e, "#c6deda", "M1 -44L20 -9H12Z M-4 -61Q-17 -30 -15 -7H-21Q-29 -21 -4 -61Z"), Y(e, "#cc6146", -2, -66, -14, -63, -2, -61), J(e, "#fff6d9", -2, 1, 29, .97), e.restore();
 }
 function Jl(e, t) {
-	let { w: n, h: r, H: i, t: a, dist: o, sun: s, zoom: c } = t, l = Math.min(n / 1160, r / 780) * c ** .36, u = Il(71), d = t.weather, f = Cl(e, t), p = (1 - d.night * .88) * (1 - d.storm * .96);
+	let { w: n, h: r, H: i, t: a, dist: o, sun: s, zoom: c } = t, l = Math.min(n / 1160, r / 780) * c ** .36, u = Il(71), d = t.weather, f = globalThis.mmSky ? globalThis.mmSky(e, t, Cl(e, t)) : Cl(e, t), p = (1 - d.night * .88) * (1 - d.storm * .96);
 	e.save(), e.globalAlpha = p;
 	let m = U(a * .034) * .022 + U(Cc * o / 24) * .06;
 	Ul(e, n * (.32 + m), i * .342, -l * 1.51, .35), Ul(e, n * (.615 + m), i * .401, l * 1.83, -.29), Ul(e, n * (.915 + m), i * .545, l * 1.18, .16), Ul(e, n * (.204 + m), i * .638, -l * 1.14, .19), e.globalAlpha = .62 * p;
@@ -18549,6 +18615,7 @@ function _f(e, t, n = 0) {
 //#endregion
 //#region game/art.js
 var vf = {
+	bottle: "<path d=\"M9.6 1.6h4.8v2.7H9.6Z\" fill=\"#c98a4b\" stroke=\"#6b3d1c\" stroke-width=\".8\"/><path d=\"M10.2 4.3h3.6v3.6q4.6 1.7 4.6 6.7v5.6q0 1.6-1.6 1.6H7.2q-1.6 0-1.6-1.6v-5.6q0-5 4.6-6.7Z\" fill=\"#9fe3d9\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M8.4 12.6h7.2v6.2H8.4Z\" fill=\"#fff1bc\" stroke=\"#a5401a\" stroke-width=\".6\"/><path d=\"M8.4 15.7h7.2\" stroke=\"#f15633\" stroke-width=\"1.1\"/><path d=\"M7.5 12.9q0-2.6 2.1-4\" stroke=\"#effffd\" stroke-width=\".9\"/>",
 	tank: "<path d=\"M6.5 4.5h11l-.3 2.6Q21.8 9.5 21.4 14.6Q20.6 21 12 21.4Q3.4 21 2.6 14.6Q2.2 9.5 6.8 7.1Z\" fill=\"#c9f3f5\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M3.1 11.2Q12 9.6 20.9 11.2Q21.6 14.8 20 17.6Q17 21 12 21Q7 21 4 17.6Q2.4 14.8 3.1 11.2Z\" fill=\"#26a4bb\" stroke=\"none\"/><path d=\"M4.4 18.3Q12 16.5 19.6 18.3Q17 20.9 12 21Q7 20.9 4.4 18.3Z\" fill=\"#ffd673\" stroke=\"none\"/><path d=\"M7.4 18.2Q6.5 15.6 7.9 13.4M8.6 18q1.1-2.5-.2-4.3\" stroke=\"#3fc77e\" stroke-width=\"1.2\"/><path d=\"M11 14.4q2.3-2.3 4.7 0-2.4 2.3-4.7 0Zm4.7 0 1.9-1.4v2.8Z\" fill=\"#ff8a3d\" stroke=\"#a5401a\" stroke-width=\".6\"/><circle cx=\"17.4\" cy=\"12.6\" r=\".7\" stroke=\"#e8fcff\" stroke-width=\".6\"/><path d=\"M5 12.6q.2 2.8 1.9 4.8\" stroke=\"#e8fcff\" stroke-width=\".9\" opacity=\".7\"/><ellipse cx=\"12\" cy=\"4.8\" rx=\"5.6\" ry=\"1.3\" fill=\"#e8fcff\" stroke=\"#0b4a5c\" stroke-width=\".9\"/>",
 	atlas: "<g stroke-width=\".9\" stroke=\"#16384d\"><path d=\"M1 5L8 2L16 5L23 2V19L16 22L8 19L1 22Z\" fill=\"#ffdb85\"/><path d=\"M8 2L16 5V22L8 19Z\" fill=\"#d99a49\"/><path d=\"M2 6L7 4V18L2 20ZM17 6L22 4V18L17 20Z\" fill=\"#fff0b8\" stroke=\"none\"/><path d=\"M3 17Q4 11 9 14T16 9\" fill=\"none\" stroke=\"#135463\" stroke-dasharray=\"1.5 2\" stroke-width=\"1.5\"/><circle cx=\"16\" cy=\"10\" r=\"5.8\" fill=\"#114666\" stroke=\"#ffcc70\"/><path d=\"M19.5 5.6L17 11L12.3 14.6L15 9Z\" fill=\"#fff6cb\" stroke=\"none\"/><path d=\"M19.5 5.6L17 11L15 9Z\" fill=\"#ff6944\" stroke=\"none\"/></g>",
 	box: "<g stroke=\"#622d20\" stroke-width=\".7\" stroke-linejoin=\"round\"><path d=\"M2 10V7Q2 3 6 3H18Q22 3 22 7V10Z\" fill=\"#ffb541\"/><path fill=\"#cd5930\" d=\"M2 10H22V20L20 21H4L2 20Z\"/><path fill=\"#ffd962\" d=\"M5 3H8V21H5ZM16 3H19V21H16Z\"/><rect x=\"1\" y=\"9\" width=\"22\" height=\"3\" rx=\"1\" fill=\"#ffde71\"/><path d=\"M8 10L12 7L16 10V14L12 17L8 14Z\" fill=\"#fff5a0\"/><path d=\"M10 12L12 9L14 12L12 15Z\" fill=\"#0ac1b3\"/></g>",
@@ -22166,7 +22233,7 @@ function Hh(e, t, n, r, i, a) {
 		let t = .011 * f;
 		e.save(), e.translate(O, k), e.rotate(.17 * W(o * 2.9)), Rl(e, "#082f35", 2.6 * t, 0, -7 * t, 0, 5 * t), e.beginPath(), e.arc(-4 * t, 5 * t, 4 * t, 0, H * 1.2), e.stroke(), J(e, "#eea24d", 0, -t, 3.9 * t, 6 * t, .29), e.restore();
 	}
-	Vh(e, t, C, w, T, v), a && a(e, O, k, f, r.y(O), t.basketX, t.basketY), e.restore();
+	Vh(e, t, C, w, T, v), globalThis.mmBob = [C, w, f], a && a(e, O, k, f, r.y(O), t.basketX, t.basketY), e.restore();
 }
 function Uh(e, t, n, { sleep: r, surprise: i, origin: a }) {
 	if (!r && !i) return;
@@ -22245,7 +22312,7 @@ function Wh(e, t = {}, n = !1) {
 		};
 		t.cold >= .57 !== l && (l = !l, f(c, o)), P.wind = ju(p, me), P.visit = Pu(P), m.update(P, P.castX), Fu(m, P), k - re > 12 && (O += 24), k = re, P.dist = O + re;
 		let he = A !== N || j !== ce || Math.abs(n - M) > .001;
-		(he || p < ee || ee < 0 || me.flash > .01 || p - ee > 1 / (o ? 6 : oe > .015 ? 34 : 13)) && ((A !== N || j !== ce) && (g.width = N, g.height = Math.ceil(ce * .485), A = N, j = ce), Jl(_, P), Vd(_, P), Fl(_, P), ee = p, M = n), r.drawImage(g, 0, 0), Yl(r, P), Ph(r, P, m), Ml(r, P, !1), P.cold && (r.save(), r.globalAlpha = P.cold * .42, r.fillStyle = "#519bdc", r.fillRect(0, pe, N, fe - pe + 90), r.restore(), Hd(r, P)), hf(r, P);
+		(he || p < ee || ee < 0 || me.flash > .01 || p - ee > 1 / (o ? 6 : oe > .015 ? 34 : 13)) && ((A !== N || j !== ce) && (g.width = N, g.height = Math.ceil(ce * .485), A = N, j = ce), Jl(_, P), Vd(_, P), Fl(_, P), ee = p, M = n), r.drawImage(g, 0, 0), Yl(r, P), Ph(r, P, m), Ml(r, P, !1), globalThis.mmFog?.(r, P), P.cold && (r.save(), r.globalAlpha = P.cold * .42, r.fillStyle = "#519bdc", r.fillRect(0, pe, N, fe - pe + 90), r.restore(), Hd(r, P)), hf(r, P);
 		let F = Fh(r, P, m);
 		nd(r, P, F, !1);
 		let ge = Math.ceil(9 * Math.min(ue * (o ? 1.17 : i.gpu ? 1.38 : 1.16), o ? 72 : i.gpu ? 188 : 91));
@@ -22640,7 +22707,7 @@ var Ug = wf($, xg, _g), Wg = Dm({
 });
 Bg();
 var Gg = new Zh($, (e, t) => {
-	if (Ug.check(), xg(), Bg(), jg === "ranking" && kg(), (t < 4.8 && (!document.hidden || v_()) && !fg.open || e.fresh || e.newForm || !e.escaped && p[e.id].effect) && Ig.push(e), e.item && Ig.push({ loot: !0 }), [
+	if (globalThis.mmOnCatch?.(e, t), Ug.check(), xg(), Bg(), jg === "ranking" && kg(), (t < 4.8 && (!document.hidden || v_()) && !fg.open || e.fresh || e.newForm || !e.escaped && p[e.id].effect) && Ig.push(e), e.item && Ig.push({ loot: !0 }), [
 		"collection",
 		"achievements",
 		"detail"
@@ -22649,6 +22716,7 @@ var Gg = new Zh($, (e, t) => {
 		l_(), pg.scrollTop = e;
 	}
 }, Og);
+globalThis.mmGame = Gg, globalThis.mmSpecies = p, globalThis.mmSay = vg, globalThis.mmIcon = yf;
 Q("#boxDock").onclick = () => {
 	$.crates.length && (Ig = Ig.filter((e) => !e.loot), Ag?.data.loot && (Ag = null, ng.hidden = !0), jg = "treasure", fg.classList.add("narrow"), Bm({
 		book: $,
@@ -22964,7 +23032,7 @@ function P_() {
 var F_, I_;
 function L_(e) {
 	let t = Math.floor(e.hour * 60 + 1e-9);
-	t !== F_ && (F_ = t, Q("#clock").textContent = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0")), e.phase !== I_ && (I_ = e.phase, Q("#conditions").innerHTML = yf(e.icon), Q("#forecast").textContent = e.phase);
+	t !== F_ && (F_ = t, Q("#clock").textContent = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0")), (globalThis.mmPhase?.(e) || e.phase) !== I_ && (I_ = globalThis.mmPhase?.(e) || e.phase, Q("#conditions").innerHTML = yf(e.icon), Q("#forecast").textContent = I_);
 }
 function R_() {
 	let e = performance.now(), t = (e - D_) * .001;
@@ -23202,7 +23270,7 @@ function J_() {
  const summary = (save) => { const n = Object.keys(save.known || {}).length; return n + (n === 1 ? " espécie" : " espécies") + " · " + (save.total || 0) + " peixes pescados"; };
  const makeCode = () => {
   globalThis.mmSave?.();
-  const body = JSON.stringify({ v: 1, seed: localStorage.getItem(SEED), save: localStorage.getItem(SAVE) });
+  const body = JSON.stringify({ v: 1, seed: localStorage.getItem(SEED), save: localStorage.getItem(SAVE), extras: localStorage.getItem("mare-mansa-extras") });
   return "MAREMANSA1-" + hash(body) + "-" + b64(body);
  };
  const readCode = (code) => {
@@ -23254,12 +23322,13 @@ function J_() {
    globalThis.mmNoSave = true;
    localStorage.setItem(SEED, pending.data.seed);
    localStorage.setItem(SAVE, pending.data.save);
+   if (typeof pending.data.extras === "string") localStorage.setItem("mare-mansa-extras", pending.data.extras);
    location.reload();
   }
  });
 
  // ===== Atualização automática: se o GitHub tiver uma versão nova, recarrega sem esperar o cache =====
- const BUILD = "456b260202e5";
+ const BUILD = "7cdd3c00b4e5";
  const checkUpdate = async () => {
   if (location.protocol === "file:" || d.hidden) return;
   try {
@@ -23276,6 +23345,289 @@ function J_() {
  checkUpdate();
  d.addEventListener("visibilitychange", checkUpdate);
  setInterval(checkUpdate, 5 * 60 * 1000);
+}
+</script>
+<script type="module">
+// ==== Maré Mansa · novidades: clima e céu, fisgada no tempo certo, garrafas com história ====
+// Tudo aqui fica salvo à parte ("mare-mansa-extras"); o save original do jogo não muda de formato.
+{
+ const d = document, main = d.querySelector("main"), canvas = d.getElementById("game");
+ const game = () => globalThis.mmGame, icon = (n) => globalThis.mmIcon?.(n) || "";
+ const KEY = "mare-mansa-extras";
+ const x = { perfect: 0, bottles: [], read: [], last: 0 };
+ try { Object.assign(x, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(x)); } catch {} };
+ const sm = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+ const hash = (n) => { n = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); n ^= n >>> 13; n = Math.imul(n, 0xc2b2ae35); n ^= n >>> 16; return (n >>> 0) / 4294967296; };
+ const brDay = () => Math.floor((Date.now() - 3 * 36e5) / 864e5);
+ const touch = !!globalThis.mmTouch;
+
+ // ---------- Clima e céu ----------
+ // Neblina em algumas manhãs (cerca de 4 em cada 10 dias), das 5h às 9h de Brasília.
+ globalThis.mmMist = (w) => {
+  if (!w || w.storm > .35 || hash(brDay() * 7 + 3) > .42) return 0;
+  return sm(4.6, 6.2, w.hour) * (1 - sm(8.2, 9.6, w.hour)) * (1 - sm(.1, .35, w.storm)) * .95;
+ };
+ // Véu de neblina sobre o horizonte e as ilhas.
+ globalThis.mmFog = (r, P) => {
+  const m = globalThis.mmMist(P.weather);
+  if (m < .02) return;
+  const { w, h, H, Y, t } = P, top = H - h * .09, bot = Y + h * .05;
+  r.save();
+  const g = r.createLinearGradient(0, top, 0, bot);
+  g.addColorStop(0, "#e9f6f200"); g.addColorStop(.5, "#e4f3efd0"); g.addColorStop(.8, "#d8ecebb8"); g.addColorStop(1, "#d8eceb00");
+  r.globalAlpha = m * .78; r.fillStyle = g; r.fillRect(0, top, w, bot - top);
+  for (let i = 0; i < 6; i++) {
+   const cx = (((i * .23 + t * .006 * (1 + i % 3)) % 1.3) - .15) * w, cy = H + (Y - H) * (.35 + .4 * hash(i + 11)), rx = w * (.16 + .08 * hash(i + 3));
+   const b = r.createRadialGradient(cx, cy, 0, cx, cy, rx);
+   b.addColorStop(0, "#f1fbf8c0"); b.addColorStop(1, "#f1fbf800");
+   r.globalAlpha = m * (.5 + .25 * Math.sin(t * .2 + i));
+   r.save(); r.translate(cx, cy); r.scale(1, .22); r.translate(-cx, -cy); r.fillStyle = b; r.fillRect(cx - rx, cy - rx, rx * 2, rx * 2); r.restore();
+  }
+  r.restore();
+ };
+ // Lua com a fase real do dia (vista do hemisfério sul: crescente iluminada à esquerda).
+ const SYN = 29.530588853, NEW = Date.UTC(2000, 0, 6, 18, 14);
+ const moonAge = () => ((((Date.now() - NEW) / 864e5) % SYN) + SYN) % SYN / SYN;
+ globalThis.mmMoon = (e) => {
+  const f = moonAge();
+  if (Math.abs(f - .5) < .018) return;
+  const H = Math.PI / 2;
+  e.save(); e.beginPath();
+  if (f < .5) { const c = -Math.cos(2 * Math.PI * f); e.arc(0, 0, 1, -H, H, !1); e.ellipse(0, 0, Math.max(.001, Math.abs(c)), 1, 0, H, -H, c > 0); }
+  else { const c = Math.cos(2 * Math.PI * f); e.arc(0, 0, 1, H, 3 * H, !1); e.ellipse(0, 0, Math.max(.001, Math.abs(c)), 1, 0, -H, H, c < 0); }
+  e.closePath(); e.globalAlpha *= .82; e.fillStyle = "#26446d"; e.fill(); e.restore();
+ };
+ // Aurora boreal nas noites limpas do Ártico.
+ const auroraAlpha = (cold, w) => sm(.3, .8, cold) * sm(.35, .85, w.night) * (1 - sm(.15, .5, w.storm));
+ const COLS = [["#62ffd1", "#7d6bff"], ["#6cffff", "#5a7dff"], ["#a6ff9c", "#b46bff"]];
+ function aurora(e, w, H, T, a) {
+  e.save(); e.globalCompositeOperation = "screen";
+  for (let b = 0; b < 3; b++) {
+   const base = H * (.3 + .13 * b), amp = H * .055, hgt = H * (.3 - .05 * b);
+   const bot = (x) => base + amp * Math.sin(x / w * (2.6 + b * .9) + T * (.09 + .04 * b) + b * 2.1) + amp * .45 * Math.sin(x / w * 9.5 - T * .21 + b);
+   const top = (x) => bot(x) - hgt * (.62 + .38 * (.5 + .5 * Math.sin(x / w * 6.3 + T * .17 + b * 1.7)));
+   e.beginPath();
+   for (let i = 0; i <= 40; i++) { const px = i / 40 * w; i ? e.lineTo(px, top(px)) : e.moveTo(px, top(px)); }
+   for (let i = 40; i >= 0; i--) { const px = i / 40 * w; e.lineTo(px, bot(px) + H * .012); }
+   e.closePath();
+   const g = e.createLinearGradient(0, base - hgt, 0, base + amp * 1.4);
+   g.addColorStop(0, COLS[b][1] + "00"); g.addColorStop(.4, COLS[b][1] + "66"); g.addColorStop(.8, COLS[b][0] + "f0"); g.addColorStop(1, COLS[b][0] + "00");
+   e.globalAlpha = a * (.95 - .2 * b); e.fillStyle = g; e.fill();
+   e.lineWidth = Math.max(1, w * .0035); e.strokeStyle = COLS[b][0];
+   for (let i = 0; i < 18; i++) {
+    const px = ((i * .1379 + T * .003 * (1 + i % 3) + b * .31) % 1) * w;
+    e.globalAlpha = a * .24 * (.5 + .5 * Math.sin(T * 1.1 + i * 2.3 + b));
+    e.beginPath(); e.moveTo(px, bot(px)); e.lineTo(px, top(px)); e.stroke();
+   }
+  }
+  e.restore();
+ }
+ // Estrela cadente de vez em quando nas noites sem tempestade.
+ function shootingStar(e, w, H, a) {
+  const now = Date.now() / 1e3, slot = Math.floor(now / 19);
+  if (hash(slot * 3 + 1) > .55) return;
+  const age = now - (slot * 19 + 2 + hash(slot * 3 + 2) * 14), dur = 1.1;
+  if (age < 0 || age > dur) return;
+  const p = age / dur, dir = hash(slot * 11) < .5 ? -1 : 1;
+  const x0 = w * (.15 + .7 * hash(slot * 5)), y0 = H * (.06 + .28 * hash(slot * 7)), dx = dir * w * .2, dy = H * .17;
+  const ease = 1 - (1 - p) * (1 - p), hx = x0 + dx * ease, hy = y0 + dy * ease, tail = .35;
+  const tx = hx - dx * tail * Math.min(1, p * 3), ty = hy - dy * tail * Math.min(1, p * 3);
+  e.save(); e.globalAlpha = a * Math.sin(Math.PI * p);
+  const g = e.createLinearGradient(tx, ty, hx, hy); g.addColorStop(0, "#eefbff00"); g.addColorStop(1, "#f4feff");
+  e.strokeStyle = g; e.lineCap = "round"; e.lineWidth = Math.max(1.2, w / 700);
+  e.beginPath(); e.moveTo(tx, ty); e.lineTo(hx, hy); e.stroke();
+  e.fillStyle = "#ffffff"; e.beginPath(); e.arc(hx, hy, Math.max(1.3, w / 520), 0, 7); e.fill();
+  e.restore();
+ }
+ globalThis.mmSky = (e, t, ret) => {
+  const w = t.weather, cold = t.cold || 0;
+  globalThis.mmCold = cold;
+  const a = auroraAlpha(cold, w);
+  if (a > .01) aurora(e, t.w, t.H, t.t, a);
+  const s = sm(.55, .9, w.night) * (1 - sm(.1, .3, w.storm));
+  if (s > .02 && !t.budget) shootingStar(e, t.w, t.H, s);
+  return ret;
+ };
+ // Nome do tempo no HUD: "Neblina" e "Aurora boreal".
+ globalThis.mmPhase = (w) => {
+  if (/Tempestade|Nevasca|agitado/.test(w.phase)) return w.phase;
+  if (auroraAlpha(globalThis.mmCold || 0, w) > .45) return "Aurora boreal";
+  if (globalThis.mmMist(w) > .45) return "Neblina";
+  return w.phase;
+ };
+
+ // ---------- Fisgada no tempo certo ----------
+ const hook = d.createElement("button");
+ hook.id = "mmHook"; hook.type = "button"; hook.hidden = true;
+ hook.setAttribute("aria-label", "Fisgar agora");
+ hook.innerHTML = '<span class="mmRing"></span><b>!</b><em>' + (touch ? "Toque!" : "Clique!") + "</em>";
+ main.append(hook);
+ let watching = null, spoiled = false, lastTap = 0;
+ const bobber = () => {
+  const b = globalThis.mmBob;
+  if (!b || !canvas.width) return null;
+  const k = canvas.clientWidth / canvas.width;
+  return [b[0] * k, b[1] * k];
+ };
+ const place = (el, pos, dy = 0) => { el.style.left = pos[0] + "px"; el.style.top = pos[1] + dy + "px"; };
+ const float = (pos, title, sub) => {
+  const f = d.createElement("div");
+  f.className = "mmFloat";
+  f.innerHTML = "<strong></strong>" + (sub ? "<span></span>" : "");
+  f.firstChild.textContent = title;
+  if (sub) f.lastChild.textContent = sub;
+  place(f, pos, -34);
+  main.append(f);
+  setTimeout(() => f.remove(), 2000);
+ };
+ const canWatch = (g) => g && !g.paused && !d.hidden && !d.querySelector("dialog[open]");
+ function strike() {
+  const g = game(), p = g?.p;
+  if (!p || p.mmDone || watching !== p) return;
+  p.mmDone = true;
+  const pos = bobber() || [innerWidth / 2, innerHeight / 2];
+  hook.hidden = true;
+  if (spoiled) { float(pos, "Cedo demais", "Espere o peixe morder"); return; }
+  const f = p.fish, sp = globalThis.mmSpecies?.[f.id];
+  let sub;
+  if (f.escaped) { f.escaped = false; sub = "O peixe não escapou!"; }
+  else if (sp && sp.hi > f.kg) {
+   const old = f.kg;
+   f.kg = Math.round((f.kg + (sp.hi - f.kg) * .2) * 1e3) / 1e3;
+   const pct = Math.round((f.kg / old - 1) * 100);
+   sub = pct >= 1 ? "+" + pct + "% de peso" : "Peso máximo!";
+  } else sub = "Peso máximo!";
+  x.perfect++; save();
+  globalThis.mmHaptic?.(2);
+  float(pos, "Fisgada perfeita!", sub);
+ }
+ const tap = (e) => {
+  if (e.pointerType === "mouse" && e.button) return;
+  lastTap = performance.now();
+  if (!hook.hidden) strike();
+ };
+ canvas.addEventListener("pointerdown", tap);
+ hook.addEventListener("pointerdown", (e) => { e.stopPropagation(); tap(e); });
+ (function loop() {
+  const g = game();
+  if (g) {
+   const p = g.p, active = g.phase === "bite" && canWatch(g) && !p.mmDone;
+   if (active) {
+    if (watching !== p) { watching = p; spoiled = performance.now() - lastTap < 650; hook.classList.toggle("spoiled", spoiled); hook.querySelector("em").textContent = spoiled ? "Cedo!" : touch ? "Toque!" : "Clique!"; }
+    const pos = bobber();
+    if (pos) { place(hook, pos, 0); hook.hidden = false; }
+   } else if (!hook.hidden) hook.hidden = true;
+  }
+  requestAnimationFrame(loop);
+ })();
+
+ // ---------- Garrafas com história ----------
+ const STORY = [
+  { t: "A quem pescar esta garrafa", place: "Baía dos Faróis", p: [
+   "Se esta garrafa chegou até você, o mar ainda gosta de conversar. Meu nome é Benedita. Por trinta e dois anos acendi o farol maior da Baía dos Faróis.",
+   "Amanhã eu parto para o norte, num barco pequeno demais para isso. Vou jogar uma garrafa sempre que tiver algo a contar. Alguém precisa saber por que fui."] },
+  { t: "A luz verde", place: "Baía dos Faróis", p: [
+   "Foi numa noite sem lua. Todos os faróis da baía se apagaram ao mesmo tempo, o meu também, e eu juro que tinha óleo até a boca.",
+   "No escuro passou um veleiro de velas rasgadas, sem ninguém ao leme, com uma luz verde balançando no mastro. Não deixou rastro na água. Seguiu para o norte, e a luz verde foi diminuindo até virar estrela."] },
+  { t: "O mapa que mudou sozinho", place: "Costa da Bruma", p: [
+   "Na Costa da Bruma apareceu na minha carta uma ilha que ninguém desenhou. Remei até ela antes que a névoa voltasse.",
+   "Na areia achei uma bússola velha. Por mais que eu gire, ela aponta sempre para o mesmo lugar: além das Ilhas do Norte. Quando olhei para trás, a ilha já tinha virado bruma."] },
+  { t: "O que as escamas contam", place: "Mar Aberto", p: [
+   "Aprendi a pescar devagar. Quem tem paciência lê o mar pelas escamas: as sardinhas viram para o norte quando o sol se põe, e os peixes raros só mordem quando o tempo muda.",
+   "Anoto todos no meu caderno. Cada espécie nova me deixa um pouco mais perto. Não sei explicar, mas o mar parece contar quem já conhece."] },
+  { t: "Sete estrelas", place: "Ilhas do Sul", p: [
+   "Nas Ilhas do Sul, um brilho azul subiu das profundezas. Era uma baleia tão grande que passou um céu inteiro debaixo do meu barco.",
+   "No dorso dela contei sete estrelas. Desenhei as sete na carta, liguei os pontos e deu uma seta. Apontava para o mesmo lugar que a bússola."] },
+  { t: "O guardião da fossa", place: "Fossa das Sombras", p: [
+   "Desci a lanterna na Fossa das Sombras. Dois olhos se abriram lá embaixo, do tamanho de luas, e os braços do Kraken cercaram o barco.",
+   "Ele não me atacou. Olhou para a bússola na minha mão e afundou devagar, como quem abre uma porta. Entendi ali que o Kraken não guarda tesouro. Guarda caminho."] },
+  { t: "O olho da tormenta", place: "Passagem das Rochas", p: [
+   "Na Passagem das Rochas, o temporal fez a água girar em volta de um abismo. Me amarrei no mastro e rezei para todos os santos dos pescadores.",
+   "O redemoinho engoliu a chuva, o barco e eu. Quando abri os olhos, estava num mar parado, frio, mais ao norte do que qualquer carta da baía."] },
+  { t: "Onde o mapa acaba", place: "Passagem do Norte", p: [
+   "Cheguei à Passagem do Norte. O vento corta a pele e a água tem cor de vidro. Daqui para frente, minhas cartas são papel em branco.",
+   "Se você está seguindo estas garrafas, um conselho: o mar só abre a passagem para quem já conhece muitos dos seus peixes. Encha o seu caderno. Depois venha."] },
+  { t: "O navio no gelo", place: "Estreito Branco", north: true, p: [
+   "No Estreito Branco o gelo canta. Entre os blocos achei o veleiro de velas rasgadas, preso no mar congelado, vazio como sempre esteve.",
+   "A luz verde ainda queimava no mastro, sem óleo e sem pavio. Encostei a mão nela. Não era quente. Era a mesma luz que dança no céu daqui à noite."] },
+  { t: "O céu é um farol", place: "Véu Boreal", north: true, p: [
+   "Hoje vi a aurora pela primeira vez de perto. Cortinas verdes e roxas caindo do céu, devagar, como lençol no varal.",
+   "Entendi tudo de uma vez: os faróis da baía não se apagaram naquela noite. Foi a luz deles que veio para cá. O céu do Ártico é um farol, e alguém precisa cuidar dele."] },
+  { t: "Peixes de luz", place: "Fenda de Ymir", north: true, p: [
+   "Na Fenda de Ymir a água é tão funda que parece noite ao meio-dia. Lá embaixo nadam peixes que brilham como lanternas.",
+   "Um deles tinha a cauda feita de fitas coloridas, igualzinho à aurora. Quando ele sobe, o céu acende. Quando desce, apaga. Passei a noite olhando os dois."] },
+  { t: "Porto do Solstício", place: "Porto do Solstício", north: true, p: [
+   "Decidi ficar. Montei uma casinha no Porto do Solstício e virei faroleira de novo, agora de um farol do tamanho do céu.",
+   "Se você leu todas as garrafas, olhe para o alto numa noite limpa do Ártico. Aquele brilho verde sou eu acendendo a luz para você. Boa pesca, pescador de chapéu amarelo. Até a próxima maré."] }
+ ];
+ const btn = d.getElementById("bottles"), dot = d.getElementById("bottleDot");
+ const unread = () => x.bottles.filter((n) => !x.read.includes(n)).length;
+ const refresh = () => {
+  if (btn.hidden !== !x.bottles.length) { btn.hidden = !x.bottles.length; requestAnimationFrame(() => dispatchEvent(new Event("resize"))); }
+  const u = unread();
+  dot.hidden = !u; dot.textContent = u;
+  btn.title = "Garrafas com mensagem · " + x.bottles.length + "/" + STORY.length;
+ };
+ refresh();
+ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+ const dlg = d.createElement("dialog");
+ dlg.className = "narrow mmBottles";
+ dlg.setAttribute("aria-label", "Garrafas com mensagem");
+ dlg.innerHTML = '<div class="heading"><h2>' + icon("bottle") + 'Garrafas</h2><button class="circle mmClose" aria-label="Fechar">' + icon("close") + '</button></div><div class="mmBody"></div>';
+ main.append(dlg);
+ const body = dlg.querySelector(".mmBody");
+ dlg.querySelector(".mmClose").onclick = () => dlg.close();
+ dlg.addEventListener("click", (e) => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
+ function list() {
+  const n = x.bottles.length;
+  body.innerHTML = '<div class="brief"><span class="count">' + n + "/" + STORY.length + ' garrafas</span><span class="sub">Algumas só aparecem nas águas do Ártico.</span></div><div class="mmBottleGrid">' +
+   STORY.map((s, i) => x.bottles.includes(i)
+    ? '<button class="mmSlot" data-n="' + i + '"><i>' + icon("bottle") + "</i><small>Nº " + (i + 1) + "</small><strong>" + esc(s.t) + "</strong>" + (x.read.includes(i) ? "" : '<span class="mmNew">Nova</span>') + "</button>"
+    : '<div class="mmSlot locked"><i>' + icon("bottle") + "</i><small>Nº " + (i + 1) + "</small><strong>" + (s.north && i >= n ? "No mar do Ártico" : "Ainda no mar") + "</strong></div>").join("") + "</div>";
+  body.scrollTop = 0;
+ }
+ function letter(i) {
+  const s = STORY[i];
+  if (!x.read.includes(i)) { x.read.push(i); save(); refresh(); }
+  const have = [...x.bottles].sort((a, b) => a - b), k = have.indexOf(i);
+  body.innerHTML = '<article class="mmLetter"><span class="mmPlace">' + esc(s.place) + "</span><h3>Nº " + (i + 1) + " · " + esc(s.t) + "</h3>" + s.p.map((t) => "<p>" + esc(t) + "</p>").join("") + '<p class="mmSign">— Benedita</p></article>' +
+   '<div class="mmNav"><button class="ghost" data-go="' + have[k - 1] + '"' + (k > 0 ? "" : " disabled") + '>‹ Anterior</button><button class="back" data-go="list">Todas as garrafas</button><button class="ghost" data-go="' + have[k + 1] + '"' + (k < have.length - 1 ? "" : " disabled") + ">Próxima ›</button></div>";
+  body.scrollTop = 0;
+ }
+ body.addEventListener("click", (e) => {
+  const s = e.target.closest("[data-n]"), g = e.target.closest("[data-go]");
+  if (s) letter(+s.dataset.n);
+  else if (g && !g.disabled) g.dataset.go === "list" ? list() : letter(+g.dataset.go);
+ });
+ const open = (i) => { toast.hidden = true; i == null ? list() : letter(i); if (!dlg.open) dlg.showModal(); };
+ btn.onclick = () => open(unread() ? x.bottles.find((n) => !x.read.includes(n)) : null);
+ const toast = d.createElement("button");
+ toast.id = "mmToast"; toast.type = "button"; toast.hidden = true;
+ main.append(toast);
+ let toastTimer;
+ const showToast = (i) => {
+  if (d.querySelector("dialog[open]")) return;
+  toast.innerHTML = "<i>" + icon("bottle") + "</i><div><small>Garrafa com mensagem</small><strong></strong><span>" + (touch ? "Toque" : "Clique") + " para ler</span></div>";
+  toast.querySelector("strong").textContent = "Nº " + (i + 1) + " · " + STORY[i].t;
+  toast.onclick = () => open(i);
+  toast.hidden = false;
+  globalThis.mmHaptic?.(2);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.hidden = true, 8000);
+ };
+ globalThis.mmOnCatch = (e, t) => {
+  if (e.escaped) return;
+  const n = x.bottles.length;
+  if (n >= STORY.length) return;
+  if (STORY[n].north && !game()?.book?.north) return;
+  const now = Date.now(), live = t < 4.8 && !d.hidden;
+  if (now - (x.last || 0) < 3 * 6e4) return;
+  if (Math.random() >= (n === 0 ? .25 : live ? .11 : .04)) return;
+  x.bottles.push(n); x.last = now; save(); refresh();
+  if (live) setTimeout(() => showToast(n), 5600);
+ };
+ // Para testes: globalThis.mmExtras dá acesso ao estado das novidades.
+ globalThis.mmExtras = { x, open, showToast, refresh, STORY };
 }
 </script>
 </body>
