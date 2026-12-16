@@ -85,5 +85,67 @@
  full.onclick = async () => {
   try { await root.requestFullscreen(); } catch {}
  };
+
+ // ===== HUD de jogo mobile =====
+ const touch = !!globalThis.mmTouch;
+ if (touch) root.classList.add("mmTouch");
+ // Preferências só do celular (ficam fora do save do jogo).
+ const KEY = "mare-mansa-celular";
+ let prefs = { awake: true, buzz: true };
+ try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+ const savePrefs = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch {} };
+ // Vibração: Android usa vibrate; no iPhone (iOS 18+) um interruptor escondido gera o toque do sistema.
+ let tick;
+ if (!navigator.vibrate && touch) {
+  const label = d.createElement("label"), input = d.createElement("input");
+  input.type = "checkbox"; input.setAttribute("switch", ""); input.tabIndex = -1;
+  label.setAttribute("aria-hidden", "true");
+  label.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+  label.append(input); d.body.append(label);
+  tick = () => label.click();
+ }
+ globalThis.mmHaptic = (n = 1) => {
+  if (!touch || !prefs.buzz) return;
+  try {
+   if (navigator.vibrate) navigator.vibrate(n > 1 ? [14, 60, 22] : 10);
+   else if (tick) { tick(); if (n > 1) setTimeout(tick, 90); }
+  } catch {}
+ };
+ if (touch) d.addEventListener("pointerdown", (e) => {
+  const t = e.target.closest?.("#strike,#boxDock");
+  if (t) globalThis.mmHaptic(t.id === "strike" ? 2 : 1);
+  else if (e.target.closest?.("header button,#dock button,#aquarium,.waypoint,dialog button")) globalThis.mmHaptic(1);
+ }, { passive: true, capture: true });
+ // Manter a tela acesa enquanto o jogo está aberto (jogo idle: dá pra deixar pescando olhando).
+ let lockScreen = null;
+ const wake = async () => {
+  if (!touch || !prefs.awake || d.hidden || lockScreen || !navigator.wakeLock) return;
+  try { lockScreen = await navigator.wakeLock.request("screen"); lockScreen.addEventListener("release", () => { lockScreen = null; }); } catch {}
+ };
+ const sleep = () => { lockScreen?.release().catch(() => {}); lockScreen = null; };
+ d.addEventListener("visibilitychange", wake);
+ d.addEventListener("pointerdown", wake, { passive: true });
+ wake();
+ // Opções do celular dentro de Configurações.
+ globalThis.mmSettings = () => !touch ? "" : `<div class="mmPrefs">
+ <div class="option"><label for="mmAwake">Manter a tela acesa</label><input id="mmAwake" type="checkbox" ${prefs.awake ? "checked" : ""}${navigator.wakeLock ? "" : " disabled"}></div>
+ <div class="option"><label for="mmBuzz">Vibrar ao tocar</label><input id="mmBuzz" type="checkbox" ${prefs.buzz ? "checked" : ""}></div>
+ <div class="seg mmRow">${root.classList.contains("noPip") ? "" : '<button type="button" data-mm="pip">Janela flutuante</button>'}${root.classList.contains("noFull") ? "" : '<button type="button" data-mm="full">Tela cheia</button>'}</div>
+ </div>`;
+ d.addEventListener("change", (e) => {
+  if (e.target.id === "mmAwake") { prefs.awake = e.target.checked; savePrefs(); prefs.awake ? wake() : sleep(); }
+  if (e.target.id === "mmBuzz") { prefs.buzz = e.target.checked; savePrefs(); globalThis.mmHaptic(1); }
+ });
+ d.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-mm]");
+  if (!b) return;
+  d.querySelector("dialog")?.close();
+  d.getElementById(b.dataset.mm)?.click();
+ });
+ // Chip de zoom: aparece só quando a câmera está aproximada/afastada (pinça no mar).
+ const zoomBox = d.getElementById("zoom"), zoomTxt = d.getElementById("resetZoom");
+ const zoomed = () => zoomBox.classList.toggle("zoomed", zoomTxt.textContent.trim() !== "1×");
+ new MutationObserver(zoomed).observe(zoomTxt, { childList: true, characterData: true, subtree: true });
+ zoomed();
 }
 </script>

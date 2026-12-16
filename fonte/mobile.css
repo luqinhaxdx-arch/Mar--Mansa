@@ -142,4 +142,50 @@ html.noFull #full,html.noPip #pip{display:none}
 #turnFull{color:#112f39;background:linear-gradient(#ffe8a9,#f4b04d);border:1px solid #ffe5a4}
 #turn [hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#turn .tilt{animation:none;transform:rotate(-90deg)}}
+
+/* ==== HUD de jogo mobile (toque) ==== */
+/* Janela flutuante e tela cheia vão para Configurações; o topo fica com o essencial. */
+html.mmTouch #tools #pip,html.mmTouch #tools #full{display:none}
+/* Zoom: no celular é com pinça no mar; o chip "1×" só aparece quando há zoom, para voltar. */
+html.mmTouch #zoom #minus,html.mmTouch #zoom #plus{display:none}
+html.mmTouch #zoom{padding:0 3px}
+html.mmTouch #zoom:not(.zoomed){display:none}
+/* Áreas de toque de pelo menos ~44 px sem mudar o desenho dos botões. */
+html.mmTouch :is(#close,.waterTab,.filters button,.seg button,.pager button,.back,#spinModel,#wideModel,#resetReef,#findTrench,#zoom button,.logNav button,.catalog button){position:relative}
+html.mmTouch :is(#close,.waterTab,.filters button,.seg button,.pager button,.back,#spinModel,#wideModel,#resetReef,#findTrench,#zoom button,.logNav button,.catalog button):after{content:"";position:absolute;inset:-6px -3px}
+html.mmTouch #close:after{inset:-8px}
+html.mmTouch .option{min-height:40px;margin:10px 0}
+html.mmTouch .option label{flex:1;padding:8px 0}
+html.mmTouch .option input[type=checkbox]{width:28px;height:28px}
+html.mmTouch input[type=range]{height:32px}
+/* Toque com resposta: aperta de leve como botão de jogo. */
+html.mmTouch :is(.circle,.entry,#aquarium,#boxDock,#map,.tile,.waterTab,.back,.seg button,.filters button):active{filter:brightness(1.18)}
+html.mmTouch #aquarium:active,html.mmTouch #boxDock:active{transform:scale(.96)}
+html.mmTouch #map:active{transform:translateX(-50%) scale(.96)}
+/* Rolagem das janelas: inércia e sem "puxar" a página inteira. */
+dialog #content,dialog section{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.mmTouch dialog{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.mmTouch dialog :is(input,select,textarea){-webkit-user-select:auto;user-select:auto}
+img,canvas{-webkit-touch-callout:none}
+/* Opções do celular dentro de Configurações */
+.mmPrefs{margin-top:6px;border-top:1px solid #c6b4754d;padding-top:6px}
+.mmPrefs .mmRow{display:flex;gap:8px;margin:12px 0 4px}
+.mmPrefs .mmRow button{flex:1}
+.mmPrefs .mmRow:empty{display:none}.mmPrefs+#info{margin-top:12px}
+html.mmTouch #close:focus-visible{outline:none}
+@media(max-height:500px){
+ html.mmTouch #tools{gap:8px}
+ html.mmTouch #tools .circle{width:44px}
+ html.mmTouch #ranking,html.mmTouch #wardrobe{width:50px;height:46px}
+ html.mmTouch .entry,html.mmTouch #collection{height:48px;width:54px}
+ html.mmTouch .left{gap:12px}
+ html.mmTouch #pause{width:48px}
+ html.mmTouch #zoom{height:44px}
+ html.mmTouch #zoom #resetZoom{min-width:52px;height:38px}
+ html.mmTouch #boxDock{width:68px;height:58px}
+ html.mmTouch #close{width:38px}
+ html.mmTouch #map{padding:6px 14px 2px}
+ /* aviso de texto: acima da barra de baixo, sem cobrir o nome do mar */
+ #alert{bottom:calc(var(--sab) + 84px);padding:.6rem 1.1rem;font-size:.92rem;max-width:min(70%,520px)}
+}
 </style>

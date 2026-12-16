@@ -52,6 +52,17 @@ once('a.filter((e) => e.d <= 1.08)', 'a.filter((e) => e.d <= (globalThis.mmTouch
 once('let l = 1444, d;', 'let l = globalThis.mmTouch ? 7200 : 1444, d;')
 once('t && v.choose(t.g), C(null);',
      't && v.choose(t.g), C(null), globalThis.mmTouch && t && (t.site ? C(t.site) : (() => { let r = (h.querySelector(".mapZoom") || h).getBoundingClientRect(); _.textContent = t.g.name, _.dataset.site = "", _.style.left = (e.clientX - r.left) * 100 / r.width + "%", _.style.top = (e.clientY - r.top) * 100 / r.height + "%", _.classList.remove("below"), _.hidden = !1; })(), clearTimeout(h.mmT), h.mmT = setTimeout(() => C(null), 2600));')
+# Desempenho: com uma janela aberta, o mar 3D atrás dela fica coberto; desenha só ~15 vezes
+# por segundo em vez de 60-120 (o aquário continua liso). Economiza bateria e esquenta menos.
+once('k_ !== t || e || og !== sg', '(k_ !== t && (!fg.open || performance.now() - (globalThis.mmD || 0) > 66 && (globalThis.mmD = performance.now()))) || e || og !== sg')
+once('"O jogo ajusta a resolução e ativa o modo Notebook se necessário."', '(globalThis.mmTouch ? "O jogo mede o desempenho do aparelho e ajusta a resolução sozinho." : "O jogo ajusta a resolução e ativa o modo Notebook se necessário.")')
+# Vibração leve quando aparece peixe novo ou baú (onde o aparelho permitir).
+once('Hg(Ag.data), k_ = -1', 'Hg(Ag.data), globalThis.mmHaptic?.(2), k_ = -1')
+# Configurações no celular: nomes certos e opções do celular (tela acesa, vibração, janela flutuante, tela cheia).
+once('["eco", "Notebook"]', '["eco", globalThis.mmTouch ? "Econômica" : "Notebook"]')
+once('(Eg() === "eco" ? "Notebook · " : "")', '(Eg() === "eco" ? (globalThis.mmTouch ? "Econômico · " : "Notebook · ") : "")')
+once('"Resolução e efeitos completos. Para computadores com boa placa de vídeo."', '(globalThis.mmTouch ? "Resolução e efeitos completos. Ideal para celulares recentes." : "Resolução e efeitos completos. Para computadores com boa placa de vídeo.")')
+once('value="${Math.round($.volume * 100)}"></div>', 'value="${Math.round($.volume * 100)}"></div>${globalThis.mmSettings?.() || ""}')
 i = s.rindex('</body>')
 s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + s[i:]
 open(dst, 'w', encoding='utf-8').write(s)
