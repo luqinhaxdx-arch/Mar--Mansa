@@ -97,3 +97,22 @@ Funciona no celular (deitado) e no PC. Mantém o visual do jogo: modelos 3D no m
 | Papagaio | 240 | 4000 |
 
 - **Ordem de trabalho quando os tokens voltarem:** primeiro a grande atualização, no PC e no celular.
+
+---
+## Decisões da 3ª conversa (valem por cima de tudo acima)
+- **Sem peixes novos:** fica o catálogo atual de 137 espécies. Cancela o "ir até 300 espécies".
+- **Travas contam o TOTAL de peixes pescados** (repetidos contam), não espécies novas. Voltam os números originais:
+
+| Item | Peixes pescados | Moedas |
+|---|---|---|
+| Isca I | 20 | 100 |
+| Isca II | 50 | 200 |
+| Isca III | 120 | 400 |
+| Isca IV | 250 | 800 |
+| Isca V | 500 | 1500 |
+| Cachorro | 150 | 1500 |
+| Gato | 300 | 2500 |
+| Papagaio | 500 | 4000 |
+
+- **Tempo base de cada pescada: não muda.** O tubarão já vai atrasar um pouco. A isca continua sendo a melhoria comprada que encurta a espera.
+- Ao implementar, medir quantos peixes por hora o jogo dá hoje e conferir se essas travas ficam no ritmo das moedas. Se ficarem fora, avisar antes de mudar.
