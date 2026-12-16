@@ -1066,7 +1066,7 @@ html.noFull #full,html.noPip #pip{display:none}
 /* ---------- aviso para girar o celular ---------- */
 #turn{display:none}
 @media(orientation:portrait) and (max-width:600px) and (pointer:coarse){
- html:not(.portraitOk) #turn{display:flex}
+ #turn{display:flex}
 }
 #turn{position:fixed;inset:0;z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(24px + var(--sat)) 28px calc(24px + var(--sab));text-align:center;color:var(--paper);background:radial-gradient(ellipse at 45% 5%,#197c8e,#063750 67%,#041b32)}
 #turn svg{width:132px;height:132px;color:var(--gold);filter:drop-shadow(0 4px 0 #04192f8c)}
@@ -1076,7 +1076,6 @@ html.noFull #full,html.noPip #pip{display:none}
 #turn p{max-width:300px;color:#c6e5e7;font-weight:780}
 #turn button{min-height:48px;padding:0 22px;border-radius:15px 6px 15px 6px;font-weight:950}
 #turnFull{color:#112f39;background:linear-gradient(#ffe8a9,#f4b04d);border:1px solid #ffe5a4}
-#turnSkip{color:#c9e4e3;border:1px solid #589399;background:#092939}
 #turn [hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#turn .tilt{animation:none;transform:rotate(-90deg)}}
 </style>
@@ -1093,9 +1092,8 @@ html.noFull #full,html.noPip #pip{display:none}
   <g class="tilt"><rect x="38" y="22" width="44" height="76" rx="9" fill="#0b3a50" stroke-width="5"/><rect x="45" y="32" width="30" height="52" rx="3" fill="#2bb7c2" stroke="none"/><path d="M45 70q8-5 15 0t15 0V84H45Z" fill="#0d6f86" stroke="none"/><circle cx="60" cy="91" r="2.6" fill="currentColor" stroke="none"/></g>
  </svg>
  <strong>Gire o celular</strong>
- <p>Maré Mansa foi feito para jogar com o celular deitado.</p>
+ <p>O Maré Mansa é jogado com o celular deitado.</p>
  <button id="turnFull" type="button">Tela cheia na horizontal</button>
- <button id="turnSkip" type="button">Continuar na vertical</button>
 </section>
 <main>
  <canvas id="game" aria-label="Barco de pesca automática no Mar Aberto."></canvas>
@@ -22979,16 +22977,14 @@ function J_() {
  d.addEventListener("fullscreenchange", () => {
   if (d.fullscreenElement && screen.orientation?.lock) screen.orientation.lock("landscape").catch(() => {});
  });
- // Aviso para girar o celular.
- try { if (sessionStorage.getItem("mare-mansa-vertical")) root.classList.add("portraitOk"); } catch {}
+ // Trava na horizontal onde o sistema permite (Android, app instalado). O iPhone não permite: lá vale o aviso.
+ const lock = () => screen.orientation?.lock?.("landscape").catch(() => {});
+ lock();
+ d.addEventListener("pointerdown", lock, { once: true });
  const full = d.getElementById("turnFull");
  full.hidden = !d.fullscreenEnabled;
  full.onclick = async () => {
   try { await root.requestFullscreen(); } catch {}
- };
- d.getElementById("turnSkip").onclick = () => {
-  root.classList.add("portraitOk");
-  try { sessionStorage.setItem("mare-mansa-vertical", "1"); } catch {}
  };
 }
 </script>

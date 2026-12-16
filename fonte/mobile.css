@@ -119,7 +119,7 @@ html.noFull #full,html.noPip #pip{display:none}
 /* ---------- aviso para girar o celular ---------- */
 #turn{display:none}
 @media(orientation:portrait) and (max-width:600px) and (pointer:coarse){
- html:not(.portraitOk) #turn{display:flex}
+ #turn{display:flex}
 }
 #turn{position:fixed;inset:0;z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(24px + var(--sat)) 28px calc(24px + var(--sab));text-align:center;color:var(--paper);background:radial-gradient(ellipse at 45% 5%,#197c8e,#063750 67%,#041b32)}
 #turn svg{width:132px;height:132px;color:var(--gold);filter:drop-shadow(0 4px 0 #04192f8c)}
@@ -129,7 +129,6 @@ html.noFull #full,html.noPip #pip{display:none}
 #turn p{max-width:300px;color:#c6e5e7;font-weight:780}
 #turn button{min-height:48px;padding:0 22px;border-radius:15px 6px 15px 6px;font-weight:950}
 #turnFull{color:#112f39;background:linear-gradient(#ffe8a9,#f4b04d);border:1px solid #ffe5a4}
-#turnSkip{color:#c9e4e3;border:1px solid #589399;background:#092939}
 #turn [hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#turn .tilt{animation:none;transform:rotate(-90deg)}}
 </style>

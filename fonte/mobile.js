@@ -8,16 +8,14 @@
  d.addEventListener("fullscreenchange", () => {
   if (d.fullscreenElement && screen.orientation?.lock) screen.orientation.lock("landscape").catch(() => {});
  });
- // Aviso para girar o celular.
- try { if (sessionStorage.getItem("mare-mansa-vertical")) root.classList.add("portraitOk"); } catch {}
+ // Trava na horizontal onde o sistema permite (Android, app instalado). O iPhone não permite: lá vale o aviso.
+ const lock = () => screen.orientation?.lock?.("landscape").catch(() => {});
+ lock();
+ d.addEventListener("pointerdown", lock, { once: true });
  const full = d.getElementById("turnFull");
  full.hidden = !d.fullscreenEnabled;
  full.onclick = async () => {
   try { await root.requestFullscreen(); } catch {}
- };
- d.getElementById("turnSkip").onclick = () => {
-  root.classList.add("portraitOk");
-  try { sessionStorage.setItem("mare-mansa-vertical", "1"); } catch {}
  };
 }
 </script>
