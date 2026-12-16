@@ -1139,6 +1139,24 @@ html.mmTouch #close:focus-visible{outline:none}
  /* aviso de texto: acima da barra de baixo, sem cobrir o nome do mar */
  #alert{bottom:calc(var(--sab) + 84px);padding:.6rem 1.1rem;font-size:.92rem;max-width:min(70%,520px)}
 }
+
+/* ==== Aquário como botão da barra de baixo + sem botão de pausa ==== */
+#pause{display:none!important}
+#dock #aquarium{position:relative;left:auto;bottom:auto;z-index:auto;width:auto;overflow:visible;display:inline-flex;flex-direction:row;align-items:center;text-shadow:none;background:var(--bg);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a,inset 0 0 0 3px #00243a65,inset 0 0 0 4px #8bbfbe35}
+#dock #aquarium{width:clamp(51px,4vw,63px);padding:0;margin-left:0}#dock #aquarium>span{display:none}
+#dock #aquarium i{left:50%;width:78%;transform:translate(-50%,-52%) rotate(-6deg)}
+#dock #aquarium:hover i{transform:translate(-50%,-56%) rotate(0) scale(1.06)}
+#dock #newDecor{top:-11px;right:-8px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;line-height:1}
+#dock #newDecor[hidden],#dock #miniTank{display:none}
+/* janelas médias: a barra de baixo vira só ícones para o aquário não bater no nome do mar */
+@media(min-width:971px) and (max-width:1110px){#dock .entry span{display:none}#dock .entry,#dock #collection{padding:0;width:53px;margin:0}#dock .entry i,#dock #achievements i{width:43px;left:4px}#quantity{position:absolute;top:-13px;right:-8px;background:#073245;border:1px solid #e9c38a;padding:1px 5px;font-size:.78rem;border-radius:8px}}
+@media(max-width:970px),(max-height:580px){#dock #aquarium{width:53px}#dock #aquarium i{width:43px}}
+@media(max-height:500px){
+ html.mmTouch #dock #aquarium{width:54px;height:48px}
+ /* baú desce para o canto do polegar, onde ficava a pausa */
+ html.mmTouch #boxDock{bottom:max(8px,var(--sab))}
+ html.mmTouch #dock .right{margin-right:84px}
+}
 </style>
 </head>
 <body>
@@ -1169,16 +1187,12 @@ html.mmTouch #close:focus-visible{outline:none}
     <button class="circle" id="settings" aria-label="Configurações" title="Configurações" data-icon="settings"></button>
   </div>
  </header>
- <button id="aquarium" title="Expandir aquário" aria-label="Abrir aquário">
-  <canvas id="miniTank" width="480" height="240"></canvas>
-  <span class="tankLabel"><strong>Aquário</strong><span id="residents"></span><i data-icon="full"></i></span>
-  <b id="newDecor" hidden></b>
- </button>
  <button id="boxDock" title="Abrir baús" aria-label="Abrir baús" hidden><i data-icon="box"></i><b id="boxCount"></b></button>
  <div id="dock">
   <div class="left">
    <button id="collection" class="entry"><i data-icon="journal"></i><span>Coleção</span><b id="quantity">…</b></button>
    <button id="achievements" class="entry" aria-label="Conquistas"><i data-icon="cup"></i><span>Conquistas</span><b id="logDot" hidden></b></button>
+   <button id="aquarium" class="entry" title="Aquário" aria-label="Abrir aquário"><i data-icon="tank"></i><span>Aquário</span><canvas id="miniTank" width="480" height="240" hidden></canvas><span class="sr" id="residents"></span><b id="newDecor" hidden></b></button>
   </div>
   <button id="map" title="Ver mapa do Mar Aberto">
     <span class="skyDial"><i id="conditions" data-icon="sun"></i></span>
@@ -18535,6 +18549,7 @@ function _f(e, t, n = 0) {
 //#endregion
 //#region game/art.js
 var vf = {
+	tank: "<path d=\"M6.5 4.5h11l-.3 2.6Q21.8 9.5 21.4 14.6Q20.6 21 12 21.4Q3.4 21 2.6 14.6Q2.2 9.5 6.8 7.1Z\" fill=\"#c9f3f5\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M3.1 11.2Q12 9.6 20.9 11.2Q21.6 14.8 20 17.6Q17 21 12 21Q7 21 4 17.6Q2.4 14.8 3.1 11.2Z\" fill=\"#26a4bb\" stroke=\"none\"/><path d=\"M4.4 18.3Q12 16.5 19.6 18.3Q17 20.9 12 21Q7 20.9 4.4 18.3Z\" fill=\"#ffd673\" stroke=\"none\"/><path d=\"M7.4 18.2Q6.5 15.6 7.9 13.4M8.6 18q1.1-2.5-.2-4.3\" stroke=\"#3fc77e\" stroke-width=\"1.2\"/><path d=\"M11 14.4q2.3-2.3 4.7 0-2.4 2.3-4.7 0Zm4.7 0 1.9-1.4v2.8Z\" fill=\"#ff8a3d\" stroke=\"#a5401a\" stroke-width=\".6\"/><circle cx=\"17.4\" cy=\"12.6\" r=\".7\" stroke=\"#e8fcff\" stroke-width=\".6\"/><path d=\"M5 12.6q.2 2.8 1.9 4.8\" stroke=\"#e8fcff\" stroke-width=\".9\" opacity=\".7\"/><ellipse cx=\"12\" cy=\"4.8\" rx=\"5.6\" ry=\"1.3\" fill=\"#e8fcff\" stroke=\"#0b4a5c\" stroke-width=\".9\"/>",
 	atlas: "<g stroke-width=\".9\" stroke=\"#16384d\"><path d=\"M1 5L8 2L16 5L23 2V19L16 22L8 19L1 22Z\" fill=\"#ffdb85\"/><path d=\"M8 2L16 5V22L8 19Z\" fill=\"#d99a49\"/><path d=\"M2 6L7 4V18L2 20ZM17 6L22 4V18L17 20Z\" fill=\"#fff0b8\" stroke=\"none\"/><path d=\"M3 17Q4 11 9 14T16 9\" fill=\"none\" stroke=\"#135463\" stroke-dasharray=\"1.5 2\" stroke-width=\"1.5\"/><circle cx=\"16\" cy=\"10\" r=\"5.8\" fill=\"#114666\" stroke=\"#ffcc70\"/><path d=\"M19.5 5.6L17 11L12.3 14.6L15 9Z\" fill=\"#fff6cb\" stroke=\"none\"/><path d=\"M19.5 5.6L17 11L15 9Z\" fill=\"#ff6944\" stroke=\"none\"/></g>",
 	box: "<g stroke=\"#622d20\" stroke-width=\".7\" stroke-linejoin=\"round\"><path d=\"M2 10V7Q2 3 6 3H18Q22 3 22 7V10Z\" fill=\"#ffb541\"/><path fill=\"#cd5930\" d=\"M2 10H22V20L20 21H4L2 20Z\"/><path fill=\"#ffd962\" d=\"M5 3H8V21H5ZM16 3H19V21H16Z\"/><rect x=\"1\" y=\"9\" width=\"22\" height=\"3\" rx=\"1\" fill=\"#ffde71\"/><path d=\"M8 10L12 7L16 10V14L12 17L8 14Z\" fill=\"#fff5a0\"/><path d=\"M10 12L12 9L14 12L12 15Z\" fill=\"#0ac1b3\"/></g>",
 	outfit: "<g stroke=\"#673525\" stroke-width=\".9\"><path fill=\"#ef9b26\" d=\"m7 3 1.4-1q3.6 3 7.2 0L17 3l5.9 5-3 5-2.1-.7.7 8.8q-6.4 1.5-13 0l.7-8.8-2.1.7-3-5Z\"/><path d=\"M6 20l.8-12L12 6l5.2 2 .8 12Z\" fill=\"#ffcf4e\" stroke=\"none\"/><path d=\"m8.4 2-2 1.4c.3 3 3 5.5 5.6 6.6 2.6-1.1 5.3-3.6 5.6-6.6L15.6 2Q12 8.5 8.4 2Z\" fill=\"#fc613f\"/><path d=\"M12 10v10M3 7l2.9 4.4M21 7l-2.9 4.4M7 15h3v2H7zm7 0h3v2h-3z\" stroke=\"#b45d25\" fill=\"#fff097\"/></g>",
@@ -20410,7 +20425,7 @@ function Dm({ book: e, save: t, counts: n, quality: r, dialog: i, content: a }) 
 		}
 	}
 	function ne(e = !1, t = !1) {
-		let n = e ? fm("tankScene") : E;
+		let n = e ? fm("tankScene") : null;
 		if (!n) return;
 		let i = r() === "eco" || r() === "low", a = performance.now(), o = a * .001;
 		if (!t && a - d < (e ? i ? 40 : 16 : i ? 110 : 67)) return;

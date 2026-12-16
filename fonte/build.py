@@ -67,6 +67,18 @@ once('value="${Math.round($.volume * 100)}"></div>', 'value="${Math.round($.volu
 # partida antiga (ainda aberta) grave por cima antes de recarregar.
 once('function xg() {\n', 'function xg() {\n\tif (globalThis.mmNoSave) return !0;\n')
 once('lm($), $.grain ??= !0;', 'globalThis.mmSave = xg, lm($), $.grain ??= !0;')
+# HUD mais limpo: o aquário vira um botão na barra de baixo (sem miniatura ao vivo) e o botão de pausa sai.
+once(""" <button id="aquarium" title="Expandir aquário" aria-label="Abrir aquário">
+  <canvas id="miniTank" width="480" height="240"></canvas>
+  <span class="tankLabel"><strong>Aquário</strong><span id="residents"></span><i data-icon="full"></i></span>
+  <b id="newDecor" hidden></b>
+ </button>
+""", "")
+once('<span>Conquistas</span><b id="logDot" hidden></b></button>',
+     '<span>Conquistas</span><b id="logDot" hidden></b></button>\n   <button id="aquarium" class="entry" title="Aquário" aria-label="Abrir aquário"><i data-icon="tank"></i><span>Aquário</span><canvas id="miniTank" width="480" height="240" hidden></canvas><span class="sr" id="residents"></span><b id="newDecor" hidden></b></button>')
+once('var vf = {\n', 'var vf = {\n\ttank: "<path d=\\"M6.5 4.5h11l-.3 2.6Q21.8 9.5 21.4 14.6Q20.6 21 12 21.4Q3.4 21 2.6 14.6Q2.2 9.5 6.8 7.1Z\\" fill=\\"#c9f3f5\\" stroke=\\"#0b4a5c\\" stroke-width=\\".9\\"/><path d=\\"M3.1 11.2Q12 9.6 20.9 11.2Q21.6 14.8 20 17.6Q17 21 12 21Q7 21 4 17.6Q2.4 14.8 3.1 11.2Z\\" fill=\\"#26a4bb\\" stroke=\\"none\\"/><path d=\\"M4.4 18.3Q12 16.5 19.6 18.3Q17 20.9 12 21Q7 20.9 4.4 18.3Z\\" fill=\\"#ffd673\\" stroke=\\"none\\"/><path d=\\"M7.4 18.2Q6.5 15.6 7.9 13.4M8.6 18q1.1-2.5-.2-4.3\\" stroke=\\"#3fc77e\\" stroke-width=\\"1.2\\"/><path d=\\"M11 14.4q2.3-2.3 4.7 0-2.4 2.3-4.7 0Zm4.7 0 1.9-1.4v2.8Z\\" fill=\\"#ff8a3d\\" stroke=\\"#a5401a\\" stroke-width=\\".6\\"/><circle cx=\\"17.4\\" cy=\\"12.6\\" r=\\".7\\" stroke=\\"#e8fcff\\" stroke-width=\\".6\\"/><path d=\\"M5 12.6q.2 2.8 1.9 4.8\\" stroke=\\"#e8fcff\\" stroke-width=\\".9\\" opacity=\\".7\\"/><ellipse cx=\\"12\\" cy=\\"4.8\\" rx=\\"5.6\\" ry=\\"1.3\\" fill=\\"#e8fcff\\" stroke=\\"#0b4a5c\\" stroke-width=\\".9\\"/>",\n')
+# Sem miniatura na tela, o aquário só é desenhado quando está aberto (economiza bateria).
+once('let n = e ? fm("tankScene") : E;', 'let n = e ? fm("tankScene") : null;')
 i = s.rindex('</body>')
 s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + s[i:]
 open(dst, 'w', encoding='utf-8').write(s)

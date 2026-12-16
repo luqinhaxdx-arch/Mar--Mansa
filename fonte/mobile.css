@@ -192,4 +192,22 @@ html.mmTouch #close:focus-visible{outline:none}
  /* aviso de texto: acima da barra de baixo, sem cobrir o nome do mar */
  #alert{bottom:calc(var(--sab) + 84px);padding:.6rem 1.1rem;font-size:.92rem;max-width:min(70%,520px)}
 }
+
+/* ==== Aquário como botão da barra de baixo + sem botão de pausa ==== */
+#pause{display:none!important}
+#dock #aquarium{position:relative;left:auto;bottom:auto;z-index:auto;width:auto;overflow:visible;display:inline-flex;flex-direction:row;align-items:center;text-shadow:none;background:var(--bg);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a,inset 0 0 0 3px #00243a65,inset 0 0 0 4px #8bbfbe35}
+#dock #aquarium{width:clamp(51px,4vw,63px);padding:0;margin-left:0}#dock #aquarium>span{display:none}
+#dock #aquarium i{left:50%;width:78%;transform:translate(-50%,-52%) rotate(-6deg)}
+#dock #aquarium:hover i{transform:translate(-50%,-56%) rotate(0) scale(1.06)}
+#dock #newDecor{top:-11px;right:-8px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;line-height:1}
+#dock #newDecor[hidden],#dock #miniTank{display:none}
+/* janelas médias: a barra de baixo vira só ícones para o aquário não bater no nome do mar */
+@media(min-width:971px) and (max-width:1110px){#dock .entry span{display:none}#dock .entry,#dock #collection{padding:0;width:53px;margin:0}#dock .entry i,#dock #achievements i{width:43px;left:4px}#quantity{position:absolute;top:-13px;right:-8px;background:#073245;border:1px solid #e9c38a;padding:1px 5px;font-size:.78rem;border-radius:8px}}
+@media(max-width:970px),(max-height:580px){#dock #aquarium{width:53px}#dock #aquarium i{width:43px}}
+@media(max-height:500px){
+ html.mmTouch #dock #aquarium{width:54px;height:48px}
+ /* baú desce para o canto do polegar, onde ficava a pausa */
+ html.mmTouch #boxDock{bottom:max(8px,var(--sab))}
+ html.mmTouch #dock .right{margin-right:84px}
+}
 </style>
