@@ -31,6 +31,8 @@
    y = Math.min(0, Math.max(h - h * s, y));
    z.style.transform = s > 1.001 ? `translate(${x}px,${y}px) scale(${s})` : "";
    paper.classList.toggle("zoomed", s > 1.001);
+   z.style.setProperty("--mmk", (1 / s).toFixed(4)); // o nome da região não cresce junto com o zoom
+   const lm = z.querySelector("#landmark"); lm && globalThis.mmFitLabel?.(lm);
   };
   const zoomAt = (ns, cx, cy) => {
    ns = Math.min(3, Math.max(1, ns));
@@ -212,6 +214,45 @@
    location.reload();
   }
  });
+
+ // ===== Nome da região no mapa: nunca sai da tela nem do papel do mapa =====
+ const fitLabel = (el) => {
+  if (el.hidden || !el.isConnected) return;
+  const paper = el.closest(".mapPaper");
+  if (!paper) return;
+  const cs = getComputedStyle(el);
+  const dx0 = parseFloat(cs.getPropertyValue("--mmdx")) || 0, dy0 = parseFloat(cs.getPropertyValue("--mmdy")) || 0;
+  const zb = el.closest(".mapZoom");
+  const k = zb ? zb.getBoundingClientRect().width / (zb.offsetWidth || 1) || 1 : 1; // escala do zoom do mapa
+  const r = el.getBoundingClientRect(), p = paper.getBoundingClientRect();
+  const m = 6;
+  const L = Math.max(p.left, 0) + m, R = Math.min(p.right, innerWidth) - m;
+  const T = Math.max(p.top, 0) + m, B = Math.min(p.bottom, innerHeight) - m;
+  // posição natural (sem o ajuste atual)
+  const nl = r.left - dx0 * k, nt = r.top - dy0 * k, w = r.width, h = r.height;
+  let dx = 0, dy = 0;
+  if (nt < T) dy = T - nt; else if (nt + h > B) dy = B - (nt + h);
+  const ft = nt + dy; // topo já ajustado na vertical
+  // não fica por baixo dos botões + e − do zoom
+  const tl = paper.querySelector(".mapTools")?.getBoundingClientRect();
+  let Rx = R;
+  if (tl && tl.width && ft < tl.bottom && ft + h > tl.top && nl + w > tl.left - m && tl.left - m - L > w) Rx = tl.left - m;
+  if (w > Rx - L) dx = L + (Rx - L - w) / 2 - nl; else if (nl < L) dx = L - nl; else if (nl + w > Rx) dx = Rx - (nl + w);
+  dx /= k; dy /= k;
+  if (Math.abs(dx - dx0) > .5) el.style.setProperty("--mmdx", dx.toFixed(1) + "px");
+  if (Math.abs(dy - dy0) > .5) el.style.setProperty("--mmdy", dy.toFixed(1) + "px");
+ };
+ globalThis.mmFitLabel = fitLabel;
+ const watchLabel = () => {
+  const el = d.getElementById("landmark");
+  if (!el || el.mmFit) return;
+  el.mmFit = true;
+  new MutationObserver(() => requestAnimationFrame(() => fitLabel(el))).observe(el, { attributes: true, attributeFilter: ["style", "hidden", "class"], childList: true, characterData: true, subtree: true });
+  fitLabel(el);
+ };
+ new MutationObserver(watchLabel).observe(d.body, { childList: true, subtree: true });
+ watchLabel();
+ addEventListener("resize", () => { const el = d.getElementById("landmark"); el && fitLabel(el); });
 
  // ===== Atualização automática: se o GitHub tiver uma versão nova, recarrega sem esperar o cache =====
  const BUILD = "__BUILD__";
