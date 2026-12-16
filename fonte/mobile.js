@@ -127,11 +127,11 @@
  d.addEventListener("pointerdown", wake, { passive: true });
  wake();
  // Opções do celular dentro de Configurações.
- globalThis.mmSettings = () => !touch ? "" : `<div class="mmPrefs">
+ globalThis.mmSettings = () => backupHtml() + (!touch ? "" : `<div class="mmPrefs">
  <div class="option"><label for="mmAwake">Manter a tela acesa</label><input id="mmAwake" type="checkbox" ${prefs.awake ? "checked" : ""}${navigator.wakeLock ? "" : " disabled"}></div>
  <div class="option"><label for="mmBuzz">Vibrar ao tocar</label><input id="mmBuzz" type="checkbox" ${prefs.buzz ? "checked" : ""}></div>
  <div class="seg mmRow">${root.classList.contains("noPip") ? "" : '<button type="button" data-mm="pip">Janela flutuante</button>'}${root.classList.contains("noFull") ? "" : '<button type="button" data-mm="full">Tela cheia</button>'}</div>
- </div>`;
+ </div>`);
  d.addEventListener("change", (e) => {
   if (e.target.id === "mmAwake") { prefs.awake = e.target.checked; savePrefs(); prefs.awake ? wake() : sleep(); }
   if (e.target.id === "mmBuzz") { prefs.buzz = e.target.checked; savePrefs(); globalThis.mmHaptic(1); }
@@ -147,5 +147,69 @@
  const zoomed = () => zoomBox.classList.toggle("zoomed", zoomTxt.textContent.trim() !== "1×");
  new MutationObserver(zoomed).observe(zoomTxt, { childList: true, characterData: true, subtree: true });
  zoomed();
+
+ // ===== Backup da partida (código para copiar e guardar; serve para trocar de aparelho) =====
+ const SAVE = "mare-mansa-portatil-71", SEED = "mare-mansa-portatil-71-semente";
+ const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+ const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+ const unb64 = (t) => new TextDecoder().decode(Uint8Array.from(atob(t), (c) => c.charCodeAt(0)));
+ const summary = (save) => { const n = Object.keys(save.known || {}).length; return n + (n === 1 ? " espécie" : " espécies") + " · " + (save.total || 0) + " peixes pescados"; };
+ const makeCode = () => {
+  globalThis.mmSave?.();
+  const body = JSON.stringify({ v: 1, seed: localStorage.getItem(SEED), save: localStorage.getItem(SAVE) });
+  return "MAREMANSA1-" + hash(body) + "-" + b64(body);
+ };
+ const readCode = (code) => {
+  const m = String(code).replace(/\s+/g, "").match(/^MAREMANSA1-([0-9a-z]+)-([A-Za-z0-9+/=]+)$/);
+  if (!m) throw Error("Esse texto não é um código de backup do Maré Mansa.");
+  let body;
+  try { body = unb64(m[2]); } catch { throw Error("O código está incompleto. Copie ele inteiro."); }
+  if (hash(body) !== m[1]) throw Error("O código está incompleto ou foi alterado. Copie ele inteiro.");
+  const data = JSON.parse(body), save = JSON.parse(data.save);
+  if (!/^[a-f0-9]{64}$/.test(data.seed) || !save || typeof save.known !== "object") throw Error("O código não tem uma partida válida.");
+  return { data, save };
+ };
+ const backupHtml = () => `<div class="mmPrefs mmBackup">
+ <b>Backup da partida</b>
+ <p class="sub">Guarde este código (no Notas, WhatsApp ou e-mail). Com ele você recupera a partida se limpar o navegador ou trocar de aparelho.</p>
+ <div class="seg mmRow"><button type="button" data-bk="copy">Copiar código</button>${navigator.share ? '<button type="button" data-bk="share">Enviar código</button>' : ""}<button type="button" data-bk="open">Restaurar</button></div>
+ <div class="mmRestore" hidden><textarea id="mmCode" rows="3" placeholder="Cole aqui o código de backup" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+ <p class="sub" id="mmCheck"></p><div class="seg mmRow"><button type="button" data-bk="apply" disabled>Substituir a partida atual</button></div></div>
+ </div>`;
+ let pending = null;
+ const say = (t) => { const el = d.getElementById("mmCheck"); if (el) el.textContent = t; };
+ d.addEventListener("input", (e) => {
+  if (e.target.id !== "mmCode") return;
+  const apply = d.querySelector('[data-bk="apply"]');
+  pending = null; apply.disabled = true; apply.textContent = "Substituir a partida atual";
+  if (!e.target.value.trim()) return say("");
+  try { pending = readCode(e.target.value); apply.disabled = false; say("Código válido: " + summary(pending.save) + ". Sua partida de agora tem " + summary(JSON.parse(localStorage.getItem(SAVE) || "{}")) + "."); }
+  catch (err) { say(err.message); }
+ });
+ d.addEventListener("click", async (e) => {
+  const b = e.target.closest?.("[data-bk]");
+  if (!b) return;
+  const kind = b.dataset.bk;
+  if (kind === "copy" || kind === "share") {
+   const code = makeCode();
+   try {
+    if (kind === "share") await navigator.share({ title: "Backup Maré Mansa", text: code });
+    else { await navigator.clipboard.writeText(code); b.textContent = "Copiado!"; setTimeout(() => b.isConnected && (b.textContent = "Copiar código"), 2200); }
+   } catch (err) {
+    if (err?.name === "AbortError") return;
+    // Sem acesso à área de transferência: mostra o código para copiar à mão.
+    const box = d.querySelector(".mmRestore"), ta = d.getElementById("mmCode");
+    box.hidden = false; ta.value = code; ta.readOnly = true; ta.select(); say("Selecione e copie o código acima.");
+   }
+  }
+  if (kind === "open") { const box = d.querySelector(".mmRestore"), ta = d.getElementById("mmCode"); box.hidden = !box.hidden; ta.readOnly = false; ta.value = ""; say(""); if (!box.hidden) ta.focus(); }
+  if (kind === "apply" && pending) {
+   if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Toque de novo para confirmar"; return; }
+   globalThis.mmNoSave = true;
+   localStorage.setItem(SEED, pending.data.seed);
+   localStorage.setItem(SAVE, pending.data.save);
+   location.reload();
+  }
+ });
 }
 </script>

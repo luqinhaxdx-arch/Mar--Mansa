@@ -63,6 +63,10 @@ once('["eco", "Notebook"]', '["eco", globalThis.mmTouch ? "Econômica" : "Notebo
 once('(Eg() === "eco" ? "Notebook · " : "")', '(Eg() === "eco" ? (globalThis.mmTouch ? "Econômico · " : "Notebook · ") : "")')
 once('"Resolução e efeitos completos. Para computadores com boa placa de vídeo."', '(globalThis.mmTouch ? "Resolução e efeitos completos. Ideal para celulares recentes." : "Resolução e efeitos completos. Para computadores com boa placa de vídeo.")')
 once('value="${Math.round($.volume * 100)}"></div>', 'value="${Math.round($.volume * 100)}"></div>${globalThis.mmSettings?.() || ""}')
+# Backup da partida: o código de backup precisa salvar na hora e, ao restaurar, impedir que a
+# partida antiga (ainda aberta) grave por cima antes de recarregar.
+once('function xg() {\n', 'function xg() {\n\tif (globalThis.mmNoSave) return !0;\n')
+once('lm($), $.grain ??= !0;', 'globalThis.mmSave = xg, lm($), $.grain ??= !0;')
 i = s.rindex('</body>')
 s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + s[i:]
 open(dst, 'w', encoding='utf-8').write(s)

@@ -171,7 +171,11 @@ img,canvas{-webkit-touch-callout:none}
 .mmPrefs{margin-top:6px;border-top:1px solid #c6b4754d;padding-top:6px}
 .mmPrefs .mmRow{display:flex;gap:8px;margin:12px 0 4px}
 .mmPrefs .mmRow button{flex:1}
-.mmPrefs .mmRow:empty{display:none}.mmPrefs+#info{margin-top:12px}
+.mmPrefs .mmRow:empty{display:none}
+.mmBackup .sub{margin-top:4px}
+.mmRestore textarea{width:100%;margin-top:10px;background:#021a2c;color:var(--paper);border:1px solid #87bfbd73;border-radius:10px 4px;padding:8px 10px;font:700 13px/1.3 ui-monospace,monospace;resize:vertical}
+.mmRestore [hidden],.mmRestore[hidden]{display:none}
+.mmBackup [data-bk=apply]:enabled{background:linear-gradient(#ffe3a1,#f9bd56);color:#102e3a;border-color:#ffdf8c}.mmPrefs+#info{margin-top:12px}
 html.mmTouch #close:focus-visible{outline:none}
 @media(max-height:500px){
  html.mmTouch #tools{gap:8px}
