@@ -45,6 +45,13 @@ once('<meta name="theme-color"', """<meta name="apple-mobile-web-app-capable" co
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color\"""")
+# Carta náutica no toque: coordenadas certas com zoom, toque mais tolerante e nome ao tocar.
+once('let n = h.getBoundingClientRect(), r = (e.clientX - n.left) * Xf / n.width',
+     'let n = (h.querySelector(".mapZoom") || h).getBoundingClientRect(), r = (e.clientX - n.left) * Xf / n.width')
+once('a.filter((e) => e.d <= 1.08)', 'a.filter((e) => e.d <= (globalThis.mmTouch ? 1.45 : 1.08))')
+once('let l = 1444, d;', 'let l = globalThis.mmTouch ? 7200 : 1444, d;')
+once('t && v.choose(t.g), C(null);',
+     't && v.choose(t.g), C(null), globalThis.mmTouch && t && (t.site ? C(t.site) : (() => { let r = (h.querySelector(".mapZoom") || h).getBoundingClientRect(); _.textContent = t.g.name, _.dataset.site = "", _.style.left = (e.clientX - r.left) * 100 / r.width + "%", _.style.top = (e.clientY - r.top) * 100 / r.height + "%", _.classList.remove("below"), _.hidden = !1; })(), clearTimeout(h.mmT), h.mmT = setTimeout(() => C(null), 2600));')
 i = s.rindex('</body>')
 s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + s[i:]
 open(dst, 'w', encoding='utf-8').write(s)

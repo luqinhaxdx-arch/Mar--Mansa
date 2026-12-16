@@ -1063,6 +1063,17 @@ html.noFull #full,html.noPip #pip{display:none}
  .atlas .heading{gap:8px;padding-right:10px}#chartWeather{gap:6px}#chartWeather b{padding-left:8px;margin-left:0}
 }
 
+/* ---------- carta náutica no toque ---------- */
+.mapZoom{position:relative;transform-origin:0 0}
+.mapTools{display:none}
+@media(pointer:coarse){
+ .mapPaper{touch-action:none}
+ .mapTools{display:flex;flex-direction:column;gap:6px;position:absolute;right:7px;top:7px;z-index:3}
+ .mapTools button{width:38px;height:38px;border-radius:50%;background:#05283de8;border:1px solid var(--gold);color:var(--paper);font:900 22px/1 Nunito,sans-serif;box-shadow:0 3px 8px #01182b80}
+ .waypoint{width:4.6cqw}.waypoint.trench{width:5.8cqw}
+ .waypoint:after{content:"";position:absolute;inset:-80%;border-radius:50%}
+}
+
 /* ---------- aviso para girar o celular ---------- */
 #turn{display:none}
 @media(orientation:portrait) and (max-width:600px) and (pointer:coarse){
@@ -19477,17 +19488,17 @@ function Ap(e, n, i, a) {
 		e.stopPropagation(), v.choose(t[7]);
 	}, Sp("findTrench").onclick = () => v.choose(t[s ? 20 : 8]);
 	function S(e) {
-		let n = h.getBoundingClientRect(), r = (e.clientX - n.left) * Xf / n.width, i = (e.clientY - n.top) * Zf / n.height, a = s ? [] : ap.map((e) => ({
+		let n = (h.querySelector(".mapZoom") || h).getBoundingClientRect(), r = (e.clientX - n.left) * Xf / n.width, i = (e.clientY - n.top) * Zf / n.height, a = s ? [] : ap.map((e) => ({
 			p: e,
 			d: Math.hypot((r - e.x) / 46, (i - e.y + 10 * e.s) / 34) / e.s
 		})), o = e.target.closest("[data-zone]");
 		if (o) return { g: t[+o.dataset.zone] };
-		let c = a.filter((e) => e.d <= 1.08).sort((e, t) => e.d - t.d)[0]?.p;
+		let c = a.filter((e) => e.d <= (globalThis.mmTouch ? 1.45 : 1.08)).sort((e, t) => e.d - t.d)[0]?.p;
 		if (c) return {
 			site: c,
 			g: wp(c.index)
 		};
-		let l = 1444, d;
+		let l = globalThis.mmTouch ? 7200 : 1444, d;
 		for (let { g: e, xy: t } of u) {
 			let n = (t[0] - r) ** 2 + (t[1] - i) ** 2;
 			n < l && (l = n, d = e);
@@ -19505,7 +19516,7 @@ function Ap(e, n, i, a) {
 		h.style.cursor = t ? "pointer" : "default", C(t?.site), h.title = t && !t.site ? t.g.name : "";
 	}, h.onpointerleave = () => C(null), h.onclick = (e) => {
 		let t = S(e);
-		t && v.choose(t.g), C(null);
+		t && v.choose(t.g), C(null), globalThis.mmTouch && t && (t.site ? C(t.site) : (() => { let r = (h.querySelector(".mapZoom") || h).getBoundingClientRect(); _.textContent = t.g.name, _.dataset.site = "", _.style.left = (e.clientX - r.left) * 100 / r.width + "%", _.style.top = (e.clientY - r.top) * 100 / r.height + "%", _.classList.remove("below"), _.hidden = !1; })(), clearTimeout(h.mmT), h.mmT = setTimeout(() => C(null), 2600));
 	}, e.addEventListener("close", () => {
 		d.remove(), e.classList.remove("atlas");
 	}, { once: !0 });
@@ -22983,6 +22994,74 @@ function J_() {
  d.addEventListener("pointerdown", lock, { once: true });
  const full = d.getElementById("turnFull");
  full.hidden = !d.fullscreenEnabled;
+ // Carta náutica: zoom com pinça, arrastar o mapa ampliado e botões + e −.
+ const scroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(p).overflowY)) return p; };
+ const wrapMap = (paper) => {
+  if (paper.querySelector(":scope > .mapZoom") || !paper.querySelector(":scope > canvas")) return;
+  const z = d.createElement("div");
+  z.className = "mapZoom";
+  z.append(...paper.childNodes);
+  paper.append(z);
+  let s = 1, x = 0, y = 0, start = null, moved = false;
+  const pts = new Map();
+  const apply = () => {
+   const w = paper.clientWidth, h = paper.clientHeight;
+   s = Math.min(3, Math.max(1, s));
+   x = Math.min(0, Math.max(w - w * s, x));
+   y = Math.min(0, Math.max(h - h * s, y));
+   z.style.transform = s > 1.001 ? `translate(${x}px,${y}px) scale(${s})` : "";
+   paper.classList.toggle("zoomed", s > 1.001);
+  };
+  const zoomAt = (ns, cx, cy) => {
+   ns = Math.min(3, Math.max(1, ns));
+   x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; apply();
+  };
+  const rel = (e) => { const r = paper.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const snap = () => {
+   const p = [...pts.values()], sc = scroller(paper);
+   start = { s, x, y, p0: p[0], sc, top: sc?.scrollTop || 0 };
+   if (p.length > 1) start.dist = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1, start.mid = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2];
+  };
+  paper.addEventListener("pointerdown", (e) => {
+   if (e.pointerType !== "touch" || e.target.closest(".mapTools")) return;
+   if (!pts.size) moved = false;
+   pts.set(e.pointerId, rel(e)); snap();
+  }, true);
+  const move = (e) => {
+   if (!pts.has(e.pointerId)) return;
+   e.stopPropagation();
+   pts.set(e.pointerId, rel(e));
+   const p = [...pts.values()];
+   if (p.length > 1 && start.dist) {
+    const dist = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), mid = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2];
+    const ns = Math.min(3, Math.max(1, start.s * dist / start.dist));
+    x = mid[0] - (start.mid[0] - start.x) * ns / start.s; y = mid[1] - (start.mid[1] - start.y) * ns / start.s; s = ns;
+    moved = true; apply();
+   } else if (p.length === 1) {
+    const dx = p[0][0] - start.p0[0], dy = p[0][1] - start.p0[1];
+    if (Math.hypot(dx, dy) > 8) moved = true;
+    if (!moved) return;
+    if (start.s > 1.001) x = start.x + dx, y = start.y + dy, apply();
+    else if (start.sc) start.sc.scrollTop = start.top - dy;
+   }
+  };
+  const up = (e) => { if (pts.delete(e.pointerId) && pts.size) snap(); };
+  addEventListener("pointermove", move, true);
+  addEventListener("pointerup", up, true);
+  addEventListener("pointercancel", up, true);
+  paper.addEventListener("click", (e) => { if (moved) e.stopPropagation(), e.preventDefault(), moved = false; }, true);
+  const tools = d.createElement("div");
+  tools.className = "mapTools";
+  tools.innerHTML = '<button type="button" aria-label="Aproximar mapa">+</button><button type="button" aria-label="Afastar mapa">−</button>';
+  tools.onclick = (e) => {
+   e.stopPropagation();
+   const b = e.target.closest("button");
+   if (b) zoomAt(b === tools.firstChild ? s * 1.6 : s / 1.6, paper.clientWidth / 2, paper.clientHeight / 2);
+  };
+  paper.append(tools);
+  new ResizeObserver(apply).observe(paper);
+ };
+ new MutationObserver(() => d.querySelectorAll(".mapPaper").forEach(wrapMap)).observe(d.body, { childList: true, subtree: true });
  full.onclick = async () => {
   try { await root.requestFullscreen(); } catch {}
  };
