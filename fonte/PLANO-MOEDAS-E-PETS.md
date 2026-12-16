@@ -74,3 +74,26 @@ Funciona no celular (deitado) e no PC. Mantém o visual do jogo: modelos 3D no m
 - Gato: cerca de 40 h.
 - Papagaio: cerca de 65 h.
 - Todas as iscas: cerca de 50 h.
+
+---
+## Decisões da 2ª conversa (valem por cima do que está acima)
+- **Moedas:** mantêm os valores acima (aprovado).
+- **AFK:** é o jogo aberto e parado. Com o jogo fechado nada roda (aprovado).
+- **Molinete:** entra. Na fisgada, tocar ou clicar para puxar recolhe mais rápido.
+- **Peixes: ir até 300 espécies.** Hoje o catálogo tem **137** (o jogo mostra "Buscar nas 137 espécies"), então faltam **163 novas**.
+  - Mesmo estilo 3D dos peixes atuais, com MUITO cuidado na modelagem: formato, cores, nadadeiras e variantes coerentes.
+  - Distribuir pelas regiões da Maré e do Ártico e por raridade, seguindo o catálogo atual (lo/hi kg).
+- **Travas refeitas para 300**, contando **espécies descobertas** em vez do total de peixes pescados:
+
+| Item | Espécies | Moedas |
+|---|---|---|
+| Isca I | 10 | 100 |
+| Isca II | 30 | 200 |
+| Isca III | 70 | 400 |
+| Isca IV | 140 | 800 |
+| Isca V | 220 | 1500 |
+| Cachorro | 80 | 1500 |
+| Gato | 160 | 2500 |
+| Papagaio | 240 | 4000 |
+
+- **Ordem de trabalho quando os tokens voltarem:** primeiro a grande atualização, no PC e no celular.
