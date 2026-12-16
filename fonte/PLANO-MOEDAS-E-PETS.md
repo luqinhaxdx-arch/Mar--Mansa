@@ -1,0 +1,76 @@
+# Plano · Grande atualização: moedas, melhorias e pets
+
+Funciona no celular (deitado) e no PC. Mantém o visual do jogo: modelos 3D no mesmo estilo dos bichos e do pescador.
+
+## 1. Como o jogo está hoje (medido no código)
+- Um bicho visita a cada **23 s**, em ciclos de 8:
+  - Maré: golfinhos, tubarão, gaivota, tartaruga, tubarão, golfinhos, tartaruga, gaivota.
+  - Ártico: foca, tubarão, filhote, gaivota, foca, filhote, tubarão, gaivota.
+- Isso dá cerca de **156 visitas por hora**. Com 1 moeda em cada, seria moeda demais.
+
+## 2. Moedas
+- Cada visita derruba **1 moeda 3D** sempre no mesmo lugar: **em cima da caixinha do pescador**.
+  - **Gaivota:** chega com a moeda no bico e a solta onde pousa (na caixinha).
+  - **Golfinho e foca:** pulam e a moeda cai na caixinha.
+  - **Tartaruga e filhote:** passam devagar e jogam a moeda no barco.
+  - **Tubarão:** não dá moeda. É o "perigo" (ver item 3).
+- Na caixinha, as moedas formam uma **torrezinha**. O primeiro barco guarda no máximo **25**.
+- **Para pegar:** toque ou clique na torre e as moedas voam para o contador.
+- **Lendas assistidas ao vivo dão moedas;** o replay não dá. Sugestão: 8 moedas, e 15 para o Kraken e as lendas mais raras.
+- **Baú:** às vezes vem um saquinho com 3 a 8 moedas, sem substituir os itens.
+- **Ritmo:** espaçar as visitas de 23 s para cerca de **40 s**. Tirando os tubarões, sobram cerca de **60 moedas por hora** de jogo ativo.
+
+## 3. Tubarão
+- Quando o tubarão aparece, surge um **"!"** sobre a cabeça do pescador, e ele **para de pescar** enquanto o tubarão estiver ali (até cerca de 17 s).
+- Com o **cachorro** equipado, o cachorro late, o tubarão foge e a pesca não para.
+
+## 4. Papagaio pirata (ladrão)
+- Se houver moedas na caixinha e o jogador estiver **parado (AFK)**, um papagaio pirata aparece a cada **5 min** e **rouba 1 moeda**.
+- O papagaio é um modelo novo, no estilo dos outros bichos.
+- O tutorial apresenta a Benedita dizendo que "é o papagaio do pirata".
+- Com o **gato** equipado, os papagaios não roubam e as moedas ficam guardadas.
+- **Observação:** com a aba fechada o jogo não roda, então nada acontece. O AFK vale para o jogo aberto e parado.
+
+## 5. Melhorias (cada uma tem 2 travas: capturas + moedas)
+
+| Nível | Capturas | Moedas |
+|---|---|---|
+| Isca I | 20 | 100 |
+| Isca II | 50 | 200 |
+| Isca III | 120 | 400 |
+| Isca IV | 250 | 800 |
+| Isca V | 500 | 1500 |
+
+- **Isca:** diminui o tempo de espera até o peixe morder: **−7% por nível, −35% no máximo**. Não muda a raridade.
+- **Ideias extras para aprovar** (lentas, para horas de jogo):
+  - **Linha reforçada:** janela da fisgada maior e menos peixe escapando.
+  - **Caixinha maior:** o limite da torre sobe de 25 para 40 e depois 60.
+  - **Molinete:** recolhe a linha mais rápido.
+- **Motor:** fica para quando houver barcos novos. O código já fica preparado.
+
+## 6. Pets (o 1º barco leva só 1 pet equipado)
+
+| Pet | Capturas | Moedas | Poder | Cores |
+|---|---|---|---|---|
+| Cachorro | 150 | 1500 | Espanta tubarões, com animação de latido | caramelo, preto, branco, malhado |
+| Gato | 300 | 2500 | Espanta os papagaios ladrões | laranja, cinza, preto, frajola |
+| Papagaio | 500 | 4000 | Traz 1 moeda a cada ~4 min | verde, arara azul-amarela, vermelho |
+
+- As cores extras vêm nos baús. Os pets ficam no barco junto do pescador.
+
+## 7. Futuro (não agora)
+- **Barco 2:** maior, leva 2 pets ao mesmo tempo e tem motor mais rápido (chegar ao Ártico mais rápido). Trava sugerida: cerca de 100 capturas e muitas moedas.
+
+## 8. Regras técnicas
+- O save do jogo **não muda de formato**. Moedas, melhorias e pets ficam em `mare-mansa-moedas` e entram no código de backup.
+- Na interface:
+  - um contador de moedas no topo;
+  - uma tela "Loja do Porto" com abas Melhorias e Pets, no visual das janelas atuais;
+  - dicas de primeira vez no tutorial.
+
+## Contas (jogo ativo, ~60 moedas/h)
+- Isca I: cerca de 2 h.
+- Cachorro: cerca de 25 h.
+- Gato: cerca de 40 h.
+- Papagaio: cerca de 65 h.
+- Todas as iscas: cerca de 50 h.
