@@ -1,5 +1,7 @@
 # Fonte da versão para celular
 
+> Versão antiga (7.1.0), guardada como histórico. O jogo agora é gerado a partir de `fonte11/` (versão 11.3.7).
+
 - `original.html` — o jogo original (Maré Mansa 7.1.0, edição para computador), sem alterações.
 - `mobile.css`, `turn.html`, `mobile.js` — camada de adaptação para celular.
 - `extras.css`, `extras.js` — novidades: neblina, lua na fase real, aurora boreal e estrelas cadentes; fisgada no tempo certo; garrafas com a história da Benedita (salvas à parte em `mare-mansa-extras`).

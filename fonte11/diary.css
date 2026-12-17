@@ -1,0 +1,84 @@
+dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:radial-gradient(ellipse at 15% -10%,#24585b,transparent 60%),linear-gradient(150deg,#0b3646,#061c2f)}
+.ledger .heading{padding:10px 20px;border:0}
+.ledger #content{padding:0 17px 18px}
+.logTabs{display:flex;gap:6px;margin:3px 12px 0}
+.logTabs button{flex:1;background:#12394b;color:#d3e7dc;border:1px solid #a7bbad66;border-bottom:0;border-radius:11px 11px 0 0;padding:10px;font-weight:900}
+.logTabs button[aria-pressed=true]{background:linear-gradient(#ffe9b5,#e3c487);color:#403322;border-color:#fbe5aa}
+.spread,.paperLog{background:radial-gradient(ellipse at 51% 44%,#fff6d9 10%,transparent 85%),repeating-linear-gradient(109deg,#a5773020 0 1px,transparent 1px 4px),#ecd09d;color:#263c39;box-shadow:inset 0 0 25px #89552450,0 2px 0 #b68f56,0 4px 0 #ffe4ac;border:1px solid #aa7746;border-radius:8px 5px 12px 7px}
+.spread{display:grid;grid-template-columns:35% 65%}
+.indexLeaf{padding:14px 19px 14px 15px;background:linear-gradient(90deg,transparent 92%,#89572233 99%,#542f176e);border-right:1px solid #b38a57;display:flex;flex-direction:column}
+.folio,.where,.seascape small,.seascape span,.rewardLine{font-size:12px;font-weight:1000;letter-spacing:.06em;text-transform:uppercase}
+.folio{display:flex;justify-content:space-between;color:#674729;margin:2px 4px 8px}
+.indexLeaf button{flex:1;display:flex;align-items:center;gap:10px;text-align:left;padding:6px;border-bottom:1px solid #99643555;color:#344036;min-height:57px}
+.indexLeaf button[aria-pressed=true]{background:#144e52;color:#ffecbc;box-shadow:inset 0 0 0 2px #13454a,inset 0 0 0 3px #dcb27d;border-radius:8px 3px 8px 3px}
+.indexLeaf button:hover,.quests button:hover,.letters button:hover{background-color:#b5874440}
+.indexLeaf button[aria-pressed=true]:hover{background-color:#1c6163}
+.indexLeaf small{display:block;font-size:12px;opacity:.87}
+.indexLeaf b{font-size:15px;font-weight:950}
+.indexLeaf i{font:italic bold 14px Georgia;margin-left:auto;opacity:.8}
+.etch{position:relative;display:block;overflow:hidden;border:1px solid #8455328c;border-radius:6px 2px;width:24%;aspect-ratio:1.45;flex-shrink:0}
+.etch canvas,.seascape canvas{width:100%;height:100%;object-fit:cover;display:block}
+.rank0 canvas{filter:sepia(.9) saturate(.6) contrast(.82) blur(3px)}
+.rank1 canvas{filter:sepia(.9) contrast(.9) blur(1.6px)}
+.rank2 canvas{filter:sepia(.54) saturate(.7)}
+.rank3 canvas{filter:sepia(.14) saturate(.9)}
+.rank0:before,.rank1:before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 54%,#2d403dcb,transparent 68%),repeating-linear-gradient(-36deg,#d2ad7055 0 1px,transparent 1px 4px)}
+.rank1:before{opacity:.5}
+.etch.rank0:after{position:absolute;inset:0;z-index:2;content:'?';color:#ffe6b3;font:italic bold 24px Georgia;display:grid;place-items:center}
+.inkLeaf{padding:16px 19px 14px 23px;background:linear-gradient(90deg,#81502d40,transparent 5%),repeating-linear-gradient(transparent 0 26px,#75522910 26px 27px)}
+.seascape{position:relative;isolation:isolate;overflow:hidden;border-radius:5px;height:clamp(158px,26vh,243px);outline:1px solid #966236;outline-offset:2px;background:#28494c}
+.seascape:after{content:'';position:absolute;inset:0;background:linear-gradient(#061e2e88,transparent 32%,transparent 48%,#041928ee);z-index:1}
+.seascape small,.seascape div,#zoomArt{position:absolute;z-index:2;left:15px;color:#ffebbe;text-shadow:0 1px 4px #102f30}
+.seascape small{top:12px;font-size:11px}
+.seascape div{bottom:11px}
+.ledger h3{font:bold 29px/1.15 Georgia,serif;color:inherit;margin:2px 0 0;text-transform:none;letter-spacing:0}
+.seascape h3{color:#fff3da}
+#zoomArt{left:auto;right:12px;top:10px;background:#082735bc;padding:5px 11px;border-radius:6px;font-size:13px}
+.inkLeaf ol{display:flex;list-style:none;margin:17px 0 12px;padding:0;gap:4px}
+.inkLeaf li{flex:1;text-align:center;border-top:3px solid #AE8C5C80;color:#765736;font-size:12px;padding-top:4px;font-weight:900}
+.inkLeaf .logged{border-color:#157061;color:#16564f}
+.where{display:block;color:#86401b}
+.entryText{font:italic 18px/1.28 Georgia,serif;margin:7px 0;color:#293f3e}
+.nextTask,.inkLeaf>small{font-size:13px;color:#635033;font-weight:850}
+.logActions,.rewardLine{display:flex;gap:7px;align-items:center;margin-top:12px}
+.logActions button,.rewardLine button,.paperLog [data-locate]{display:inline-flex;align-items:center;gap:7px;border-radius:8px 3px;padding:8px 12px;font-size:14px;font-weight:900;background:#164c50;color:#fff0c9;border:1px solid #1c4648}
+.logActions button:hover,.rewardLine button:hover{background:#23666a}
+.logActions #focusLog,.rewardLine button{background:#8b4023;border-color:#673723}
+.logActions #focusLog:hover{background:#a3572b}
+.ledger #content svg{width:21px;height:21px;flex-shrink:0}
+.rewardLine{border-top:1px dashed #986338a8;padding-top:10px;color:#704827;letter-spacing:.03em}
+.rewardLine i{width:19px;height:19px;border:2px solid #a37740;transform:rotate(45deg);margin:0 4px}
+.rewardLine span{margin-right:auto}
+.paperLog{padding:24px}
+.paperLog p{max-width:80ch;font:italic 17px/1.35 Georgia;margin:11px 0}
+.letters,.quests{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.letters>div,.quests button{display:flex;flex-direction:column;align-items:flex-start;background:#9760310c;border:1px solid #9b794c70;padding:12px;border-radius:6px}
+.letters button,.quests button,.atSea{color:#254847;text-align:left;font-weight:900;display:flex;align-items:center;gap:10px}
+.letters button+button,.quests span{color:#7a4326;font-size:14px;margin-left:31px}
+.letters .atSea{flex-direction:row;align-items:center;opacity:.7}
+.quests button{align-items:start;gap:4px}.quests span{margin-left:0}
+@media(max-height:780px){.ledger .heading{padding:5px 16px}.logTabs button{padding:6px}.indexLeaf button{min-height:50px}.seascape{height:160px}.inkLeaf ol{margin:12px 0 8px}.logActions,.rewardLine{margin-top:8px}}
+@media(max-width:830px){.spread{grid-template-columns:1fr}.indexLeaf{display:grid;grid-template-columns:1fr 1fr}.folio{grid-column:1/-1}.logTabs button{padding:7px 3px;font-size:13px}.logActions{flex-wrap:wrap}.letters,.quests{grid-template-columns:1fr}}
+.rewardLine .diaryGold{display:inline-block;background:#ffe296;color:#673509;border:1px solid #b68b41;border-radius:10px 4px;margin:2px 6px;padding:3px 8px;white-space:nowrap}
+.ledger .nextTask{font:italic 18px/1.3 Georgia;color:#263e3b;margin:9px 0 14px}
+.ledger .logActions{flex-wrap:wrap}
+.ledger .logActions #focusLog,.letterLead{background:#12615d;border-color:#124845;color:#fff4cb}
+.ledger .logActions button:not(#focusLog){background:transparent;color:#164c50;border-color:#46655d80}
+.ledger .logActions button:hover{box-shadow:0 0 0 2px #b48d4e}
+.missionGrid,.letterShelf{display:grid;grid-template-columns:1fr 1fr;gap:7px 15px}
+.missionBook h4,.missionBook summary{margin:18px 0 7px;font:900 13px Nunito;text-transform:uppercase;color:#80512c;letter-spacing:.09em}
+.missionBook summary{cursor:pointer}
+.missionRow,.letterShelf button,.upNext{display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:9px;border:1px solid #96622955;color:#213f3c;background:#fffae333;border-radius:10px 3px;font-size:15px}
+.missionRow:hover,.letterShelf button:hover{background:#fff6d9a8}
+.missionRow .etch{width:66px;aspect-ratio:1.55}
+.missionRow small,.letterShelf small{display:block;font:750 13px Nunito;opacity:.86}
+.missionRow em,.letterShelf em{font:900 12px Nunito;margin-left:auto;color:#85401f;white-space:nowrap}
+.missionRow.running{background:#124d50;color:#fff1c9;padding:12px;margin-top:14px}
+.missionRow.running em{color:#ffda89}
+.missionRow.running .etch{width:86px}
+.letterLead{display:block;padding:10px 15px;margin:14px auto 0;border-radius:10px 4px;font:900 15px Nunito}
+.upNext{margin-top:16px;background:none;border-style:dashed}
+#logTracker{position:absolute;top:clamp(104px,15vh,160px);left:50%;transform:translateX(-50%);z-index:2;color:#fff3c9;font:900 14px Nunito;padding:7px 15px;background:#072c3ce8;border:1px solid #e2be77aa;border-radius:14px 5px;max-width:66vw}
+#logTracker:hover{border-color:#ffe49d}
+@media(max-width:820px){.missionGrid,.letterShelf{grid-template-columns:1fr}}
+#logTracker[hidden]{display:none}

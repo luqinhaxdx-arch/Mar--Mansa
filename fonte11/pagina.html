@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR" data-release="mare-1797534795030">
+<head>
+<base href="/mare-1797534795030/">
+<meta charset="utf-8">
+<script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maré Mansa">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="theme-color" content="#177b87">
+<title>Maré Mansa 11.3.7 · Segredos do Oceano</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="lib/paytone.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="./main.js">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./port.css">
+<link rel="stylesheet" href="./diary.css">
+</head>
+<body>
+<section id="boarding">
+ <img src="marca.svg" width="218" height="124" alt="Maré Mansa">
+ <span role="status">Preparando o barco…</span>
+ <a href="/">Recarregar o jogo</a>
+</section>
+<section id="turn" aria-label="Gire o celular">
+ <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 36A44 44 0 0 1 84 16" stroke-width="4" stroke-dasharray="2 8"/><path d="M76 9l9 7-10 6" stroke-width="4"/>
+  <g class="tilt"><rect x="38" y="22" width="44" height="76" rx="9" fill="#0b3a50" stroke-width="5"/><rect x="45" y="32" width="30" height="52" rx="3" fill="#2bb7c2" stroke="none"/><path d="M45 70q8-5 15 0t15 0V84H45Z" fill="#0d6f86" stroke="none"/><circle cx="60" cy="91" r="2.6" fill="currentColor" stroke="none"/></g>
+ </svg>
+ <strong>Gire o celular</strong>
+ <p>O Maré Mansa é jogado com o celular deitado.</p>
+ <button id="turnFull" type="button">Tela cheia na horizontal</button>
+</section>
+<main>
+ <canvas id="game" aria-label="Barco de pesca automática no Mar Aberto."></canvas>
+ <header>
+  <h1><img src="marca.svg" width="218" height="124" alt="Maré Mansa"></h1>
+  <div id="tools">
+    <button class="entry" id="wardrobe" aria-label="Personalizar" title="Personalizar"><i data-icon="outfit"></i><span>Personalizar</span><b id="newLoot" hidden></b></button>
+    <button class="entry" id="ranking"  aria-label="Ranking"><i data-icon="podium"></i><span>Ranking</span></button>
+    <button class="entry" id="bottles" aria-label="Diário de Bordo" title="Diário de Bordo"><i data-icon="logbook"></i><span>Diário</span><b id="bottleDot" hidden></b></button>
+    <button class="circle" id="sound" aria-label="Ativar som" title="Ativar som" data-icon="muted"></button>
+    <button class="circle" id="pip" aria-label="Janela flutuante" title="Janela flutuante (Picture-in-Picture)" data-icon="pip"></button>
+    <button class="circle" id="full" aria-label="Tela cheia" title="Tela cheia" data-icon="full"></button>
+    <button class="circle" id="settings" aria-label="Configurações" title="Configurações" data-icon="settings"></button>
+  </div>
+ </header>
+ <button id="boxDock" title="Abrir baús" aria-label="Abrir baús" hidden><i data-icon="box"></i><b id="boxCount"></b></button>
+ <button id="earnedToast" hidden>
+   <i data-icon="cup"></i><span><small>Conquista desbloqueada</small><strong></strong><em></em></span>
+ </button>
+ <div id="dock">
+  <div class="left">
+   <button id="collection" class="entry"><i data-icon="journal"></i><span>Coleção</span><b id="quantity">…</b></button>
+   <button id="achievements" class="entry" aria-label="Conquistas"><i data-icon="cup"></i><span>Conquistas</span><b id="logDot" hidden></b></button>
+   <button id="aquarium" class="entry" title="Aquário" aria-label="Abrir aquário"><i data-icon="tank"></i><span>Aquário</span><canvas id="miniTank" width="480" height="240" hidden></canvas><span class="sr" id="residents"></span><b id="newDecor" hidden></b></button>
+  </div>
+  <button id="map" title="Ver mapa do Mar Aberto">
+    <span class="skyDial"><i id="conditions" data-icon="sun"></i></span>
+    <span class="region">Mar Aberto</span>
+    <span id="weather"><time id="clock" title="Horário de Brasília">--:--</time><em></em><span id="forecast">Céu limpo</span></span>
+   </button>
+  <div class="right">
+   <button id="mapBtn" class="entry" aria-label="Abrir mapa" title="Mapa"><i data-icon="atlas"></i><span>Mapa</span></button>
+   <section id="zoom" aria-label="Zoom da câmera">
+    <button id="minus" data-icon="minus" aria-label="Afastar câmera" title="Afastar câmera"></button>
+    <button id="resetZoom" aria-label="Restaurar zoom" title="Restaurar zoom">1×</button>
+    <button id="plus" data-icon="plus" aria-label="Aproximar câmera" title="Aproximar câmera"></button>
+   </section>
+   <button class="circle" id="pause" data-icon="pause" aria-label="Pausar" title="Pausar"></button>
+  </div>
+ </div>
+
+  <aside id="update" aria-label="Atualização do jogo" hidden>
+   <div id="updatePanel">
+    <div class="updateTitle"><i data-icon="refresh"></i><strong role="status">Nova versão disponível</strong></div>
+    <p id="updateText">Atualize o jogo para ver as novidades.</p>
+    <div class="updateActions">
+     <button id="applyUpdate" class="back">Atualizar agora</button>
+     <button id="postpone">Depois</button>
+    </div>
+   </div>
+   <button id="reminder" hidden><i data-icon="refresh"></i>Atualização disponível</button>
+ </aside>
+  <output id="alert" hidden></output><div id="live" class="sr" aria-live="polite"></div>
+ <dialog aria-labelledby="heading">
+  <div class="heading"><h2 id="heading"></h2><button id="close" aria-label="Fechar" class="circle" data-icon="close"></button></div>
+  <div id="content"></div>
+ </dialog>
+</main>
+<script type="module" src="./main.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b8c3c41e7a39a4',t:'MTc5NzU0MDI1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b8c3c41e7a39a4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

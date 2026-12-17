@@ -1,0 +1,513 @@
+/* ==== Maré Mansa · camada para celular ==== */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{-webkit-user-select:none;-webkit-touch-callout:none}
+button,select,input,a{touch-action:manipulation}
+/* recortes de tela (notch, barra do app, indicador de início) */
+header,#dock{left:max(var(--gap),calc(var(--sal) + 8px));right:max(var(--gap),calc(var(--sar) + 8px))}
+#aquarium{left:max(var(--gap),calc(var(--sal) + 8px))}
+#boxDock{right:max(var(--gap),calc(var(--sar) + 8px))}
+/* janelas sempre no centro da tela; a largura desconta o recorte dos dois lados (notch / Dynamic Island) */
+:root{--dcap:calc(100vw - 2 * max(var(--sal), var(--sar)) - 12px)}
+dialog{top:var(--sat);bottom:var(--sab);left:0;right:0}
+dialog{max-width:min(92vw,890px,var(--dcap))!important}
+dialog.narrow{max-width:min(92vw,528px,var(--dcap))!important}
+dialog.mmBottles{max-width:min(92vw,620px,var(--dcap))!important}
+dialog:is(.mmShop,.logbook,.illustration,.atlas,.aquatic){max-width:var(--dcap)!important}
+/* correção: os cartões de medalha herdavam a altura fixa das medalhas do ranking */
+section.medal{height:auto;min-height:38px}
+/* recursos que o navegador não oferece */
+html.noFull #full,html.noPip #pip{display:none}
+/* toque: sem "pulo" de hover preso depois do toque */
+@media(hover:none){
+ .circle:enabled:hover,.entry:hover,.tile:not(.locked):hover,#aquarium:hover{filter:none;transform:none}
+ #map:hover{transform:translateX(-50%);color:inherit}
+}
+
+/* ---------- celular deitado (horizontal) ---------- */
+@media(max-height:500px){
+ header{top:max(10px,calc(var(--sat) + 6px))}
+ #dock{bottom:max(12px,calc(var(--sab) + 4px))}
+ h1 img{width:96px}
+ #tools .circle,#ranking{width:40px}
+ .entry,#zoom{height:44px}
+ #aquarium,#boxDock{bottom:calc(max(12px,calc(var(--sab) + 4px)) + 62px)}
+ #aquarium{width:clamp(150px,46vh,210px)}
+ .tankLabel{padding:4px 9px 5px;gap:7px}.tankLabel strong{font-size:13px}#residents{font-size:12px;white-space:nowrap}
+ #map{bottom:-3px}
+ /* janelas: aproveitar a altura */
+ dialog{max-height:calc(100dvh - var(--sat) - var(--sab) - 8px)!important;padding:4px;border-radius:20px 8px 20px 8px}
+ .heading{padding:6px 12px 6px 16px!important;gap:10px}
+ h2{font-size:1.12rem;gap:9px}h2 svg{width:28px;height:28px}
+ .atlas .heading h2,.aquatic .heading h2{font-size:1.02rem}
+ .atlas .heading h2 svg{width:30px;height:30px}
+ #close{width:34px}
+ #content{padding:10px 16px 14px}
+ .logbook #content,.aquatic #content,.atlas #content{padding:0 10px 8px}
+ .brief{margin-bottom:10px}.filters{margin-bottom:12px}
+ .option{margin:12px 0}
+ /* carta náutica: mapa grande, painel ao lado */
+ dialog.atlas{width:calc(100vw - var(--sal) - var(--sar) - 16px)!important;max-width:none}
+ .navigation{grid-template-columns:minmax(0,1fr) minmax(220px,33%);gap:10px}
+ #planner{min-height:0}
+ .atlas #content{overflow:hidden;display:flex;flex-direction:column;min-height:0}
+ .navigation{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .navigation>section{overflow:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain}
+ .mapPaper{width:min(100%,calc((100dvh - var(--sat) - var(--sab) - 122px) * 1.786));margin-inline:auto}
+ .planBody{padding:8px 10px;gap:5px;font-size:13px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #shoal{flex:0 0 auto;overflow:visible}
+ #cruise,#setRoute{min-height:34px}
+ #groundSelect{font-size:16px;padding:5px 8px}#fishSearch{font-size:16px;padding:5px 8px}
+ .mapKey{padding:7px 4px;gap:6px 12px;font-size:12px}
+ .shipStatus svg{width:30px;height:30px}.shipStatus strong{font-size:13px}
+ .passage{padding:6px 10px;gap:10px}.passage strong{font-size:16px}.passage small{font-size:12px}
+ .passage button{min-height:34px;font-size:13px}
+ #chartWeather{font-size:.85rem}#chartWeather b{font-size:.95rem;padding-left:10px}
+ /* aquário: o vidro 2:1 cabe inteiro na tela */
+ dialog.aquatic{width:min(calc(100vw - var(--sal) - var(--sar) - 16px),calc(200dvh - 2 * var(--sat) - 2 * var(--sab) - 272px))!important}
+ dialog.aquatic:has(#tankGrid.editing){width:calc(100vw - var(--sal) - var(--sar) - 16px)!important}
+ .aquatic .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t x" "c w";align-items:center;row-gap:2px}
+ .aquatic .heading h2{grid-area:t}.aquatic #close{grid-area:x}.aquatic #tankCount{grid-area:c;margin:0}.aquatic #otherTank{grid-area:w;margin:0;justify-self:end}
+ #tankCount{font-size:13px;margin-right:4px}
+ .waterTab{padding:5px 9px;font-size:13px}
+ .tankFoot{padding:5px 2px;font-size:12px;line-height:1.25;gap:10px}
+ #editReef{flex:none;min-width:96px;min-height:34px;padding:4px 12px}
+ #tankGrid.editing{grid-template-columns:minmax(0,calc(200dvh - 2 * var(--sat) - 2 * var(--sab) - 300px)) minmax(200px,1fr);align-items:start}
+ #tankMenu{max-height:calc(100dvh - var(--sat) - var(--sab) - 150px);overflow:auto;overscroll-behavior:contain;padding:8px}
+ .reefItems{margin:8px 0}.reefItems button{min-height:62px}.reefItems canvas{width:48px;height:38px}
+ #tankEmpty strong{font-size:20px}
+ /* diário de bordo */
+ .logNav{margin-bottom:8px;padding-bottom:8px}
+ .logTitle{margin-bottom:6px}.logTitle strong{font-size:20px}
+ .print canvas{max-height:150px;object-fit:cover}
+ .logPage{gap:5px;padding:8px}.logPage h3{font-size:20px}
+ .legendList{gap:5px}.legendList canvas{width:64px}.legendList button{padding:3px 8px 3px 4px}
+ .medal{padding:8px 10px}
+ /* personalizar, coleção, baú */
+ .parka{padding:6px 12px;margin-bottom:10px}.parka strong{font-size:17px}
+ .wearItems{gap:6px}.wearItems button{padding:6px 10px;min-height:36px}
+ .lootHint{margin-top:12px;padding-top:12px}
+ .detail canvas{max-height:46vh}
+ #strike{height:clamp(130px,46vh,215px)}
+ #gems{margin:2px 0 10px}
+ .reward .postcard{max-width:300px;margin:10px auto}
+}
+
+/* ---------- celular em pé (vertical) ---------- */
+@media(max-width:600px){
+ h1 img{width:86px}
+ #tools{gap:6px}
+ #tools .circle,#ranking{width:37px}
+ #pip{display:none}
+ .entry,#collection{width:48px}
+ #aquarium,#boxDock{bottom:calc(21px + var(--sab) + 140px)}
+ #aquarium{width:clamp(140px,42vw,190px)}
+ .tankLabel{padding:4px 9px 5px;gap:7px}.tankLabel strong{font-size:13px}#residents{font-size:12px;white-space:nowrap}
+ #dock{bottom:max(21px,calc(var(--sab) + 6px))}
+ header{top:max(16px,calc(var(--sat) + 8px))}
+ #content{padding:16px 14px 20px}
+ .heading{padding:12px 14px 12px 18px}
+ h2{font-size:1.22rem}
+ .seg{flex-wrap:wrap}.seg button{flex:1 1 auto}
+ .fitting{grid-template-columns:minmax(0,1fr)}
+ .parka{flex-wrap:wrap}
+ .aquatic .heading{flex-wrap:wrap;row-gap:6px}
+ #tankGrid.editing{grid-template-columns:minmax(0,1fr)}
+ #chronicle,.medalGrid{grid-template-columns:minmax(0,1fr)}
+ .logTitle{flex-wrap:wrap;gap:6px}
+ .medal small{white-space:normal;text-align:right}
+ .navigation{grid-template-columns:minmax(0,1fr)}
+ #planner{min-height:380px}
+ .atlas .heading{gap:8px;padding-right:10px}#chartWeather{gap:6px}#chartWeather b{padding-left:8px;margin-left:0}
+}
+
+/* ---------- carta náutica no toque ---------- */
+.mapZoom{position:relative;transform-origin:0 0}
+.mapTools{display:none}
+@media(pointer:coarse){
+ .mapPaper{touch-action:none}
+ .mapTools{display:flex;flex-direction:column;gap:6px;position:absolute;right:7px;top:7px;z-index:3}
+ .mapTools button{width:38px;height:38px;border-radius:50%;background:#05283de8;border:1px solid var(--gold);color:var(--paper);font:900 22px/1 Nunito,sans-serif;box-shadow:0 3px 8px #01182b80}
+ .waypoint{width:4.6cqw}.waypoint.trench{width:5.8cqw}
+ .waypoint:after{content:"";position:absolute;inset:-80%;border-radius:50%}
+}
+
+/* ---------- aviso para girar o celular ---------- */
+#turn{display:none}
+@media(orientation:portrait) and (max-width:600px) and (pointer:coarse){
+ #turn{display:flex}
+}
+#turn{position:fixed;inset:0;z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(24px + var(--sat)) 28px calc(24px + var(--sab));text-align:center;color:var(--paper);background:radial-gradient(ellipse at 45% 5%,#197c8e,#063750 67%,#041b32)}
+#turn svg{width:132px;height:132px;color:var(--gold);filter:drop-shadow(0 4px 0 #04192f8c)}
+#turn .tilt{transform-origin:60px 60px;animation:tilt 2.6s ease-in-out infinite}
+@keyframes tilt{0%,22%{transform:rotate(0)}48%,78%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#turn strong{font:400 1.7rem/1.1 Paytone,Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px #062030}
+#turn p{max-width:300px;color:#c6e5e7;font-weight:780}
+#turn button{min-height:48px;padding:0 22px;border-radius:15px 6px 15px 6px;font-weight:950}
+#turnFull{color:#112f39;background:linear-gradient(#ffe8a9,#f4b04d);border:1px solid #ffe5a4}
+#turn [hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#turn .tilt{animation:none;transform:rotate(-90deg)}}
+
+/* ==== HUD de jogo mobile (toque) ==== */
+/* Janela flutuante e tela cheia vão para Configurações; o topo fica com o essencial. */
+html.mmTouch #tools #pip,html.mmTouch #tools #full{display:none}
+/* Zoom: no celular é com pinça no mar; o chip "1×" só aparece quando há zoom, para voltar. */
+html.mmTouch #zoom #minus,html.mmTouch #zoom #plus{display:none}
+html.mmTouch #zoom{padding:0 3px}
+html.mmTouch #zoom:not(.zoomed){display:none}
+/* Áreas de toque de pelo menos ~44 px sem mudar o desenho dos botões. */
+html.mmTouch :is(#close,.waterTab,.filters button,.seg button,.pager button,.back,#spinModel,#wideModel,#resetReef,#findTrench,#zoom button,.logNav button,.catalog button){position:relative}
+html.mmTouch :is(#close,.waterTab,.filters button,.seg button,.pager button,.back,#spinModel,#wideModel,#resetReef,#findTrench,#zoom button,.logNav button,.catalog button):after{content:"";position:absolute;inset:-6px -3px}
+html.mmTouch #close:after{inset:-8px}
+html.mmTouch .option{min-height:40px;margin:10px 0}
+html.mmTouch .option label{flex:1;padding:8px 0}
+html.mmTouch .option input[type=checkbox]{width:28px;height:28px}
+html.mmTouch input[type=range]{height:32px}
+/* Toque com resposta: aperta de leve como botão de jogo. */
+html.mmTouch :is(.circle,.entry,#aquarium,#boxDock,#map,.tile,.waterTab,.back,.seg button,.filters button):active{filter:brightness(1.18)}
+html.mmTouch #aquarium:active,html.mmTouch #boxDock:active{transform:scale(.96)}
+html.mmTouch #map:active{transform:translateX(-50%) scale(.96)}
+/* Rolagem das janelas: inércia e sem "puxar" a página inteira. */
+dialog #content,dialog section{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.mmTouch dialog{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.mmTouch dialog :is(input,select,textarea){-webkit-user-select:auto;user-select:auto}
+img,canvas{-webkit-touch-callout:none}
+/* Opções do celular dentro de Configurações */
+.mmPrefs{margin-top:6px;border-top:1px solid #c6b4754d;padding-top:6px}
+.mmPrefs .mmRow{display:flex;gap:8px;margin:12px 0 4px}
+.mmPrefs .mmRow button{flex:1}
+.mmPrefs .mmRow:empty{display:none}
+.mmBackup .sub{margin-top:4px}
+.mmRestore textarea{width:100%;margin-top:10px;background:#021a2c;color:var(--paper);border:1px solid #87bfbd73;border-radius:10px 4px;padding:8px 10px;font:700 13px/1.3 ui-monospace,monospace;resize:vertical}
+.mmRestore [hidden],.mmRestore[hidden]{display:none}
+.mmBackup [data-bk=apply]:enabled{background:linear-gradient(#ffe3a1,#f9bd56);color:#102e3a;border-color:#ffdf8c}.mmPrefs+#info{margin-top:12px}
+html.mmTouch #close:focus-visible{outline:none}
+@media(max-height:500px){
+ html.mmTouch #tools{gap:8px}
+ html.mmTouch #tools .circle{width:44px}
+ html.mmTouch #ranking,html.mmTouch #wardrobe{width:50px;height:46px}
+ html.mmTouch .entry,html.mmTouch #collection{height:48px;width:54px}
+ html.mmTouch .left{gap:12px}
+ html.mmTouch #pause{width:48px}
+ html.mmTouch #zoom{height:44px}
+ html.mmTouch #zoom #resetZoom{min-width:52px;height:38px}
+ html.mmTouch #boxDock{width:68px;height:58px}
+ html.mmTouch #close{width:38px}
+ html.mmTouch #map{padding:6px 14px 2px}
+ /* aviso de texto: acima da barra de baixo, sem cobrir o nome do mar */
+ #alert{bottom:calc(var(--sab) + 84px);padding:.6rem 1.1rem;font-size:.92rem;max-width:min(70%,520px)}
+}
+
+/* ==== Aquário como botão da barra de baixo + sem botão de pausa ==== */
+#pause{display:none!important}
+#dock #aquarium{position:relative;left:auto;bottom:auto;z-index:auto;width:auto;overflow:visible;display:inline-flex;flex-direction:row;align-items:center;text-shadow:none;background:var(--bg);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a,inset 0 0 0 3px #00243a65,inset 0 0 0 4px #8bbfbe35}
+#dock #aquarium{width:clamp(51px,4vw,63px);padding:0;margin-left:0}#dock #aquarium>span{display:none}
+#dock #aquarium i{left:50%;width:78%;transform:translate(-50%,-52%) rotate(-6deg)}
+#dock #aquarium:hover i{transform:translate(-50%,-56%) rotate(0) scale(1.06)}
+#dock #newDecor{top:-11px;right:-8px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;line-height:1}
+#dock #newDecor[hidden],#dock #miniTank{display:none}
+/* janelas médias: a barra de baixo vira só ícones para o aquário não bater no nome do mar */
+@media(min-width:971px) and (max-width:1110px){#dock .entry span{display:none}#dock .entry,#dock #collection{padding:0;width:53px;margin:0}#dock .entry i,#dock #achievements i{width:43px;left:4px}#quantity{position:absolute;top:-13px;right:-8px;background:#073245;border:1px solid #e9c38a;padding:1px 5px;font-size:.78rem;border-radius:8px}}
+@media(max-width:970px),(max-height:580px){#dock #aquarium{width:53px}#dock #aquarium i{width:43px}}
+@media(max-height:500px){
+ html.mmTouch #dock #aquarium{width:54px;height:48px}
+ /* baú desce para o canto do polegar, onde ficava a pausa */
+ html.mmTouch #boxDock{bottom:max(8px,var(--sab))}
+ html.mmTouch #dock .right{margin-right:84px}
+}
+/* Nome da região no mapa: quebra linha em nomes longos e é empurrado para dentro do papel (ajuste em mobile.js) */
+#landmark{transform:translate(calc(-50% + var(--mmdx,0px)),calc(-100% + var(--mmdy,0px))) scale(var(--mmk,1));transform-origin:50% 100%;white-space:normal;width:max-content;max-width:min(340px,72cqw);text-align:center;line-height:1.2;text-wrap:balance}
+#landmark.below{transform:translate(calc(-50% + var(--mmdx,0px)),var(--mmdy,0px)) scale(var(--mmk,1));transform-origin:50% 0}
+
+
+/* ==== Maré Mansa · novidades (fisgada, garrafas) no mesmo visual do jogo ==== */
+#bottles[hidden],#bottleDot[hidden],#mmHook[hidden],#mmToast[hidden]{display:none}
+#bottles i{transform:translateY(-54%) rotate(-8deg)}
+#bottleDot{position:absolute;top:-9px;right:-7px;min-width:21px;height:21px;padding:0 5px;display:grid;place-items:center;border-radius:11px;background:#e95536;border:1px solid var(--gold);font-weight:1000;font-size:.74rem;line-height:1;color:#fff}
+
+/* Fisgada: anel dourado sobre a boia */
+#mmHook{position:absolute;z-index:3;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;filter:drop-shadow(0 3px 0 #04192f8c) drop-shadow(0 5px 12px #0015264a)}
+#mmHook .mmRing{position:absolute;inset:10px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle,#082941e6 0 52%,#16495bcc 53% 64%,transparent 65%)}
+#mmHook .mmRing:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #fff5cd;box-shadow:0 0 7px #ffcd6f99;transform:scale(var(--aim,1.74))}
+#mmHook[data-grade="3"] .mmRing{box-shadow:0 0 13px #ffe088aa}
+#mmHook[data-grade="4"] .mmRing{background:#ffd476;border-color:#fffbe5;box-shadow:0 0 0 5px #ffda7580,0 0 19px #ffda75}
+#mmHook[data-grade="4"] b{color:#073546;text-shadow:none}
+#mmHook[data-grade="4"] em{color:#ffe397}
+#mmHook b{position:relative;font:400 30px/1 Paytone,Nunito,sans-serif;color:var(--gold);text-shadow:0 2px #052137;margin-top:-2px}
+#mmHook em{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:-2px;white-space:nowrap;font:400 13px/1 Paytone,Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--paper);text-shadow:0 2px 0 #052137,0 0 8px #052137}
+#mmHook.spoiled .mmRing{border-color:#8fb6c2;animation:none;opacity:.8}
+#mmHook.spoiled .mmRing:after{display:none}
+#mmHook.spoiled b{color:#b8e0df}
+@keyframes mmPulse{from{transform:scale(.9)}to{transform:scale(1.06)}}
+@keyframes mmWave{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.mmFloat{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);text-align:center;white-space:nowrap;animation:mmRise 1.9s ease-out forwards}
+.mmFloat strong{display:block;font:400 21px/1.1 Paytone,Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);text-shadow:0 2px 0 #052137,0 0 12px #052137b0}
+.mmFloat span{display:block;margin-top:3px;font:900 14px/1.1 Nunito,sans-serif;color:var(--paper);text-shadow:0 2px 0 #052137,0 0 8px #052137}
+@keyframes mmRise{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}12%{opacity:1;transform:translate(-50%,-100%) scale(1.08)}22%{transform:translate(-50%,-100%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-175%)}}
+
+/* Aviso de garrafa encontrada (mesmo painel dos avisos do jogo) */
+#mmToast{position:absolute;z-index:3;left:50%;bottom:calc(clamp(24px,4vh,54px) + 96px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;max-width:min(460px,calc(100vw - 32px));text-align:left;color:var(--paper);background:linear-gradient(165deg,#164b5eec,#082941ed 60%,#092139ef);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a,inset 0 0 0 3px #00243a65,inset 0 0 0 4px #8bbfbe35;animation:pop .3s ease-out}
+#mmToast i{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 3px 2px #0314269c);transform:rotate(-10deg)}
+#mmToast small{display:block;font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#mmToast strong{display:block;font:400 16px/1.2 Paytone,Nunito,sans-serif;letter-spacing:.03em}
+#mmToast span{display:block;font-size:13px;color:var(--pale);font-weight:800}
+
+/* Janela das garrafas */
+dialog.mmBottles{max-width:min(92vw,620px)}
+.mmBottles .mmClose{width:40px;flex-shrink:0;border-radius:50%}
+.mmBody{overflow:auto;padding:20px 24px 26px;scrollbar-color:#619c9d transparent;scrollbar-width:thin;overscroll-behavior:contain}
+.mmBottleGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.mmSlot{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:84px;padding:12px 12px 11px 54px;text-align:left;border-radius:18px 6px 18px 6px;background:radial-gradient(ellipse at 20% 40%,#388a8d86,transparent 62%),#072a40;border:1px solid #9aeddd69}
+.mmSlot i{position:absolute;left:8px;top:50%;width:40px;height:40px;transform:translateY(-50%) rotate(-10deg);filter:drop-shadow(0 3px 2px #0314269c)}
+.mmSlot small{color:#9bcac8;font-size:.74rem;letter-spacing:.08em;font-weight:900}
+.mmSlot strong{font-weight:940;font-size:.95rem;line-height:1.2}
+.mmSlot .mmNew{position:absolute;top:-8px;right:8px;padding:2px 8px;border-radius:8px 3px;background:linear-gradient(#ffe3a1,#f9bd56);color:#102e3a;font-size:.7rem;font-weight:1000;letter-spacing:.05em;text-transform:uppercase}
+.mmSlot.locked{background:#061e31a6;border-color:#6ab3bb30;color:#83abb3;cursor:default}
+.mmSlot.locked i{opacity:.35;filter:grayscale(1)}
+.mmSlot:not(.locked):active{filter:brightness(1.18)}
+.mmLetter{position:relative;margin:14px 0 18px;padding:22px 24px 20px;color:#2a3b49;border-radius:18px 6px 18px 6px;border:1px solid #ffd893;background:radial-gradient(ellipse at 15% 0,#fffdf0,transparent 60%),linear-gradient(170deg,#fff6dc,#f8e7bd 70%,#efd59f);box-shadow:inset 0 0 0 4px #ffffff55,inset 0 0 26px #c4914a40,0 6px 18px #00112960;-webkit-user-select:text;user-select:text}
+.mmLetter h3{font:400 1.22rem/1.15 Paytone,Nunito,sans-serif;letter-spacing:.03em;color:#0d4a5e;margin:0 0 10px}
+.mmLetter p{font-size:1.02rem;line-height:1.5;font-weight:760;margin:0 0 10px}
+.mmLetter .mmSign{text-align:right;font-style:italic;font-weight:900;color:#6b3d1c;margin:4px 0 0}
+.mmLetter .mmPlace{position:absolute;top:10px;right:14px;font-size:.72rem;font-weight:1000;letter-spacing:.08em;text-transform:uppercase;color:#a5701e}
+.mmNav{display:flex;gap:8px;flex-wrap:wrap}
+.mmNav .back{flex:1;justify-content:center}
+.mmNav .ghost{flex:1;padding:8px 15px;border-radius:11px 4px 11px 4px;border:1px solid #87bfbd73;background:#0423388a;font-weight:900;font-size:.94rem;color:#ddf5ef}
+.mmNav .ghost:disabled{opacity:.35}
+@media(max-height:500px){
+ html.mmTouch #bottles{width:50px;height:46px}
+ .mmBody{padding:10px 16px 14px}
+ .mmBottles .mmClose{width:38px}
+ .mmBottleGrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:8px}
+ .mmSlot{min-height:62px;padding:9px 10px 9px 48px}
+ .mmSlot i{width:34px;height:34px}
+ .mmLetter{margin:8px 0 12px;padding:16px 18px 14px}
+ .mmLetter p{font-size:.95rem;line-height:1.45}
+ #mmToast{padding:6px 14px 6px 8px;bottom:calc(max(12px,var(--sab) + 4px) + 74px)}#mmToast i{width:38px;height:38px}
+ #mmHook{width:66px;height:66px;margin:-33px 0 0 -33px}
+}
+@media(prefers-reduced-motion:reduce){#mmHook .mmRing,#mmHook .mmRing:after{animation:none}}
+
+/* ==== Botão do mapa ==== */
+#mapBtn i{transform:translateY(-54%) rotate(-8deg)}
+#dock .right{gap:clamp(9px,1vw,20px)}
+
+/* ==== Tutorial guiado (Benedita) ==== */
+#mmTut{position:fixed;inset:0;z-index:20;cursor:pointer;-webkit-user-select:none;user-select:none}
+#mmTut[hidden],#mmTut [hidden]{display:none}
+#mmTut .mmShade{position:absolute;inset:0;background:#00122cb8}
+#mmTut .mmSpot{position:absolute;box-shadow:0 0 0 200vmax #00122cb8;border:2px solid var(--gold);transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease,border-radius .35s;pointer-events:none}
+#mmTut .mmSpot:after{content:"";position:absolute;inset:-8px;border-radius:inherit;border:2px solid #ffda89a0;animation:mmWave 1.2s ease-out infinite}
+.mmAvatar{flex-shrink:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2b8fa3,#0a3550 70%);border:2px solid var(--gold);box-shadow:0 3px 0 #04192f8c,inset 0 0 0 3px #00243a65}
+.mmAvatar svg{width:70%;height:70%}
+#mmTut .mmBubble{position:absolute;display:flex;gap:12px;align-items:flex-start;padding:14px 16px 12px 12px;cursor:default;color:var(--paper);background:radial-gradient(ellipse at 40% -10%,#1b5867,transparent 65%),linear-gradient(165deg,#073349,#061d33);border:1px solid var(--gold);border-radius:24px 8px 24px 8px;box-shadow:0 14px 40px #001129ab,inset 0 0 0 4px #061f30,inset 0 0 0 5px #d3bf8070}
+#mmTut .mmBubble.in{animation:pop .25s ease-out}
+.mmSay{flex:1;min-width:0}
+.mmSay small,.mmTip small{display:block;font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mmSay p{margin:0 0 10px;font-size:.98rem;line-height:1.42;font-weight:780}
+.mmFoot{display:flex;align-items:center;gap:8px}
+.mmDots{flex:1;display:flex;gap:4px;flex-wrap:wrap}
+.mmDots i{width:7px;height:7px;border-radius:50%;background:#87bfbd66}
+.mmDots i.on{background:var(--gold);transform:scale(1.25)}
+.mmSkip{padding:8px 12px;font-weight:900;font-size:.88rem;color:#b8e0df}
+.mmNext{padding:8px 18px;border-radius:11px 4px 11px 4px;font-weight:950}
+/* Dica na primeira vez de cada janela */
+.mmTip{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 12px;color:var(--paper);background:linear-gradient(165deg,#164b5ef7,#082941f7 60%,#092139fa);border:1px solid var(--gold);border-radius:18px 6px 18px 6px;box-shadow:0 8px 26px #001129c0;animation:pop .3s ease-out}
+.mmTip>div{flex:1;min-width:0}
+.mmTip p{margin:0;font-size:.92rem;line-height:1.38;font-weight:760}
+.mmTip .mmAvatar{width:46px;height:46px}
+.mmTip .back{flex-shrink:0;padding:8px 16px}
+@media(max-height:500px){
+ html.mmTouch #mapBtn{width:54px;height:48px}
+ .mmAvatar{width:48px;height:48px}
+ #mmTut .mmBubble{padding:10px 12px 9px 10px}
+ .mmSay p{font-size:.92rem;line-height:1.36;margin-bottom:7px}
+ .mmTip{padding:7px 10px;left:8px;right:8px;bottom:8px}.mmTip p{font-size:.86rem}.mmTip .mmAvatar{width:38px;height:38px}
+}
+
+/* ==== Lendas: replay e aviso ==== */
+.mmReplay{margin-bottom:8px;gap:8px}
+.mmReplay svg{width:18px;height:18px}
+#mmReplayChip{position:absolute;z-index:3;left:20px;top:80px;display:flex;align-items:center;gap:7px;padding:4px 5px 4px 11px;color:var(--paper);font:400 12px/1 Paytone,Nunito,sans-serif;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(165deg,#164b5eec,#082941ed 60%,#092139ef);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 5px 14px #0015264a}
+#mmReplayChip[hidden],#mmLegendAlert[hidden]{display:none}
+#mmReplayChip .mmRec{width:9px;height:9px;border-radius:50%;background:#ff6a4a;box-shadow:0 0 8px #ff6a4a;animation:mmPulse .7s ease-in-out infinite alternate}
+#mmReplayChip button{width:26px;height:26px;border-radius:50%;font:900 20px/1 Nunito,sans-serif;color:var(--gold);background:#0423388a;border:1px solid #87bfbd73;position:relative}
+#mmReplayChip button:after{content:"";position:absolute;inset:-7px}
+#mmLegendAlert{position:fixed;z-index:30;left:50%;bottom:calc(var(--sab,0px) + 18px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 26px 11px;text-align:center;color:var(--paper);background:radial-gradient(ellipse at 50% -20%,#1b6a7a,transparent 70%),linear-gradient(165deg,#073349,#061d33);border:1px solid var(--gold);border-radius:22px 8px 22px 8px;box-shadow:0 10px 30px #001129c0,inset 0 0 0 4px #061f30,inset 0 0 0 5px #d3bf8070;animation:pop .3s ease-out}
+#mmLegendAlert small{font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+#mmLegendAlert strong{font:400 19px/1.15 Paytone,Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+#mmLegendAlert span{font-size:13px;font-weight:800;color:var(--pale)}
+
+
+/* ==== Maré Mansa · moedas, Loja do Porto e pets (mesmo visual das janelas do jogo) ==== */
+#tools #shop{width:auto!important;padding:0 14px 1px 54px!important;margin-left:0!important}
+#shop i{width:50px;left:-6px}
+#shop i svg,#mmCoinToast i svg,.mmShop svg{display:block}
+#tools #shop span{display:inline!important;font-variant-numeric:tabular-nums;min-width:1.4em;text-align:left}
+#shop.mmBump i{animation:mmCoinBump .5s ease-out}
+@keyframes mmCoinBump{0%{transform:translateY(-52%) rotate(-10deg) scale(1)}35%{transform:translateY(-62%) rotate(8deg) scale(1.22)}100%{transform:translateY(-52%) rotate(-10deg) scale(1)}}
+#shopDot{position:absolute;top:-9px;right:-7px;width:18px;height:18px;border-radius:50%;background:#e95536;border:2px solid #ffefb9;box-shadow:0 0 0 0 #ffd75e;animation:mmPulse 1.8s infinite}
+#shopDot[hidden],#mmCoinHit[hidden],#mmCoinToast[hidden]{display:none}
+@keyframes mmPulse{0%{box-shadow:0 0 0 0 #ffd75eaa}70%{box-shadow:0 0 0 10px #ffd75e00}100%{box-shadow:0 0 0 0 #ffd75e00}}
+/* área de toque das moedas na caixinha */
+#mmCoinHit{position:absolute;z-index:2;padding:0;border:0;background:none;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mmCoinHit:hover{background:radial-gradient(ellipse at 50% 60%,#ffe9935c,transparent 70%)}
+.mmPill{position:absolute;left:50%;bottom:calc(100% - var(--pill,0px) + 2px);display:flex;align-items:center;gap:3px;padding:2px 9px 2px 3px;border-radius:12px 4px 12px 4px;background:linear-gradient(165deg,#164b5ef2,#082941f2);border:1px solid #f1d794;box-shadow:0 3px 0 #04192f8c,0 4px 10px #0015264a;color:#fff6d0;font:400 14px/1 Paytone,Nunito,sans-serif;letter-spacing:.03em;white-space:nowrap;transform:translateX(-50%);animation:mmPillBob 2.4s ease-in-out infinite}
+.mmPill:after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;background:#082941;border-right:1px solid #f1d794;border-bottom:1px solid #f1d794;transform:translateX(-50%) rotate(45deg)}
+.mmPill i{width:20px;height:20px;display:block}
+.mmPill i svg{width:100%;height:100%}
+#mmCoinHit.mmFull .mmPill{background:linear-gradient(165deg,#b9432a,#7c2318);border-color:#ffd6a1;animation:mmPillBob 1s ease-in-out infinite}
+#mmCoinHit.mmFull .mmPill:after{background:#7c2318}
+#mmCoinHit.mmRaid .mmPill{opacity:0;transition:opacity .3s}
+#mmCoinHit.mmSide .mmPill{left:auto;right:calc(100% + 2px);bottom:auto;top:50%;transform:translateY(-50%);animation:mmPillBobX 2.4s ease-in-out infinite}
+#mmCoinHit.mmSide .mmPill:after{left:auto;right:-6px;bottom:auto;top:50%;transform:translateY(-50%) rotate(-45deg)}
+#mmCoinHit.mmHide .mmPill{opacity:0;transition:opacity .25s}#mmCoinHit .mmPill{transition:opacity .25s}
+@keyframes mmPillBobX{0%,100%{transform:translate(0,-50%)}50%{transform:translate(-4px,-50%)}}
+@keyframes mmPillBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+#mmCoinHit:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mmCoinFx{position:absolute;z-index:6;width:22px;height:22px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 30%,#fffbe0 0 14%,#ffd75e 32%,#e2902c 78%);border:2px solid #6b3d1c;box-shadow:inset 0 0 0 2px #f2b44a,0 3px 6px #04192f88}
+/* aviso do papagaio */
+#mmCoinToast{position:absolute;z-index:3;left:50%;bottom:calc(clamp(24px,4vh,54px) + 96px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;max-width:min(470px,calc(100vw - 32px));text-align:left;color:var(--paper);background:linear-gradient(165deg,#164b5eec,#082941ed 60%,#092139ef);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 8px 22px #0015266b;animation:pop .3s ease-out}
+#mmCoinToast i{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 3px 2px #0314269c);transform:rotate(-8deg)}
+#mmCoinToast small{display:block;font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#mmCoinToast strong{display:block;font:400 16px/1.2 Paytone,Nunito,sans-serif;letter-spacing:.03em}
+#mmCoinToast span{display:block;font-size:13px;color:var(--pale);font-weight:800}
+.mmCoinTip{position:absolute;left:50%;right:auto;bottom:calc(clamp(24px,4vh,54px) + 92px);transform:translateX(-50%);width:min(560px,calc(100vw - 32px))}
+.mmCoinTip .mmAvatar svg{width:100%;height:100%}
+/* bônus do baú */
+.mmChestBonus{display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px auto 12px;padding:6px 14px;width:max-content;max-width:100%;border-radius:12px 4px;background:#04233899;border:1px solid #f1d79480;font-weight:900;color:var(--paper)}
+.mmChestBonus svg{width:26px;height:26px}
+/* Loja do Porto */
+dialog.mmShop{width:min(94vw,880px);max-width:94vw}
+.mmShop .heading h2 svg{width:44px;height:44px}
+.mmShop .mmClose{width:40px;flex-shrink:0;border-radius:50%;display:grid;place-items:center}
+.mmShop .mmClose svg{width:18px;height:18px}
+.mmShop .heading{flex-wrap:wrap;row-gap:10px;padding-bottom:12px;border-bottom:1px solid #c6b4756b}
+.mmShopTop{order:3;flex-basis:100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mmPurse,.mmCaught{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:14px 5px;background:#04233899;border:1px solid #9aeddd40}
+.mmCaught{padding-left:14px}
+.mmPurse svg{width:34px;height:34px;transform:rotate(-8deg)}
+.mmPurse small,.mmCaught small{display:block;font:900 10.5px/1.2 Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.mmPurse strong,.mmCaught strong{display:block;font:400 1.25rem/1.1 Paytone,Nunito,sans-serif;letter-spacing:.03em}
+.mmShopTop .mmTabs{margin:0 0 0 auto;width:auto;min-width:250px}
+.mmShopBody{padding:14px 24px 22px}
+.mmLead{margin:0 0 12px;font-size:.92rem;font-weight:760;color:var(--pale,#cfe9e6);line-height:1.4}
+.mmCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.mmCard{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:6px 12px;padding:12px 14px;border-radius:18px 6px 18px 6px;background:radial-gradient(ellipse at 12% 30%,#388a8d86,transparent 62%),#072a40;border:1px solid #9aeddd69}
+.mmIco{grid-row:1/3;width:58px;height:58px;display:block;filter:drop-shadow(0 3px 2px #0314269c);transform:rotate(-8deg)}
+.mmIco svg{width:100%;height:100%}
+.mmInfo h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font:400 1.08rem/1.15 Paytone,Nunito,sans-serif;letter-spacing:.03em;color:var(--gold)}
+.mmInfo p{margin:0;font-size:.88rem;font-weight:760;line-height:1.35}
+.mmInfo .mmNext{margin:4px 0 0;padding:0;color:#9bcac8;font-size:.8rem}
+.mmLv{display:inline-flex;gap:3px}
+.mmLv i{width:9px;height:9px;border-radius:50%;background:#0423388a;border:1px solid #87bfbd73}
+.mmLv i.on{background:linear-gradient(#ffe3a1,#f9bd56);border-color:#ffdf8c}
+.mmFoot{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mmNeed{font-size:.78rem;font-weight:900;color:#f6a88f}
+.mmNeed.ok{color:#9be3b0}
+.mmMax{font-size:.82rem;font-weight:1000;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.mmBuy{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 8px;border-radius:11px 4px 11px 4px;border:1px solid #ffdf8c;background:linear-gradient(#ffe3a1,#f9bd56);color:#102e3a;font-weight:1000;font-size:.95rem}
+.mmBuy svg{width:24px;height:24px}
+.mmBuy:disabled{opacity:.45;filter:grayscale(.6);cursor:default}
+.mmBuy:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.mmEquip{padding:6px 16px;background:#0423388a;border-color:#87bfbd73;color:#ddf5ef}
+.mmEquip.on{background:linear-gradient(#bff3cf,#6fd39a);border-color:#c8ffd9;color:#0b3a2a}
+.mmPets{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.mmPet{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;text-align:left}
+.mmPetArt{width:100%;height:auto;aspect-ratio:180/150;max-height:150px;object-fit:contain;border-radius:14px 5px;background:#04233866}
+.mmPet .mmFoot{grid-column:1}
+.mmPet.locked .mmInfo h3{color:#c9d8d6}
+.mmSkins{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mmSkin{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:10px 4px;border:1px solid #87bfbd55;background:#0423388a;color:#ddf5ef;font-size:.74rem;font-weight:900}
+.mmSkin i{width:16px;height:16px;border-radius:50%;border:1px solid #00000066}
+.mmSkin.sel{border-color:var(--gold);background:#1b5867}
+.mmSkin:disabled{opacity:.45}
+.mmSoon{margin:12px 0 0;font-size:.82rem;font-weight:800;color:#9bcac8;text-align:center}
+/* placa de vídeo (Configurações) */
+.mmGpu .sub{margin:4px 0}.mmGpu .mmWarn{color:#f6c08f;font-weight:900}.mmGpu .mmHow{font-size:.84rem;line-height:1.4}
+@media(max-height:500px){
+ .mmShop .heading{flex-wrap:nowrap;padding:8px 14px;gap:10px}
+ .mmShop .heading h2{font-size:17px;white-space:nowrap}
+ .mmShop .heading h2 svg{width:34px;height:34px}
+ .mmShop .mmClose{order:2}
+ .mmShopTop{order:1;flex:1;flex-basis:auto;flex-wrap:nowrap;justify-content:flex-end;gap:8px}
+ .mmPurse,.mmCaught{padding:3px 10px 3px 6px}
+ .mmPurse small,.mmCaught small{font-size:9.5px}
+ .mmPurse svg{width:28px;height:28px}
+ .mmPurse strong,.mmCaught strong{font-size:1.05rem}
+ .mmShopTop .mmTabs{min-width:200px;margin:0}
+ .mmShopTop .mmTabs button{padding:6px 12px}
+ .mmShopBody{padding:10px 16px 14px}
+ .mmCards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+ .mmPets{grid-template-columns:repeat(3,1fr)}
+ .mmPetArt{max-height:96px}
+ .mmIco{width:46px;height:46px}
+ .mmLead{font-size:.84rem;margin-bottom:8px}
+ #mmCoinToast{padding:6px 14px 6px 8px;bottom:calc(max(12px,var(--sab) + 4px) + 74px)}#mmCoinToast i{width:38px;height:38px}
+ .mmCoinTip{bottom:calc(max(12px,var(--sab) + 4px) + 70px)}
+}
+@media(max-width:700px){.mmShopTop .mmTabs{margin:0;width:100%}.mmPets{grid-template-columns:1fr}}
+
+/* Diário de bordo */
+#earnedToast[hidden],.newsCount[hidden],#logDot[hidden]{display:none}
+#earnedToast{position:absolute;left:var(--gap);bottom:calc(clamp(24px,4vh,54px) + 84px);z-index:3;display:flex;align-items:center;gap:14px;text-align:left;padding:13px 22px 14px 14px;max-width:min(400px,90vw);border:1px solid #ffda89;border-radius:19px 6px;background:radial-gradient(circle at 8% 35%,#1c646d,#0a374a 44%,#061d32);box-shadow:0 7px 25px #02132788,inset 0 0 0 4px #072739,inset 0 0 0 5px #ffdf9344}
+#earnedToast i{width:55px;flex:none;filter:drop-shadow(0 4px 4px #042033)}
+#earnedToast span{display:grid;gap:2px}
+#earnedToast small,.freshTag{font:950 11px/1.35 Nunito;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+#earnedToast strong{font:400 20px/1.22 Paytone;color:var(--paper)}
+#earnedToast em{color:#bfe6e7;font:800 14px/1.35 Nunito}
+#earnedToast:hover{filter:brightness(1.14)}
+#logDot,.logNav .newsCount{background:#be4528;color:#fff9ed;text-align:center;box-shadow:0 2px 5px #02132355}
+.newsCount{border-radius:15px;padding:2px 6px;margin-left:6px;font:950 12px/1.2 Nunito}
+.logNav button{padding-inline:11px}
+.medalGrid .medal{justify-content:flex-start;text-align:left}
+.medalGrid .freshMedal{border-color:var(--gold);background:linear-gradient(115deg,#236461,#10384b 84%);box-shadow:inset 4px 0 #ffcf6b}
+.medalGrid time{display:block;font:750 12px Nunito;color:#abd6de;margin-top:3px}
+.freshTag{display:inline-block;color:#382104;background:linear-gradient(#ffe89e,#ffc35d);border-radius:9px 3px;padding:3px 8px;vertical-align:middle}
+.row .freshTag{margin-left:9px}
+@media(max-height:560px){#earnedToast{bottom:82px;padding:10px 14px}#earnedToast i{width:40px}#earnedToast strong{font-size:17px}}
+.fitting .resetPreview{display:block;margin:10px auto 0;font-size:13px}
+.shipList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shipChoice{border-radius:19px 6px;overflow:hidden;border:1px solid #578997;background:#06273b;display:flex;flex-direction:column}
+.shipChoice:first-child{border-color:#ecc882}
+.shipChoice canvas{display:block;width:100%;background:radial-gradient(ellipse 55% 5% at 50% 88%,#073752ad,transparent),linear-gradient(175deg,#197c9d,#bbe8dc 56%,#ffdf98 74%,#36c0c4 74.3%,#117895)}
+.shipChoice>div{padding:14px 17px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.shipChoice h3{margin:0;color:var(--gold);font:400 23px Paytone}
+.shipChoice p,.shipNote{font:750 14px Nunito;color:#cae7e9}
+.shipSpecs{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0}
+.shipSpecs span{font:900 13px Nunito;color:#d7fff6;background:#13505c;padding:4px 7px;border-radius:7px}
+.shipChoice .mmFoot{margin-top:auto;border-top:1px solid #77bfc03d;padding-top:11px}
+.mmShop .shipNote{margin:14px 0 0}
+@media(max-width:730px){.shipList{grid-template-columns:1fr}.shipChoice canvas{max-height:210px;object-fit:contain}}
+
+/* Gold Fish */
+.mmShop .mmShopTop{order:3;flex-basis:100%;flex-wrap:wrap;justify-content:flex-start}
+.mmShop .mmTabs{margin-left:auto;display:flex;flex-wrap:wrap;gap:5px}
+.mmShop .mmTabs button{flex:auto;padding:8px 15px}
+.mmShop .mmCards .mmFoot{grid-column:1/-1}
+.mmShop .mmIco{grid-row:1;width:54px;height:54px}
+.mmShop .mmCard{row-gap:12px}
+.mmShop .mmPet .mmFoot{grid-column:1/-1}
+.goodsCard .mmNext{display:flex;justify-content:space-between;font-size:.875rem}
+.goodsCard.using{border-color:#77f1c0;background:radial-gradient(ellipse at 12% 30%,#2c9a8c88,transparent 76%),#072a40}
+.goodsCard b[data-clock]{color:#9cf8cf;font-variant-numeric:tabular-nums}
+.goodsCard .mmBuy{padding:7px 13px;font-size:.875rem}
+.goodsCard .mmEquip{min-width:94px;justify-content:center}
+.medalFilters{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+.medalFilters .waterTab{padding:6px 10px}
+.medal progress{display:block;width:min(100%,146px);height:6px;border:0;accent-color:#75dfc6;background:#061f32;border-radius:6px;margin-top:7px}
+.medal progress::-webkit-progress-bar{background:#061f32;border-radius:6px}
+.medal progress::-webkit-progress-value{background:#75dfc6;border-radius:6px}
+#mmHook.goldHook .mmRing{border-color:#ffc03b;box-shadow:0 0 22px #ffb92fbd}
+#mmHook.goldHook[data-grade="3"] .mmRing{background:#ffd476}
+#mmHook.goldHook[data-grade="3"] b{color:#073546;text-shadow:none}
+#mmHook.goldHook em{padding:5px 10px;border:1px solid #f9d778;border-radius:10px 3px;color:#ffe597;background:#06263be6;font-size:14px}
+#mmHook.goldHook:is([data-grade="3"],[data-grade="4"]) em{color:#072337;background:#ffe591;text-shadow:none}
+#notifyHelp{margin-top:-10px}
+@media(max-width:850px){.mmShop .mmShopTop .mmTabs{flex-basis:100%;margin-left:0}.mmShop .mmTabs button{padding:5px 8px}}
+
+#effectTimers{position:absolute;z-index:1;right:var(--gap);top:50%;transform:translateY(-50%);display:grid;gap:6px;pointer-events:none}
+#effectTimers>div:not([hidden]){display:flex;align-items:center;gap:6px;padding:3px 10px 3px 5px;border:1px solid #8bdcce88;border-radius:14px 5px;background:linear-gradient(115deg,#104657ed,#041e33ed);box-shadow:0 2px 6px #001b3133;color:var(--paper);font:900 14px/1 Nunito,sans-serif;font-variant-numeric:tabular-nums;pointer-events:auto}
+#effectTimers svg{width:28px;height:28px}
+#effectTimers>div.ending{border-color:#ffda8999;color:var(--gold)}
+@media(max-height:570px){#effectTimers{gap:3px}#effectTimers svg{width:21px;height:21px}#effectTimers>div:not([hidden]){padding:1px 7px 1px 3px;font-size:12px}}
