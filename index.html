@@ -955,7 +955,13 @@ button,select,input,a{touch-action:manipulation}
 header,#dock{left:max(var(--gap),calc(var(--sal) + 8px));right:max(var(--gap),calc(var(--sar) + 8px))}
 #aquarium{left:max(var(--gap),calc(var(--sal) + 8px))}
 #boxDock{right:max(var(--gap),calc(var(--sar) + 8px))}
-dialog{top:var(--sat);bottom:var(--sab);left:var(--sal);right:var(--sar)}
+/* janelas sempre no centro da tela; a largura desconta o recorte dos dois lados (notch / Dynamic Island) */
+:root{--dcap:calc(100vw - 2 * max(var(--sal), var(--sar)) - 12px)}
+dialog{top:var(--sat);bottom:var(--sab);left:0;right:0}
+dialog{max-width:min(92vw,890px,var(--dcap))!important}
+dialog.narrow{max-width:min(92vw,528px,var(--dcap))!important}
+dialog.mmBottles{max-width:min(92vw,620px,var(--dcap))!important}
+dialog:is(.mmShop,.logbook,.illustration,.atlas,.aquatic){max-width:var(--dcap)!important}
 /* correção: os cartões de medalha herdavam a altura fixa das medalhas do ranking */
 section.medal{height:auto;min-height:38px}
 /* recursos que o navegador não oferece */
@@ -23535,7 +23541,7 @@ function J_() {
  addEventListener("resize", () => { const el = d.getElementById("landmark"); el && fitLabel(el); });
 
  // ===== Atualização automática: se o GitHub tiver uma versão nova, recarrega sem esperar o cache =====
- const BUILD = "e38c71794a7d";
+ const BUILD = "7f6d11ff591e";
  const checkUpdate = async () => {
   if (location.protocol === "file:" || d.hidden) return;
   try {
@@ -25248,7 +25254,7 @@ function J_() {
    globalThis.mmHaptic?.(2);
    render(); celebrate(b, p.name + " no barco!");
   } else if (b.dataset.equip) {
-   const id = b.dataset.equip; S.pet = S.pet === id ? null : id; write(); render();
+   const id = b.dataset.equip; if (S.pet === id) return; S.pet = id; write(); render();
   } else if (b.dataset.skin) {
    const [id, i] = b.dataset.skin.split(":"); if (S.pets[id]?.skins.includes(+i)) { S.pets[id].skin = +i; write(); render(); }
   }

@@ -802,7 +802,7 @@
    globalThis.mmHaptic?.(2);
    render(); celebrate(b, p.name + " no barco!");
   } else if (b.dataset.equip) {
-   const id = b.dataset.equip; S.pet = S.pet === id ? null : id; write(); render();
+   const id = b.dataset.equip; if (S.pet === id) return; S.pet = id; write(); render();
   } else if (b.dataset.skin) {
    const [id, i] = b.dataset.skin.split(":"); if (S.pets[id]?.skins.includes(+i)) { S.pets[id].skin = +i; write(); render(); }
   }
