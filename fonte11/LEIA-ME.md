@@ -22,3 +22,7 @@ Para gerar de novo: `python3 fonte11/build11.py`
 Build de teste (nunca publicar): `MM_DEBUG=/caminho/index.html python3 fonte11/build11.py` gera uma cópia com `globalThis.__mm` exposto, usada nos testes automáticos das lendas.
 
 A pasta `fonte/` guarda a versão 7.1.0 antiga, só como histórico.
+
+## Balanceamento (Etapa 1)
+Economia de moedas refeita: veja `BALANCEAMENTO.md`. As mudanças ficam em `balanceamento.py`
+(carregado pelo `build11.py`). Simulador em `simulador/` (`node fonte11/simulador/report.js`).

@@ -1,0 +1,154 @@
+# Balanceamento — Etapa 1 (economia de moedas). Carregado por build11.py (usa once()).
+# Regras do sistema estão em fonte11/BALANCEAMENTO.md.
+#
+# Renda dos bichos = visitas por hora × valor de cada visita.
+#   valor da visita  = (1 + 10% por nível de Petisco) × barco (Farol ×1,5) × mar (Ártico ×1,25)
+#   visitas          = base × (1 + 12,5% por nível de Amigo), até o dobro no nível 8
+# Gold Fish, papagaio pet, baús, lendas ao vivo e capacidade da caixinha andam junto com o valor.
+
+# ---------- Núcleo (estaleiro) ----------
+once('var nd = 1500, rd = [\n\t25,\n\t40,\n\t60\n];\nfunction id(e) {\n\treturn e.active ? 150 : rd[e.upg.caixa] || 25;\n}',
+     'var nd = 2500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;\n'
+     '// valor de cada visita (sem o bônus do mar)\n'
+     'function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1); }\n'
+     '// valor de cada visita onde o barco está agora (Ártico vale mais)\n'
+     'function mmGain(e) { return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1); }\n'
+     'function mmVis(e, o = {}) { return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0); }\n'
+     '// renda de referência (moedas por hora de dia, sem itens), para mostrar na loja\n'
+     'function mmRate(e, o = {}) { return Math.round(mmBase * mmVis(e, o) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }\n'
+     'function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 25) * (active ? mmFarolCap : 1) * mmVal(e, { active })); }\n'
+     'function mmGold(g, e) { let k = mmGain(e) * mmVis(e); if (k > 1) { for (let b of g.birds) b.value = Math.max(1, Math.round(b.value * k)); g.cap = g.birds.reduce((s, b) => s + b.value, 0); } return g; }\n'
+     'function id(e) {\n\treturn mmCapFor(e);\n}')
+once('return e.farol || t.total < 100 || e.coins < 1500 ? !1 :', 'return e.farol || t.total < 100 || e.coins < nd ? !1 :')
+
+# ---------- Amigo dos Animais: 8 níveis, +12,5% cada (até dobrar as visitas) ----------
+once('var Ol = [\n\t0,\n\t10,\n\t25,\n\t45,\n\t70\n],', 'var Ol = [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100],')
+# Apito: deixa de somar chance de visita; passa a dobrar o valor das visitas.
+once('return (Ol[e.upg.amigo] || 0) + (e.effects.whistle > t ? 30 : 0);', 'return Ol[e.upg.amigo] || 0;')
+once('effect: "+30% de visitas de animais que trazem moedas."', 'effect: "Cada visita de animal traz o dobro de moedas."')
+
+# ---------- Saves antigos: níveis convertidos, nada devolvido nem cobrado ----------
+once('\t\t}, Al(p), p.diaryV1 ||= (p.legends = [], !0);',
+     '\t\t}, Al(p), p.diaryV1 ||= (p.legends = [], !0);\n'
+     '\t\tp.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo);\n'
+     '\t\tlet mmTake = (n = 1) => {\n'
+     '\t\t\tlet v = (p.frac || 0) + n * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 2 : 1), k = Math.floor(v);\n'
+     '\t\t\treturn p.frac = Math.round((v - k) * 1e3) / 1e3, k;\n'
+     '\t\t};')
+
+# Conquistas: "Maximize" segue os novos máximos (Caixinha 6, Amigo 8); quem já tinha o máximo antigo mantém.
+once('\t\tmaxed: n.filter((e, t) => e >= [\n\t\t\t5,\n\t\t\t3,\n\t\t\t3,\n\t\t\t2,\n\t\t\t4\n\t\t][t]).length,\n\t\tamigo: n[4],',
+     '\t\tmaxed: n.filter((t, n) => t >= [5, 3, 3, 6, 8][n] || n === 3 && e.oldMax?.caixa || n === 4 && e.oldMax?.amigo).length,\n\t\tamigo: e.oldMax?.amigo ? 8 : n[4],')
+once('"Maximize Amigo dos Animais",\n\t\t\tt.amigo,\n\t\t\t4', '"Maximize Amigo dos Animais",\n\t\t\tt.amigo,\n\t\t\t8')
+# Restaurar backup: a caixinha agora pode guardar bem mais que 150.
+once('t.pile > (t.farol ? 150 : 60)', 't.pile > 1e12')
+
+# ---------- Visitas, papagaio pet, Gold Fish, baús, lendas ao vivo ----------
+once('Qu(p, t, i) ? xe() ||', 'Qu(p, t, i) ? xe(mmTake()) ||')
+once('\t\t\tlet t = p.pile;\n\t\t\treturn p.pile = Math.min(y(), p.pile + e),',
+     '\t\t\tlet t = p.pile;\n\t\t\treturn p.pile = Math.max(t, Math.min(y(), p.pile + e)),')
+once('r && xe(r) && !e.hidden && t < 1 && n < 1 && ht("+1", "O papagaio trouxe uma moeda");',
+     'let mmP = r ? Math.max(1, Math.round(2 * r * mmGain(p))) : 0;\n'
+     '\t\t\tmmP && xe(mmP) && !e.hidden && t < 1 && n < 1 && ht("+" + mmP, mmP > 1 ? "O papagaio trouxe moedas" : "O papagaio trouxe uma moeda");')
+once('(a = wl(e), ', '(a = mmGold(wl(e), r), ')
+once('let e = 3 + Math.floor(c(p.chests * 13 + 3) * 6);', 'let e = Math.round((3 + Math.floor(c(p.chests * 13 + 3) * 6)) * mmGain(p));')
+once('let a = ft[r.id] ? 15 : 8;', 'let a = Math.round((ft[r.id] ? 15 : 8) * mmGain(p));')
+
+# ---------- Lendas das expedições: o maior entre 500/1000 e 3 h/6 h da renda ----------
+once('var xu = (e) => tu[e][0] < 2 ? 500 : 1e3,',
+     'var xu = (e) => { let t = tu[e][0] < 2 ? 500 : 1e3, n = globalThis.mmCoins?.S; return n ? Math.max(t, Math.round(mmRate(n) * 3 * t / 500 / 10) * 10) : t; },')
+
+# ---------- Pirata: só ataca com a caixinha acima de 1/4 e leva 5% dela ----------
+once('if (r(o), !n.pile) return null;', 'if (r(o), !n.pile || n.pile < id(n) * .25) return null;')
+once('let e = Math.min(4, 1 + Math.floor(n.pile / 12));', 'let e = Math.max(1, Math.round(n.pile * .05));')
+once('Ele passa a cada 2 a 5 minutos e leva de 1 a 4 moedas.',
+     'Com a caixinha acima de 1/4, ele passa a cada 2 a 5 minutos e leva 5% da pilha.')
+once('A cada 2 a 5 minutos o pirata pode levar de 1 a 4 moedas. Quanto maior a pilha, maior o roubo!',
+     'Com a caixinha acima de 1/4, o pirata pode levar 5% dela a cada 2 a 5 minutos.')
+once('power: "A cada 4 minutos, voa por aí e volta trazendo uma moeda para a caixinha."',
+     'power: "A cada 4 minutos, voa por aí e volta trazendo o valor de 2 visitas para a caixinha."')
+
+# ---------- Loja: melhorias ----------
+once('''				levels: [
+					[0, 50],
+					[0, 150],
+					[0, 250],
+					[0, 500]
+				],
+				now: (e) => "+" + Ol[e] + "% de visitas de animais que deixam moedas na caixinha.",
+				next: (e) => "+" + Ol[e + 1] + "% de visitas de animais que trazem moedas."
+			},''', '''				levels: [
+					[0, 50],
+					[0, 120],
+					[20, 250],
+					[50, 450],
+					[90, 800],
+					[140, 1400],
+					[200, 2400],
+					[280, 4e3]
+				],
+				now: (e) => "+" + String(Ol[e]).replace(".", ",") + "% de visitas de animais. Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				next: (e) => "+" + String(Ol[e + 1]).replace(".", ",") + "% de visitas (" + (e + 1 >= 8 ? "o dobro" : "+12,5%") + "). Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { amigo: e + 1 })) + " moedas/h."
+			},
+			{
+				id: "petisco",
+				name: "Petiscos para os bichos",
+				levels: Array.from({ length: 150 }, (e, t) => [0, Math.round(60 * 1.2 ** t)]),
+				now: (e) => "Cada visita vale " + (1 + e / 10).toLocaleString("pt-BR") + " moeda" + (p.active ? " (×1,5 no Farol)" : "") + ". Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				next: (e) => "+10% por visita, sem limite de níveis. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { petisco: e + 1 })) + " moedas/h."
+			},''')
+once('''				levels: [[60, 250], [200, 700]],
+				now: (e) => "Cabem " + v[e] + " moedas na caixinha.",
+				next: (e) => "Cabem " + v[e + 1] + " moedas na caixinha (hoje " + v[e] + ")."''',
+     '''				levels: [
+					[0, 120],
+					[30, 400],
+					[60, 800],
+					[100, 1500],
+					[150, 2600],
+					[220, 4500]
+				],
+				now: (e) => "Cabem " + u(mmCapFor(p, e)) + " moedas na caixinha (" + v[e] + " visitas" + (p.active ? " ×4 no Farol" : "") + "). A torre para de crescer, o número continua.",
+				next: (e) => "Cabem " + u(mmCapFor(p, e + 1)) + " moedas (hoje " + u(mmCapFor(p, e)) + ")."''')
+# Ícone do Petisco
+once('\t\t\tcaixa: "<svg viewBox=\\"0 0 24 24\\"><path d=\\"M3.5 9.5h17v10',
+     '\t\t\tpetisco: "<svg viewBox=\\"0 0 24 24\\"><path d=\\"M3.5 12.5q4.5-6 11-3.6l3.6-2.6q.6 3.3-.6 4.9q1.2 1.8.6 5l-3.6-2.6q-6.5 2.4-11-1.1Z\\" fill=\\"#f0b35b\\" stroke=\\"#6b3d1c\\" stroke-width=\\".9\\"/><circle cx=\\"7\\" cy=\\"11.6\\" r=\\".9\\" fill=\\"#6b3d1c\\"/><path d=\\"M9.6 10.4l1.2 2.4M11.6 10l1.2 2.4\\" stroke=\\"#b8651c\\" stroke-width=\\".8\\" stroke-linecap=\\"round\\"/></svg>",\n'
+     '\t\t\tcaixa: "<svg viewBox=\\"0 0 24 24\\"><path d=\\"M3.5 9.5h17v10')
+# A Caixinha agora melhora nos dois barcos (o Farol multiplica por 4).
+once('\t\t\t\tif (p.active && t.id === "caixa") return "<article class=\\"mmCard\\">', '\t\t\t\tif (!1) return "<article class=\\"mmCard\\">')
+once('\t\t\t\tif (p.active && t.id === "caixa") return !1;\n', '')
+# Petisco não tem bolinhas de nível (é infinito); números romanos até X.
+once('i = "<span class=\\"mmLv\\">" + t.levels.map(', 'i = t.levels.length > 12 ? "" : "<span class=\\"mmLv\\">" + t.levels.map(')
+once('''		let At = (e) => [
+			"",
+			"I",
+			"II",
+			"III",
+			"IV",
+			"V"
+		][e] || e,''', '''		let At = (e) => [
+			"",
+			"I",
+			"II",
+			"III",
+			"IV",
+			"V",
+			"VI",
+			"VII",
+			"VIII",
+			"IX",
+			"X"
+		][e] || e,''')
+once('<p class=\\"mmLead\\">Use moedas para melhorar a pesca e o barco. Você recebe 5 moedas na carteira por cada conquista, espécie ou variante nova. As moedas dos animais vão para a caixinha.</p>',
+     '<p class=\\"mmLead\\">Use moedas para melhorar a pesca e o barco. Renda dos bichos hoje: <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Você recebe 5 moedas na carteira por cada conquista, espécie ou variante nova.</p>')
+
+# ---------- Loja: Farol ----------
+once('let t = !!p.active, n = !p.farol, r = e >= 100 && p.coins >= 1500;', 'let t = !!p.active, n = !p.farol, r = e >= 100 && p.coins >= nd;')
+once('<span>${i ? "+10% de velocidade" : "Velocidade padrão"}</span><span>${i ? "2 pets" : "1 pet"}</span><span>${i ? 150 : v[p.upg.caixa]} moedas</span>',
+     '<span>${i ? "+10% de velocidade" : "Velocidade padrão"}</span><span>${i ? "Visitas ×1,5" : "Visitas ×1"}</span><span>${i ? "2 pets" : "1 pet"}</span><span>${u(mmCapFor(p, p.upg.caixa, i))} moedas</span>')
+once('return !p.farol && e >= 100 && p.coins >= 1500 ||', 'return !p.farol && e >= 100 && p.coins >= nd ||')
+
+# ---------- Torre de moedas: cresce até encher o convés; depois só o número sobe ----------
+once('\t\t\tlet s = p.active ? se : ce, c = p.pile, l = r * .118,', '\t\t\tlet s = p.active ? se : ce, c = Math.min(p.pile, s.length * 10), l = r * .118,')
+once(', ye = (e, t) => {\n\t\t\tlet n = p.active ? se : ce,', ', ye = (e, t) => {\n\t\t\te = Math.min(e, (p.active ? se : ce).length * 10 - 1);\n\t\t\tlet n = p.active ? se : ce,')
+once('let m = p.pile >= y() ? "Cheia" : String(p.pile);', 'let m = p.pile >= y() ? "Cheia" : p.pile.toLocaleString("pt-BR");')

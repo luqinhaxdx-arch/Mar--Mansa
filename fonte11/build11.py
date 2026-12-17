@@ -143,6 +143,9 @@ once('globalThis.mmExtras.follow = yy,',
      ' try { let t = ku(e, $, _y); t !== null && _y.steer(t); } catch (e) {}'
      ' }, globalThis.mmExtras.follow = yy,')
 
+# 2f) Balanceamento (Etapa 1: economia de moedas).
+exec((here / 'balanceamento.py').read_text(encoding='utf-8'))
+
 # 3) Imagens que o código carrega pelo nome viram dados embutidos.
 pages = {n: uri(n + '.webp') for n in ('boreal', 'sea-a', 'sea-b', 'sea-c')}
 biomes = {n: uri(n + '-biomes.webp') for n in ('open', 'ice')}
@@ -196,7 +199,7 @@ assert '</style' not in css and '</script' not in js
 import os
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
-    js += '\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu };\n'
+    js += '\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, mmRate, mmCapFor, mmVal, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n'
     out = pathlib.Path(os.environ['MM_DEBUG'])
 
 # 5) Página: sem base do ChatGPT, sem widget e sem scripts externos.

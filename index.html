@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="372a790b3070">
+<html lang="pt-BR" data-release="36cf81120646">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -14806,7 +14806,7 @@ function Dl(e, t, n) {
 		if (d.hit && p >= 2.1 && !d.landed) {
 			d.landed = !0, r.golden = (r.golden || 0) + 1, t.progress();
 			let e = u - (p - 2.1) * 1e3;
-			u < e + 2e4 && (a = wl(e), c((globalThis.mmTouch ? "Gold Fish! Toque nos papagaios para coletar até " : "Gold Fish! Clique nos papagaios para coletar até ") + a.cap + " moedas em 20 segundos."));
+			u < e + 2e4 && (a = mmGold(wl(e), r), c((globalThis.mmTouch ? "Gold Fish! Toque nos papagaios para coletar até " : "Gold Fish! Clique nos papagaios para coletar até ") + a.cap + " moedas em 20 segundos."));
 		}
 		if (p >= 3.7 || o.phase !== "wait") return i = null, o;
 		let m = "bite", h = f / d.duration, g = 1, _ = -Math.abs(Math.sin(h * Math.PI * 3)) * .62;
@@ -14884,13 +14884,7 @@ function Dl(e, t, n) {
 }
 //#endregion
 //#region public/v4/portGoods.js
-var Ol = [
-	0,
-	10,
-	25,
-	45,
-	70
-], kl = [
+var Ol = [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100], kl = [
 	{
 		id: "fast",
 		name: "Isca especial",
@@ -14915,7 +14909,7 @@ var Ol = [
 		cost: 150,
 		minutes: 15,
 		color: "#ffd574",
-		effect: "+30% de visitas de animais que trazem moedas."
+		effect: "Cada visita de animal traz o dobro de moedas."
 	},
 	{
 		id: "wind",
@@ -14962,7 +14956,7 @@ function Pl(e, t, n) {
 	return e.coins < i ? !1 : (e.coins -= i, e.itemPurchases[t] = (e.itemPurchases[t] || 0) + 1, Ml(e, r, n), !0);
 }
 function Fl(e, t) {
-	return (Ol[e.upg.amigo] || 0) + (e.effects.whistle > t ? 30 : 0);
+	return Ol[e.upg.amigo] || 0;
 }
 function Il(e, t) {
 	let n = [
@@ -15013,14 +15007,8 @@ function Rl(e, t) {
 		duo: +!!(i.duo || e.farol && e.companions?.length >= 2),
 		farol: +!!e.farol,
 		upgrades: n.filter(Boolean).length,
-		maxed: n.filter((e, t) => e >= [
-			5,
-			3,
-			3,
-			2,
-			4
-		][t]).length,
-		amigo: n[4],
+		maxed: n.filter((t, n) => t >= [5, 3, 3, 6, 8][n] || n === 3 && e.oldMax?.caixa || n === 4 && e.oldMax?.amigo).length,
+		amigo: e.oldMax?.amigo ? 8 : n[4],
 		items: kl.filter((t) => e.used[t.id]).length,
 		chests: Math.max(e.chests || 0, t.unlocked?.length || 0),
 		golden: e.golden || 0,
@@ -15123,7 +15111,7 @@ function zl(e) {
 			"Queridinho do mar",
 			"Maximize Amigo dos Animais",
 			t.amigo,
-			4
+			8
 		],
 		[
 			"style",
@@ -15815,7 +15803,7 @@ function bu(e, t = e.gear) {
 		ink: n
 	};
 }
-var xu = (e) => tu[e][0] < 2 ? 500 : 1e3, Su = (e) => xu(e).toLocaleString("pt-BR") + " moedas";
+var xu = (e) => { let t = tu[e][0] < 2 ? 500 : 1e3, n = globalThis.mmCoins?.S; return n ? Math.max(t, Math.round(mmRate(n) * 3 * t / 500 / 10) * 10) : t; }, Su = (e) => xu(e).toLocaleString("pt-BR") + " moedas";
 function Cu(e, t) {
 	if (t.diary?.version !== 2) return 0;
 	let n = e.discoveries ??= {}, r = 0;
@@ -16068,7 +16056,7 @@ function Du() {
 			for (let e of ["extras", "moedas"]) if (r[e]) {
 				let t = JSON.parse(r[e]);
 				if (a(t), e === "extras" && (!Array.isArray(t.read) || !Array.isArray(t.bottles) || t.bottles.some((e) => !Number.isInteger(e) || e < 0 || e >= globalThis.mmExtras.STORY.length))) throw Error("Garrafas inválidas.");
-				if (e === "moedas" && (!t.upg || !t.pets || !Number.isSafeInteger(t.coins) || !Number.isInteger(t.pile) || t.pile < 0 || t.pile > (t.farol ? 150 : 60) || t.pet && ![
+				if (e === "moedas" && (!t.upg || !t.pets || !Number.isSafeInteger(t.coins) || !Number.isInteger(t.pile) || t.pile < 0 || t.pile > 1e12 || t.pet && ![
 					"dog",
 					"cat",
 					"parrot"
@@ -18210,7 +18198,7 @@ function Hu(e, t = {}, n = Math.random) {
 			let a = t.raid;
 			if (a && e - a.at >= (a.cat ? 4.6 : 6.2) && a.resolved && (a = t.raid = null), !a && e >= t.next) {
 				let o = Math.max(t.next, e - 4);
-				if (r(o), !n.pile) return null;
+				if (r(o), !n.pile || n.pile < id(n) * .25) return null;
 				a = t.raid = {
 					at: o,
 					cat: i,
@@ -18219,7 +18207,7 @@ function Hu(e, t = {}, n = Math.random) {
 				};
 			}
 			if (a && !a.resolved && (i && (a.cat = !0), e - a.at >= 2.9 && (a.resolved = !0, !a.cat && n.pile > 0))) {
-				let e = Math.min(4, 1 + Math.floor(n.pile / 12));
+				let e = Math.max(1, Math.round(n.pile * .05));
 				n.pile -= e, n.stolen += e, a.took = !0;
 			}
 			return a;
@@ -18442,13 +18430,18 @@ function td(e, t) {
 }
 //#endregion
 //#region public/v4/shipyard.js
-var nd = 1500, rd = [
-	25,
-	40,
-	60
-];
+var nd = 2500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;
+// valor de cada visita (sem o bônus do mar)
+function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1); }
+// valor de cada visita onde o barco está agora (Ártico vale mais)
+function mmGain(e) { return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1); }
+function mmVis(e, o = {}) { return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0); }
+// renda de referência (moedas por hora de dia, sem itens), para mostrar na loja
+function mmRate(e, o = {}) { return Math.round(mmBase * mmVis(e, o) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }
+function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 25) * (active ? mmFarolCap : 1) * mmVal(e, { active })); }
+function mmGold(g, e) { let k = mmGain(e) * mmVis(e); if (k > 1) { for (let b of g.birds) b.value = Math.max(1, Math.round(b.value * k)); g.cap = g.birds.reduce((s, b) => s + b.value, 0); } return g; }
 function id(e) {
-	return e.active ? 150 : rd[e.upg.caixa] || 25;
+	return mmCapFor(e);
 }
 function ad(e) {
 	return e.active ? (e.companions ?? []).filter((t) => e.pets[t]).slice(0, 2) : e.pets[e.pet] ? [e.pet] : [];
@@ -18463,7 +18456,7 @@ function od(e, t) {
 	return !0;
 }
 function sd(e, t) {
-	return e.farol || t.total < 100 || e.coins < 1500 ? !1 : (e.coins -= nd, e.farol = !0, e.companions = ad(e), !0);
+	return e.farol || t.total < 100 || e.coins < nd ? !1 : (e.coins -= nd, e.farol = !0, e.companions = ad(e), !0);
 }
 function cd(e, t, n) {
 	if (n && !e.farol) return !1;
@@ -18549,6 +18542,11 @@ function dd() {
 			caixa: 0,
 			...p.upg
 		}, Al(p), p.diaryV1 ||= (p.legends = [], !0);
+		p.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo);
+		let mmTake = (n = 1) => {
+			let v = (p.frac || 0) + n * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 2 : 1), k = Math.floor(v);
+			return p.frac = Math.round((v - k) * 1e3) / 1e3, k;
+		};
 		let m = () => {
 			if (!globalThis.mmNoSave) try {
 				localStorage.setItem(f, JSON.stringify(p));
@@ -18563,12 +18561,23 @@ function dd() {
 				name: "Amigo dos Animais",
 				levels: [
 					[0, 50],
-					[0, 150],
-					[0, 250],
-					[0, 500]
+					[0, 120],
+					[20, 250],
+					[50, 450],
+					[90, 800],
+					[140, 1400],
+					[200, 2400],
+					[280, 4e3]
 				],
-				now: (e) => "+" + Ol[e] + "% de visitas de animais que deixam moedas na caixinha.",
-				next: (e) => "+" + Ol[e + 1] + "% de visitas de animais que trazem moedas."
+				now: (e) => "+" + String(Ol[e]).replace(".", ",") + "% de visitas de animais. Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				next: (e) => "+" + String(Ol[e + 1]).replace(".", ",") + "% de visitas (" + (e + 1 >= 8 ? "o dobro" : "+12,5%") + "). Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { amigo: e + 1 })) + " moedas/h."
+			},
+			{
+				id: "petisco",
+				name: "Petiscos para os bichos",
+				levels: Array.from({ length: 150 }, (e, t) => [0, Math.round(60 * 1.2 ** t)]),
+				now: (e) => "Cada visita vale " + (1 + e / 10).toLocaleString("pt-BR") + " moeda" + (p.active ? " (×1,5 no Farol)" : "") + ". Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				next: (e) => "+10% por visita, sem limite de níveis. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { petisco: e + 1 })) + " moedas/h."
 			},
 			{
 				id: "isca",
@@ -18617,9 +18626,16 @@ function dd() {
 			{
 				id: "caixa",
 				name: "Caixinha maior",
-				levels: [[60, 250], [200, 700]],
-				now: (e) => "Cabem " + v[e] + " moedas na caixinha.",
-				next: (e) => "Cabem " + v[e + 1] + " moedas na caixinha (hoje " + v[e] + ")."
+				levels: [
+					[0, 120],
+					[30, 400],
+					[60, 800],
+					[100, 1500],
+					[150, 2600],
+					[220, 4500]
+				],
+				now: (e) => "Cabem " + u(mmCapFor(p, e)) + " moedas na caixinha (" + v[e] + " visitas" + (p.active ? " ×4 no Farol" : "") + "). A torre para de crescer, o número continua.",
+				next: (e) => "Cabem " + u(mmCapFor(p, e + 1)) + " moedas (hoje " + u(mmCapFor(p, e)) + ")."
 			}
 		], v = rd, y = () => id(p), b = {
 			dog: {
@@ -18663,7 +18679,7 @@ function dd() {
 				name: "Gato",
 				need: 120,
 				price: 750,
-				power: "Bloqueia todos os roubos do papagaio pirata. Ele passa a cada 2 a 5 minutos e leva de 1 a 4 moedas.",
+				power: "Bloqueia todos os roubos do papagaio pirata. Com a caixinha acima de 1/4, ele passa a cada 2 a 5 minutos e leva 5% da pilha.",
 				skins: [
 					{
 						name: "Laranja",
@@ -18702,7 +18718,7 @@ function dd() {
 				name: "Papagaio",
 				need: 150,
 				price: 1e3,
-				power: "A cada 4 minutos, voa por aí e volta trazendo uma moeda para a caixinha.",
+				power: "A cada 4 minutos, voa por aí e volta trazendo o valor de 2 visitas para a caixinha.",
 				skins: [
 					{
 						name: "Verde",
@@ -18868,6 +18884,7 @@ function dd() {
 			let r = le(e - .3, t, n), i = le(e + .3, t, n);
 			return Math.atan2(i[1] - r[1], i[0] - r[0]);
 		}, ye = (e, t) => {
+			e = Math.min(e, (p.active ? se : ce).length * 10 - 1);
 			let n = p.active ? se : ce, r = n[Math.min(n.length - 1, Math.floor(e / 10))], i = le(r[0], de, r[1]);
 			return [i[0], i[1] - e % 10 * ue * .052 - ue * .03];
 		};
@@ -18883,7 +18900,7 @@ function dd() {
 		}
 		let xe = (e = 1) => {
 			let t = p.pile;
-			return p.pile = Math.min(y(), p.pile + e), p.pile > t && (p.earned += p.pile - t, g(), bt()), p.pile > t;
+			return p.pile = Math.max(t, Math.min(y(), p.pile + e)), p.pile > t && (p.earned += p.pile - t, g(), bt()), p.pile > t;
 		}, Se = null, Ce = () => x().includes("dog");
 		globalThis.mmVisit = (e) => {
 			if (e.kind === "shark" && Ce()) {
@@ -18907,7 +18924,7 @@ function dd() {
 		a().onSeaTime = (t, n) => {
 			t.friend = Fl(p, t.t);
 			let r = p.slot, i = p.pile < y();
-			Qu(p, t, i) ? xe() || (g(), !e.hidden && n < 1 && Oe()) : r !== p.slot && (g(), !i && !e.hidden && n < 1 && Oe()), $e(t.t - Te, n), Te = t.t, Ie(t.t, n), t.legend && R(t, n);
+			Qu(p, t, i) ? xe(mmTake()) || (g(), !e.hidden && n < 1 && Oe()) : r !== p.slot && (g(), !i && !e.hidden && n < 1 && Oe()), $e(t.t - Te, n), Te = t.t, Ie(t.t, n), t.legend && R(t, n);
 		};
 		function Ee(e) {
 			let t = e.visit;
@@ -19046,7 +19063,8 @@ function dd() {
 		function $e(t, n) {
 			if (t <= 0 || !x().includes("parrot")) return;
 			let r = $u(p, t);
-			r && xe(r) && !e.hidden && t < 1 && n < 1 && ht("+1", "O papagaio trouxe uma moeda");
+			let mmP = r ? Math.max(1, Math.round(2 * r * mmGain(p))) : 0;
+			mmP && xe(mmP) && !e.hidden && t < 1 && n < 1 && ht("+" + mmP, mmP > 1 ? "O papagaio trouxe moedas" : "O papagaio trouxe uma moeda");
 			let i = (p.tripClock + 7.2) % 240;
 			if (i >= 9) {
 				Be = null;
@@ -19108,7 +19126,7 @@ function dd() {
 			le = n, ue = r, de = i, fe = n(0, .35, 0)[1];
 			let a = performance.now(), o = me < 0 ? 0 : Math.max(0, Math.min(.5, t.t - me));
 			me = t.t, I = a, Ee(t), ke += ((t.sharkLine?.alert || 0) - ke) * Math.min(1, o * 5);
-			let s = p.active ? se : ce, c = p.pile, l = r * .118, u = r * .052, d = 1e9, f = 1e9, m = -1e9, h = -1e9, g = [];
+			let s = p.active ? se : ce, c = Math.min(p.pile, s.length * 10), l = r * .118, u = r * .052, d = 1e9, f = 1e9, m = -1e9, h = -1e9, g = [];
 			for (let e = 0; e * 10 < c; e++) g.push(e);
 			g.sort((e, t) => s[e][1] - s[t][1]);
 			let _ = Math.max(0, Math.sin(a / 900)) ** 12;
@@ -19154,7 +19172,7 @@ function dd() {
 			rt.hidden &&= !1;
 			let u = Math.min(innerHeight * .3, 150), f = e[1] - 32 < u;
 			rt.classList.toggle("mmSide", f), rt.classList.toggle("mmHide", f && c - 14 < u * .8 || !!globalThis.mmCardOn && c < innerHeight * .5), rt.classList.toggle("mmRaid", !!Ne);
-			let m = p.pile >= y() ? "Cheia" : String(p.pile);
+			let m = p.pile >= y() ? "Cheia" : p.pile.toLocaleString("pt-BR");
 			it.textContent !== m && (it.textContent = m, rt.classList.toggle("mmFull", p.pile >= y()));
 		}
 		let lt = () => e.getElementById("coinCount");
@@ -19217,7 +19235,7 @@ function dd() {
 			let i = r.id + ":" + r.slot;
 			if (p.legends.includes(i)) return;
 			p.legends.push(i), p.legends.length > 40 && p.legends.shift();
-			let a = ft[r.id] ? 15 : 8;
+			let a = Math.round((ft[r.id] ? 15 : 8) * mmGain(p));
 			p.coins += a, p.earned += a, g(), ut(), !(e.hidden || n > 1 || d()) && setTimeout(() => {
 				let e = [innerWidth / 2, innerHeight * .42];
 				mt(e, "Lenda ao vivo! +" + a, "moedas para você"), dt(e, a);
@@ -19231,7 +19249,7 @@ function dd() {
 				let e = a[Math.floor(c(p.chests * 17) * a.length)], t = p.pets[e].skins, n = b[e].skins.map((e, t) => t).filter((e) => !t.includes(e)), o = n[Math.floor(c(p.chests * 5 + 1) * n.length)];
 				t.push(o), i = !0, r.push("Nova cor para o " + b[e].name.toLowerCase() + ": " + b[e].skins[o].name);
 			} else if (n < .55) {
-				let e = 3 + Math.floor(c(p.chests * 13 + 3) * 6);
+				let e = Math.round((3 + Math.floor(c(p.chests * 13 + 3) * 6)) * mmGain(p));
 				p.coins += e, p.earned += e, ut(), r.push("Saquinho com " + e + " moedas");
 			}
 			if (E(), !r.length) return;
@@ -19250,7 +19268,7 @@ function dd() {
 			_t || (_t = e.createElement("button"), _t.id = "mmCoinToast", _t.type = "button", t.append(_t), _t.onclick = () => _t.hidden = !0), _t.innerHTML = "<i>" + Ct + "</i><div><small>Papagaio do pirata</small><strong></strong><span></span></div>", _t.querySelector("strong").textContent = n, _t.querySelector("span").textContent = r, _t.hidden = !1, clearTimeout(vt), vt = setTimeout(() => _t.hidden = !0, 9e3);
 		}
 		function bt() {
-			p.tips.coin || e.hidden || d() || (p.tips.coin = 1, g(), setTimeout(() => xt("Moedas do mar!", "Os bichos do mar trazem moedas e deixam na caixinha do barco. " + i + " na pilha para guardar. A cada 2 a 5 minutos o pirata pode levar de 1 a 4 moedas. Quanto maior a pilha, maior o roubo!"), 900));
+			p.tips.coin || e.hidden || d() || (p.tips.coin = 1, g(), setTimeout(() => xt("Moedas do mar!", "Os bichos do mar trazem moedas e deixam na caixinha do barco. " + i + " na pilha para guardar. Com a caixinha acima de 1/4, o pirata pode levar 5% dela a cada 2 a 5 minutos."), 900));
 		}
 		function xt(n, r) {
 			let i = e.createElement("div");
@@ -19264,6 +19282,7 @@ function dd() {
 			isca: "<svg viewBox=\"0 0 24 24\"><path d=\"M12 2v6\" stroke=\"#6b8a96\" stroke-width=\"1.3\"/><path d=\"M8.2 10q3.8-4 7.6 0q1.6 5-3.8 9.5q-5.4-4.5-3.8-9.5Z\" fill=\"#ff8a3d\" stroke=\"#7a3216\" stroke-width=\".9\"/><path d=\"M9.4 11.2q2.6-2.4 5.2 0\" stroke=\"#ffd2a1\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M12 19.5v2.2q0 1.4 1.6 1.2\" stroke=\"#6b8a96\" stroke-width=\"1.2\" fill=\"none\"/></svg>",
 			linha: "<svg viewBox=\"0 0 24 24\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.5\" ry=\"8.5\" fill=\"#1f7d8f\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"5.2\" ry=\"5.2\" fill=\"#c9f3f5\" stroke=\"#0b4a5c\" stroke-width=\".8\"/><path d=\"M6.6 9.2q5.4 2 10.8-.4M6.4 12.6q5.6 2 11.2-.4M7.2 15.8q4.8 1.6 9.6-.2\" stroke=\"#e9fbff\" stroke-width=\".9\" fill=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#0b4a5c\"/></svg>",
 			molinete: "<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"7.5\" width=\"10\" height=\"9\" rx=\"4.5\" fill=\"#d6dee3\" stroke=\"#45596a\" stroke-width=\".9\"/><circle cx=\"9\" cy=\"12\" r=\"2.6\" fill=\"#ffcf5a\" stroke=\"#7a4a14\" stroke-width=\".8\"/><path d=\"M14 12h4.6\" stroke=\"#45596a\" stroke-width=\"1.6\"/><path d=\"M18.6 12v-4.5\" stroke=\"#45596a\" stroke-width=\"1.4\"/><circle cx=\"18.6\" cy=\"6.6\" r=\"1.6\" fill=\"#e0522f\" stroke=\"#7a2410\" stroke-width=\".6\"/><path d=\"M6 17.4l-1.4 3h8.8l-1.4-3\" fill=\"#45596a\"/></svg>",
+			petisco: "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.5q4.5-6 11-3.6l3.6-2.6q.6 3.3-.6 4.9q1.2 1.8.6 5l-3.6-2.6q-6.5 2.4-11-1.1Z\" fill=\"#f0b35b\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"7\" cy=\"11.6\" r=\".9\" fill=\"#6b3d1c\"/><path d=\"M9.6 10.4l1.2 2.4M11.6 10l1.2 2.4\" stroke=\"#b8651c\" stroke-width=\".8\" stroke-linecap=\"round\"/></svg>",
 			caixa: "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 9.5h17v10q0 1.5-1.5 1.5H5q-1.5 0-1.5-1.5Z\" fill=\"#e6f7ff\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M3 7.5q0-1.5 1.5-1.5h15q1.5 0 1.5 1.5v2.5H3Z\" fill=\"#2c8fb5\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><ellipse cx=\"9\" cy=\"5\" rx=\"2.6\" ry=\".9\" fill=\"#ffd75e\" stroke=\"#6b3d1c\" stroke-width=\".6\"/><path d=\"M6.4 5v-1.6h5.2V5\" fill=\"#ffc24a\" stroke=\"#6b3d1c\" stroke-width=\".6\"/><ellipse cx=\"9\" cy=\"3.4\" rx=\"2.6\" ry=\".9\" fill=\"#ffe993\" stroke=\"#6b3d1c\" stroke-width=\".6\"/><path d=\"M9 12.5v5M6.5 15h5\" stroke=\"#2c8fb5\" stroke-width=\"1.2\"/></svg>"
 		}, Et = e.createElement("dialog");
 		Et.className = "mmShop", Et.setAttribute("aria-label", "Loja do Porto"), Et.innerHTML = "<div class=\"heading\"><h2>" + St + "Loja do Porto</h2><button class=\"circle mmClose\" aria-label=\"Fechar\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6 6 18\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg></button><div class=\"mmShopTop\"><div class=\"mmPurse\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"13.2\" rx=\"9\" ry=\"8.6\" fill=\"#b8651c\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"8.6\" fill=\"url(#mmCg)\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"6.1\" fill=\"none\" stroke=\"#e39a35\" stroke-width=\".9\"/><path d=\"M7.6 11.8q2.6-3.4 6.2 0q-3.6 3.4-6.2 0Zm6.1 0 2.6-1.9v3.8Z\" fill=\"#d98426\"/><ellipse cx=\"8.6\" cy=\"8\" rx=\"1.8\" ry=\".9\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(-38 8.6 8)\"/><defs><linearGradient id=\"mmCg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6c2\"/><stop offset=\".4\" stop-color=\"#ffd75e\"/><stop offset=\"1\" stop-color=\"#e2902c\"/></linearGradient></defs></svg><div><small>Suas moedas</small><strong id=\"mmPurse\"></strong></div></div><div class=\"mmCaught\"><small>Peixes pescados</small><strong id=\"mmCaught\"></strong></div><div class=\"seg mmTabs\"><button data-tab=\"upg\" class=\"active\">Melhorias</button><button data-tab=\"items\">Itens</button><button data-tab=\"pets\">Pets</button><button data-tab=\"fleet\">Barcos</button></div></div></div><div class=\"mmBody mmShopBody\"></div>", t.append(Et);
@@ -19278,13 +19297,13 @@ function dd() {
 			let e = o();
 			if (Et.querySelector("#mmPurse").textContent = u(p.coins), Et.querySelector("#mmCaught").textContent = u(e), Et.querySelectorAll("[data-tab]").forEach((e) => e.classList.toggle("active", e.dataset.tab === Ot)), Ot === "items") Dt.innerHTML = zu(p, a().t, St);
 			else if (Ot === "fleet") {
-				let t = !!p.active, n = !p.farol, r = e >= 100 && p.coins >= 1500;
+				let t = !!p.active, n = !p.farol, r = e >= 100 && p.coins >= nd;
 				Dt.innerHTML = `<div class="shipList">${[!0, !1].map((i) => {
 					let a = i && n, o = i === t, s = p.pending === i, c = i ? "Farol" : "Clássico";
 					return `<article class="shipChoice">
        <canvas width="740" height="438" aria-label="Prévia do barco ${c}"></canvas>
        <div><h3>${c}</h3><p>${i ? "Cabine, banco de pesca e porão interno" : "Convés aberto e caixa térmica"}</p>
-       <div class="shipSpecs"><span>${i ? "+10% de velocidade" : "Velocidade padrão"}</span><span>${i ? "2 pets" : "1 pet"}</span><span>${i ? 150 : v[p.upg.caixa]} moedas</span></div>
+       <div class="shipSpecs"><span>${i ? "+10% de velocidade" : "Velocidade padrão"}</span><span>${i ? "Visitas ×1,5" : "Visitas ×1"}</span><span>${i ? "2 pets" : "1 pet"}</span><span>${u(mmCapFor(p, p.upg.caixa, i))} moedas</span></div>
        ${i ? "<p>Inclui quatro bancos e quatro cores de teto.</p>" : ""}
        <div class="mmFoot"><span class="mmNeed ${!a || e >= 100 ? "ok" : ""}">${a ? e >= 100 ? "✓ 100 capturas" : e + " / 100 capturas" : o ? "Em uso" : "Disponível"}</span>
        <button class="mmBuy" data-ship="${+i}" ${a ? r ? "" : "disabled" : s || o && p.pending == null ? "disabled" : ""}>${a ? "Comprar " + St + u(nd) : s ? "Troca agendada" : o ? p.pending == null ? "Equipado" : "Cancelar troca" : "Usar barco"}</button></div></div></article>`;
@@ -19293,11 +19312,11 @@ function dd() {
 					cabin: t === 0,
 					winter: !!S.north
 				}, "boat"));
-			} else Ot === "upg" ? Dt.innerHTML = "<p class=\"mmLead\">Use moedas para melhorar a pesca e o barco. Você recebe 5 moedas na carteira por cada conquista, espécie ou variante nova. As moedas dos animais vão para a caixinha.</p><div class=\"mmCards\">" + _.map((t) => {
-				if (p.active && t.id === "caixa") return "<article class=\"mmCard\"><i class=\"mmIco\">" + Tt.caixa + "</i><div class=\"mmInfo\"><h3>Caixinha do Farol</h3><p>150 moedas na plataforma da popa. As melhorias do Clássico continuam disponíveis ao voltar para ele.</p></div></article>";
+			} else Ot === "upg" ? Dt.innerHTML = "<p class=\"mmLead\">Use moedas para melhorar a pesca e o barco. Renda dos bichos hoje: <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Você recebe 5 moedas na carteira por cada conquista, espécie ou variante nova.</p><div class=\"mmCards\">" + _.map((t) => {
+				if (!1) return "<article class=\"mmCard\"><i class=\"mmIco\">" + Tt.caixa + "</i><div class=\"mmInfo\"><h3>Caixinha do Farol</h3><p>150 moedas na plataforma da popa. As melhorias do Clássico continuam disponíveis ao voltar para ele.</p></div></article>";
 				let n = p.upg[t.id];
 				t.levels.length;
-				let r = t.levels[n], i = "<span class=\"mmLv\">" + t.levels.map((e, t) => "<i class=\"" + (t < n ? "on" : "") + "\"></i>").join("") + "</span>", a;
+				let r = t.levels[n], i = t.levels.length > 12 ? "" : "<span class=\"mmLv\">" + t.levels.map((e, t) => "<i class=\"" + (t < n ? "on" : "") + "\"></i>").join("") + "</span>", a;
 				if (!r) a = "<span class=\"mmMax\">Nível máximo</span>";
 				else {
 					let i = e >= r[0], o = p.coins >= r[1];
@@ -19318,7 +19337,12 @@ function dd() {
 			"II",
 			"III",
 			"IV",
-			"V"
+			"V",
+			"VI",
+			"VII",
+			"VIII",
+			"IX",
+			"X"
 		][e] || e, jt = 0;
 		function Mt() {
 			cancelAnimationFrame(jt);
@@ -19409,8 +19433,7 @@ function dd() {
 		}
 		function It() {
 			let e = o();
-			return !p.farol && e >= 100 && p.coins >= 1500 || _.some((t) => {
-				if (p.active && t.id === "caixa") return !1;
+			return !p.farol && e >= 100 && p.coins >= nd || _.some((t) => {
 				let n = t.levels[p.upg[t.id]];
 				return n && e >= n[0] && p.coins >= n[1];
 			}) || Object.entries(b).some(([t, n]) => !p.pets[t] && e >= n.need && p.coins >= n.price);
