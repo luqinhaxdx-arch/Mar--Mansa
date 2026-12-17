@@ -774,7 +774,7 @@
      const m = model("shop:" + id + ":" + (S.pets[id]?.skin || 0), () => P3.build(id, skinOf(id)));
      m.root.rotation.set(0, .55 + .25 * Math.sin(t * .5), 0);
      P3.pose(m, t, own && id !== "parrot" && (t % 6) < 1 ? 1 : 0);
-     const img = P3.render(m.root, 360, 300, { dog: 1, cat: .88, parrot: .68 }[id], { dog: .47, cat: .4, parrot: .29 }[id]);
+     const img = P3.render(m.root, 360, 300, { dog: 1.1, cat: 1.02, parrot: .76 }[id], { dog: .48, cat: .44, parrot: .31 }[id]);
      c.drawImage(img, 0, 0, 180, 150);
     } else {
      c.translate(id === "parrot" ? 96 : 84, 132); c.scale(1.75, 1.75);

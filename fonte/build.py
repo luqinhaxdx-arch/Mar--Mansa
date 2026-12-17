@@ -114,7 +114,7 @@ once('return (C.sleep || C.surprise) && a.localToWorld(C.origin.set(0, 0, 0)), m
 once('J(e, "#142241", 3, -1, 1.72, 1.94), e.restore();', 'J(e, "#142241", 3, -1, 1.72, 1.94), globalThis.mmBeak?.(e, a), e.restore();')
 # Baú: às vezes vem um saquinho de moedas ou uma cor nova de pet.
 once('let f = im(d);', 'let f = im(d); globalThis.mmChest?.(o);')
-once('function Ah(e = {}) {', 'globalThis.mmRig = { Dc, Pc, K, Fc, Ic, Lc, Rc, Hc, Gc };\nfunction Ah(e = {}) {')
+once('function Ah(e = {}) {', 'globalThis.mmRig = { Dc, Pc, K, Fc, Ic, Lc, Rc, Hc, Gc, kc, Oc, low: () => jc, T: { Vector2: L, Vector3: z, Color: B, Shape: xi, Lathe: li, Extrude: Qi, Tube: la, Sphere: aa, CatmullRom: Yr, Bezier3: ei, Geometry: Qn, F32: Wn, Mesh: ur } };\nfunction Ah(e = {}) {')
 once('w.copy(a.update(p, ie, ae, oe, m, ne, se, t.napAge, t.elapsed, d, t.legend, t.load, t.cold, P)),', 'w.copy(a.update(p, ie, ae, oe, m, ne, se, t.napAge, t.elapsed, d, t.legend, t.load, t.cold, P)), globalThis.mmPose?.(a.boat, P),')
 once('Ag && t - Ag.at >= 4.8 && (Ag = null);', 'Ag && t - Ag.at >= 4.8 && (Ag = null); globalThis.mmCardOn = !!Ag;')
 i = s.rindex('</body>')
