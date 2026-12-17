@@ -80,10 +80,68 @@ tt('"Clique · "', '"Toque · "')
 tt('"Passe o mouse sobre um peixe ou clique para acompanhá-lo."', '"Toque em um peixe para acompanhá-lo."')
 tt('"Clique em Usar para confirmar."', '"Toque em Usar para confirmar."')
 once('Abra com 4 cliques para liberar', 'Abra com 4 ${' + T + ' ? "toques" : "cliques"} para liberar')
+tt('"Inicie uma expedição, navegue até a região e clique nas pistas brilhantes no mar para confirmar a lenda."',
+   '"Inicie uma expedição, navegue até a região e toque nas pistas brilhantes no mar para confirmar a lenda."')
+tt('"Volte ao jogo e clique no momento certo."', '"Volte ao jogo e toque no momento certo."')
+tt('"Clique para voltar à fisgada no Maré Mansa."', '"Toque para voltar à fisgada no Maré Mansa."')
+tt('"Volte ao Maré Mansa e clique no círculo dourado antes que ele desapareça."',
+   '"Volte ao Maré Mansa e toque no círculo dourado antes que ele desapareça."')
+tt('"Você tem 30 segundos para clicar no círculo dourado. O aviso abre a aba atual do jogo."',
+   '"Você tem 30 segundos para tocar no círculo dourado. O aviso abre o jogo."')
+tt('"Você pescou um baú do mar. Clique no baú para abrir."', '"Você pescou um baú do mar. Toque no baú para abrir."')
+tt('"Clique agora!"', '"Toque agora!"')
+tt('" em “Agora!” para a fisgada perfeita. Acertar perto também aumenta a chance de raro ou variante. Sem clicar, a pesca continua sozinha."',
+   '" em “Agora!” para a fisgada perfeita. Acertar perto também aumenta a chance de raro ou variante. Sem tocar, a pesca continua sozinha."')
 tt('"O jogo ajusta a resolução e ativa o modo Notebook se necessário."', '"O jogo mede o desempenho do aparelho e ajusta a resolução sozinho."')
 tt('"Resolução e efeitos completos. Para computadores com boa placa de vídeo."', '"Resolução e efeitos completos. Ideal para celulares recentes."')
 once('Maré Mansa 11.3.7 · A coleção fica salva neste navegador. O ranking sincroniza o tempo de jogo e as capturas. Só quem escolhe um apelido aparece no placar.',
      'Maré Mansa 11.3.7 · A coleção fica salva neste navegador. ${' + SERVER + ' ? "O ranking sincroniza o tempo de jogo e as capturas. Só quem escolhe um apelido aparece no placar." : "O ranking da turma fica no link do jogo no ChatGPT."}')
+
+# 2c) Pistas das expedições (círculo dourado):
+#  - no celular a área de toque fica maior (raio mínimo de 34 px na tela), porque o círculo
+#    desenhado tem só ~16 px de raio e alguns se movem;
+#  - a pista do Kraken (e outras perto do rodapé) fica por baixo dos botões da barra
+#    (ex.: "Fossa das Sombras") e o toque abria o mapa. Agora um toque/clique na pista vale
+#    mesmo por cima de um botão ou aviso, e o clique desse toque não chega ao botão.
+once('if (wf(Ty, r, i)) {',
+     'if (wf(Ty, r, i) || ' + T + ' && Ty && Math.hypot(Ty.x - r, Ty.y - i) <= Math.max(Ty.r, 34 / n)) {')
+once('xv.addEventListener("pointerdown", Ey, !0)',
+     'xv.addEventListener("pointerdown", Ey, !0), window.addEventListener("pointerdown", (e) => {'
+     ' if (!Ty || e.target === xv || e.button || e.target.closest?.("dialog")) return;'
+     ' let t = xv.getBoundingClientRect(), n = Math.min(t.width / xv.width, t.height / xv.height), r = (e.clientX - t.left - t.width / 2) / n + xv.width / 2, i = (e.clientY - t.top - t.height / 2) / n + xv.height / 2;'
+     ' if (!(wf(Ty, r, i) || ' + T + ' && Math.hypot(Ty.x - r, Ty.y - i) <= Math.max(Ty.r, 34 / n))) return;'
+     ' let a = 0; Ey({ button: 0, currentTarget: xv, clientX: e.clientX, clientY: e.clientY, preventDefault() {}, stopImmediatePropagation() { a = 1; } });'
+     ' a && (e.preventDefault(), e.stopImmediatePropagation(), globalThis.mmClueTap = performance.now());'
+     ' }, !0), window.addEventListener("click", (e) => {'
+     ' performance.now() - (globalThis.mmClueTap || -1e9) < 700 && (globalThis.mmClueTap = 0, e.preventDefault(), e.stopImmediatePropagation());'
+     ' }, !0)')
+
+# 2d) Diário: as duas colunas rolam cada uma por si (layout do celular deitado). Quando o
+#     diário se redesenha (nova captura, troca de lenda), mantém a rolagem de cada coluna e,
+#     ao abrir em outra lenda, mostra o item escolhido na lista.
+once('\t\tn.innerHTML = `<nav class="logTabs">',
+     '\t\tlet mmS = [n.querySelector(".indexLeaf")?.scrollTop || 0, n.querySelector(".inkLeaf")?.scrollTop || 0, n.dataset.mmTale];\n'
+     '\t\tn.innerHTML = `<nav class="logTabs">')
+once('\t\tlet a = (e, t) => n.querySelectorAll(e).forEach((e) => e.onclick = () => t(e));',
+     '\t\t{ let e = n.querySelector(".indexLeaf"), t = n.querySelector(".inkLeaf"), r = l + u, i = e?.querySelector("[aria-pressed=true]");'
+     ' e && (e.scrollTop = mmS[0]), t && mmS[2] === r && (t.scrollTop = mmS[1]);'
+     ' e && i && mmS[2] !== r && requestAnimationFrame(() => { let t = e.getBoundingClientRect(), n = i.getBoundingClientRect(); (n.top < t.top || n.bottom > t.bottom) && (e.scrollTop += n.top - t.top - 30); });'
+     ' n.dataset.mmTale = r; }\n'
+     '\t\tlet a = (e, t) => n.querySelectorAll(e).forEach((e) => e.onclick = () => t(e));')
+
+# 2e) Expedição iniciada durante a travessia: o botão não consegue traçar a rota (o barco
+#     ainda está cruzando) e, ao chegar, o barco seguia o roteiro normal. Agora, ao chegar no
+#     mar da lenda, o barco segue sozinho para a região dela.
+once('$.diary.focus = e, t !== null && _y.steer(t)',
+     '$.diary.focus = e, globalThis.mmPendingSteer = t === null && _y.crossing && e !== "tusk" ? e : null, t !== null && _y.steer(t)')
+once('($.north = ub.polar, By(), gy.arrive(), Kv(),',
+     '($.north = ub.polar, globalThis.mmArriveSteer?.(), By(), gy.arrive(), Kv(),')
+once('globalThis.mmExtras.follow = yy,',
+     'globalThis.mmArriveSteer = () => {'
+     ' let e = globalThis.mmPendingSteer;'
+     ' if (globalThis.mmPendingSteer = null, !e || $.diary.focus !== e || !!Hl[e].polar !== !!ub.polar || _y.gold.animating) return;'
+     ' try { let t = ku(e, $, _y); t !== null && _y.steer(t); } catch (e) {}'
+     ' }, globalThis.mmExtras.follow = yy,')
 
 # 3) Imagens que o código carrega pelo nome viram dados embutidos.
 pages = {n: uri(n + '.webp') for n in ('boreal', 'sea-a', 'sea-b', 'sea-c')}
@@ -109,7 +167,25 @@ for name in ('style.css', 'port.css', 'diary.css'):
 # acontecia em telas menores.
 css += ('@media(min-width:1111px) and (max-width:1350px){#dock .entry span{display:none}#dock .entry,#dock #collection{padding:0;width:53px;margin:0}'
         '#dock .entry i,#dock #achievements i{width:43px;left:4px}#quantity{position:absolute;top:-13px;right:-8px;background:#073245;border:1px solid #e9c38a;padding:1px 5px;font-size:.78rem;border-radius:8px}}\n')
+# Diário no celular deitado (até 520 px de altura): lista e página lado a lado, cada uma com
+# rolagem própria, e a gravura menor. Antes o botão "Iniciar e navegar" ficava fora da tela e,
+# em telas de até 830 px de largura, a página da lenda inteira ficava abaixo da lista.
+css += ('@media (orientation:landscape) and (max-height:520px){'
+        '.ledger #content:has(>.spread){display:flex;flex-direction:column;overflow:hidden}'
+        '.ledger #content>.spread{flex:1 1 auto;min-height:0;grid-template-columns:36% 64%}'
+        '.ledger .spread>.indexLeaf{display:flex;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 9px}'
+        '.ledger .spread>.inkLeaf{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px 15px}'
+        '.ledger .indexLeaf .folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;white-space:nowrap}'
+        '.ledger .indexLeaf button{flex:0 0 auto;min-height:44px;padding:4px 6px;gap:8px}'
+        '.ledger .indexLeaf .etch{width:22%}.ledger .indexLeaf b{font-size:14px}'
+        '.ledger .seascape{height:104px}.ledger .inkLeaf ol{margin:7px 0 5px}'
+        '.ledger .nextTask{font-size:15px;margin:4px 0 7px}.ledger .logActions,.ledger .rewardLine{margin-top:5px}}\n')
 assert '</style' not in css and '</script' not in js
+import os
+if os.environ.get('MM_DEBUG'):
+    # Só para testes (nunca publicado): expõe o estado interno do jogo.
+    js += '\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu };\n'
+    out = pathlib.Path(os.environ['MM_DEBUG'])
 
 # 5) Página: sem base do ChatGPT, sem widget e sem scripts externos.
 h = (here / 'pagina.html').read_text(encoding='utf-8')
@@ -137,5 +213,6 @@ hone('<script type="module" src="./main.js"></script>', '<script>\n' + assets + 
 ver = hashlib.sha256(h.encode()).hexdigest()[:12]
 h = re.sub(r'data-release="[^"]*"', 'data-release="' + ver + '"', h, count=1)
 out.write_text(h, encoding='utf-8')
-(here.parent / 'version.txt').write_text(ver + '\n')
+if not os.environ.get('MM_DEBUG'):
+    (here.parent / 'version.txt').write_text(ver + '\n')
 print('ok', ver, len(h.encode()))

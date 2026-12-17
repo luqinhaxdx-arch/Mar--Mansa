@@ -11,9 +11,14 @@ Os arquivos vieram do site do jogo no ChatGPT, sem mudanças:
 `build11.py` junta tudo num arquivo único (`../index.html`) que funciona no GitHub Pages e também aberto direto do zip. Ajustes que ele faz:
 - **Save:** usa as mesmas chaves da versão do GitHub (`mare-mansa-portatil-71`), então quem já jogava continua de onde parou.
 - **Sem servidor:** relógio do mar pelo aparelho; aviso de atualização por `version.txt`; o ranking da turma só funciona no link do ChatGPT, então aqui ele mostra um aviso e os recordes pessoais.
-- **Celular:** textos de "clique" viram "toque".
+- **Celular:** textos de "clique" viram "toque" (também na dica das lendas e nos avisos de notificação).
 - **PC 1111–1350 px:** botões compactos na barra de baixo, para o Aquário não ficar coberto.
+- **Pistas das expedições (círculo dourado):** no celular a área de toque tem no mínimo 34 px de raio. O toque/clique na pista vale mesmo quando ela fica por cima de um botão da barra (a pista do Kraken ficava em cima do botão "Fossa das Sombras" e abria o mapa).
+- **Diário no celular deitado:** lista e página da lenda lado a lado, cada uma com rolagem própria, e a gravura menor, para o botão "Iniciar e navegar" aparecer sem rolar. A rolagem é mantida quando o diário se atualiza.
+- **Expedição iniciada durante a travessia:** ao chegar no mar da lenda, o barco segue sozinho para a região dela.
 
 Para gerar de novo: `python3 fonte11/build11.py`
+
+Build de teste (nunca publicar): `MM_DEBUG=/caminho/index.html python3 fonte11/build11.py` gera uma cópia com `globalThis.__mm` exposto, usada nos testes automáticos das lendas.
 
 A pasta `fonte/` guarda a versão 7.1.0 antiga, só como histórico.

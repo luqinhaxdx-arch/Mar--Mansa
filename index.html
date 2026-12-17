@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="19633fc2eb7e">
+<html lang="pt-BR" data-release="169036675b9f">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -1141,6 +1141,7 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 #logTracker[hidden]{display:none}
 
 @media(min-width:1111px) and (max-width:1350px){#dock .entry span{display:none}#dock .entry,#dock #collection{padding:0;width:53px;margin:0}#dock .entry i,#dock #achievements i{width:43px;left:4px}#quantity{position:absolute;top:-13px;right:-8px;background:#073245;border:1px solid #e9c38a;padding:1px 5px;font-size:.78rem;border-radius:8px}}
+@media (orientation:landscape) and (max-height:520px){.ledger #content:has(>.spread){display:flex;flex-direction:column;overflow:hidden}.ledger #content>.spread{flex:1 1 auto;min-height:0;grid-template-columns:36% 64%}.ledger .spread>.indexLeaf{display:flex;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 9px}.ledger .spread>.inkLeaf{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px 15px}.ledger .indexLeaf .folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;white-space:nowrap}.ledger .indexLeaf button{flex:0 0 auto;min-height:44px;padding:4px 6px;gap:8px}.ledger .indexLeaf .etch{width:22%}.ledger .indexLeaf b{font-size:14px}.ledger .seascape{height:104px}.ledger .inkLeaf ol{margin:7px 0 5px}.ledger .nextTask{font-size:15px;margin:4px 0 7px}.ledger .logActions,.ledger .rewardLine{margin-top:5px}}
 </style>
 </head>
 <body>
@@ -15836,7 +15837,7 @@ function Eu(e, t, n, r = globalThis.Notification, i = globalThis.window) {
 			o && d(), c = null;
 			return;
 		}
-		r !== c && m(r, ((t ? t.start + t.duration : e.p.atBite + e.p.phases.bite) - e.t) * 1e3, t ? "Gold Fish na linha!" : "Um peixe mordeu a isca!", t ? "Volte ao jogo e clique no momento certo." : "Clique para voltar à fisgada no Maré Mansa.");
+		r !== c && m(r, ((t ? t.start + t.duration : e.p.atBite + e.p.phases.bite) - e.t) * 1e3, t ? "Gold Fish na linha!" : "Um peixe mordeu a isca!", t ? (globalThis.mmTouch ? "Volte ao jogo e toque no momento certo." : "Volte ao jogo e clique no momento certo.") : (globalThis.mmTouch ? "Toque para voltar à fisgada no Maré Mansa." : "Clique para voltar à fisgada no Maré Mansa."));
 	}
 	function p(e, t, n) {
 		let r = e && pu(e, n);
@@ -15844,7 +15845,7 @@ function Eu(e, t, n, r = globalThis.Notification, i = globalThis.window) {
 			o && d(), c = null;
 			return;
 		}
-		c !== e && m(e, r, "Pista à vista · " + t, "Volte ao Maré Mansa e clique no círculo dourado antes que ele desapareça.");
+		c !== e && m(e, r, "Pista à vista · " + t, (globalThis.mmTouch ? "Volte ao Maré Mansa e toque no círculo dourado antes que ele desapareça." : "Volte ao Maré Mansa e clique no círculo dourado antes que ele desapareça."));
 	}
 	function m(e, t, n, l) {
 		if (d(), c = e, !(t <= 0)) try {
@@ -15868,7 +15869,7 @@ function Eu(e, t, n, r = globalThis.Notification, i = globalThis.window) {
 	}
 	function h(i, o) {
 		let s = () => {
-			i.checked = u(), i.disabled = !l, o.textContent = l ? r.permission === "denied" ? "O navegador bloqueou os avisos. Permita notificações para este site e ative a opção." : a ? "Você tem 30 segundos para clicar no círculo dourado. O aviso abre a aba atual do jogo." : "O aviso aparece quando o peixe morde e fecha ao fisgar ou quando o tempo acaba." : "Este navegador não oferece notificações no computador.";
+			i.checked = u(), i.disabled = !l, o.textContent = l ? r.permission === "denied" ? "O navegador bloqueou os avisos. Permita notificações para este site e ative a opção." : a ? (globalThis.mmTouch ? "Você tem 30 segundos para tocar no círculo dourado. O aviso abre o jogo." : "Você tem 30 segundos para clicar no círculo dourado. O aviso abre a aba atual do jogo.") : "O aviso aparece quando o peixe morde e fecha ao fisgar ou quando o tempo acaba." : "Este navegador não oferece notificações no computador.";
 		};
 		s(), i.onchange = async () => {
 			let a = i.checked;
@@ -19503,7 +19504,7 @@ function fd() {
 						round: !0
 					};
 				},
-				text: "Quando a silhueta surgir, espere os anéis da boia se alinharem. " + o + " em “Agora!” para a fisgada perfeita. Acertar perto também aumenta a chance de raro ou variante. Sem clicar, a pesca continua sozinha."
+				text: "Quando a silhueta surgir, espere os anéis da boia se alinharem. " + o + (globalThis.mmTouch ? " em “Agora!” para a fisgada perfeita. Acertar perto também aumenta a chance de raro ou variante. Sem tocar, a pesca continua sozinha." : " em “Agora!” para a fisgada perfeita. Acertar perto também aumenta a chance de raro ou variante. Sem clicar, a pesca continua sozinha.")
 			},
 			{
 				el: "#shop",
@@ -19609,7 +19610,7 @@ function fd() {
 			ranking: "Veja seus recordes pessoais e os placares semanal e geral da turma.",
 			treasure: o + " no baú quatro vezes para abrir. O que sair dele vai direto para Personalizar ou para o aquário.",
 			settings: "Na dúvida, deixe a qualidade em Automática. Lá embaixo fica o Backup da partida: guarde o código num lugar seguro.",
-			bottles: "Inicie uma expedição, navegue até a região e clique nas pistas brilhantes no mar para confirmar a lenda."
+			bottles: (globalThis.mmTouch ? "Inicie uma expedição, navegue até a região e toque nas pistas brilhantes no mar para confirmar a lenda." : "Inicie uma expedição, navegue até a região e clique nas pistas brilhantes no mar para confirmar a lenda.")
 		}, E = "";
 		e.addEventListener("pointerdown", (e) => {
 			let t = e.target.closest?.("#aquarium,#map,#mapBtn,#collection,#achievements,#wardrobe,#ranking,#boxDock,#settings,#bottles");
@@ -23841,12 +23842,14 @@ function Lm({ book: e, save: t, content: n, apply: r, voyage: i, state: a, launc
 			c.x.bottles.some((e) => !c.x.read.includes(e)),
 			!1
 		];
+		let mmS = [n.querySelector(".indexLeaf")?.scrollTop || 0, n.querySelector(".inkLeaf")?.scrollTop || 0, n.dataset.mmTale];
 		n.innerHTML = `<nav class="logTabs">${[
 			"Mar Aberto",
 			"Ártico",
 			"Garrafas",
 			"Expedições"
 		].map((e, t) => `<button data-volume="${t}" aria-pressed="${t === l}">${e}${i[t] ? " •" : ""}</button>`).join("")}</nav>` + (l === 2 ? b() : l === 3 ? x() : l === 1 && h() ? "<section class=\"paperLog\"><h3>Passagem do Norte</h3><p>Descubra 50 espécies ou variantes no Mar Aberto para abrir o volume do Ártico.</p><button data-locate=\"\">Ver mapa</button></section>" : y());
+		{ let e = n.querySelector(".indexLeaf"), t = n.querySelector(".inkLeaf"), r = l + u, i = e?.querySelector("[aria-pressed=true]"); e && (e.scrollTop = mmS[0]), t && mmS[2] === r && (t.scrollTop = mmS[1]); e && i && mmS[2] !== r && requestAnimationFrame(() => { let t = e.getBoundingClientRect(), n = i.getBoundingClientRect(); (n.top < t.top || n.bottom > t.bottom) && (e.scrollTop += n.top - t.top - 30); }); n.dataset.mmTale = r; }
 		let a = (e, t) => n.querySelectorAll(e).forEach((e) => e.onclick = () => t(e));
 		a("[data-volume]", (e) => {
 			l = +e.dataset.volume, l < 2 && (u = p(Am[l])?.id || Am[l].find((e) => e.id === s.focus)?.id || Am[l][0].id), C();
@@ -28629,7 +28632,7 @@ function fy() {
 }
 var py = null;
 function my(e) {
-	if (e.loot && (Q("#live").textContent = "Você pescou um baú do mar. Clique no baú para abrir."), $.sound && !e.escaped && Cm(!!(e.loot || e.fresh || e.newForm)), e.loot) return;
+	if (e.loot && (Q("#live").textContent = (globalThis.mmTouch ? "Você pescou um baú do mar. Toque no baú para abrir." : "Você pescou um baú do mar. Clique no baú para abrir.")), $.sound && !e.escaped && Cm(!!(e.loot || e.fresh || e.newForm)), e.loot) return;
 	!e.escaped && p[e.id].effect && (py = {
 		kind: p[e.id].effect,
 		at: $.played
@@ -28691,7 +28694,7 @@ var vy = Lm({
 			Hv("Aguarde o fim da fisgada dourada.");
 			return;
 		}
-		$.diary.focus = e, t !== null && _y.steer(t), ub = _y.tick(0, Vv()), By(), Kv(), Iv.close(), Tb(!0);
+		$.diary.focus = e, globalThis.mmPendingSteer = t === null && _y.crossing && e !== "tusk" ? e : null, t !== null && _y.steer(t), ub = _y.tick(0, Vv()), By(), Kv(), Iv.close(), Tb(!0);
 	},
 	apply() {
 		Qv(), gy.update();
@@ -28700,7 +28703,7 @@ var vy = Lm({
 function yy(e) {
 	ny = "diary", vy.start(e), Wy(), Iv.open || Iv.showModal();
 }
-globalThis.mmExtras.follow = yy, Q("#bottles").onclick = () => yy();
+globalThis.mmArriveSteer = () => { let e = globalThis.mmPendingSteer; if (globalThis.mmPendingSteer = null, !e || $.diary.focus !== e || !!Hl[e].polar !== !!ub.polar || _y.gold.animating) return; try { let t = ku(e, $, _y); t !== null && _y.steer(t); } catch (e) {} }, globalThis.mmExtras.follow = yy, Q("#bottles").onclick = () => yy();
 var by = document.createElement("button");
 by.id = "logTracker", by.hidden = !0, by.onclick = () => yy($.diary.focus), Q("main").append(by);
 var xy = "";
@@ -28722,7 +28725,7 @@ var Ty = null;
 function Ey(e) {
 	if (e.button || _y.paused || document.querySelector("dialog[open]")) return;
 	let t = e.currentTarget.getBoundingClientRect(), n = Math.min(t.width / xv.width, t.height / xv.height), r = (e.clientX - t.left - t.width / 2) / n + xv.width / 2, i = (e.clientY - t.top - t.height / 2) / n + xv.height / 2;
-	if (wf(Ty, r, i)) {
+	if (wf(Ty, r, i) || globalThis.mmTouch && Ty && Math.hypot(Ty.x - r, Ty.y - i) <= Math.max(Ty.r, 34 / n)) {
 		let t = Ty.clue;
 		if (_u($, t, _y.t, Vv(), _y.sightings)) {
 			e.preventDefault(), e.stopImmediatePropagation(), Ty = null, db = -1, bb(), $.diary.notes[t.id].step === 4 && ub.legend?.id !== t.id && globalThis.mmExtras.startReplay(t.id), Tb(!0);
@@ -28735,7 +28738,7 @@ function Ey(e) {
 	}
 	e.currentTarget === Jy && _y.gold.bite && _y.gold.strike();
 }
-xv.addEventListener("pointerdown", Ey, !0), Q("#boxDock").onclick = () => {
+xv.addEventListener("pointerdown", Ey, !0), window.addEventListener("pointerdown", (e) => { if (!Ty || e.target === xv || e.button || e.target.closest?.("dialog")) return; let t = xv.getBoundingClientRect(), n = Math.min(t.width / xv.width, t.height / xv.height), r = (e.clientX - t.left - t.width / 2) / n + xv.width / 2, i = (e.clientY - t.top - t.height / 2) / n + xv.height / 2; if (!(wf(Ty, r, i) || globalThis.mmTouch && Math.hypot(Ty.x - r, Ty.y - i) <= Math.max(Ty.r, 34 / n))) return; let a = 0; Ey({ button: 0, currentTarget: xv, clientX: e.clientX, clientY: e.clientY, preventDefault() {}, stopImmediatePropagation() { a = 1; } }); a && (e.preventDefault(), e.stopImmediatePropagation(), globalThis.mmClueTap = performance.now()); }, !0), window.addEventListener("click", (e) => { performance.now() - (globalThis.mmClueTap || -1e9) < 700 && (globalThis.mmClueTap = 0, e.preventDefault(), e.stopImmediatePropagation()); }, !0), Q("#boxDock").onclick = () => {
 	$.crates.length && (sy = sy.filter((e) => !e.loot), ty?.data.loot && (ty = null, Cv.hidden = !0), ny = "treasure", Iv.classList.add("narrow"), jg({
 		book: $,
 		world: Jv,
@@ -29077,7 +29080,7 @@ function bb() {
 	let n = ub;
 	ub = _y.tick(t, Vv()), _y.portTick(ub);
 	let r = _y.gold.banner;
-	ub = _y.gold.update(ub), r && !_y.gold.banner && (db = -1), Cy.tick(_y), globalThis.mmAtAnchor?.(ub), ub = globalThis.mmLegend?.(ub) ?? ub, !!$.north === ub.polar ? n?.crossing !== ub.crossing && (By(), ny === "map" && Vy()) : ($.north = ub.polar, By(), gy.arrive(), Kv(), ny === "map" && Vy(), Hv($.north ? "Chegamos ao Ártico!" : "De volta ao Mar Aberto!"));
+	ub = _y.gold.update(ub), r && !_y.gold.banner && (db = -1), Cy.tick(_y), globalThis.mmAtAnchor?.(ub), ub = globalThis.mmLegend?.(ub) ?? ub, !!$.north === ub.polar ? n?.crossing !== ub.crossing && (By(), ny === "map" && Vy()) : ($.north = ub.polar, globalThis.mmArriveSteer?.(), By(), gy.arrive(), Kv(), ny === "map" && Vy(), Hv($.north ? "Chegamos ao Ártico!" : "De volta ao Mar Aberto!"));
 	let i = gu($);
 	wy.tick(i, i ? Hl[i.id].name : "", Vv()), $.diary.expiryChanged && (delete $.diary.expiryChanged, Ty = null, db = -1, xy = "", Kv(), ny === "diary" && !document.hidden && vy.render()), _y.sightings.length && (hy.encounter(_y.sightings.splice(0)), globalThis.mmPay?.(), globalThis.mmExtras.refresh(), ny === "achievements" && zy(), ny === "diary" && !document.hidden && vy.render()), yb(ub.weather), $.sound && Om(ub.weather);
 }
@@ -29151,7 +29154,7 @@ function Tb(e = !1) {
 		if (wb(t), _y.gold.draw(Sv), Ty && Tf(Sv, Ty, l), $y() && _y.gold.bite) {
 			let e = ub.f >= .31 && ub.f <= .79;
 			Sv.save(), Sv.font = "900 " + Math.max(14, xv.height * .034) + "px Nunito", Sv.textAlign = "center", Sv.lineWidth = 5, Sv.strokeStyle = "#062338", Sv.fillStyle = e ? "#ffda70" : "#fff";
-			let t = e ? "Gold Fish · " + (Jy ? "Clique agora!" : "Volte ao jogo!") : "Gold Fish";
+			let t = e ? "Gold Fish · " + (Jy ? (globalThis.mmTouch ? "Toque agora!" : "Clique agora!") : "Volte ao jogo!") : "Gold Fish";
 			Sv.strokeText(t, xv.width * .5, xv.height * .82), Sv.fillText(t, xv.width * .5, xv.height * .82), Sv.restore();
 		}
 		$y() && eb.drawPip(Sv), $.grain && Zv() !== "eco" && ($y() || !Jv.gpu) && Vd(Sv, xv.width, xv.height, t), db = t;
