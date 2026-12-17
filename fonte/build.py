@@ -17,7 +17,7 @@ once('<title>Maré Mansa 7.1.0 · Passagem do Norte · Offline</title>',
      '<meta name="claude:search" content="Jogo de pesca relaxante em que um barquinho pesca sozinho em alto-mar enquanto você acompanha. '
      'Monte a coleção de espécies, decore o aquário, personalize o pescador e navegue pela carta náutica até o Ártico. '
      'Visual ilustrado de mar azul-turquesa, feito para jogar no celular deitado ou no computador. Jogo idle, incremental, de coleção.">')
-once('</head>', (here / 'mobile.css').read_text(encoding='utf-8') + (here / 'extras.css').read_text(encoding='utf-8') + '</head>')
+once('</head>', (here / 'mobile.css').read_text(encoding='utf-8') + (here / 'extras.css').read_text(encoding='utf-8') + (here / 'moedas.css').read_text(encoding='utf-8') + '</head>')
 once('<main>', (here / 'turn.html').read_text(encoding='utf-8') + '<main>')
 once('Edição portátil. Para continuar esta partida, abra o mesmo arquivo na mesma pasta e use o mesmo perfil do navegador.',
      'Edição para celular e computador. A partida fica salva neste navegador: para continuar, abra sempre pelo mesmo link e no mesmo navegador.')
@@ -99,8 +99,24 @@ once('  <div class="right">\n', '  <div class="right">\n   <button id="mapBtn" c
 # Lendas: replay no mar a partir do Diário e aviso quando uma lenda começa com uma janela aberta (extras.js).
 once('O_ = Gg.tick(t, _g()), !!$.north', 'O_ = globalThis.mmLegend ? globalThis.mmLegend(Gg.tick(t, _g())) : Gg.tick(t, _g()), !!$.north')
 once('<button class="back" id="trackLegend">', '${u ? `<button class="back mmReplay" data-replay="${r}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg>Rever no mar</button>` : ""}<button class="back" id="trackLegend">')
+# ===== Grande atualização: moedas, melhorias e pets (moedas.js / moedas.css) =====
+# Bichos do mar a cada 40 s em vez de 23 s (menos moedas por hora, ritmo mais calmo).
+once('u = Math.floor(r / 23), d = Au(u), f = r - u * 23 - 1.48', 'u = Math.floor(r / 40), d = Au(u), f = r - u * 40 - 1.48')
+once('ku(s % 23, 17.36, 21.67, 1.21, 1.13)', 'ku(s % 40, 27.36, 31.67, 1.21, 1.13)')
+# Visita pode ser ajustada (cachorro espanta o tubarão).
+once('b.alpha *= ku(f, 0, h === "gull" ? 12.4 : 16.89, 1.35, 1.13), b;', 'b.alpha *= ku(f, 0, h === "gull" ? 12.4 : 16.89, 1.35, 1.13), globalThis.mmVisit ? globalThis.mmVisit(b) : b;')
+# Pilha de moedas na caixa térmica e pets no convés: desenhados logo depois do barco.
+once('r.drawImage(v, de - ue * 4.5, I - ue * 6.245, ue * 9, ue * 7.55), id(', 'r.drawImage(v, de - ue * 4.5, I - ue * 6.245, ue * 9, ue * 7.55), globalThis.mmDeck?.(r, P, (x, y, z) => { let q = a.boat.localToWorld(T.clone().set(x, y, z)); return [de + ue * q.x, I - ue * Bh(q)]; }, ue, c.cooler === 1 ? 1.975 : c.cooler ? 1.774 : 1.649), id(')
+# Por cima de tudo: moedas voando, papagaio do pirata, "!" do tubarão.
+once('d && Jm(r, P, I, d), me.flash', 'd && Jm(r, P, I, d), globalThis.mmTop?.(r, P, I, a.expression), me.flash')
+once('return (C.sleep || C.surprise) && a.localToWorld(C.origin.set(0, 0, 0)), m.rotation.y', 'return a.localToWorld(C.origin.set(0, 0, 0)), m.rotation.y')
+# Gaivota chega com a moeda no bico.
+once('J(e, "#142241", 3, -1, 1.72, 1.94), e.restore();', 'J(e, "#142241", 3, -1, 1.72, 1.94), globalThis.mmBeak?.(e, a), e.restore();')
+# Baú: às vezes vem um saquinho de moedas ou uma cor nova de pet.
+once('let f = im(d);', 'let f = im(d); globalThis.mmChest?.(o);')
+once('Ag && t - Ag.at >= 4.8 && (Ag = null);', 'Ag && t - Ag.at >= 4.8 && (Ag = null); globalThis.mmCardOn = !!Ag;')
 i = s.rindex('</body>')
-s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + (here / 'extras.js').read_text(encoding='utf-8') + (here / 'tutorial.js').read_text(encoding='utf-8') + s[i:]
+s = s[:i] + (here / 'mobile.js').read_text(encoding='utf-8') + (here / 'extras.js').read_text(encoding='utf-8') + (here / 'moedas.js').read_text(encoding='utf-8') + (here / 'tutorial.js').read_text(encoding='utf-8') + s[i:]
 import hashlib
 ver = hashlib.sha256(s.encode()).hexdigest()[:12]
 s = s.replace('const BUILD = "__BUILD__";', 'const BUILD = "' + ver + '";', 1)

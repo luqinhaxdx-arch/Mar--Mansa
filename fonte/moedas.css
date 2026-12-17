@@ -1,0 +1,110 @@
+<style id="moedas">
+/* ==== Maré Mansa · moedas, Loja do Porto e pets (mesmo visual das janelas do jogo) ==== */
+#tools #shop{width:auto!important;padding:0 14px 1px 54px!important;margin-left:0!important}
+#shop i{width:50px;left:-6px}
+#shop i svg,#mmCoinToast i svg,.mmShop svg{display:block}
+#tools #shop span{display:inline!important;font-variant-numeric:tabular-nums;min-width:1.4em;text-align:left}
+#shop.mmBump i{animation:mmCoinBump .5s ease-out}
+@keyframes mmCoinBump{0%{transform:translateY(-52%) rotate(-10deg) scale(1)}35%{transform:translateY(-62%) rotate(8deg) scale(1.22)}100%{transform:translateY(-52%) rotate(-10deg) scale(1)}}
+#shopDot{position:absolute;top:-9px;right:-7px;width:18px;height:18px;border-radius:50%;background:#e95536;border:2px solid #ffefb9;box-shadow:0 0 0 0 #ffd75e;animation:mmPulse 1.8s infinite}
+#shopDot[hidden],#mmCoinHit[hidden],#mmCoinToast[hidden]{display:none}
+@keyframes mmPulse{0%{box-shadow:0 0 0 0 #ffd75eaa}70%{box-shadow:0 0 0 10px #ffd75e00}100%{box-shadow:0 0 0 0 #ffd75e00}}
+/* área de toque das moedas na caixinha */
+#mmCoinHit{position:absolute;z-index:2;padding:0;border:0;background:none;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mmCoinHit:hover{background:radial-gradient(ellipse at 50% 60%,#ffe9935c,transparent 70%)}
+.mmPill{position:absolute;left:50%;bottom:calc(100% - var(--pill,0px) + 2px);display:flex;align-items:center;gap:3px;padding:2px 9px 2px 3px;border-radius:12px 4px 12px 4px;background:linear-gradient(165deg,#164b5ef2,#082941f2);border:1px solid #f1d794;box-shadow:0 3px 0 #04192f8c,0 4px 10px #0015264a;color:#fff6d0;font:400 14px/1 Paytone,Nunito,sans-serif;letter-spacing:.03em;white-space:nowrap;transform:translateX(-50%);animation:mmPillBob 2.4s ease-in-out infinite}
+.mmPill:after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;background:#082941;border-right:1px solid #f1d794;border-bottom:1px solid #f1d794;transform:translateX(-50%) rotate(45deg)}
+.mmPill i{width:20px;height:20px;display:block}
+.mmPill i svg{width:100%;height:100%}
+#mmCoinHit.mmFull .mmPill{background:linear-gradient(165deg,#b9432a,#7c2318);border-color:#ffd6a1;animation:mmPillBob 1s ease-in-out infinite}
+#mmCoinHit.mmFull .mmPill:after{background:#7c2318}
+#mmCoinHit.mmRaid .mmPill{opacity:0;transition:opacity .3s}
+#mmCoinHit.mmSide .mmPill{left:auto;right:calc(100% + 2px);bottom:auto;top:50%;transform:translateY(-50%);animation:mmPillBobX 2.4s ease-in-out infinite}
+#mmCoinHit.mmSide .mmPill:after{left:auto;right:-6px;bottom:auto;top:50%;transform:translateY(-50%) rotate(-45deg)}
+#mmCoinHit.mmHide .mmPill{opacity:0;transition:opacity .25s}#mmCoinHit .mmPill{transition:opacity .25s}
+@keyframes mmPillBobX{0%,100%{transform:translate(0,-50%)}50%{transform:translate(-4px,-50%)}}
+@keyframes mmPillBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+#mmCoinHit:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mmCoinFx{position:absolute;z-index:6;width:22px;height:22px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 30%,#fffbe0 0 14%,#ffd75e 32%,#e2902c 78%);border:2px solid #6b3d1c;box-shadow:inset 0 0 0 2px #f2b44a,0 3px 6px #04192f88}
+/* aviso do papagaio */
+#mmCoinToast{position:absolute;z-index:3;left:50%;bottom:calc(clamp(24px,4vh,54px) + 96px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;max-width:min(470px,calc(100vw - 32px));text-align:left;color:var(--paper);background:linear-gradient(165deg,#164b5eec,#082941ed 60%,#092139ef);border:1px solid #f1d794db;border-radius:15px 6px 15px 6px;box-shadow:0 3px 0 #04192f8c,0 8px 22px #0015266b;animation:pop .3s ease-out}
+#mmCoinToast i{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 3px 2px #0314269c);transform:rotate(-8deg)}
+#mmCoinToast small{display:block;font:900 11px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#mmCoinToast strong{display:block;font:400 16px/1.2 Paytone,Nunito,sans-serif;letter-spacing:.03em}
+#mmCoinToast span{display:block;font-size:13px;color:var(--pale);font-weight:800}
+.mmCoinTip{position:absolute;left:50%;right:auto;bottom:calc(clamp(24px,4vh,54px) + 92px);transform:translateX(-50%);width:min(560px,calc(100vw - 32px))}
+.mmCoinTip .mmAvatar svg{width:100%;height:100%}
+/* bônus do baú */
+.mmChestBonus{display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px auto 12px;padding:6px 14px;width:max-content;max-width:100%;border-radius:12px 4px;background:#04233899;border:1px solid #f1d79480;font-weight:900;color:var(--paper)}
+.mmChestBonus svg{width:26px;height:26px}
+/* Loja do Porto */
+dialog.mmShop{width:min(94vw,880px);max-width:94vw}
+.mmShop .heading h2 svg{width:44px;height:44px}
+.mmShop .mmClose{width:40px;flex-shrink:0;border-radius:50%;display:grid;place-items:center}
+.mmShop .mmClose svg{width:18px;height:18px}
+.mmShop .heading{flex-wrap:wrap;row-gap:10px;padding-bottom:12px;border-bottom:1px solid #c6b4756b}
+.mmShopTop{order:3;flex-basis:100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mmPurse,.mmCaught{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:14px 5px;background:#04233899;border:1px solid #9aeddd40}
+.mmCaught{padding-left:14px}
+.mmPurse svg{width:34px;height:34px;transform:rotate(-8deg)}
+.mmPurse small,.mmCaught small{display:block;font:900 10.5px/1.2 Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.mmPurse strong,.mmCaught strong{display:block;font:400 1.25rem/1.1 Paytone,Nunito,sans-serif;letter-spacing:.03em}
+.mmShopTop .mmTabs{margin:0 0 0 auto;width:auto;min-width:250px}
+.mmShopBody{padding:14px 24px 22px}
+.mmLead{margin:0 0 12px;font-size:.92rem;font-weight:760;color:var(--pale,#cfe9e6);line-height:1.4}
+.mmCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.mmCard{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:6px 12px;padding:12px 14px;border-radius:18px 6px 18px 6px;background:radial-gradient(ellipse at 12% 30%,#388a8d86,transparent 62%),#072a40;border:1px solid #9aeddd69}
+.mmIco{grid-row:1/3;width:58px;height:58px;display:block;filter:drop-shadow(0 3px 2px #0314269c);transform:rotate(-8deg)}
+.mmIco svg{width:100%;height:100%}
+.mmInfo h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font:400 1.08rem/1.15 Paytone,Nunito,sans-serif;letter-spacing:.03em;color:var(--gold)}
+.mmInfo p{margin:0;font-size:.88rem;font-weight:760;line-height:1.35}
+.mmInfo .mmNext{margin:4px 0 0;padding:0;color:#9bcac8;font-size:.8rem}
+.mmLv{display:inline-flex;gap:3px}
+.mmLv i{width:9px;height:9px;border-radius:50%;background:#0423388a;border:1px solid #87bfbd73}
+.mmLv i.on{background:linear-gradient(#ffe3a1,#f9bd56);border-color:#ffdf8c}
+.mmFoot{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mmNeed{font-size:.78rem;font-weight:900;color:#f6a88f}
+.mmNeed.ok{color:#9be3b0}
+.mmMax{font-size:.82rem;font-weight:1000;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.mmBuy{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 8px;border-radius:11px 4px 11px 4px;border:1px solid #ffdf8c;background:linear-gradient(#ffe3a1,#f9bd56);color:#102e3a;font-weight:1000;font-size:.95rem}
+.mmBuy svg{width:24px;height:24px}
+.mmBuy:disabled{opacity:.45;filter:grayscale(.6);cursor:default}
+.mmBuy:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.mmEquip{padding:6px 16px;background:#0423388a;border-color:#87bfbd73;color:#ddf5ef}
+.mmEquip.on{background:linear-gradient(#bff3cf,#6fd39a);border-color:#c8ffd9;color:#0b3a2a}
+.mmPets{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.mmPet{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;text-align:left}
+.mmPetArt{width:100%;height:auto;aspect-ratio:180/150;max-height:150px;object-fit:contain;border-radius:14px 5px;background:#04233866}
+.mmPet .mmFoot{grid-column:1}
+.mmPet.locked .mmInfo h3{color:#c9d8d6}
+.mmSkins{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mmSkin{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:10px 4px;border:1px solid #87bfbd55;background:#0423388a;color:#ddf5ef;font-size:.74rem;font-weight:900}
+.mmSkin i{width:16px;height:16px;border-radius:50%;border:1px solid #00000066}
+.mmSkin.sel{border-color:var(--gold);background:#1b5867}
+.mmSkin:disabled{opacity:.45}
+.mmSoon{margin:12px 0 0;font-size:.82rem;font-weight:800;color:#9bcac8;text-align:center}
+/* placa de vídeo (Configurações) */
+.mmGpu .sub{margin:4px 0}.mmGpu .mmWarn{color:#f6c08f;font-weight:900}.mmGpu .mmHow{font-size:.84rem;line-height:1.4}
+@media(max-height:500px){
+ .mmShop .heading{flex-wrap:nowrap;padding:8px 14px;gap:10px}
+ .mmShop .heading h2{font-size:17px;white-space:nowrap}
+ .mmShop .heading h2 svg{width:34px;height:34px}
+ .mmShop .mmClose{order:2}
+ .mmShopTop{order:1;flex:1;flex-basis:auto;flex-wrap:nowrap;justify-content:flex-end;gap:8px}
+ .mmPurse,.mmCaught{padding:3px 10px 3px 6px}
+ .mmPurse small,.mmCaught small{font-size:9.5px}
+ .mmPurse svg{width:28px;height:28px}
+ .mmPurse strong,.mmCaught strong{font-size:1.05rem}
+ .mmShopTop .mmTabs{min-width:200px;margin:0}
+ .mmShopTop .mmTabs button{padding:6px 12px}
+ .mmShopBody{padding:10px 16px 14px}
+ .mmCards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+ .mmPets{grid-template-columns:repeat(3,1fr)}
+ .mmPetArt{max-height:96px}
+ .mmIco{width:46px;height:46px}
+ .mmLead{font-size:.84rem;margin-bottom:8px}
+ #mmCoinToast{padding:6px 14px 6px 8px;bottom:calc(max(12px,var(--sab) + 4px) + 74px)}#mmCoinToast i{width:38px;height:38px}
+ .mmCoinTip{bottom:calc(max(12px,var(--sab) + 4px) + 70px)}
+}
+@media(max-width:700px){.mmShopTop .mmTabs{margin:0;width:100%}.mmPets{grid-template-columns:1fr}}
+</style>

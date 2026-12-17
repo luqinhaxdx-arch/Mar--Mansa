@@ -152,6 +152,7 @@
   x.perfect++; save();
   globalThis.mmHaptic?.(2);
   float(pos, "Fisgada perfeita!", sub);
+  globalThis.mmStrike?.(p); // molinete (moedas.js)
  }
  const tap = (e) => {
   if (e.pointerType === "mouse" && e.button) return;

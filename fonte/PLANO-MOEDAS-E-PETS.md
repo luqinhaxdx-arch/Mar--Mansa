@@ -1,5 +1,17 @@
 # Plano · Grande atualização: moedas, melhorias e pets
 
+> ## ✅ FEITO (dezembro de 2026)
+> Tudo deste plano foi implementado em `moedas.js` / `moedas.css`, menos o que está marcado como "futuro":
+> - visitas a cada 40 s; 1 moeda por bicho (gaivota no bico, golfinhos, tartaruga, foca e filhote); tubarão não dá;
+> - pilha de moedas na caixinha (25 / 40 / 60), etiqueta com a quantidade, toque ou clique para guardar;
+> - tubarão: "!" em cima do pescador e a pesca pausa enquanto ele estiver por perto (o cachorro espanta);
+> - papagaio do pirata: rouba 1 moeda a cada 5 min com o jogo aberto e parado (o gato espanta);
+> - lendas ao vivo: 8 moedas (15 nas raras); replay não dá; baús: 3 a 8 moedas ou cor nova de pet;
+> - Loja do Porto com Isca, Linha reforçada, Molinete, Caixinha maior e os pets Cachorro, Gato e Papagaio (4 cores cada);
+> - aviso de GPU integrada no PC (dica quando o jogo fica lento + informação em Configurações);
+> - tutorial e backup incluem as moedas.
+> - **Futuro (não feito):** barco 2 com 2 pets e motor mais rápido; ajuste dinâmico de qualidade no PC.
+
 > ## ⚠️ PRIMEIRO TÓPICO DA PRÓXIMA SESSÃO: desempenho no PC com GPU
 > - Notebook com RTX 3050 6 GB roda a **23–24 fps** e cai bastante. No Ultra era para rodar tudo no máximo e liso.
 > - **Investigar:**

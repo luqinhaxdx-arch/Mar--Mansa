@@ -158,7 +158,7 @@
  const summary = (save) => { const n = Object.keys(save.known || {}).length; return n + (n === 1 ? " espécie" : " espécies") + " · " + (save.total || 0) + " peixes pescados"; };
  const makeCode = () => {
   globalThis.mmSave?.();
-  const body = JSON.stringify({ v: 1, seed: localStorage.getItem(SEED), save: localStorage.getItem(SAVE), extras: localStorage.getItem("mare-mansa-extras") });
+  const body = JSON.stringify({ v: 1, seed: localStorage.getItem(SEED), save: localStorage.getItem(SAVE), extras: localStorage.getItem("mare-mansa-extras"), moedas: localStorage.getItem("mare-mansa-moedas") });
   return "MAREMANSA1-" + hash(body) + "-" + b64(body);
  };
  const readCode = (code) => {
@@ -211,6 +211,7 @@
    localStorage.setItem(SEED, pending.data.seed);
    localStorage.setItem(SAVE, pending.data.save);
    if (typeof pending.data.extras === "string") localStorage.setItem("mare-mansa-extras", pending.data.extras);
+   if (typeof pending.data.moedas === "string") localStorage.setItem("mare-mansa-moedas", pending.data.moedas);
    location.reload();
   }
  });

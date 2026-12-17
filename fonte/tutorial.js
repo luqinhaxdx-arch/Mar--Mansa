@@ -23,6 +23,7 @@
  const STEPS = [
   { text: "Olá, pescador! Eu sou a Benedita, faroleira da Baía dos Faróis. Vou te mostrar o básico do Maré Mansa. Seu barco pesca sozinho, até com o jogo fechado: quando você volta, os peixes estão esperando." },
   { rect: bobRect, text: "Fique de olho na boia. Quando o peixe morder, aparece um anel dourado nela. " + tapWord + " na hora certa para uma fisgada perfeita: o peixe vem mais pesado e não escapa." },
+  { el: "#shop", text: "Moedas: os bichos do mar deixam moedas na caixinha do barco. " + tapWord + " na pilha para guardar e gaste na Loja do Porto com melhorias e pets. Cuidado com o papagaio do pirata: se você ficar parado muito tempo, ele vem roubar as moedas da caixinha!" },
   { el: "#collection", text: "Coleção: todas as espécies e variantes que você já pescou, com o peso recorde de cada uma. O número mostra quantas faltam." },
   { el: "#achievements", text: "Conquistas: o diário de bordo, com lendas avistadas, medalhas e descobertas." },
   { el: "#aquarium", text: "Aquário: os peixes que você pescou nadando de verdade. Dá para decorar com os itens que saem dos baús." },
@@ -141,5 +142,61 @@
   st.tips = {}; save();
   setTimeout(start, 120);
  });
+
+ // ---------- Placa de vídeo (PC): avisa quando o navegador está na GPU integrada ----------
+ if (!touch) {
+  let raw = "";
+  try {
+   const c = d.createElement("canvas"), g = c.getContext("webgl", { powerPreference: "high-performance" });
+   if (g) {
+    const ext = g.getExtension("WEBGL_debug_renderer_info");
+    raw = String(g.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : g.RENDERER) || "");
+    g.getExtension("WEBGL_lose_context")?.loseContext();
+   }
+  } catch {}
+  let name = raw.replace(/^ANGLE \([^,]*,\s*/, "").replace(/ANGLE Metal Renderer:\s*/i, "").replace(/\s*\(0x[0-9a-f]+\)/gi, "").replace(/\s*(Direct3D|D3D1|OpenGL|Vulkan|Metal).*$/i, "").replace(/,.*$/, "").replace(/\(R\)|\(TM\)/gi, "").replace(/\s+/g, " ").trim() || (/SwiftShader|llvmpipe|Basic Render|Software/i.test(raw) ? "Renderização por software" : raw);
+  const soft = /SwiftShader|llvmpipe|Basic Render|Software/i.test(raw);
+  const igpu = !soft && !/Arc|NVIDIA|GeForce|Quadro|RTX|GTX|Radeon\s*(RX|Pro|R9|HD\s*\d)|Apple/i.test(raw) && /Intel|UHD|Iris|HD Graphics|Radeon(\s*\(TM\))?\s*(Vega\s*\d+\s*)?Graphics|Radeon\s*\d{3,4}M/i.test(raw);
+  const win = /Windows/i.test(navigator.userAgent);
+  const how = soft
+   ? "A aceleração de hardware do navegador está desligada, então o jogo está sendo desenhado pelo processador. No Chrome ou Edge: Configurações → Sistema → ative \u201cUsar aceleração gráfica quando disponível\u201d e reabra o navegador."
+   : win
+    ? "Se o seu computador tem uma placa de vídeo dedicada (NVIDIA ou AMD), o jogo roda bem mais liso nela: no Windows, abra Configurações → Sistema → Tela → Elementos gráficos, escolha o seu navegador, marque \u201cAlto desempenho\u201d e reabra o navegador."
+    : "Se o seu computador tem uma placa de vídeo dedicada (NVIDIA ou AMD), configure o sistema para o navegador usar ela e reabra o navegador.";
+  const warn = soft || igpu;
+  globalThis.mmGpu = { raw, name, igpu, soft };
+  const prevGpu = globalThis.mmSettings;
+  globalThis.mmSettings = () => (prevGpu ? prevGpu() : "") + (!name ? "" : '<div class="mmPrefs mmGpu"><b>Placa de vídeo</b><p class="sub' + (warn ? " mmWarn" : "") + '"></p>' + (warn ? '<p class="sub mmHow"></p>' : "") + "</div>");
+  // preenche os textos com textContent (o nome vem do navegador)
+  new MutationObserver(() => {
+   const box = d.querySelector(".mmGpu:not(.mmFilled)");
+   if (!box) return;
+   box.classList.add("mmFilled");
+   box.querySelector(".sub").textContent = (warn ? "\u26a0 " : "\u2713 ") + name + (soft ? " (sem aceleração)" : igpu ? " (integrada)" : "");
+   if (warn) box.querySelector(".mmHow").textContent = how;
+  }).observe(main, { childList: true, subtree: true });
+  // Aviso uma vez só, e só se o jogo estiver lento (abaixo de 40 fps).
+  if (warn && !st.tips.gpu) {
+   let frames = 0, t0 = 0, done = false;
+   const count = (t) => {
+    if (done) return;
+    if (d.hidden || d.querySelector("dialog[open]") || !ov.hidden || d.getElementById("boarding")) { t0 = 0; frames = 0; return requestAnimationFrame(count); }
+    if (!t0) t0 = t;
+    frames++;
+    if (t - t0 < 6000) return requestAnimationFrame(count);
+    done = true;
+    const fps = frames * 1000 / (t - t0);
+    if (fps >= 40 && !soft) return;
+    st.tips.gpu = 1; save();
+    const tip = d.createElement("div");
+    tip.className = "mmTip mmCoinTip mmGpuTip";
+    tip.innerHTML = avatar + '<div><small>Dica da Benedita · Jogo lento?</small><p></p></div><button type="button" class="back">Entendi</button>';
+    tip.querySelector("p").textContent = (soft ? "" : "O navegador está usando a placa de vídeo integrada (" + name + "). ") + how + " Isso também fica em Configurações.";
+    tip.querySelector("button").onclick = () => tip.remove();
+    main.append(tip);
+   };
+   setTimeout(() => requestAnimationFrame(count), 9000);
+  }
+ }
 }
 </script>
