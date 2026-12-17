@@ -83,9 +83,9 @@ Funciona no celular (deitado) e no PC. Mantém o visual do jogo: modelos 3D no m
 
 | Pet | Capturas | Moedas | Poder | Cores |
 |---|---|---|---|---|
-| Cachorro | 150 | 1500 | Espanta tubarões, com animação de latido | caramelo, preto, branco, malhado |
-| Gato | 300 | 2500 | Espanta os papagaios ladrões | laranja, cinza, preto, frajola |
-| Papagaio | 500 | 4000 | Traz 1 moeda a cada ~4 min | verde, arara azul-amarela, vermelho |
+| Cachorro | 100 | 500 | Espanta tubarões, com animação de latido | caramelo, preto, branco, malhado |
+| Gato | 120 | 750 | Espanta os papagaios ladrões | laranja, cinza, preto, frajola |
+| Papagaio | 150 | 1000 | Traz 1 moeda a cada ~4 min | verde, arara azul-amarela, vermelho |
 
 - As cores extras vêm nos baús. Os pets ficam no barco junto do pescador.
 
@@ -141,9 +141,11 @@ Funciona no celular (deitado) e no PC. Mantém o visual do jogo: modelos 3D no m
 | Isca III | 120 | 400 |
 | Isca IV | 250 | 800 |
 | Isca V | 500 | 1500 |
-| Cachorro | 150 | 1500 |
-| Gato | 300 | 2500 |
-| Papagaio | 500 | 4000 |
+| Cachorro | 100 | 500 |
+| Gato | 120 | 750 |
+| Papagaio | 150 | 1000 |
+
+- **Rebalanceio (dez/2026):** pets mais baratos, a pedido: cachorro 100 peixes / 500 moedas, gato 120 / 750, papagaio 150 / 1000.
 
 - **Tempo base de cada pescada: não muda.** O tubarão já vai atrasar um pouco. A isca continua sendo a melhoria comprada que encurta a espera.
 - Ao implementar, medir quantos peixes por hora o jogo dá hoje e conferir se essas travas ficam no ritmo das moedas. Se ficarem fora, avisar antes de mudar.

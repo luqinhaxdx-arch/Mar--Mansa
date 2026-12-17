@@ -40,21 +40,21 @@
  const CAP = [25, 40, 60];
  const cap = () => CAP[S.upg.caixa] || 25;
  const PETS = {
-  dog: { name: "Cachorro", need: 150, price: 1500, power: "Late para os tubarões e espanta eles. O pescador não para mais de pescar.",
+  dog: { name: "Cachorro", need: 100, price: 500, power: "Late para os tubarões e espanta eles. O pescador não para mais de pescar.",
    skins: [
     { name: "Caramelo", body: "#d98b45", dark: "#a95d27", light: "#f6d29c", ear: "#9a5222" },
     { name: "Preto", body: "#33323a", dark: "#1e1d24", light: "#c98b4f", ear: "#1e1d24" },
     { name: "Branco", body: "#f3ede3", dark: "#d8cbb8", light: "#fffaf2", ear: "#e0cdb4" },
     { name: "Malhado", body: "#f3ede3", dark: "#d8cbb8", light: "#fffaf2", ear: "#7b4b2a", spots: "#8a5732" }
    ] },
-  cat: { name: "Gato", need: 300, price: 2500, power: "Espanta o papagaio do pirata. Suas moedas ficam seguras na caixinha.",
+  cat: { name: "Gato", need: 120, price: 750, power: "Espanta o papagaio do pirata. Suas moedas ficam seguras na caixinha.",
    skins: [
     { name: "Laranja", body: "#f0963f", dark: "#c4651f", light: "#ffd9a8", stripe: "#c76a23", eye: "#7cc94c" },
     { name: "Cinza", body: "#9aa5b1", dark: "#6d7784", light: "#dfe5ea", stripe: "#717c89", eye: "#f2c14e" },
     { name: "Preto", body: "#2c2b33", dark: "#18171d", light: "#45444f", eye: "#9be05a" },
     { name: "Frajola", body: "#2c2b33", dark: "#18171d", light: "#fbf8f1", eye: "#f2c14e", tux: 1 }
    ] },
-  parrot: { name: "Papagaio", need: 500, price: 4000, power: "A cada 4 minutos, voa por aí e volta trazendo uma moeda para a caixinha.",
+  parrot: { name: "Papagaio", need: 150, price: 1000, power: "A cada 4 minutos, voa por aí e volta trazendo uma moeda para a caixinha.",
    skins: [
     { name: "Verde", body: "#3fb34f", dark: "#23803a", head: "#9bd84f", wing: "#2c6fd1", belly: "#7fd05a" },
     { name: "Arara-azul", body: "#2f86e0", dark: "#1d5fae", head: "#2f86e0", wing: "#1d4f9a", belly: "#ffd23f" },
