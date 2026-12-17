@@ -195,6 +195,10 @@ css += ('@media (max-width:1100px){.mmShop .heading{position:relative;padding-ri
 # Celulares de até 720 px deitados: o botão do mar ("Mar Aberto · hora · clima") tinha 264 px
 # de área de toque e cobria o botão do Aquário. Fica mais estreito (o texto já cabia).
 css += '@media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}\n'
+# Renda por hora embaixo do contador de moedas (balanceamento).
+css += ('#tools #shop{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.05}'
+        '#tools #shop .mmRate{display:block;font:800 10.5px/1 Nunito,sans-serif;color:#ffd77e;opacity:.92;margin-top:2px;letter-spacing:.02em;white-space:nowrap}'
+        '#tools #shop .mmRate.mmBoost{color:#9ff5c9}#tools #shop .mmRate:empty{display:none}')
 assert '</style' not in css and '</script' not in js
 import os
 if os.environ.get('MM_DEBUG'):

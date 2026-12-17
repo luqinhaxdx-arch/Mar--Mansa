@@ -152,3 +152,19 @@ once('return !p.farol && e >= 100 && p.coins >= 1500 ||', 'return !p.farol && e 
 once('\t\t\tlet s = p.active ? se : ce, c = p.pile, l = r * .118,', '\t\t\tlet s = p.active ? se : ce, c = Math.min(p.pile, s.length * 10), l = r * .118,')
 once(', ye = (e, t) => {\n\t\t\tlet n = p.active ? se : ce,', ', ye = (e, t) => {\n\t\t\te = Math.min(e, (p.active ? se : ce).length * 10 - 1);\n\t\t\tlet n = p.active ? se : ce,')
 once('let m = p.pile >= y() ? "Cheia" : String(p.pile);', 'let m = p.pile >= y() ? "Cheia" : p.pile.toLocaleString("pt-BR");')
+
+# ---------- HUD: renda dos bichos por hora, embaixo das moedas (como no Cookie Clicker) ----------
+once('wt.innerHTML = "<i>" + St + "</i><span id=\\"coinCount\\">" + u(p.coins) + "</span><b id=\\"shopDot\\" hidden></b>"',
+     'wt.innerHTML = "<i>" + St + "</i><span id=\\"coinCount\\">" + u(p.coins) + "</span><small class=\\"mmRate\\" id=\\"mmRate\\"></small><b id=\\"shopDot\\" hidden></b>"')
+once('let lt = () => e.getElementById("coinCount");',
+     'let lt = () => e.getElementById("coinCount"), mmHudRate = () => {\n'
+     '\t\t\tlet t = e.getElementById("mmRate"), n = p.effects?.whistle > (a()?.t ?? 0), r = "+" + u(mmRate(p) * (n ? 2 : 1)) + "/h";\n'
+     '\t\t\tt && t.textContent !== r && (t.textContent = r, t.classList.toggle("mmBoost", n), t.title = "Renda dos bichos por hora de dia" + (n ? " (Apito ativo: ×2)" : ""));\n'
+     '\t\t};\n'
+     '\t\tsetInterval(mmHudRate, 3e3);')
+once('t.textContent = u(p.coins);', 't.textContent = u(p.coins), mmHudRate();')
+
+# ---------- Cartão do peixe pescado: no meio da tela, abaixo do barco ----------
+# Antes ficava no alto, colado no botão de moedas (Cv = canvas #catchCard).
+once('Cv.style.width = o * 560 + "px", Cv.style.left = s + "px", Cv.style.top = (a ? t.bottom + 3 : Math.max(3, innerHeight * .025)) + "px";',
+     'Cv.style.width = o * 560 + "px", Cv.style.left = innerWidth * .5 + "px", Cv.style.top = Math.max(t.bottom + 3, innerHeight * (innerWidth / innerHeight > 1.95 ? .43 : .4)) + "px";')

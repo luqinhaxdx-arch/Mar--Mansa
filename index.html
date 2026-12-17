@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="36cf81120646">
+<html lang="pt-BR" data-release="a45038f48581">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -1144,7 +1144,7 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 @media (orientation:landscape) and (max-height:520px){.ledger #content:has(>.spread){display:flex;flex-direction:column;overflow:hidden}.ledger #content>.spread{flex:1 1 auto;min-height:0;grid-template-columns:36% 64%}.ledger .spread>.indexLeaf{display:flex;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 9px}.ledger .spread>.inkLeaf{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px 15px}.ledger .indexLeaf .folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;white-space:nowrap}.ledger .indexLeaf button{flex:0 0 auto;min-height:44px;padding:4px 6px;gap:8px}.ledger .indexLeaf .etch{width:22%}.ledger .indexLeaf b{font-size:14px}.ledger .seascape{height:104px}.ledger .inkLeaf ol{margin:7px 0 5px}.ledger .nextTask{font-size:15px;margin:4px 0 7px}.ledger .logActions,.ledger .rewardLine{margin-top:5px}}
 @media (max-width:1100px){.mmShop .heading{position:relative;padding-right:62px!important}.mmShop .heading .mmClose{position:absolute;top:8px;right:12px;margin:0}}@media (max-width:800px){.mmShop .heading{flex-wrap:wrap!important;row-gap:6px!important;padding-right:14px!important}.mmShop .heading h2{padding-right:50px}.mmShop .mmShopTop{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:6px}.mmShop .mmShopTop .mmTabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 0 auto}.mmShop .mmShopTop .mmTabs button{flex:1 1 0;padding:5px 6px}}
 @media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}
-</style>
+#tools #shop{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.05}#tools #shop .mmRate{display:block;font:800 10.5px/1 Nunito,sans-serif;color:#ffd77e;opacity:.92;margin-top:2px;letter-spacing:.02em;white-space:nowrap}#tools #shop .mmRate.mmBoost{color:#9ff5c9}#tools #shop .mmRate:empty{display:none}</style>
 </head>
 <body>
 <section id="boarding">
@@ -19175,11 +19175,15 @@ function dd() {
 			let m = p.pile >= y() ? "Cheia" : p.pile.toLocaleString("pt-BR");
 			it.textContent !== m && (it.textContent = m, rt.classList.toggle("mmFull", p.pile >= y()));
 		}
-		let lt = () => e.getElementById("coinCount");
+		let lt = () => e.getElementById("coinCount"), mmHudRate = () => {
+			let t = e.getElementById("mmRate"), n = p.effects?.whistle > (a()?.t ?? 0), r = "+" + u(mmRate(p) * (n ? 2 : 1)) + "/h";
+			t && t.textContent !== r && (t.textContent = r, t.classList.toggle("mmBoost", n), t.title = "Renda dos bichos por hora de dia" + (n ? " (Apito ativo: ×2)" : ""));
+		};
+		setInterval(mmHudRate, 3e3);
 		function ut() {
 			let t = lt();
 			if (!t) return;
-			t.textContent = u(p.coins);
+			t.textContent = u(p.coins), mmHudRate();
 			let n = e.getElementById("shop");
 			n?.classList.remove("mmBump"), n?.offsetWidth, n?.classList.add("mmBump"), Lt();
 		}
@@ -19277,7 +19281,7 @@ function dd() {
 		let St = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"13.2\" rx=\"9\" ry=\"8.6\" fill=\"#b8651c\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"8.6\" fill=\"url(#mmCg)\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"6.1\" fill=\"none\" stroke=\"#e39a35\" stroke-width=\".9\"/><path d=\"M7.6 11.8q2.6-3.4 6.2 0q-3.6 3.4-6.2 0Zm6.1 0 2.6-1.9v3.8Z\" fill=\"#d98426\"/><ellipse cx=\"8.6\" cy=\"8\" rx=\"1.8\" ry=\".9\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(-38 8.6 8)\"/><defs><linearGradient id=\"mmCg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6c2\"/><stop offset=\".4\" stop-color=\"#ffd75e\"/><stop offset=\"1\" stop-color=\"#e2902c\"/></linearGradient></defs></svg>", Ct = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 20q-3-5 0-11q3-5 7-3q2 4-1 9q-2 4-6 5Z\" fill=\"#2ea14a\" stroke=\"#1d5f30\" stroke-width=\".8\"/><circle cx=\"14.6\" cy=\"6.6\" r=\"3.6\" fill=\"#e0352f\" stroke=\"#7a1f1c\" stroke-width=\".7\"/><path d=\"M17.4 5.6q2.6-.2 2.4 2.4q-.6 1.8-2 1.6q1-1.4-.4-1.8Z\" fill=\"#f2c14e\" stroke=\"#7a5a1c\" stroke-width=\".5\"/><circle cx=\"15.3\" cy=\"6.3\" r=\"1.3\" fill=\"#141414\"/><path d=\"M11.4 5.4l7-1\" stroke=\"#141414\" stroke-width=\".7\"/><path d=\"M8 13q-3 4-1 8l2-4Z\" fill=\"#2c6fd1\"/></svg>";
 		rt.querySelector(".mmPill i").innerHTML = St;
 		let wt = e.createElement("button");
-		wt.className = "entry", wt.id = "shop", wt.title = "Loja do Porto", wt.setAttribute("aria-label", "Moedas e Loja do Porto"), wt.innerHTML = "<i>" + St + "</i><span id=\"coinCount\">" + u(p.coins) + "</span><b id=\"shopDot\" hidden></b>", e.getElementById("tools")?.prepend(wt), dispatchEvent(new Event("resize"));
+		wt.className = "entry", wt.id = "shop", wt.title = "Loja do Porto", wt.setAttribute("aria-label", "Moedas e Loja do Porto"), wt.innerHTML = "<i>" + St + "</i><span id=\"coinCount\">" + u(p.coins) + "</span><small class=\"mmRate\" id=\"mmRate\"></small><b id=\"shopDot\" hidden></b>", e.getElementById("tools")?.prepend(wt), dispatchEvent(new Event("resize"));
 		let Tt = {
 			isca: "<svg viewBox=\"0 0 24 24\"><path d=\"M12 2v6\" stroke=\"#6b8a96\" stroke-width=\"1.3\"/><path d=\"M8.2 10q3.8-4 7.6 0q1.6 5-3.8 9.5q-5.4-4.5-3.8-9.5Z\" fill=\"#ff8a3d\" stroke=\"#7a3216\" stroke-width=\".9\"/><path d=\"M9.4 11.2q2.6-2.4 5.2 0\" stroke=\"#ffd2a1\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M12 19.5v2.2q0 1.4 1.6 1.2\" stroke=\"#6b8a96\" stroke-width=\"1.2\" fill=\"none\"/></svg>",
 			linha: "<svg viewBox=\"0 0 24 24\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.5\" ry=\"8.5\" fill=\"#1f7d8f\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"5.2\" ry=\"5.2\" fill=\"#c9f3f5\" stroke=\"#0b4a5c\" stroke-width=\".8\"/><path d=\"M6.6 9.2q5.4 2 10.8-.4M6.4 12.6q5.6 2 11.2-.4M7.2 15.8q4.8 1.6 9.6-.2\" stroke=\"#e9fbff\" stroke-width=\".9\" fill=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#0b4a5c\"/></svg>",
@@ -28582,7 +28586,7 @@ for (let e of [
 function Ov() {
 	Ev();
 	let e = Q("h1 img").getBoundingClientRect(), t = Q("#tools").getBoundingClientRect(), n = e.right + 10, r = t.left - 14, i = r - n, a = i < 325, o = Math.min(1.28, Math.max(.74, innerHeight / 795), a ? innerWidth / 650 : i / 433), s = a ? innerWidth * .5 : Math.min(innerWidth * .5, r - o * 216);
-	Cv.style.width = o * 560 + "px", Cv.style.left = s + "px", Cv.style.top = (a ? t.bottom + 3 : Math.max(3, innerHeight * .025)) + "px";
+	Cv.style.width = o * 560 + "px", Cv.style.left = innerWidth * .5 + "px", Cv.style.top = Math.max(t.bottom + 3, innerHeight * (innerWidth / innerHeight > 1.95 ? .43 : .4)) + "px";
 }
 var kv = document.createElement("div");
 kv.className = "grain";
