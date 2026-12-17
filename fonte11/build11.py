@@ -180,6 +180,18 @@ css += ('@media (orientation:landscape) and (max-height:520px){'
         '.ledger .indexLeaf .etch{width:22%}.ledger .indexLeaf b{font-size:14px}'
         '.ledger .seascape{height:104px}.ledger .inkLeaf ol{margin:7px 0 5px}'
         '.ledger .nextTask{font-size:15px;margin:4px 0 7px}.ledger .logActions,.ledger .rewardLine{margin-top:5px}}\n')
+# Loja do Porto no celular: o X ficava no meio do cabeçalho, entre o título e as moedas.
+# Agora fica no canto superior direito; até 800 px, moedas, peixes e abas vão numa linha
+# abaixo do título.
+css += ('@media (max-width:1100px){.mmShop .heading{position:relative;padding-right:62px!important}'
+        '.mmShop .heading .mmClose{position:absolute;top:8px;right:12px;margin:0}}'
+        '@media (max-width:800px){.mmShop .heading{flex-wrap:wrap!important;row-gap:6px!important;padding-right:14px!important}'
+        '.mmShop .heading h2{padding-right:50px}.mmShop .mmShopTop{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:6px}'
+        '.mmShop .mmShopTop .mmTabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 0 auto}'
+        '.mmShop .mmShopTop .mmTabs button{flex:1 1 0;padding:5px 6px}}\n')
+# Celulares de até 720 px deitados: o botão do mar ("Mar Aberto · hora · clima") tinha 264 px
+# de área de toque e cobria o botão do Aquário. Fica mais estreito (o texto já cabia).
+css += '@media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}\n'
 assert '</style' not in css and '</script' not in js
 import os
 if os.environ.get('MM_DEBUG'):
