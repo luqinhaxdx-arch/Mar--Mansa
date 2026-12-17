@@ -22094,6 +22094,7 @@ function kh(e, t = 0) {
 		.139
 	], .019), K(o, Sh, .12, .085, .153, .045), Ec(...a(3.6));
 }
+globalThis.mmRig = { Dc, Pc, K, Fc, Ic, Lc, Rc, Hc, Gc };
 function Ah(e = {}) {
 	let t = Dc(), n = Dc(t);
 	Eh(n, e), Hc(n);
@@ -22481,7 +22482,7 @@ function Wh(e, t = {}, n = !1) {
 		nd(r, P, F, !1);
 		let ge = Math.ceil(9 * Math.min(ue * (o ? 1.17 : i.gpu ? 1.38 : 1.16), o ? 72 : i.gpu ? 188 : 91));
 		if (i.gpu && !o || he || te < 0 || p - te > (o ? .061 : .039) || p < te || ne === "cast" || ne === "reel" || ne === "bite") {
-			w.copy(a.update(p, ie, ae, oe, m, ne, se, t.napAge, t.elapsed, d, t.legend, t.load, t.cold, P)), a.boat.localToWorld(T.set(-1.48, 2.09, .54)), a.boat.localToWorld(E.set(-1.64, 1.67, .02)), a.boat.localToWorld(D.set(-1.62, c.cooler === 1 ? 1.975 : c.cooler ? 1.774 : 1.649, .05));
+			w.copy(a.update(p, ie, ae, oe, m, ne, se, t.napAge, t.elapsed, d, t.legend, t.load, t.cold, P)), globalThis.mmPose?.(a.boat, P), a.boat.localToWorld(T.set(-1.48, 2.09, .54)), a.boat.localToWorld(E.set(-1.64, 1.67, .02)), a.boat.localToWorld(D.set(-1.62, c.cooler === 1 ? 1.975 : c.cooler ? 1.774 : 1.649, .05));
 			let e = i.render(a.boat, ge, Math.ceil(ge * 7.55 / 9), ge / 9, zh, 2.47, 0);
 			(v.width !== e.width || v.height !== e.height) && (v.width = e.width, v.height = e.height), y.clearRect(0, 0, e.width, e.height), y.drawImage(e, 0, 0), me.light > .01 && (y.save(), y.globalCompositeOperation = "source-atop", y.globalAlpha = me.light * .44, y.fillStyle = "#132449", y.fillRect(0, 0, e.width, e.height), y.restore()), te = p;
 		}
@@ -23534,7 +23535,7 @@ function J_() {
  addEventListener("resize", () => { const el = d.getElementById("landmark"); el && fitLabel(el); });
 
  // ===== Atualização automática: se o GitHub tiver uma versão nova, recarrega sem esperar o cache =====
- const BUILD = "ffa5cdc584f0";
+ const BUILD = "96a8bbb59bd2";
  const checkUpdate = async () => {
   if (location.protocol === "file:" || d.hidden) return;
   try {
@@ -23895,6 +23896,203 @@ function J_() {
 }
 </script>
 <script type="module">
+// ==== Maré Mansa · pets em 3D, montados com as mesmas peças e a mesma luz do pescador ====
+{
+ const R = globalThis.mmRig;
+ if (R) {
+  const { Dc, Pc, K, Fc, Ic, Lc, Rc, Hc } = R;
+  const PI = Math.PI, sin = Math.sin, cos = Math.cos;
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+
+  // "assa" as peças de cada grupo numa malha só (folhas primeiro), como o jogo faz com o pescador
+  function bake(g, root) {
+   const subs = g.children.filter((c) => !c.isMesh);
+   for (const s of subs) bake(s, root);
+   if (subs.length) g.remove(...subs);
+   if (g.children.length) Hc(g, root);
+   if (subs.length) g.add(...subs);
+  }
+  // mesmo acabamento de cor do barco e do pescador (um pouco mais escuro e frio)
+  function grade(root, k) {
+   root.traverse((m) => {
+    if (!m.isMesh) return;
+    const c = m.geometry.attributes.color;
+    for (let i = 0; i < c.count; i++) c.setXYZ(i, c.getX(i) * k + .003, c.getY(i) * k + .02, c.getZ(i) * k * .83 + .024);
+    c.needsUpdate = true;
+   });
+  }
+  const finish = (m, k = .84) => { bake(m.root, m.root); grade(m.root, k); return m; };
+
+  // ---------- Cachorro (sentado) ----------
+  function dog(sk) {
+   const root = Dc(), body = Dc(root), head = Dc(root, 0, .66, .1), jaw = Dc(head, 0, -.075, .11), tail = Dc(root, 0, .17, -.27);
+   const earL = Dc(head, -.155, .07, -.02), earR = Dc(head, .155, .07, -.02);
+   const c = sk.body, l = sk.light, d = sk.dark, sp = sk.spots;
+   K(body, c, 0, .33, -.05, .2, .28, .21).rotation.x = -.28;
+   K(body, l, 0, .38, .09, .13, .2, .09).rotation.x = -.22;
+   for (const s of [-1, 1]) {
+    K(body, c, s * .135, .155, -.09, .11, .135, .175);
+    K(body, c, s * .15, .04, .05, .06, .038, .105);
+    Ic(body, c, [s * .085, .36, .07], [s * .09, .06, .115], .052, .044);
+    K(body, l, s * .09, .035, .145, .057, .036, .068);
+    for (const k of [-1, 0, 1]) K(body, d, s * .09 + k * .022, .03, .205, .008, .012, .008);
+   }
+   if (sp) { K(body, sp, .16, .42, -.1, .06, .1, .1); K(body, sp, -.12, .25, -.15, .08, .08, .09); K(body, sp, .13, .17, -.17, .06, .07, .07); }
+   const collar = Lc(body, "#d23b3b", 0, .555, .055, .128, .032); collar.rotation.x = PI / 2 - .35;
+   K(body, "#f2c14e", 0, .5, .185, .034, .034, .016).rotation.x = -.3;
+   // cabeça
+   K(head, c, 0, 0, 0, .175, .16, .165);
+   K(head, c, 0, .075, -.02, .14, .09, .13);
+   if (sp) K(head, sp, .09, .07, .03, .09, .085, .1);
+   K(head, l, 0, -.045, .125, .1, .08, .1);
+   K(head, "#1d1a1f", 0, -.008, .225, .036, .028, .026);
+   K(head, "#7a5a52", 0, -.075, .2, .022, .006, .01);
+   for (const s of [-1, 1]) {
+    K(head, "#1b1a20", s * .072, .05, .135, .027, .031, .02);
+    K(head, "#ffffff", s * .064, .062, .152, .009, .009, .006);
+   }
+   K(earL, sk.ear, 0, -.1, 0, .05, .125, .085).rotation.z = .3;
+   K(earR, sk.ear, 0, -.1, 0, .05, .125, .085).rotation.z = -.3;
+   K(jaw, l, 0, -.006, .05, .072, .028, .07);
+   K(jaw, "#e86a7a", 0, .012, .06, .04, .012, .05);
+   Ic(tail, c, [0, 0, 0], [0, .13, -.11], .042, .028);
+   K(tail, sp ? l : c, 0, .145, -.125, .03, .034, .03);
+   return finish({ id: "dog", root, body, head, jaw, tail, earL, earR, top: .9 });
+  }
+  function poseDog(m, t, act) {
+   const bark = act * Math.max(0, sin(t * 17));
+   m.head.rotation.set(-.08 - .22 * act - .08 * bark + .04 * sin(t * .9), .22 * sin(t * .45) * (1 - act), .1 * sin(t * .7) * (1 - act));
+   m.jaw.rotation.x = .5 * bark;
+   m.earL.rotation.z = .12 * sin(t * 1.3) - .25 * bark; m.earR.rotation.z = -.12 * sin(t * 1.3 + 1) + .25 * bark;
+   m.tail.rotation.y = sin(t * (7 + 6 * act)) * .75;
+   m.body.scale.y = 1 + .018 * sin(t * 2.3) + .03 * bark;
+   m.head.position.y = .66 + .012 * sin(t * 2.3) + .02 * bark;
+  }
+
+  // ---------- Gato (sentado) ----------
+  function cat(sk) {
+   const root = Dc(), body = Dc(root), head = Dc(root, 0, .53, .06), eyes = Dc(head, 0, .022, .118), jaw = Dc(head, 0, -.06, .11), tail = Dc(root, .04, .06, -.2);
+   const c = sk.body, l = sk.light, tux = sk.tux, st = sk.stripe, chest = tux ? l : sk.stripe ? l : c;
+   K(body, c, 0, .26, -.04, .16, .25, .17).rotation.x = -.2;
+   K(body, chest, 0, .3, .085, .1, .16, .08).rotation.x = -.18;
+   for (const s of [-1, 1]) {
+    K(body, c, s * .11, .12, -.07, .1, .12, .15);
+    Ic(body, c, [s * .06, .28, .07], [s * .062, .045, .1], .042, .034);
+    K(body, tux ? l : c, s * .062, .028, .125, .045, .03, .058);
+   }
+   if (st) for (let i = 0; i < 3; i++) K(body, st, 0, .2 + i * .1, -.15 + i * .01, .128, .02, .065).rotation.x = -.3;
+   // cabeça
+   K(head, c, 0, 0, 0, .165, .14, .145);
+   K(head, tux || st ? l : c, 0, -.05, .098, .08, .052, .05);
+   K(head, "#e58b9a", 0, -.022, .145, .02, .015, .012);
+   if (st) { K(head, st, 0, .1, .07, .02, .045, .03); K(head, st, -.05, .095, .065, .014, .035, .02).rotation.z = .4; K(head, st, .05, .095, .065, .014, .035, .02).rotation.z = -.4; }
+   if (tux) K(head, l, 0, -.02, .1, .045, .07, .05);
+   for (const s of [-1, 1]) {
+    K(eyes, sk.eye, s * .066, 0, 0, .036, .04, .02);
+    K(eyes, "#121114", s * .066, 0, .016, .011, .031, .008);
+    K(eyes, "#ffffff", s * .058, .015, .018, .007, .007, .005);
+    Fc(head, c, s * .095, .13, -.01, .003, .058, .13, 5).rotation.z = -s * .32;
+    Fc(head, "#e9a0a8", s * .092, .125, .012, .003, .036, .085, 5).rotation.z = -s * .32;
+    Ic(head, "#f4f1e8", [s * .055, -.045, .13], [s * .21, -.025, .15], .0045);
+    Ic(head, "#f4f1e8", [s * .055, -.055, .13], [s * .2, -.085, .14], .0045);
+   }
+   K(jaw, "#7a2a35", 0, -.004, .03, .035, .012, .025);
+   K(jaw, tux || st ? l : c, 0, -.012, .025, .05, .018, .035);
+   Rc(tail, c, [[0, 0, 0], [.06, .015, -.1], [.14, .09, -.14], [.19, .23, -.12], [.18, .34, -.05]], .032, 14);
+   K(tail, tux ? l : c, .18, .345, -.05, .033);
+   return finish({ id: "cat", root, body, head, eyes, jaw, tail, top: .75 });
+  }
+  function poseCat(m, t, act) {
+   const blink = (t % 4.3) < .14 ? .15 : 1;
+   m.eyes.scale.y = blink;
+   m.head.rotation.set(.04 * sin(t * .6) + .18 * act, .3 * sin(t * .33) * (1 - act), .08 * sin(t * .8) * (1 - act));
+   m.jaw.rotation.x = .5 * act;
+   m.tail.rotation.set(-.35 * act, .35 * sin(t * 1.4), .08 * sin(t * 2.1));
+   m.tail.scale.setScalar(1 + .25 * act);
+   m.body.scale.y = 1 + .015 * sin(t * 2) + .06 * act;
+   m.head.position.y = .53 + .01 * sin(t * 2) + .03 * act;
+  }
+
+  // ---------- Papagaio ----------
+  const BIRD = {
+   "Verde": { beak: "#d6c08e", low: "#b9a173", tail: "#2f9a45", ring: "#f3efe0" },
+   "Arara-azul": { beak: "#26262c", low: "#26262c", tail: "#1d5fae", ring: "#ffd23f", long: 1 },
+   "Arara-vermelha": { beak: "#f1e6d0", low: "#26262c", tail: "#2c6fd1", face: "#f4f1e8", long: 1 },
+   "Cacatua": { beak: "#3a3a40", low: "#3a3a40", tail: "#e6e0d2", ring: "#e9edf2" },
+   thief: { beak: "#d6c08e", low: "#b9a173", tail: "#2c6fd1", ring: "#f3efe0", long: 1 }
+  };
+  function parrot(sk, pirate) {
+   const x = BIRD[pirate ? "thief" : sk.name] || BIRD.Verde;
+   const root = Dc(), body = Dc(root), head = Dc(root, 0, .4, .035), wL = Dc(root, -.088, .33, -.005), wR = Dc(root, .088, .33, -.005), coin = Dc(head, 0, -.075, .15), tail = Dc(root, 0, .12, -.07);
+   K(body, sk.body, 0, .23, 0, .105, .175, .105).rotation.x = .28;
+   K(body, sk.belly, 0, .2, .048, .078, .135, .06).rotation.x = .28;
+   if (sk.band) K(body, sk.band, 0, .32, .02, .1, .03, .1).rotation.x = .28;
+   for (const s of [-1, 1]) {
+    Ic(body, "#7b7f86", [s * .042, .06, .035], [s * .045, .015, .05], .018);
+    K(body, "#7b7f86", s * .045, .012, .07, .022, .012, .034);
+   }
+   Ic(tail, x.tail, [0, 0, 0], [0, -.2, x.long ? -.3 : -.18], .05, .014);
+   Ic(tail, sk.dark, [.02, -.02, -.01], [.03, -.17, x.long ? -.26 : -.15], .03, .01);
+   // cabeça
+   K(head, sk.head, 0, 0, 0, .095, .092, .092);
+   for (const s of [-1, 1]) {
+    if (x.face) K(head, x.face, s * .052, -.012, .055, .036, .042, .022);
+    K(head, x.ring, s * .056, .016, .062, .022, .022, .012);
+    K(head, "#141316", s * .061, .016, .07, .013, .013, .008);
+    K(head, "#ffffff", s * .058, .021, .077, .004, .004, .003);
+   }
+   K(head, x.beak, 0, -.018, .088, .042, .045, .045);
+   K(head, x.beak, 0, -.058, .108, .018, .032, .02).rotation.x = -.45;
+   K(head, x.low, 0, -.05, .07, .032, .022, .032);
+   if (sk.crest) for (let i = 0; i < 4; i++) Ic(head, sk.crest, [0, .07, -.01], [(i - 1.5) * .025, .21 - i * .02, -.09 + i * .03], .022, .006);
+   if (pirate) {
+    K(head, "#c8352d", 0, .03, -.006, .1, .068, .1);
+    K(head, "#c8352d", -.02, .03, -.1, .032, .028, .028);
+    Ic(head, "#c8352d", [-.02, .03, -.11], [-.04, -.04, -.17], .018, .008);
+    Ic(head, "#c8352d", [-.02, .03, -.11], [.02, -.05, -.16], .018, .008);
+    for (const p of [[.05, .075, .05], [-.04, .085, .04], [0, .095, -.03], [.07, .05, -.04]]) K(head, "#fff6e4", ...p, .012, .012, .012);
+    K(head, "#111014", .061, .016, .07, .03, .03, .012);
+    Ic(head, "#111014", [.075, .035, .06], [.04, .08, -.07], .006);
+   }
+   for (const [g, s] of [[wL, -1], [wR, 1]]) {
+    K(g, sk.wing, 0, -.085, -.02, .035, .15, .09).rotation.x = .35;
+    K(g, sk.dark, 0, -.2, -.075, .028, .065, .05).rotation.x = .5;
+   }
+   Fc(coin, "#f2c14e", 0, 0, 0, .052, .052, .014, 18).rotation.x = PI / 2;
+   K(coin, "#d9962a", 0, 0, .008, .03, .03, .004);
+   const m = finish({ id: "parrot", root, body, head, wL, wR, coin, tail, top: .55 });
+   m.coin.visible = false;
+   return m;
+  }
+  function poseParrot(m, t, fly, coin) {
+   m.coin.visible = !!coin;
+   const f = fly ? sin(t * 22) : 0;
+   m.wL.rotation.set(0, 0, fly ? -(1.25 + .75 * f) : -.03 - .02 * sin(t * 2));
+   m.wR.rotation.set(0, 0, fly ? 1.25 + .75 * f : .03 + .02 * sin(t * 2));
+   m.head.rotation.set(fly ? -.75 : .1 * sin(t * 1.7) + .12 * Math.max(0, sin(t * 5)) * (sin(t * .7) > .6 ? 1 : 0), fly ? 0 : .5 * sin(t * .55), fly ? 0 : .2 * sin(t * .9));
+   m.tail.rotation.x = fly ? -.35 : .05 * sin(t * 2);
+   m.root.position.y = fly ? .04 * f : 0;
+   m.wL.scale.setScalar(fly ? 1.45 : 1); m.wR.scale.setScalar(fly ? 1.45 : 1);
+  }
+
+  const BUILD = { dog, cat, parrot: (sk) => parrot(sk, false) };
+  const POSE = { dog: poseDog, cat: poseCat, parrot: (m, t, a) => poseParrot(m, t, 0, false) };
+  // renderizador próprio (para a loja e para o papagaio voando)
+  let sprite = null;
+  const spr = () => sprite || (sprite = R.Gc());
+  globalThis.mmPet3D = {
+   build: (id, sk) => BUILD[id](sk),
+   thief: (sk) => parrot(sk, true),
+   pose: (m, t, act = 0) => POSE[m.id](m, t, act),
+   poseParrot,
+   // desenha um modelo solto num canvas de tamanho fixo; devolve o canvas do renderizador
+   render(root, w, h, span, cy = .4, pitch = .126) { return spr().render(root, w, h, w / span, pitch, cy, 0); }
+  };
+ }
+}
+</script>
+<script type="module">
 // ==== Maré Mansa · moedas, Loja do Porto, melhorias e pets ====
 // Tudo fica guardado em "mare-mansa-moedas": o save do jogo não muda de formato.
 {
@@ -24211,11 +24409,34 @@ function J_() {
   const v = P.visit, g = game();
   const active = v && v.kind === "shark" && !v.mmScared && v.alpha > .2 && v.age > 2.2 && v.age < 13.2;
   sharkOn += ((active ? 1 : 0) - sharkOn) * Math.min(1, dt * 5);
-  if (!active || !g?.p || g.phase !== "wait" || dt <= 0 || dt > .5) return;
+  // o pescador recolhe a linha na hora, espera o tubarão ir embora e lança de novo
+  const now = performance.now(), waiting = g?.phase === "wait";
+  if (!waiting) retreat = null;
+  else if (active && !retreat) retreat = { stage: "in", t0: now };
+  else if (retreat) {
+   if (retreat.stage === "in" && now - retreat.t0 > REEL_MS) retreat = { stage: "hold", t0: now };
+   else if (retreat.stage === "hold" && !active && now - retreat.t0 > 300) retreat = { stage: "out", t0: now };
+   else if (retreat.stage === "out" && now - retreat.t0 > CAST_MS) retreat = null;
+  }
+  if (!(active || retreat) || !g?.p || !waiting || dt <= 0 || dt > .5) return;
   const p = g.p;
   p.phases.wait += dt; p.atBite += dt; p.end += dt;
-  if (!S.tips.shark) { S.tips.shark = 1; save(); setTimeout(() => floatHead("Tubarão!", "O pescador espera ele ir embora"), 400); }
+  if (!S.tips.shark) { S.tips.shark = 1; save(); setTimeout(() => floatHead("Tubarão!", "O pescador recolhe a linha até ele ir embora"), 400); }
  }
+ let retreat = null;
+ const REEL_MS = 1300, CAST_MS = 1700;
+ const sm01 = (x) => sm(0, 1, x);
+ // troca a fase só no desenho (a pesca de verdade está pausada em sharkPause)
+ const legendHook = globalThis.mmLegend;
+ globalThis.mmLegend = (o) => {
+  o = legendHook ? legendHook(o) : o;
+  if (!retreat || o.phase !== "wait") return o;
+  const e = performance.now() - retreat.t0;
+  if (retreat.stage === "in") { const p = .12 + .88 * Math.min(1, e / REEL_MS); return { ...o, phase: "reel", f: p, cast: 1 - sm01((p - .26) * 1.6), tug: 0, miss: true, retract: 0 }; }
+  if (retreat.stage === "hold") return { ...o, phase: "hold", f: 1, cast: 0, tug: 0, miss: true, retract: 0 };
+  const p = Math.min(1, e / CAST_MS);
+  return { ...o, phase: "cast", f: p, cast: sm01((p - .18) * 1.82), tug: 0, miss: false, retract: 0 };
+ };
  let headPx = null;
  function drawAlert(c, P, I, ex) {
   if (sharkOn < .02 || !ex?.origin) return;
@@ -24264,6 +24485,7 @@ function J_() {
    if (a > 6.2) raid = null;
   }
   if (!raid && a > 4) return;
+  if (P3) { flyer(c, model("thief", () => P3.thief(THIEF)), x, y, dir, now / 1e3, fly, carry, u * 1.55); return; }
   c.save(); c.translate(x, y); c.scale(dir * u * .016, u * .016);
   drawParrot(c, THIEF, now / 1e3, fly, carry, true);
   c.restore();
@@ -24271,28 +24493,69 @@ function J_() {
  const THIEF = { body: "#2ea14a", dark: "#1d7234", head: "#e0352f", wing: "#2c6fd1", belly: "#f6c544" };
 
  // ---------- Pets no barco ----------
- let petTrip = null, tripClock = 0, catHiss = 0;
- const PET_SPOT = [1.72, 1.0, .2];
+ // Em 3D: montados com as mesmas peças e luz do pescador (pets3d.js) e presos ao barco.
+ const P3 = globalThis.mmPet3D;
+ let petTrip = null, tripClock = 0, catHiss = 0, dogBark = 0, lastPose = -1;
+ const PET_SPOT = [1.55, 1.12, .05], PET_AT = { parrot: [1.98, 1.3, .3] }, spotOf = (id) => PET_AT[id] || PET_SPOT, PET_SCALE = { dog: 1.3, cat: 1.38, parrot: 1.6 }, PET_TURN = { dog: .8, cat: .7, parrot: .55 };
+ let onBoat = null; // { boat, key, m }
+ const models = new Map();
+ const model = (key, make) => models.get(key) || (models.set(key, make()), models.get(key));
+ function petAct(id, P, now, dt) {
+  if (id === "dog") { const v = P.visit; const want = v?.kind === "shark" && v.mmScared ? sm(2.6, 3.2, v.age) * (1 - sm(5.4, 6.2, v.age)) : 0; dogBark += (want - dogBark) * Math.min(1, dt * 10); return dogBark; }
+  if (id === "cat") { const a = raid ? (now - raid.t0) / 1e3 : -1; catHiss += ((raid && raid.cat && a > 1.3 && a < 3.6 ? 1 : 0) - catHiss) * Math.min(1, dt * 8); return catHiss; }
+  return 0;
+ }
+ globalThis.mmPose = (boat, P) => {
+  if (!P3) return;
+  const id = pet(), key = id ? id + ":" + (S.pets[id].skin || 0) : "";
+  if (onBoat && (onBoat.boat !== boat || onBoat.key !== key)) { onBoat.m.root.parent?.remove(onBoat.m.root); onBoat = null; }
+  if (!key) return;
+  if (!onBoat) {
+   const m = P3.build(id, skinOf(id));
+   m.root.position.set(...spotOf(id)); m.root.scale.setScalar(PET_SCALE[id]); m.root.rotation.y = PET_TURN[id];
+   boat.add(m.root); onBoat = { boat, key, m };
+  }
+  const now = performance.now(), dt = lastPose < 0 ? 0 : Math.min(.2, (now - lastPose) / 1e3); lastPose = now;
+  const m = onBoat.m, t = now / 1e3;
+  m.root.visible = !(id === "parrot" && petTrip);
+  P3.pose(m, t, petAct(id, P, now, dt));
+  if (id === "dog") m.root.rotation.y = PET_TURN.dog - .35 * dogBark;
+ };
  function drawPet(c, P, dt, now) {
   const id = pet();
   if (!id || !proj) return;
   const sk = skinOf(id), t = now / 1e3, u = unit;
-  const p = proj(PET_SPOT[0], PET_SPOT[1], PET_SPOT[2]);
-  const s = u * .0128, ang = tilt(PET_SPOT[0], PET_SPOT[1], PET_SPOT[2]) * .5;
+  const SP = spotOf(id), p = proj(SP[0], SP[1], SP[2]);
+  const s = u * .0128, ang = tilt(SP[0], SP[1], SP[2]) * .5;
   if (id === "parrot") {
    tripClock += dt;
    if (!petTrip && tripClock > 240) { tripClock = 0; petTrip = { t0: now }; }
-   if (petTrip) { drawParrotTrip(c, sk, now, p, s); return; }
+   if (petTrip) { drawParrotTrip(c, sk, now, proj(SP[0], SP[1] + .3, SP[2]), s); return; }
+  }
+  if (P3) {
+   // só os balões de fala; o bicho é desenhado em 3D junto com o barco
+   const head = proj(SP[0] + .08, SP[1] + (id === "dog" ? 1.05 : .9), SP[2]);
+   const a = id === "dog" ? dogBark : id === "cat" ? catHiss : 0;
+   if (a > .05) { c.save(); c.translate(head[0], head[1]); c.scale(s, s); shout(c, 8, -14, id === "dog" ? "AU!" : "FFF!", a); c.restore(); }
+   return;
   }
   let act = 0;
-  if (id === "dog") { const v = P.visit; act = v?.kind === "shark" && v.mmScared ? sm(2.6, 3.2, v.age) * (1 - sm(5.4, 6.2, v.age)) : 0; }
-  if (id === "cat") { catHiss += ((raid && raid.cat && (now - raid.t0) / 1e3 > 1.3 && (now - raid.t0) / 1e3 < 3.6 ? 1 : 0) - catHiss) * Math.min(1, dt * 8); act = catHiss; }
+  if (id === "dog") act = petAct(id, P, now, dt);
+  if (id === "cat") act = petAct(id, P, now, dt);
   c.save(); c.translate(p[0], p[1]); c.rotate(ang); c.scale(s, s);
   E(c, "#0a2b4840", 0, 1, 22, 4);
   if (id === "dog") drawDog(c, sk, t, act);
   else if (id === "cat") drawCat(c, sk, t, act);
   else drawParrot(c, sk, t, 0, false);
   c.restore();
+ }
+ // papagaio em 3D voando pela tela: desenhado num renderizador à parte e colado como figura
+ function flyer(c, m, x, y, dir, t, fly, coin, size) {
+  m.root.rotation.set(fly ? 1.05 : 0, dir * (fly ? 1.25 : .75), 0, "YXZ");
+  P3.poseParrot(m, t, fly, coin);
+  const W = 176, img = P3.render(m.root, W, W, 1.1, .3);
+  const px = size * 1.1;
+  c.drawImage(img, x - px / 2, y - px * (fly ? .55 : .77), px, px);
  }
  function drawParrotTrip(c, sk, now, home, s) {
   const a = (now - petTrip.t0) / 1e3, u = unit, W = c.canvas.width;
@@ -24303,6 +24566,7 @@ function J_() {
   else if (a < 7.4) { const tgt = stackTop(S.pile); const e = sm(5, 7.4, a); dir = -1; coin = true; x = away[0] + (tgt[0] - away[0]) * e; y = away[1] + (tgt[1] - u * .5 - away[1]) * e - Math.sin(e * Math.PI) * u * .6; if (a > 7.2 && !petTrip.drop) { petTrip.drop = 1; launch([x, y], { dur: 320, h: u * .1, onLand: () => { if (addPile(1)) floatAtStack("+1", "O papagaio trouxe uma moeda"); } }); } coin = !petTrip.drop; }
   else { const tgt = stackTop(Math.max(0, S.pile - 1)); const e = sm(7.4, 9, a); x = tgt[0] + (home[0] - tgt[0]) * e; y = tgt[1] - u * .5 + (home[1] - tgt[1] + u * .5) * e - Math.sin(e * Math.PI) * u * .3; }
   if (a > 9) { petTrip = null; }
+  if (P3) { flyer(c, model("trip:" + (S.pets.parrot?.skin || 0), () => P3.build("parrot", sk)), x, y, dir, now / 1e3, fly, coin, u * PET_SCALE.parrot); return; }
   c.save(); c.translate(x, y); c.scale(dir * s, s); drawParrot(c, sk, now / 1e3, fly, coin); c.restore();
  }
 
@@ -24581,7 +24845,7 @@ function J_() {
     let foot;
     if (own) foot = '<button type="button" class="mmBuy mmEquip' + (on ? " on" : "") + '" data-equip="' + id + '">' + (on ? "No barco ✓" : "Levar no barco") + "</button>";
     else foot = '<span class="mmNeed ' + (okC ? "ok" : "") + '">' + (okC ? "✓ " : "") + "Pescar " + fmt(p.need) + " peixes" + (okC ? "" : " · faltam " + fmt(p.need - c)) + '</span><button type="button" class="mmBuy" data-pet="' + id + '"' + (okC && okM ? "" : " disabled") + ">" + coinSvg + fmt(p.price) + "</button>";
-    return '<article class="mmCard mmPet' + (own ? "" : " locked") + '"><canvas class="mmPetArt" width="180" height="150" data-art="' + id + '"></canvas><div class="mmInfo"><h3>' + esc(p.name) + "</h3><p>" + esc(p.power) + "</p>" + (own ? skins : '<p class="mmNext">' + p.skins.length + " cores para colecionar</p>") + '</div><div class="mmFoot">' + foot + "</div></article>";
+    return '<article class="mmCard mmPet' + (own ? "" : " locked") + '"><canvas class="mmPetArt" width="360" height="300" data-art="' + id + '"></canvas><div class="mmInfo"><h3>' + esc(p.name) + "</h3><p>" + esc(p.power) + "</p>" + (own ? skins : '<p class="mmNext">' + p.skins.length + " cores para colecionar</p>") + '</div><div class="mmFoot">' + foot + "</div></article>";
    }).join("") + '</div><p class="mmSoon">Em breve: um barco maior, que leva 2 pets e navega mais rápido.</p>';
    drawArts();
   }
@@ -24595,13 +24859,21 @@ function J_() {
    const t = performance.now() / 1e3;
    body.querySelectorAll("[data-art]").forEach((cv) => {
     const id = cv.dataset.art, c = cv.getContext("2d"), own = S.pets[id];
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.scale(cv.width / 180, cv.width / 180);
     const g = c.createRadialGradient(90, 100, 10, 90, 100, 95); g.addColorStop(0, "#2f8c93aa"); g.addColorStop(1, "#06243800");
     c.fillStyle = g; c.fillRect(0, 0, 180, 150);
     E(c, "#03182a66", 90, 132, 52, 9);
-    c.translate(id === "parrot" ? 96 : 84, 132); c.scale(1.75, 1.75);
     if (!own) c.filter = "brightness(.35) saturate(.4)";
-    PET_DRAW[id](c, skinOf(id), t, id === "dog" && own && (t % 6) < .8 ? 1 : 0);
+    if (P3) {
+     const m = model("shop:" + id + ":" + (S.pets[id]?.skin || 0), () => P3.build(id, skinOf(id)));
+     m.root.rotation.set(0, .55 + .25 * Math.sin(t * .5), 0);
+     P3.pose(m, t, own && id !== "parrot" && (t % 6) < 1 ? 1 : 0);
+     const img = P3.render(m.root, 360, 300, { dog: 1, cat: .88, parrot: .68 }[id], { dog: .47, cat: .4, parrot: .29 }[id]);
+     c.drawImage(img, 0, 0, 180, 150);
+    } else {
+     c.translate(id === "parrot" ? 96 : 84, 132); c.scale(1.75, 1.75);
+     PET_DRAW[id](c, skinOf(id), t, id === "dog" && own && (t % 6) < .8 ? 1 : 0);
+    }
     c.filter = "none";
    });
    artRaf = requestAnimationFrame(loop);
