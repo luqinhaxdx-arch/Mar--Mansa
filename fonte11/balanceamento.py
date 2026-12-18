@@ -10,13 +10,16 @@
 once('var nd = 1500, rd = [\n\t25,\n\t40,\n\t60\n];\nfunction id(e) {\n\treturn e.active ? 150 : rd[e.upg.caixa] || 25;\n}',
      'var nd = 3500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;\n'
      '// valor de cada visita (sem o bônus do mar)\n'
-     'function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1); }\n'
+     'var mmCollT = -1e9, mmCollN = 0;\n'
+     'function mmColl() { let t = performance.now(), b = globalThis.mmGame?.book?.known; if (b && t - mmCollT > 2e3) mmCollT = t, mmCollN = Object.keys(b).length; return 1 + .003 * mmCollN; }\n'
+     'function mmIce(e, o = {}) { return 1 + .25 * (o.gelo ?? e.upg?.gelo ?? 0); }\n'
+     'function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1) * mmColl(); }\n'
      '// valor de cada visita onde o barco está agora (Ártico vale mais)\n'
      'function mmGain(e) { return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1); }\n'
      'function mmVis(e, o = {}) { return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0); }\n'
      '// renda de referência (moedas por hora de dia, sem itens), para mostrar na loja\n'
      'function mmFishH(e, o = {}) { return 3600 / (65 + 142.5 * (1 - .07 * (o.isca ?? e.upg?.isca ?? 0))) * (1 - .15 * (1 - [0, .2, .35, .5, .65, .8][o.linha ?? e.upg?.linha ?? 0])) / .85; }\n'
-     'function mmRate(e, o = {}) { return Math.round((mmBase * mmVis(e, o) + mmFishH(e, o) * 1.24) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }\n'
+     'function mmRate(e, o = {}) { return Math.round((mmBase * mmVis(e, o) + mmFishH(e, o) * 1.24 * mmIce(e, o)) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }\n'
      'function mmDisc(e, t) { return [5, 8, 15, 30, 60, 150, 150, 400, 1e3][globalThis.mmSpecies?.[e]?.rank ?? 0] * (t ? 2 : 1); }\n'
      'function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 25) * (active ? mmFarolCap : 1) * mmVal(e, { active })); }\n'
      'function mmGold(g, e) { let k = mmGain(e) * mmVis(e); if (k > 1) { for (let b of g.birds) b.value = Math.max(1, Math.round(b.value * k)); g.cap = g.birds.reduce((s, b) => s + b.value, 0); } return g; }\n'
@@ -32,7 +35,7 @@ once('effect: "+30% de visitas de animais que trazem moedas."', 'effect: "Cada v
 # ---------- Saves antigos: níveis convertidos, nada devolvido nem cobrado ----------
 once('\t\t}, Al(p), p.diaryV1 ||= (p.legends = [], !0);',
      '\t\t}, Al(p), p.diaryV1 ||= (p.legends = [], !0);\n'
-     '\t\tp.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));\n'
+     '\t\tp.upg.petisco ??= 0, p.upg.gelo ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));\n'
      '\t\tlet mmTake = (n = 1) => {\n'
      '\t\t\tlet v = (p.frac || 0) + n * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 2 : 1), k = Math.floor(v);\n'
      '\t\t\treturn p.frac = Math.round((v - k) * 1e3) / 1e3, k;\n'
@@ -60,13 +63,13 @@ once('let a = ft[r.id] ? 15 : 8;', 'let a = Math.round((ft[r.id] ? 15 : 8) * mmG
 once('var xu = (e) => tu[e][0] < 2 ? 500 : 1e3,',
      'var xu = (e) => { let t = tu[e][0] < 2 ? 500 : 1e3, n = globalThis.mmCoins?.S; return n ? Math.max(t, Math.round(mmRate(n) * 3 * t / 500 / 10) * 10) : t; },')
 
-# ---------- Pirata: só ataca com a caixinha acima de 1/4 e leva 5% dela ----------
-once('if (r(o), !n.pile) return null;', 'if (r(o), !n.pile || n.pile < id(n) * .25) return null;')
-once('let e = Math.min(4, 1 + Math.floor(n.pile / 12));', 'let e = Math.max(1, Math.round(n.pile * .05));')
+# ---------- Pirata: passa a cada 2-5 min; leva 1 moeda, ou 5% da pilha acima de 1/4 ----------
+once('if (r(o), !n.pile) return null;', 'if (r(o), !n.pile) return null;')
+once('let e = Math.min(4, 1 + Math.floor(n.pile / 12));', 'let e = n.pile >= id(n) * .25 ? Math.max(1, Math.round(n.pile * .05)) : 1;')
 once('Ele passa a cada 2 a 5 minutos e leva de 1 a 4 moedas.',
-     'Com a caixinha acima de 1/4, ele passa a cada 2 a 5 minutos e leva 5% da pilha.')
+     'Ele passa a cada 2 a 5 minutos e leva 1 moeda, ou 5% da pilha se a caixinha passar de 1/4.')
 once('A cada 2 a 5 minutos o pirata pode levar de 1 a 4 moedas. Quanto maior a pilha, maior o roubo!',
-     'Com a caixinha acima de 1/4, o pirata pode levar 5% dela a cada 2 a 5 minutos.')
+     'A cada 2 a 5 minutos o pirata leva 1 moeda, ou 5% da pilha se a caixinha passar de 1/4.')
 once('power: "A cada 4 minutos, voa por aí e volta trazendo uma moeda para a caixinha."',
      'power: "A cada 4 minutos, voa por aí e volta trazendo o valor de 2 visitas para a caixinha."')
 
@@ -216,10 +219,14 @@ once('\t\t\tdist: this.previous.dist,', '\t\t\tdist: this.previous.dist,\n\t\t\t
 once('\t\tlet mmTake = (n = 1) => {',
      '\t\tlet mmFish = (c) => {\n'
      '\t\t\tlet s = globalThis.mmSpecies?.[c?.id];\n'
-     '\t\t\tif (!s || c.escaped) return;\n'
-     '\t\t\tlet t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, n = (p.ffrac || 0) + [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500][s.rank] * (c.variant ? 2 : 1) * t * mmGain(p), r = Math.floor(n);\n'
+     '\t\t\tif (!s) return;\n'
+     '\t\t\tlet k = p.combo || 0, w = Date.now();\n'
+     '\t\t\tw - (p.comboAt || 0) > 6e5 && (k = 0), p.comboAt = w, p.combo = c.escaped ? 0 : c.grade === 4 ? Math.min(10, k + 1) : c.grade === 3 ? k : 0;\n'
+     '\t\t\tif (c.escaped) return;\n'
+     '\t\t\tlet t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, x = 1 + p.combo / 10, n = (p.ffrac || 0) + [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500][s.rank] * (c.variant ? 2 : 1) * t * x * mmIce(p) * mmGain(p), r = Math.floor(n);\n'
      '\t\t\tp.ffrac = Math.round((n - r) * 1e3) / 1e3;\n'
-     '\t\t\tr > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha"), 1400);\n'
+     '\t\t\tlet q = p.combo > 1 ? "Combo ×" + x.toLocaleString("pt-BR") + " · " : k > 2 && !p.combo ? "Combo perdido · " : "";\n'
+     '\t\t\tr > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), q + (t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha")), 1400);\n'
      '\t\t};\n'
      '\t\tlet mmTake = (n = 1) => {')
 once('globalThis.mmPay = () => {\n\t\t\tld(p, S)', 'globalThis.mmPay = (c) => {\n\t\t\tc && mmFish(c), ld(p, S)')
@@ -250,3 +257,24 @@ once('\t\t\t\tneed: 150,\n\t\t\t\tprice: 1e3,', '\t\t\t\tneed: 150,\n\t\t\t\tpri
 # Itens: ~10 minutos da sua renda (mínimo = preço antigo), com a mesma alta por compra.
 once('return Math.round(t.cost * 1.05 ** Math.min(n, 5) * 1.1 ** Math.max(0, n - 5));',
      'return Math.round(Math.max(t.cost, mmRate(e) / 6) * 1.05 ** Math.min(n, 5) * 1.1 ** Math.max(0, n - 5));')
+
+# =====================================================================================
+# Etapa 3 (combos e fim de jogo): combo de fisgadas perfeitas, Caixa de gelo (infinita)
+# e bônus da coleção (+0,3% de renda por espécie descoberta).
+# =====================================================================================
+# Caixa de gelo: melhoria infinita (+25% nas moedas de cada peixe), libera com 500 peixes.
+once('\t\t\t{\n\t\t\t\tid: "caixa",\n\t\t\t\tname: "Caixinha maior",',
+     '\t\t\t{\n'
+     '\t\t\t\tid: "gelo",\n'
+     '\t\t\t\tname: "Caixa de gelo",\n'
+     '\t\t\t\tlevels: Array.from({ length: 150 }, (e, t) => [500, Math.round(300 * 1.18 ** t)]),\n'
+     '\t\t\t\tnow: (e) => "Peixe fresquinho vale mais: +" + e * 25 + "% nas moedas de cada peixe. Sua renda: ~" + u(mmRate(p)) + " moedas/h.",\n'
+     '\t\t\t\tnext: (e) => "+25% nas moedas de cada peixe, sem limite de níveis. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { gelo: e + 1 })) + " moedas/h."\n'
+     '\t\t\t},\n'
+     '\t\t\t{\n\t\t\t\tid: "caixa",\n\t\t\t\tname: "Caixinha maior",')
+once('\t\t\tcaixa: "<svg viewBox=\\"0 0 24 24\\"><path d=\\"M3.5 9.5h17v10',
+     '\t\t\tgelo: "<svg viewBox=\\"0 0 24 24\\"><rect x=\\"3.5\\" y=\\"8\\" width=\\"17\\" height=\\"12\\" rx=\\"2\\" fill=\\"#7cc8e8\\" stroke=\\"#12344c\\" stroke-width=\\"1\\"/><rect x=\\"2.8\\" y=\\"6\\" width=\\"18.4\\" height=\\"3.6\\" rx=\\"1.4\\" fill=\\"#eaf7ff\\" stroke=\\"#12344c\\" stroke-width=\\"1\\"/><path d=\\"M9.5 6V4.6h5V6\\" fill=\\"none\\" stroke=\\"#12344c\\" stroke-width=\\"1\\"/><path d=\\"M8 13.5l1.6 1.6M8 15.1l1.6-1.6M14.4 12.6l2 2M14.4 14.6l2-2\\" stroke=\\"#fff\\" stroke-width=\\".9\\" stroke-linecap=\\"round\\"/></svg>",\n'
+     '\t\t\tcaixa: "<svg viewBox=\\"0 0 24 24\\"><path d=\\"M3.5 9.5h17v10')
+# Loja: explica combo e coleção.
+once('Cada espécie ou variante nova paga de 5 a 1.000 moedas, conforme a raridade.</p>',
+     'Cada espécie ou variante nova paga de 5 a 1.000 moedas, conforme a raridade. Sua coleção dá <b>+" + String(Math.round((mmColl() - 1) * 1e3) / 10).replace(".", ",") + "%</b> de renda (0,3% por espécie). Fisgadas perfeitas seguidas fazem combo: até ×2 nas moedas do peixe" + ((p.combo || 0) > 1 ? " (agora ×" + (1 + p.combo / 10).toLocaleString("pt-BR") + ")" : "") + ".</p>')

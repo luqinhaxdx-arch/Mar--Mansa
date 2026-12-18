@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="dfde585e419f">
+<html lang="pt-BR" data-release="bf4d7a79c12d">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -18189,7 +18189,7 @@ function Hu(e, t = {}, n = Math.random) {
 			let a = t.raid;
 			if (a && e - a.at >= (a.cat ? 4.6 : 6.2) && a.resolved && (a = t.raid = null), !a && e >= t.next) {
 				let o = Math.max(t.next, e - 4);
-				if (r(o), !n.pile || n.pile < id(n) * .25) return null;
+				if (r(o), !n.pile) return null;
 				a = t.raid = {
 					at: o,
 					cat: i,
@@ -18198,7 +18198,7 @@ function Hu(e, t = {}, n = Math.random) {
 				};
 			}
 			if (a && !a.resolved && (i && (a.cat = !0), e - a.at >= 2.9 && (a.resolved = !0, !a.cat && n.pile > 0))) {
-				let e = Math.max(1, Math.round(n.pile * .05));
+				let e = n.pile >= id(n) * .25 ? Math.max(1, Math.round(n.pile * .05)) : 1;
 				n.pile -= e, n.stolen += e, a.took = !0;
 			}
 			return a;
@@ -18423,13 +18423,16 @@ function td(e, t) {
 //#region public/v4/shipyard.js
 var nd = 3500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;
 // valor de cada visita (sem o bônus do mar)
-function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1); }
+var mmCollT = -1e9, mmCollN = 0;
+function mmColl() { let t = performance.now(), b = globalThis.mmGame?.book?.known; if (b && t - mmCollT > 2e3) mmCollT = t, mmCollN = Object.keys(b).length; return 1 + .003 * mmCollN; }
+function mmIce(e, o = {}) { return 1 + .25 * (o.gelo ?? e.upg?.gelo ?? 0); }
+function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1) * mmColl(); }
 // valor de cada visita onde o barco está agora (Ártico vale mais)
 function mmGain(e) { return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1); }
 function mmVis(e, o = {}) { return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0); }
 // renda de referência (moedas por hora de dia, sem itens), para mostrar na loja
 function mmFishH(e, o = {}) { return 3600 / (65 + 142.5 * (1 - .07 * (o.isca ?? e.upg?.isca ?? 0))) * (1 - .15 * (1 - [0, .2, .35, .5, .65, .8][o.linha ?? e.upg?.linha ?? 0])) / .85; }
-function mmRate(e, o = {}) { return Math.round((mmBase * mmVis(e, o) + mmFishH(e, o) * 1.24) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }
+function mmRate(e, o = {}) { return Math.round((mmBase * mmVis(e, o) + mmFishH(e, o) * 1.24 * mmIce(e, o)) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }
 function mmDisc(e, t) { return [5, 8, 15, 30, 60, 150, 150, 400, 1e3][globalThis.mmSpecies?.[e]?.rank ?? 0] * (t ? 2 : 1); }
 function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 25) * (active ? mmFarolCap : 1) * mmVal(e, { active })); }
 function mmGold(g, e) { let k = mmGain(e) * mmVis(e); if (k > 1) { for (let b of g.birds) b.value = Math.max(1, Math.round(b.value * k)); g.cap = g.birds.reduce((s, b) => s + b.value, 0); } return g; }
@@ -18535,13 +18538,17 @@ function dd() {
 			caixa: 0,
 			...p.upg
 		}, Al(p), p.diaryV1 ||= (p.legends = [], !0);
-		p.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));
+		p.upg.petisco ??= 0, p.upg.gelo ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));
 		let mmFish = (c) => {
 			let s = globalThis.mmSpecies?.[c?.id];
-			if (!s || c.escaped) return;
-			let t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, n = (p.ffrac || 0) + [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500][s.rank] * (c.variant ? 2 : 1) * t * mmGain(p), r = Math.floor(n);
+			if (!s) return;
+			let k = p.combo || 0, w = Date.now();
+			w - (p.comboAt || 0) > 6e5 && (k = 0), p.comboAt = w, p.combo = c.escaped ? 0 : c.grade === 4 ? Math.min(10, k + 1) : c.grade === 3 ? k : 0;
+			if (c.escaped) return;
+			let t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, x = 1 + p.combo / 10, n = (p.ffrac || 0) + [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500][s.rank] * (c.variant ? 2 : 1) * t * x * mmIce(p) * mmGain(p), r = Math.floor(n);
 			p.ffrac = Math.round((n - r) * 1e3) / 1e3;
-			r > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha"), 1400);
+			let q = p.combo > 1 ? "Combo ×" + x.toLocaleString("pt-BR") + " · " : k > 2 && !p.combo ? "Combo perdido · " : "";
+			r > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), q + (t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha")), 1400);
 		};
 		let mmTake = (n = 1) => {
 			let v = (p.frac || 0) + n * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 2 : 1), k = Math.floor(v);
@@ -18601,6 +18608,13 @@ function dd() {
 				next: (e) => "Bônus de chance sobe para +" + he(3, e + 1) + "% e +" + he(4, e + 1) + "%. Recolhe " + Math.round(ge(e + 1) * 100) + "% mais rápido na perfeita."
 			},
 			{
+				id: "gelo",
+				name: "Caixa de gelo",
+				levels: Array.from({ length: 150 }, (e, t) => [500, Math.round(300 * 1.18 ** t)]),
+				now: (e) => "Peixe fresquinho vale mais: +" + e * 25 + "% nas moedas de cada peixe. Sua renda: ~" + u(mmRate(p)) + " moedas/h.",
+				next: (e) => "+25% nas moedas de cada peixe, sem limite de níveis. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { gelo: e + 1 })) + " moedas/h."
+			},
+			{
 				id: "caixa",
 				name: "Caixinha maior",
 				levels: [
@@ -18656,7 +18670,7 @@ function dd() {
 				name: "Gato",
 				need: 120,
 				price: 1e3,
-				power: "Bloqueia todos os roubos do papagaio pirata. Com a caixinha acima de 1/4, ele passa a cada 2 a 5 minutos e leva 5% da pilha.",
+				power: "Bloqueia todos os roubos do papagaio pirata. Ele passa a cada 2 a 5 minutos e leva 1 moeda, ou 5% da pilha se a caixinha passar de 1/4.",
 				skins: [
 					{
 						name: "Laranja",
@@ -19252,7 +19266,7 @@ function dd() {
 			_t || (_t = e.createElement("button"), _t.id = "mmCoinToast", _t.type = "button", t.append(_t), _t.onclick = () => _t.hidden = !0), _t.innerHTML = "<i>" + Ct + "</i><div><small>Papagaio do pirata</small><strong></strong><span></span></div>", _t.querySelector("strong").textContent = n, _t.querySelector("span").textContent = r, _t.hidden = !1, clearTimeout(vt), vt = setTimeout(() => _t.hidden = !0, 9e3);
 		}
 		function bt() {
-			p.tips.coin || e.hidden || d() || (p.tips.coin = 1, g(), setTimeout(() => xt("Moedas do mar!", "Os bichos do mar trazem moedas e deixam na caixinha do barco. " + i + " na pilha para guardar. Com a caixinha acima de 1/4, o pirata pode levar 5% dela a cada 2 a 5 minutos."), 900));
+			p.tips.coin || e.hidden || d() || (p.tips.coin = 1, g(), setTimeout(() => xt("Moedas do mar!", "Os bichos do mar trazem moedas e deixam na caixinha do barco. " + i + " na pilha para guardar. A cada 2 a 5 minutos o pirata leva 1 moeda, ou 5% da pilha se a caixinha passar de 1/4."), 900));
 		}
 		function xt(n, r) {
 			let i = e.createElement("div");
@@ -19267,6 +19281,7 @@ function dd() {
 			linha: "<svg viewBox=\"0 0 24 24\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.5\" ry=\"8.5\" fill=\"#1f7d8f\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"5.2\" ry=\"5.2\" fill=\"#c9f3f5\" stroke=\"#0b4a5c\" stroke-width=\".8\"/><path d=\"M6.6 9.2q5.4 2 10.8-.4M6.4 12.6q5.6 2 11.2-.4M7.2 15.8q4.8 1.6 9.6-.2\" stroke=\"#e9fbff\" stroke-width=\".9\" fill=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#0b4a5c\"/></svg>",
 			molinete: "<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"7.5\" width=\"10\" height=\"9\" rx=\"4.5\" fill=\"#d6dee3\" stroke=\"#45596a\" stroke-width=\".9\"/><circle cx=\"9\" cy=\"12\" r=\"2.6\" fill=\"#ffcf5a\" stroke=\"#7a4a14\" stroke-width=\".8\"/><path d=\"M14 12h4.6\" stroke=\"#45596a\" stroke-width=\"1.6\"/><path d=\"M18.6 12v-4.5\" stroke=\"#45596a\" stroke-width=\"1.4\"/><circle cx=\"18.6\" cy=\"6.6\" r=\"1.6\" fill=\"#e0522f\" stroke=\"#7a2410\" stroke-width=\".6\"/><path d=\"M6 17.4l-1.4 3h8.8l-1.4-3\" fill=\"#45596a\"/></svg>",
 			petisco: "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.5q4.5-6 11-3.6l3.6-2.6q.6 3.3-.6 4.9q1.2 1.8.6 5l-3.6-2.6q-6.5 2.4-11-1.1Z\" fill=\"#f0b35b\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"7\" cy=\"11.6\" r=\".9\" fill=\"#6b3d1c\"/><path d=\"M9.6 10.4l1.2 2.4M11.6 10l1.2 2.4\" stroke=\"#b8651c\" stroke-width=\".8\" stroke-linecap=\"round\"/></svg>",
+			gelo: "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"8\" width=\"17\" height=\"12\" rx=\"2\" fill=\"#7cc8e8\" stroke=\"#12344c\" stroke-width=\"1\"/><rect x=\"2.8\" y=\"6\" width=\"18.4\" height=\"3.6\" rx=\"1.4\" fill=\"#eaf7ff\" stroke=\"#12344c\" stroke-width=\"1\"/><path d=\"M9.5 6V4.6h5V6\" fill=\"none\" stroke=\"#12344c\" stroke-width=\"1\"/><path d=\"M8 13.5l1.6 1.6M8 15.1l1.6-1.6M14.4 12.6l2 2M14.4 14.6l2-2\" stroke=\"#fff\" stroke-width=\".9\" stroke-linecap=\"round\"/></svg>",
 			caixa: "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 9.5h17v10q0 1.5-1.5 1.5H5q-1.5 0-1.5-1.5Z\" fill=\"#e6f7ff\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M3 7.5q0-1.5 1.5-1.5h15q1.5 0 1.5 1.5v2.5H3Z\" fill=\"#2c8fb5\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><ellipse cx=\"9\" cy=\"5\" rx=\"2.6\" ry=\".9\" fill=\"#ffd75e\" stroke=\"#6b3d1c\" stroke-width=\".6\"/><path d=\"M6.4 5v-1.6h5.2V5\" fill=\"#ffc24a\" stroke=\"#6b3d1c\" stroke-width=\".6\"/><ellipse cx=\"9\" cy=\"3.4\" rx=\"2.6\" ry=\".9\" fill=\"#ffe993\" stroke=\"#6b3d1c\" stroke-width=\".6\"/><path d=\"M9 12.5v5M6.5 15h5\" stroke=\"#2c8fb5\" stroke-width=\"1.2\"/></svg>"
 		}, Et = e.createElement("dialog");
 		Et.className = "mmShop", Et.setAttribute("aria-label", "Loja do Porto"), Et.innerHTML = "<div class=\"heading\"><h2>" + St + "Loja do Porto</h2><button class=\"circle mmClose\" aria-label=\"Fechar\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6 6 18\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg></button><div class=\"mmShopTop\"><div class=\"mmPurse\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"13.2\" rx=\"9\" ry=\"8.6\" fill=\"#b8651c\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"8.6\" fill=\"url(#mmCg)\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"6.1\" fill=\"none\" stroke=\"#e39a35\" stroke-width=\".9\"/><path d=\"M7.6 11.8q2.6-3.4 6.2 0q-3.6 3.4-6.2 0Zm6.1 0 2.6-1.9v3.8Z\" fill=\"#d98426\"/><ellipse cx=\"8.6\" cy=\"8\" rx=\"1.8\" ry=\".9\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(-38 8.6 8)\"/><defs><linearGradient id=\"mmCg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6c2\"/><stop offset=\".4\" stop-color=\"#ffd75e\"/><stop offset=\"1\" stop-color=\"#e2902c\"/></linearGradient></defs></svg><div><small>Suas moedas</small><strong id=\"mmPurse\"></strong></div></div><div class=\"mmCaught\"><small>Peixes pescados</small><strong id=\"mmCaught\"></strong></div><div class=\"seg mmTabs\"><button data-tab=\"upg\" class=\"active\">Melhorias</button><button data-tab=\"items\">Itens</button><button data-tab=\"pets\">Pets</button><button data-tab=\"fleet\">Barcos</button></div></div></div><div class=\"mmBody mmShopBody\"></div>", t.append(Et);
@@ -19296,7 +19311,7 @@ function dd() {
 					cabin: t === 0,
 					winter: !!S.north
 				}, "boat"));
-			} else Ot === "upg" ? Dt.innerHTML = "<p class=\"mmLead\">Use moedas para melhorar a pesca e o barco. Sua renda hoje (bichos e peixes): <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Cada espécie ou variante nova paga de 5 a 1.000 moedas, conforme a raridade.</p><div class=\"mmCards\">" + _.map((t) => {
+			} else Ot === "upg" ? Dt.innerHTML = "<p class=\"mmLead\">Use moedas para melhorar a pesca e o barco. Sua renda hoje (bichos e peixes): <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Cada espécie ou variante nova paga de 5 a 1.000 moedas, conforme a raridade. Sua coleção dá <b>+" + String(Math.round((mmColl() - 1) * 1e3) / 10).replace(".", ",") + "%</b> de renda (0,3% por espécie). Fisgadas perfeitas seguidas fazem combo: até ×2 nas moedas do peixe" + ((p.combo || 0) > 1 ? " (agora ×" + (1 + p.combo / 10).toLocaleString("pt-BR") + ")" : "") + ".</p><div class=\"mmCards\">" + _.map((t) => {
 				if (!1) return "<article class=\"mmCard\"><i class=\"mmIco\">" + Tt.caixa + "</i><div class=\"mmInfo\"><h3>Caixinha do Farol</h3><p>150 moedas na plataforma da popa. As melhorias do Clássico continuam disponíveis ao voltar para ele.</p></div></article>";
 				let n = p.upg[t.id];
 				t.levels.length;

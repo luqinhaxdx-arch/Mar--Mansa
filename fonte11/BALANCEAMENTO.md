@@ -10,13 +10,14 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 - Gold Fish: ~4,5 por hora. Pirata: passa a cada 2 a 5 minutos.
 
 ## A regra central
-**Renda = (visitas por hora + peixes por hora × 1,24) × valor de cada visita.**
+**Renda = (visitas por hora + peixes por hora × 1,24 × Caixa de gelo) × valor de cada visita.**
 
 (1,24 = média de moedas por peixe, contando raridade e fisgada; a Isca e a Linha aumentam os peixes por hora.)
 
 | Peça | Regra |
 |---|---|
-| Valor da visita | `(1 + 10% × Petisco) × barco × mar` |
+| Valor da visita | `(1 + 10% × Petisco) × barco × mar × coleção` |
+| Coleção | +0,3% de renda por espécie descoberta (257 espécies = +77%); mares novos com espécies novas aumentam sozinhos |
 | Barco | Clássico ×1 · Farol ×1,5 · *próximo barco ×2,25 (sugestão: ×1,5 por barco)* |
 | Mar | Mar Aberto ×1 · Ártico ×1,25 · *próximo mar ×1,5* |
 | Visitas | `base × (1 + 12,5% × Amigo)` — Amigo vai até 8 (dobro) |
@@ -25,12 +26,14 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Papagaio pet | 2 visitas de valor a cada 4 min |
 | Baús e lendas ao vivo | valor antigo × valor da visita |
 | Lendas da expedição | o maior entre 500/1000 e 3 h/6 h de renda |
-| Pirata | só com a caixinha acima de 1/4; leva 5% da pilha; o gato bloqueia |
+| Pirata | passa a cada 2–5 min; leva 1 moeda, ou 5% da pilha com a caixinha acima de 1/4; o gato bloqueia |
 | Apito | visitas valem ×2 por 15 min |
 | Peixe pescado | vai para a caixinha: comum 0,4 · incomum 0,8 · raro 2,5 · muito raro 7 · épico 20 · lendário 80 · mítico 400 · único 1.500 (× valor da visita); fisgada perfeita ×2, boa ×1,5, variante ×2 |
 | Descoberta | espécie nova 5 · 8 · 15 · 30 · 60 · 150 · 400 · 1.000 moedas pela raridade; variante nova ×2; conquista 5 |
 | Isca / Linha / Molinete | 8 / 5 / 5 níveis (isca −7% de espera por nível; linha até 80% menos escapes; molinete até 50% mais rápido na perfeita) |
 | Itens | preço = o maior entre o preço base e ~10 min da sua renda, subindo 5% nas 5 primeiras compras e 10% depois |
+| Combo (ativo) | cada fisgada perfeita seguida +10% nas moedas do peixe, até ×2 (10 seguidas); boa mantém; fisgada comum, escape ou 10 min parado zera |
+| Caixa de gelo | infinita, libera com 500 peixes; +25% nas moedas do peixe por nível; preço 300 × 1,18ⁿ |
 | Farol / pets | Farol 3.500 · Cachorro 650 · Gato 1.000 · Papagaio 1.300 |
 
 Preços: melhorias com fim sobem ~×1,7 por nível; o Petisco é infinito, preço ×1,2 por nível
@@ -52,4 +55,6 @@ Na Etapa 2: Isca, Linha e Molinete mantêm o nível (agora com mais níveis acim
 
 ## Próximas etapas
 - Etapa 2: pesca — feita.
-- Etapa 3: combos (ativo) e fim de jogo.
+- Etapa 3: combos e fim de jogo — feita.
+- A rever: lendas estão lentas (deixar mais rápidas sem perder o ritmo calmo);
+  papel dos pets por fase (papagaio forte no começo, gato cresce no fim, já que o pirata leva 5% de pilhas grandes).
