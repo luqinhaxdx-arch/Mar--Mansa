@@ -206,7 +206,7 @@ assert '</style' not in css and '</script' not in js
 import os
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
-    js += '\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, mmRate, mmCapFor, mmVal, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n'
+    js += '\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, mmRate, mmCapFor, mmVal, mmFishH, mmDisc, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n'
     out = pathlib.Path(os.environ['MM_DEBUG'])
 
 # 5) Página: sem base do ChatGPT, sem widget e sem scripts externos.

@@ -10,7 +10,9 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 - Gold Fish: ~4,5 por hora. Pirata: passa a cada 2 a 5 minutos.
 
 ## A regra central
-**Renda dos bichos = visitas por hora × valor de cada visita.**
+**Renda = (visitas por hora + peixes por hora × 1,24) × valor de cada visita.**
+
+(1,24 = média de moedas por peixe, contando raridade e fisgada; a Isca e a Linha aumentam os peixes por hora.)
 
 | Peça | Regra |
 |---|---|
@@ -25,6 +27,11 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Lendas da expedição | o maior entre 500/1000 e 3 h/6 h de renda |
 | Pirata | só com a caixinha acima de 1/4; leva 5% da pilha; o gato bloqueia |
 | Apito | visitas valem ×2 por 15 min |
+| Peixe pescado | vai para a caixinha: comum 0,4 · incomum 0,8 · raro 2,5 · muito raro 7 · épico 20 · lendário 80 · mítico 400 · único 1.500 (× valor da visita); fisgada perfeita ×2, boa ×1,5, variante ×2 |
+| Descoberta | espécie nova 5 · 8 · 15 · 30 · 60 · 150 · 400 · 1.000 moedas pela raridade; variante nova ×2; conquista 5 |
+| Isca / Linha / Molinete | 8 / 5 / 5 níveis (isca −7% de espera por nível; linha até 80% menos escapes; molinete até 50% mais rápido na perfeita) |
+| Itens | preço = o maior entre o preço base e ~10 min da sua renda, subindo 5% nas 5 primeiras compras e 10% depois |
+| Farol / pets | Farol 3.500 · Cachorro 650 · Gato 1.000 · Papagaio 1.300 |
 
 Preços: melhorias com fim sobem ~×1,7 por nível; o Petisco é infinito, preço ×1,2 por nível
 (estilo Cookie Clicker: o efeito soma, o preço multiplica, então o crescimento desacelera
@@ -40,7 +47,9 @@ sozinho até chegar um barco ou mar novo que multiplica tudo).
 ## Saves
 Nada é devolvido ou cobrado. Na Etapa 1: Amigo 1/2/3/4 virou 1/2/4/6; Caixinha manteve o nível;
 quem tinha o máximo antigo mantém as conquistas "No capricho"/"Queridinho do mar".
+Na Etapa 2: Isca, Linha e Molinete mantêm o nível (agora com mais níveis acima); quem tinha o máximo antigo
+(Isca 5, Linha 3, Molinete 3) continua contando como "maximizado" nas conquistas.
 
 ## Próximas etapas
-- Etapa 2: pesca (Isca, Linha, Molinete, itens de pesca, moedas por descoberta pela raridade).
+- Etapa 2: pesca — feita.
 - Etapa 3: combos (ativo) e fim de jogo.

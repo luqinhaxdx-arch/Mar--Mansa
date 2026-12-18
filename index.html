@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="00200af82613">
+<html lang="pt-BR" data-release="dfde585e419f">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -1144,7 +1144,7 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 @media (orientation:landscape) and (max-height:520px){.ledger #content:has(>.spread){display:flex;flex-direction:column;overflow:hidden}.ledger #content>.spread{flex:1 1 auto;min-height:0;grid-template-columns:36% 64%}.ledger .spread>.indexLeaf{display:flex;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 9px}.ledger .spread>.inkLeaf{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px 15px}.ledger .indexLeaf .folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;white-space:nowrap}.ledger .indexLeaf button{flex:0 0 auto;min-height:44px;padding:4px 6px;gap:8px}.ledger .indexLeaf .etch{width:22%}.ledger .indexLeaf b{font-size:14px}.ledger .seascape{height:104px}.ledger .inkLeaf ol{margin:7px 0 5px}.ledger .nextTask{font-size:15px;margin:4px 0 7px}.ledger .logActions,.ledger .rewardLine{margin-top:5px}}
 @media (max-width:1100px){.mmShop .heading{position:relative;padding-right:62px!important}.mmShop .heading .mmClose{position:absolute;top:8px;right:12px;margin:0}}@media (max-width:800px){.mmShop .heading{flex-wrap:wrap!important;row-gap:6px!important;padding-right:14px!important}.mmShop .heading h2{padding-right:50px}.mmShop .mmShopTop{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:6px}.mmShop .mmShopTop .mmTabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 0 auto}.mmShop .mmShopTop .mmTabs button{flex:1 1 0;padding:5px 6px}}
 @media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}
-#tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#tools #shop.mmRateMode.mmBoost #coinCount{color:#9ff5c9}.mmCoinHint{position:fixed;z-index:60;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#062536ee;border:1.5px solid #ffd77e;color:#ffe9be;font:900 13px/1 Nunito,sans-serif;white-space:nowrap;pointer-events:none;animation:mmHint 1.6s ease-out forwards}@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}#mmShopBtn{position:relative}@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;transform:translateX(-50%)}}
+#tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#tools #shop.mmRateMode.mmBoost #coinCount{color:#9ff5c9}.mmCoinHint{position:fixed;z-index:60;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#062536ee;border:1.5px solid #ffd77e;color:#ffe9be;font:900 13px/1 Nunito,sans-serif;white-space:nowrap;pointer-events:none;animation:mmHint 1.6s ease-out forwards}@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}#mmShopBtn{position:relative}@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
@@ -3155,12 +3155,7 @@ function I(e) {
 	let t = Math.abs(e - .55);
 	return t <= .100000001 ? 4 : t <= .240000001 ? 3 : 2;
 }
-var he = (e, t) => (e === 4 ? 1 : e === 3 ? .5 : 0) * (16 + 4 * t), ge = (e) => [
-	0,
-	.15,
-	.25,
-	.35
-][e], _e = (e, t) => (e ? 1.1 : 1) * (t & 4 ? 1.25 : 1);
+var he = (e, t) => (e === 4 ? 1 : e === 3 ? .5 : 0) * (16 + 4 * t), ge = (e) => [0, .15, .25, .35, .42, .5][e], _e = (e, t) => (e ? 1.1 : 1) * (t & 4 ? 1.25 : 1);
 function ve(e, t, r, i = 0, a = !0, o = -1, s = o, l = !0, u = !0, p = null) {
 	let m = se(e, t), h = o === null, g = fe(e, Math.max(t - 1, 0), s), _ = fe(e, t, o), v = g + 24, y = v + ((_ - g + 36) % 24 - 12), b = t ? 4.8 : 0, x = t ? (20 + 70 * m()) / _e(p?.[5], p?.[6]) : 0, S = t ? 1.36 + .44 * m() : 0, C = 45 + 195 * m(), w = 1.24 + 1.41 * m(), T = 1.53 + .52 * m(), E = r + b + x + S + C, D = i === null ? null : i + E * 1e3, O = a && D !== null ? F(D) : P(E, e, D), k = y % 24, A = m() < .15, j = re(m(), i === null, u && l && !h, c(o) === 136), M = (r, i) => n(o) ? me(r, O, k, i, o) : h ? de(e, r, O, k, E, i) : pe(e, t, r, d(O, k), k, E, i, o, l ? ee : te), N = M(j, m()), ne = m() ** 1.6, ae = ie(m()), oe = p ? he(p[3], p[2]) / 100 : 0, ce = oe + (p?.[6] & 2 ? .35 : 0);
 	if (ce) {
@@ -3203,12 +3198,7 @@ function ve(e, t, r, i = 0, a = !0, o = -1, s = o, l = !0, u = !0, p = null) {
 		let [e, n, r, i, a] = p, o = C * (1 - .07 * e), s = p[7] == null ? o : Math.min(o, p[7] / 1e3), c = a - C * .07 * e - (p[6] & 1 ? s * (1 - 1 / 1.3) : 0);
 		ue.baseWait = o, ue.phases.wait += c, ue.atBite += c, ue.phases.bite *= 1 + .2 * n;
 		let l = Math.imul(t * 7 + 3 ^ 2654435769, 2246822507);
-		l ^= l >>> 13, l = Math.imul(l, 3266489909), l ^= l >>> 16, (l >>> 0) / 4294967296 < [
-			0,
-			.2,
-			.35,
-			.5
-		][n] && (ue.fish.escaped = !1), i && (ue.fish.escaped ? ue.fish.escaped = !1 : i === 1 && (ue.fish.kg = Math.round((le + (N.hi - le) * .2) * 1e3) / 1e3), (i === 1 || i === 4) && (ue.phases.reel *= 1 - ge(r)), ue.mmDone = !0), ue.end = ue.atBite + ue.phases.bite + ue.phases.reel;
+		l ^= l >>> 13, l = Math.imul(l, 3266489909), l ^= l >>> 16, (l >>> 0) / 4294967296 < [0, .2, .35, .5, .65, .8][n] && (ue.fish.escaped = !1), i && (ue.fish.escaped ? ue.fish.escaped = !1 : i === 1 && (ue.fish.kg = Math.round((le + (N.hi - le) * .2) * 1e3) / 1e3), (i === 1 || i === 4) && (ue.phases.reel *= 1 - ge(r)), ue.mmDone = !0), ue.end = ue.atBite + ue.phases.bite + ue.phases.reel;
 	}
 	return ue;
 }
@@ -14935,7 +14925,7 @@ function Al(e) {
 }
 function jl(e, t) {
 	let n = e.itemPurchases?.[t.id] || 0;
-	return Math.round(t.cost * 1.05 ** Math.min(n, 5) * 1.1 ** Math.max(0, n - 5));
+	return Math.round(Math.max(t.cost, mmRate(e) / 6) * 1.05 ** Math.min(n, 5) * 1.1 ** Math.max(0, n - 5));
 }
 function Ml(e, t, n, r = 1) {
 	let i = t.id;
@@ -15008,7 +14998,7 @@ function Rl(e, t) {
 		duo: +!!(i.duo || e.farol && e.companions?.length >= 2),
 		farol: +!!e.farol,
 		upgrades: n.filter(Boolean).length,
-		maxed: n.filter((t, n) => t >= [5, 3, 3, 6, 8][n] || n === 3 && e.oldMax?.caixa || n === 4 && e.oldMax?.amigo).length,
+		maxed: n.filter((t, n) => t >= [8, 5, 5, 6, 8][n] || e.oldMax?.[["isca", "linha", "molinete", "caixa", "amigo"][n]]).length,
 		amigo: e.oldMax?.amigo ? 8 : n[4],
 		items: kl.filter((t) => e.used[t.id]).length,
 		chests: Math.max(e.chests || 0, t.unlocked?.length || 0),
@@ -18431,14 +18421,16 @@ function td(e, t) {
 }
 //#endregion
 //#region public/v4/shipyard.js
-var nd = 2500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;
+var nd = 3500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;
 // valor de cada visita (sem o bônus do mar)
 function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1); }
 // valor de cada visita onde o barco está agora (Ártico vale mais)
 function mmGain(e) { return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1); }
 function mmVis(e, o = {}) { return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0); }
 // renda de referência (moedas por hora de dia, sem itens), para mostrar na loja
-function mmRate(e, o = {}) { return Math.round(mmBase * mmVis(e, o) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }
+function mmFishH(e, o = {}) { return 3600 / (65 + 142.5 * (1 - .07 * (o.isca ?? e.upg?.isca ?? 0))) * (1 - .15 * (1 - [0, .2, .35, .5, .65, .8][o.linha ?? e.upg?.linha ?? 0])) / .85; }
+function mmRate(e, o = {}) { return Math.round((mmBase * mmVis(e, o) + mmFishH(e, o) * 1.24) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }
+function mmDisc(e, t) { return [5, 8, 15, 30, 60, 150, 150, 400, 1e3][globalThis.mmSpecies?.[e]?.rank ?? 0] * (t ? 2 : 1); }
 function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 25) * (active ? mmFarolCap : 1) * mmVal(e, { active })); }
 function mmGold(g, e) { let k = mmGain(e) * mmVis(e); if (k > 1) { for (let b of g.birds) b.value = Math.max(1, Math.round(b.value * k)); g.cap = g.birds.reduce((s, b) => s + b.value, 0); } return g; }
 function id(e) {
@@ -18466,8 +18458,8 @@ function cd(e, t, n) {
 	return e.coins += r, e.pile -= r, !0;
 }
 function ld(e, t) {
-	let n = e.discoveries ??= {}, r = 0, i = (e) => {
-		n[e] || (n[e] = 1, r += 5);
+	let n = e.discoveries ??= {}, r = 0, i = (e, t = 5) => {
+		n[e] || (n[e] = 1, r += t);
 	};
 	Xl(t).forEach((e, t) => {
 		e.earned && i(e.id ?? "m" + t);
@@ -18476,7 +18468,7 @@ function ld(e, t) {
 		if (!p[e]) continue;
 		let t = Object.keys(n.forms || {}).filter((e) => g[e] && n.forms[e]?.count > 0);
 		!t.length && n.count > 0 && t.push(n.firstVariant || 0);
-		for (let n of t) i(e + "-" + n);
+		for (let n of t) i(e + "-" + n, mmDisc(+e, +n));
 	}
 	return e.coins += r, e.earned += r, r;
 }
@@ -18543,7 +18535,14 @@ function dd() {
 			caixa: 0,
 			...p.upg
 		}, Al(p), p.diaryV1 ||= (p.legends = [], !0);
-		p.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo);
+		p.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));
+		let mmFish = (c) => {
+			let s = globalThis.mmSpecies?.[c?.id];
+			if (!s || c.escaped) return;
+			let t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, n = (p.ffrac || 0) + [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500][s.rank] * (c.variant ? 2 : 1) * t * mmGain(p), r = Math.floor(n);
+			p.ffrac = Math.round((n - r) * 1e3) / 1e3;
+			r > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha"), 1400);
+		};
 		let mmTake = (n = 1) => {
 			let v = (p.frac || 0) + n * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 2 : 1), k = Math.floor(v);
 			return p.frac = Math.round((v - k) * 1e3) / 1e3, k;
@@ -18570,57 +18569,34 @@ function dd() {
 					[200, 2400],
 					[280, 4e3]
 				],
-				now: (e) => "+" + String(Ol[e]).replace(".", ",") + "% de visitas de animais. Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				now: (e) => "+" + String(Ol[e]).replace(".", ",") + "% de visitas de animais. Sua renda: ~" + u(mmRate(p)) + " moedas/h.",
 				next: (e) => "+" + String(Ol[e + 1]).replace(".", ",") + "% de visitas (" + (e + 1 >= 8 ? "o dobro" : "+12,5%") + "). Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { amigo: e + 1 })) + " moedas/h."
 			},
 			{
 				id: "petisco",
 				name: "Petiscos para os bichos",
 				levels: Array.from({ length: 150 }, (e, t) => [0, Math.round(60 * 1.2 ** t)]),
-				now: (e) => "Cada visita vale " + (1 + e / 10).toLocaleString("pt-BR") + " moeda" + (p.active ? " (×1,5 no Farol)" : "") + ". Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				now: (e) => "Cada visita vale " + (1 + e / 10).toLocaleString("pt-BR") + " moeda" + (p.active ? " (×1,5 no Farol)" : "") + ". Sua renda: ~" + u(mmRate(p)) + " moedas/h.",
 				next: (e) => "+10% por visita, sem limite de níveis. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { petisco: e + 1 })) + " moedas/h."
 			},
 			{
 				id: "isca",
 				name: "Isca",
-				levels: [
-					[20, 100],
-					[50, 200],
-					[120, 400],
-					[250, 800],
-					[500, 1500]
-				],
+				levels: [[20, 100], [50, 250], [120, 600], [250, 1400], [500, 3e3], [800, 6e3], [1200, 12e3], [1800, 24e3]],
 				now: (e) => e ? "Os peixes mordem " + e * 7 + "% mais rápido." : "Os peixes mordem no ritmo normal.",
-				next: (e) => "Peixes mordem " + (e + 1) * 7 + "% mais rápido. Não muda a raridade."
+				next: (e) => "Peixes mordem " + (e + 1) * 7 + "% mais rápido. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { isca: e + 1 })) + " moedas/h."
 			},
 			{
 				id: "linha",
 				name: "Linha reforçada",
-				levels: [
-					[40, 150],
-					[150, 450],
-					[350, 1e3]
-				],
-				now: (e) => e ? "Fisgada " + e * 20 + "% mais longa e " + [
-					0,
-					20,
-					35,
-					50
-				][e] + "% menos peixes escapando." : "Linha comum.",
-				next: (e) => "Mais tempo para fisgar (+" + (e + 1) * 20 + "%) e " + [
-					20,
-					35,
-					50
-				][e] + "% menos peixes escapando."
+				levels: [[40, 150], [150, 500], [350, 1500], [700, 4e3], [1200, 1e4]],
+				now: (e) => e ? "Fisgada " + e * 20 + "% mais longa e " + [0, 20, 35, 50, 65, 80][e] + "% menos peixes escapando." : "Linha comum.",
+				next: (e) => "Mais tempo para fisgar (+" + (e + 1) * 20 + "%) e " + [20, 35, 50, 65, 80][e] + "% menos peixes escapando."
 			},
 			{
 				id: "molinete",
 				name: "Molinete",
-				levels: [
-					[30, 120],
-					[120, 350],
-					[300, 900]
-				],
+				levels: [[30, 120], [120, 400], [300, 1200], [600, 3500], [1e3, 9e3]],
 				now: (e) => "Chance de raro a lendário ou variante: +" + he(3, e) + "% na boa, +" + he(4, e) + "% na perfeita." + (e ? " Recolhe " + Math.round(ge(e) * 100) + "% mais rápido na perfeita." : ""),
 				next: (e) => "Bônus de chance sobe para +" + he(3, e + 1) + "% e +" + he(4, e + 1) + "%. Recolhe " + Math.round(ge(e + 1) * 100) + "% mais rápido na perfeita."
 			},
@@ -18642,7 +18618,7 @@ function dd() {
 			dog: {
 				name: "Cachorro",
 				need: 100,
-				price: 500,
+				price: 650,
 				power: "Late para os tubarões e espanta eles. O pescador não para mais de pescar.",
 				skins: [
 					{
@@ -18679,7 +18655,7 @@ function dd() {
 			cat: {
 				name: "Gato",
 				need: 120,
-				price: 750,
+				price: 1e3,
 				power: "Bloqueia todos os roubos do papagaio pirata. Com a caixinha acima de 1/4, ele passa a cada 2 a 5 minutos e leva 5% da pilha.",
 				skins: [
 					{
@@ -18718,7 +18694,7 @@ function dd() {
 			parrot: {
 				name: "Papagaio",
 				need: 150,
-				price: 1e3,
+				price: 1300,
 				power: "A cada 4 minutos, voa por aí e volta trazendo o valor de 2 visitas para a caixinha.",
 				skins: [
 					{
@@ -19179,7 +19155,7 @@ function dd() {
 		let lt = () => e.getElementById("coinCount"), mmHudRate = () => {
 			let t = e.getElementById("coinCount"), s = e.getElementById("shop"), n = p.effects?.whistle > (a()?.t ?? 0), r = u(mmRate(p) * (n ? 2 : 1));
 			if (!t || !s) return;
-			let i = "Você faz ~" + r + " moedas por hora (bichos, de dia)" + (n ? " · Apito ativo ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");
+			let i = "Você faz ~" + r + " moedas por hora (bichos e peixes, de dia)" + (n ? " · Apito ativo ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");
 			s.title !== i && (s.title = i), s.classList.toggle("mmRateMode", !!p.rateView), s.classList.toggle("mmBoost", n);
 			p.rateView && (t.textContent = "+" + r + "/h");
 		};
@@ -19320,7 +19296,7 @@ function dd() {
 					cabin: t === 0,
 					winter: !!S.north
 				}, "boat"));
-			} else Ot === "upg" ? Dt.innerHTML = "<p class=\"mmLead\">Use moedas para melhorar a pesca e o barco. Renda dos bichos hoje: <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Você recebe 5 moedas na carteira por cada conquista, espécie ou variante nova.</p><div class=\"mmCards\">" + _.map((t) => {
+			} else Ot === "upg" ? Dt.innerHTML = "<p class=\"mmLead\">Use moedas para melhorar a pesca e o barco. Sua renda hoje (bichos e peixes): <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Cada espécie ou variante nova paga de 5 a 1.000 moedas, conforme a raridade.</p><div class=\"mmCards\">" + _.map((t) => {
 				if (!1) return "<article class=\"mmCard\"><i class=\"mmIco\">" + Tt.caixa + "</i><div class=\"mmInfo\"><h3>Caixinha do Farol</h3><p>150 moedas na plataforma da popa. As melhorias do Clássico continuam disponíveis ao voltar para ele.</p></div></article>";
 				let n = p.upg[t.id];
 				t.levels.length;
@@ -19466,8 +19442,8 @@ function dd() {
 		let Rt;
 		globalThis.mmAtAnchor = (e) => {
 			e && (Rt = e.phase), !(p.pending == null || Rt !== "wait" || S.sharkLine && a().t < S.sharkLine.back + 2) && (cd(p, S, p.pending), delete p.pending, x().includes("parrot") || (Be = null, p.tripClock = 0), E(), globalThis.mmDress(), Et.open && kt(), ut());
-		}, globalThis.mmPay = () => {
-			ld(p, S) + Cu(p, S) && (m(), ut()), Et.open && kt();
+		}, globalThis.mmPay = (c) => {
+			c && mmFish(c), ld(p, S) + Cu(p, S) && (m(), ut()), Et.open && kt();
 		}, C.length && setTimeout(() => xt("Itens ativados", C.map((e) => e.name).join(", ") + ". Cada unidade guardada rendeu 15 minutos de efeito, sem nova cobrança. Confira em Loja do Porto → Itens."), 1800), T && setTimeout(() => xt("+" + u(T) + " moedas", w ? u(w) + " moedas pelas lendas que você já confirmou no Diário de Bordo." : "Suas descobertas e medalhas anteriores já renderam moedas. Cada novidade vale mais 5!"), 1400);
 		let zt = Vu(t, p), Bt = -1;
 		a().portTick = (e) => {
@@ -19557,7 +19533,7 @@ function fd() {
 			},
 			{
 				el: "#mmShopBtn",
-				text: "Na Loja do Porto há melhorias, pets e barcos. Com 100 capturas e 2.500 moedas, você pode comprar o Farol. Na aba Itens, a compra ativa o efeito na hora por 15 minutos de jogo. Combine itens diferentes e acompanhe o tempo restante na lateral da tela."
+				text: "Na Loja do Porto há melhorias, pets e barcos. Com 100 capturas e 3.500 moedas, você pode comprar o Farol. Na aba Itens, a compra ativa o efeito na hora por 15 minutos de jogo. Combine itens diferentes e acompanhe o tempo restante na lateral da tela."
 			},
 			{
 				el: "#collection",
@@ -21853,7 +21829,7 @@ function _f(e, t, n, r, i = !1) {
 	}
 	hf(e, l ? (t.newForm ? "VARIANTE • " : "") + g[l].name.toUpperCase() : d ? r && t.fresh ? "COLEÇÃO COMPLETA" : "NOVA ESPÉCIE" : "CAPTURA", -26, 27, "1000 14px Nunito", x, "left", d ? 134 : 211);
 	let E = h.name.length > 19 ? 15 : h.name.length > 13 ? 19 : 22;
-	d && hf(e, "+5 moedas", 148, 26, "950 13px Nunito", "#ffdb79", "center"), hf(e, h.name, -26, 56, "400 " + E + "px Paytone, Nunito", "#fffdf1");
+	d && hf(e, "+" + mmDisc(s, l).toLocaleString("pt-BR") + " moedas", 148, 26, "950 13px Nunito", "#ffdb79", "center"), hf(e, h.name, -26, 56, "400 " + E + "px Paytone, Nunito", "#fffdf1");
 	let D = _.name.length * 9.25 + 20;
 	mf(e, -26, 68, D, 24, 6, _.bg), hf(e, _.name, -26 + D / 2, 85, "1000 14px Nunito", _.color, "center"), hf(e, m(c), -14 + D, 86, "900 16px Nunito", "#f4fff7"), e.restore();
 }
@@ -28283,6 +28259,7 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 		};
 	}
 	land() {
+		this.mmGrade = this.book.castAction?.[3] || 0;
 		let e = this.book, { fish: t, end: n } = this.p, { id: r, kg: i, variant: a, escaped: o } = t, s = this.t - n, c = Math.round(this.origin + 1e3 * n);
 		e.anchor = this.p.target % 24, e.sailing = (e.sailing || 0) + (e.leg?.spent || 0) + (e.leg?.extra || 0);
 		let l = this.origin + e.sailing * 1e3, u = e.origins.at(-1);
@@ -28318,6 +28295,7 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 			...t,
 			at: c,
 			dist: this.previous.dist,
+			grade: this.mmGrade || 0,
 			fresh: d,
 			newForm: p,
 			item: dg(e, this.seed, this.boxBoost?.(n))

@@ -8,14 +8,16 @@
 
 # ---------- Núcleo (estaleiro) ----------
 once('var nd = 1500, rd = [\n\t25,\n\t40,\n\t60\n];\nfunction id(e) {\n\treturn e.active ? 150 : rd[e.upg.caixa] || 25;\n}',
-     'var nd = 2500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;\n'
+     'var nd = 3500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;\n'
      '// valor de cada visita (sem o bônus do mar)\n'
      'function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * ((o.active ?? e.active) ? mmFarol : 1); }\n'
      '// valor de cada visita onde o barco está agora (Ártico vale mais)\n'
      'function mmGain(e) { return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1); }\n'
      'function mmVis(e, o = {}) { return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0); }\n'
      '// renda de referência (moedas por hora de dia, sem itens), para mostrar na loja\n'
-     'function mmRate(e, o = {}) { return Math.round(mmBase * mmVis(e, o) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }\n'
+     'function mmFishH(e, o = {}) { return 3600 / (65 + 142.5 * (1 - .07 * (o.isca ?? e.upg?.isca ?? 0))) * (1 - .15 * (1 - [0, .2, .35, .5, .65, .8][o.linha ?? e.upg?.linha ?? 0])) / .85; }\n'
+     'function mmRate(e, o = {}) { return Math.round((mmBase * mmVis(e, o) + mmFishH(e, o) * 1.24) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }\n'
+     'function mmDisc(e, t) { return [5, 8, 15, 30, 60, 150, 150, 400, 1e3][globalThis.mmSpecies?.[e]?.rank ?? 0] * (t ? 2 : 1); }\n'
      'function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 25) * (active ? mmFarolCap : 1) * mmVal(e, { active })); }\n'
      'function mmGold(g, e) { let k = mmGain(e) * mmVis(e); if (k > 1) { for (let b of g.birds) b.value = Math.max(1, Math.round(b.value * k)); g.cap = g.birds.reduce((s, b) => s + b.value, 0); } return g; }\n'
      'function id(e) {\n\treturn mmCapFor(e);\n}')
@@ -30,7 +32,7 @@ once('effect: "+30% de visitas de animais que trazem moedas."', 'effect: "Cada v
 # ---------- Saves antigos: níveis convertidos, nada devolvido nem cobrado ----------
 once('\t\t}, Al(p), p.diaryV1 ||= (p.legends = [], !0);',
      '\t\t}, Al(p), p.diaryV1 ||= (p.legends = [], !0);\n'
-     '\t\tp.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo);\n'
+     '\t\tp.upg.petisco ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));\n'
      '\t\tlet mmTake = (n = 1) => {\n'
      '\t\t\tlet v = (p.frac || 0) + n * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 2 : 1), k = Math.floor(v);\n'
      '\t\t\treturn p.frac = Math.round((v - k) * 1e3) / 1e3, k;\n'
@@ -38,7 +40,7 @@ once('\t\t}, Al(p), p.diaryV1 ||= (p.legends = [], !0);',
 
 # Conquistas: "Maximize" segue os novos máximos (Caixinha 6, Amigo 8); quem já tinha o máximo antigo mantém.
 once('\t\tmaxed: n.filter((e, t) => e >= [\n\t\t\t5,\n\t\t\t3,\n\t\t\t3,\n\t\t\t2,\n\t\t\t4\n\t\t][t]).length,\n\t\tamigo: n[4],',
-     '\t\tmaxed: n.filter((t, n) => t >= [5, 3, 3, 6, 8][n] || n === 3 && e.oldMax?.caixa || n === 4 && e.oldMax?.amigo).length,\n\t\tamigo: e.oldMax?.amigo ? 8 : n[4],')
+     '\t\tmaxed: n.filter((t, n) => t >= [8, 5, 5, 6, 8][n] || e.oldMax?.[["isca", "linha", "molinete", "caixa", "amigo"][n]]).length,\n\t\tamigo: e.oldMax?.amigo ? 8 : n[4],')
 once('"Maximize Amigo dos Animais",\n\t\t\tt.amigo,\n\t\t\t4', '"Maximize Amigo dos Animais",\n\t\t\tt.amigo,\n\t\t\t8')
 # Restaurar backup: a caixinha agora pode guardar bem mais que 150.
 once('t.pile > (t.farol ? 150 : 60)', 't.pile > 1e12')
@@ -87,14 +89,14 @@ once('''				levels: [
 					[200, 2400],
 					[280, 4e3]
 				],
-				now: (e) => "+" + String(Ol[e]).replace(".", ",") + "% de visitas de animais. Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				now: (e) => "+" + String(Ol[e]).replace(".", ",") + "% de visitas de animais. Sua renda: ~" + u(mmRate(p)) + " moedas/h.",
 				next: (e) => "+" + String(Ol[e + 1]).replace(".", ",") + "% de visitas (" + (e + 1 >= 8 ? "o dobro" : "+12,5%") + "). Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { amigo: e + 1 })) + " moedas/h."
 			},
 			{
 				id: "petisco",
 				name: "Petiscos para os bichos",
 				levels: Array.from({ length: 150 }, (e, t) => [0, Math.round(60 * 1.2 ** t)]),
-				now: (e) => "Cada visita vale " + (1 + e / 10).toLocaleString("pt-BR") + " moeda" + (p.active ? " (×1,5 no Farol)" : "") + ". Renda dos bichos: ~" + u(mmRate(p)) + " moedas/h.",
+				now: (e) => "Cada visita vale " + (1 + e / 10).toLocaleString("pt-BR") + " moeda" + (p.active ? " (×1,5 no Farol)" : "") + ". Sua renda: ~" + u(mmRate(p)) + " moedas/h.",
 				next: (e) => "+10% por visita, sem limite de níveis. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { petisco: e + 1 })) + " moedas/h."
 			},''')
 once('''				levels: [[60, 250], [200, 700]],
@@ -140,7 +142,7 @@ once('''		let At = (e) => [
 			"X"
 		][e] || e,''')
 once('<p class=\\"mmLead\\">Use moedas para melhorar a pesca e o barco. Você recebe 5 moedas na carteira por cada conquista, espécie ou variante nova. As moedas dos animais vão para a caixinha.</p>',
-     '<p class=\\"mmLead\\">Use moedas para melhorar a pesca e o barco. Renda dos bichos hoje: <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Você recebe 5 moedas na carteira por cada conquista, espécie ou variante nova.</p>')
+     '<p class=\\"mmLead\\">Use moedas para melhorar a pesca e o barco. Sua renda hoje (bichos e peixes): <b>~" + u(mmRate(p)) + " moedas/h</b> de dia. Cada espécie ou variante nova paga de 5 a 1.000 moedas, conforme a raridade.</p>')
 
 # ---------- Loja: Farol ----------
 once('let t = !!p.active, n = !p.farol, r = e >= 100 && p.coins >= 1500;', 'let t = !!p.active, n = !p.farol, r = e >= 100 && p.coins >= nd;')
@@ -165,7 +167,7 @@ once('let lt = () => e.getElementById("coinCount");',
      'let lt = () => e.getElementById("coinCount"), mmHudRate = () => {\n'
      '\t\t\tlet t = e.getElementById("coinCount"), s = e.getElementById("shop"), n = p.effects?.whistle > (a()?.t ?? 0), r = u(mmRate(p) * (n ? 2 : 1));\n'
      '\t\t\tif (!t || !s) return;\n'
-     '\t\t\tlet i = "Você faz ~" + r + " moedas por hora (bichos, de dia)" + (n ? " · Apito ativo ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");\n'
+     '\t\t\tlet i = "Você faz ~" + r + " moedas por hora (bichos e peixes, de dia)" + (n ? " · Apito ativo ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");\n'
      '\t\t\ts.title !== i && (s.title = i), s.classList.toggle("mmRateMode", !!p.rateView), s.classList.toggle("mmBoost", n);\n'
      '\t\t\tp.rateView && (t.textContent = "+" + r + "/h");\n'
      '\t\t};\n'
@@ -196,9 +198,55 @@ once('wt.onclick = () => Pt();',
 once('text: "Os animais deixam moedas na caixinha. " + o + " na pilha para guardar antes que o papagaio do pirata apareça! Na Loja do Porto há melhorias e pets. Com 100 capturas e 1.500 moedas, você pode comprar o Farol."',
      'text: "Os animais deixam moedas na caixinha. " + o + " na pilha para guardar antes que o papagaio do pirata apareça! " + o + " neste contador para ver quantas moedas você faz por hora."')
 once('\t\t\t\tel: "#shop",\n\t\t\t\ttext: "Na aba Itens,',
-     '\t\t\t\tel: "#mmShopBtn",\n\t\t\t\ttext: "Na Loja do Porto há melhorias, pets e barcos. Com 100 capturas e 2.500 moedas, você pode comprar o Farol. Na aba Itens,')
+     '\t\t\t\tel: "#mmShopBtn",\n\t\t\t\ttext: "Na Loja do Porto há melhorias, pets e barcos. Com 100 capturas e 3.500 moedas, você pode comprar o Farol. Na aba Itens,')
 
 # ---------- Cartão do peixe pescado: posição original (abaixo da barra de cima); no celular deitado
 # fica ~20% menor para não cobrir o barco ----------
 once('Cv.style.width = o * 560 + "px", Cv.style.left = s + "px",',
      'Cv.style.width = o * (innerHeight < 520 ? .78 : 1) * 560 + "px", Cv.style.left = s + "px",')
+
+# =====================================================================================
+# Etapa 2 (pesca): peixe vale moeda, descoberta pela raridade, mais níveis de pesca,
+# itens com preço pela renda, pets e Farol mais caros para manter o ritmo.
+# =====================================================================================
+# Nota da fisgada (4 perfeita, 3 boa) vai junto com a captura.
+once('\tland() {\n\t\tlet e = this.book,', '\tland() {\n\t\tthis.mmGrade = this.book.castAction?.[3] || 0;\n\t\tlet e = this.book,')
+once('\t\t\tdist: this.previous.dist,', '\t\t\tdist: this.previous.dist,\n\t\t\tgrade: this.mmGrade || 0,')
+# Moedas do peixe vão para a caixinha (perfeita ×2, boa ×1,5, variante ×2).
+once('\t\tlet mmTake = (n = 1) => {',
+     '\t\tlet mmFish = (c) => {\n'
+     '\t\t\tlet s = globalThis.mmSpecies?.[c?.id];\n'
+     '\t\t\tif (!s || c.escaped) return;\n'
+     '\t\t\tlet t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, n = (p.ffrac || 0) + [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500][s.rank] * (c.variant ? 2 : 1) * t * mmGain(p), r = Math.floor(n);\n'
+     '\t\t\tp.ffrac = Math.round((n - r) * 1e3) / 1e3;\n'
+     '\t\t\tr > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha"), 1400);\n'
+     '\t\t};\n'
+     '\t\tlet mmTake = (n = 1) => {')
+once('globalThis.mmPay = () => {\n\t\t\tld(p, S)', 'globalThis.mmPay = (c) => {\n\t\t\tc && mmFish(c), ld(p, S)')
+# Descoberta paga pela raridade (5 a 1.000; variante nova vale o dobro). Conquistas seguem 5.
+once('let n = e.discoveries ??= {}, r = 0, i = (e) => {\n\t\tn[e] || (n[e] = 1, r += 5);\n\t};',
+     'let n = e.discoveries ??= {}, r = 0, i = (e, t = 5) => {\n\t\tn[e] || (n[e] = 1, r += t);\n\t};')
+once('for (let n of t) i(e + "-" + n);', 'for (let n of t) i(e + "-" + n, mmDisc(+e, +n));')
+once('d && hf(e, "+5 moedas", 148, 26,', 'd && hf(e, "+" + mmDisc(s, l).toLocaleString("pt-BR") + " moedas", 148, 26,')
+# Linha e Molinete com 5 níveis.
+once('(l >>> 0) / 4294967296 < [\n\t\t\t0,\n\t\t\t.2,\n\t\t\t.35,\n\t\t\t.5\n\t\t][n]', '(l >>> 0) / 4294967296 < [0, .2, .35, .5, .65, .8][n]')
+once('ge = (e) => [\n\t0,\n\t.15,\n\t.25,\n\t.35\n][e]', 'ge = (e) => [0, .15, .25, .35, .42, .5][e]')
+once('\t\t\t\tlevels: [\n\t\t\t\t\t[20, 100],\n\t\t\t\t\t[50, 200],\n\t\t\t\t\t[120, 400],\n\t\t\t\t\t[250, 800],\n\t\t\t\t\t[500, 1500]\n\t\t\t\t],',
+     '\t\t\t\tlevels: [[20, 100], [50, 250], [120, 600], [250, 1400], [500, 3e3], [800, 6e3], [1200, 12e3], [1800, 24e3]],')
+once('next: (e) => "Peixes mordem " + (e + 1) * 7 + "% mais rápido. Não muda a raridade."',
+     'next: (e) => "Peixes mordem " + (e + 1) * 7 + "% mais rápido. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { isca: e + 1 })) + " moedas/h."')
+once('\t\t\t\tlevels: [\n\t\t\t\t\t[40, 150],\n\t\t\t\t\t[150, 450],\n\t\t\t\t\t[350, 1e3]\n\t\t\t\t],',
+     '\t\t\t\tlevels: [[40, 150], [150, 500], [350, 1500], [700, 4e3], [1200, 1e4]],')
+once('"% mais longa e " + [\n\t\t\t\t\t0,\n\t\t\t\t\t20,\n\t\t\t\t\t35,\n\t\t\t\t\t50\n\t\t\t\t][e] + "% menos peixes escapando."',
+     '"% mais longa e " + [0, 20, 35, 50, 65, 80][e] + "% menos peixes escapando."')
+once('"%) e " + [\n\t\t\t\t\t20,\n\t\t\t\t\t35,\n\t\t\t\t\t50\n\t\t\t\t][e] + "% menos peixes escapando."',
+     '"%) e " + [20, 35, 50, 65, 80][e] + "% menos peixes escapando."')
+once('\t\t\t\tlevels: [\n\t\t\t\t\t[30, 120],\n\t\t\t\t\t[120, 350],\n\t\t\t\t\t[300, 900]\n\t\t\t\t],',
+     '\t\t\t\tlevels: [[30, 120], [120, 400], [300, 1200], [600, 3500], [1e3, 9e3]],')
+# Pets ~30% mais caros (o dinheiro dos peixes entra cedo).
+once('\t\t\t\tneed: 100,\n\t\t\t\tprice: 500,', '\t\t\t\tneed: 100,\n\t\t\t\tprice: 650,')
+once('\t\t\t\tneed: 120,\n\t\t\t\tprice: 750,', '\t\t\t\tneed: 120,\n\t\t\t\tprice: 1e3,')
+once('\t\t\t\tneed: 150,\n\t\t\t\tprice: 1e3,', '\t\t\t\tneed: 150,\n\t\t\t\tprice: 1300,')
+# Itens: ~10 minutos da sua renda (mínimo = preço antigo), com a mesma alta por compra.
+once('return Math.round(t.cost * 1.05 ** Math.min(n, 5) * 1.1 ** Math.max(0, n - 5));',
+     'return Math.round(Math.max(t.cost, mmRate(e) / 6) * 1.05 ** Math.min(n, 5) * 1.1 ** Math.max(0, n - 5));')
