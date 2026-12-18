@@ -40,6 +40,16 @@ Preços: melhorias com fim sobem ~×1,7 por nível; o Petisco é infinito, preç
 (estilo Cookie Clicker: o efeito soma, o preço multiplica, então o crescimento desacelera
 sozinho até chegar um barco ou mar novo que multiplica tudo).
 
+## Relógio e lendas (`lendas.py`)
+- Relógio do mar: um dia inteiro a cada 1 hora real (2,5 min por hora do jogo), igual para todos os jogadores.
+  Ranking e datas do diário continuam no horário real.
+- Espera por etapa (não mudou): Incomum 10–20 min · Rara 25–45 · Lendária 1–2 h · Mítica 3–5 h.
+- Pista perdida: o círculo dourado volta em ~90 s (antes a espera inteira era sorteada de novo).
+- Fisgada perfeita na região da lenda escolhida: −3 min na espera da etapa, no máximo 30% dela.
+- Etapa 3 (Investigação) pede uma tarefa: 1 peixe raro ou melhor (Navio, Meteoros, Cervo, Bússola, Raposa)
+  ou 3 peixes à noite (as outras). A Travessia (narval) não tem tarefa.
+- Aviso "Pista pronta" quando a lenda escolhida está esperando você na região dela.
+
 ## Como encaixar conteúdo novo
 1. Barco novo: um multiplicador de valor (×1,5 sobre o anterior) e de caixinha; preço ≈ 2–3 dias de renda de quem está monitorando.
 2. Mar novo: um multiplicador de valor (×1,25 a ×1,5) e requisito de peixes/lendas.
@@ -56,5 +66,5 @@ Na Etapa 2: Isca, Linha e Molinete mantêm o nível (agora com mais níveis acim
 ## Próximas etapas
 - Etapa 2: pesca — feita.
 - Etapa 3: combos e fim de jogo — feita.
-- A rever: lendas estão lentas (deixar mais rápidas sem perder o ritmo calmo);
+- Lendas: feitas (relógio próprio, pista que volta, tarefas). A rever com o jogo real;
   papel dos pets por fase (papagaio forte no começo, gato cresce no fim, já que o pirata leva 5% de pilhas grandes).

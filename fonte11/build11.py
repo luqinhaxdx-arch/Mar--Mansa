@@ -145,6 +145,8 @@ once('globalThis.mmExtras.follow = yy,',
 
 # 2f) Balanceamento (Etapa 1: economia de moedas).
 exec((here / 'balanceamento.py').read_text(encoding='utf-8'))
+# Relógio do jogo (dia de 1 h) e lendas mais dinâmicas.
+exec((here / 'lendas.py').read_text(encoding='utf-8'))
 
 # 3) Imagens que o código carrega pelo nome viram dados embutidos.
 pages = {n: uri(n + '.webp') for n in ('boreal', 'sea-a', 'sea-b', 'sea-c')}
@@ -202,6 +204,13 @@ css += ('#tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#t
         '@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}'
         '#mmShopBtn{position:relative}'
         '@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}\n')
+# Relógio do jogo: sem "BRT"; aviso das lendas.
+css += ('#clock::after{content:none}'
+        '#mmLegToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:3px;'
+        'padding:9px 18px;border-radius:16px;background:#062536f2;border:2px solid #ffd77e;color:#ffe9be;font:800 15px/1.2 Nunito,sans-serif;text-align:center;'
+        'max-width:min(92vw,440px);cursor:pointer;box-shadow:0 8px 24px #0006}'
+        '#mmLegToast small{color:#ffd77e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}#mmLegToast span{font-weight:700;font-size:13px;color:#cfe8f0}'
+        '#mmLegToast[hidden]{display:none}@media (orientation:landscape) and (max-height:520px){#mmLegToast{top:calc(env(safe-area-inset-top,0px) + 58px);font-size:13px;padding:6px 14px}}\n')
 assert '</style' not in css and '</script' not in js
 import os
 if os.environ.get('MM_DEBUG'):
@@ -225,6 +234,7 @@ hone('<link rel="stylesheet" href="./style.css">\n<link rel="stylesheet" href=".
      '<style>\n' + css + '</style>\n')
 h = h.replace('src="marca.svg"', 'src="' + uri('marca.svg') + '"')
 hone('<a href="/">Recarregar o jogo</a>', '<a href="./">Recarregar o jogo</a>')
+hone('<time id="clock" title="Horário de Brasília">', '<time id="clock" title="Hora do mar: um dia inteiro a cada 1 hora">')
 hone('<script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches;</script>',
      '<script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\\.)chatgpt\\.site$/.test(location.hostname);</script>')
 h = re.sub(r'<script type="module">import\("https://[^<]*</script>', '', h)

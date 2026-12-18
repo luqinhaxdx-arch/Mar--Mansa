@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="bf4d7a79c12d">
+<html lang="pt-BR" data-release="567cc8cc5d41">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -1145,6 +1145,7 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 @media (max-width:1100px){.mmShop .heading{position:relative;padding-right:62px!important}.mmShop .heading .mmClose{position:absolute;top:8px;right:12px;margin:0}}@media (max-width:800px){.mmShop .heading{flex-wrap:wrap!important;row-gap:6px!important;padding-right:14px!important}.mmShop .heading h2{padding-right:50px}.mmShop .mmShopTop{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:6px}.mmShop .mmShopTop .mmTabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 0 auto}.mmShop .mmShopTop .mmTabs button{flex:1 1 0;padding:5px 6px}}
 @media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}
 #tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#tools #shop.mmRateMode.mmBoost #coinCount{color:#9ff5c9}.mmCoinHint{position:fixed;z-index:60;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#062536ee;border:1.5px solid #ffd77e;color:#ffe9be;font:900 13px/1 Nunito,sans-serif;white-space:nowrap;pointer-events:none;animation:mmHint 1.6s ease-out forwards}@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}#mmShopBtn{position:relative}@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}
+#clock::after{content:none}#mmLegToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:3px;padding:9px 18px;border-radius:16px;background:#062536f2;border:2px solid #ffd77e;color:#ffe9be;font:800 15px/1.2 Nunito,sans-serif;text-align:center;max-width:min(92vw,440px);cursor:pointer;box-shadow:0 8px 24px #0006}#mmLegToast small{color:#ffd77e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}#mmLegToast span{font-weight:700;font-size:13px;color:#cfe8f0}#mmLegToast[hidden]{display:none}@media (orientation:landscape) and (max-height:520px){#mmLegToast{top:calc(env(safe-area-inset-top,0px) + 58px);font-size:13px;padding:6px 14px}}
 </style>
 </head>
 <body>
@@ -1189,7 +1190,7 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
   <button id="map" title="Ver mapa do Mar Aberto">
     <span class="skyDial"><i id="conditions" data-icon="sun"></i></span>
     <span class="region">Mar Aberto</span>
-    <span id="weather"><time id="clock" title="Horário de Brasília">--:--</time><em></em><span id="forecast">Céu limpo</span></span>
+    <span id="weather"><time id="clock" title="Hora do mar: um dia inteiro a cada 1 hora">--:--</time><em></em><span id="forecast">Céu limpo</span></span>
    </button>
   <div class="right">
    <button id="mapBtn" class="entry" aria-label="Abrir mapa" title="Mapa"><i data-icon="atlas"></i><span>Mapa</span></button>
@@ -3039,7 +3040,7 @@ var w = (e, t) => {
 function M(e) {
 	return () => (e = Math.imul(e, 1664525) + 1013904223 >>> 0) / 4294967296;
 }
-var N = (e) => j(e - 108e5, 864e5) / 36e5;
+var N = (e) => j(e / 15e4 + 7, 24);
 function P(e, t, n = Date.now()) {
 	let r = n === null, i = r ? j(9.35 + e / 16, 24) : N(n), a = T((i - 6) / 24 * O), o = A((.11 - a) / .38), s = A(1 - Math.abs(a - .021) / .43), c = (n, r, i, a) => {
 		let o = Math.floor(e / n), s = M(t + Math.imul(o, 55139) + a);
@@ -15184,7 +15185,7 @@ var Bl = [
 		id: "ship",
 		name: "Navio fantasma",
 		area: 6,
-		when: "Da meia-noite às 5h BRT",
+		when: "Da meia-noite às 5h (hora do mar)",
 		hint: "Na Baía dos Faróis, procure uma luz verde entre os mastros.",
 		story: "Os faróis se apagaram por um instante. Um veleiro de velas rasgadas cruzou a baía sem deixar rastro."
 	},
@@ -15690,23 +15691,54 @@ function su(e, t, n, r, i, a) {
 	let o = e.diary.notes[t];
 	o ? e.diary.focus === t && o.step === 2 && o.caught < tu[t][1] && o.caught++ : ou(e, t, n, r, i, a);
 }
-function cu(e, t, n, i, a) {
-	su(e, ru[r(t.target, !!t.polar).id], t.end, n, i, a), t.polar || su(e, "stars", t.end, n, i, a);
+function cu(e, t, n, i, a, g) {
+	let k = ru[r(t.target, !!t.polar).id];
+	su(e, k, t.end, n, i, a), t.polar || su(e, "stars", t.end, n, i, a), mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g);
+}
+// Etapa 3 (Investigação) ganha uma tarefa; fisgadas perfeitas adiantam a busca (no máximo 30% da espera).
+var mmTaskOf = (k) => ({ ship: "rare", stars: "rare", stag: "rare", compass: "rare", fox: "rare" })[k] || "night", mmTaskN = (k) => mmTaskOf(k) === "rare" ? 1 : 3;
+function mmTaskOk(k, o) { return k === "tusk" || !o || o.step !== 3 || !o.mmT || (o.mmTask || 0) >= mmTaskN(k); }
+function mmTaskTxt(k, o) { let n = o.mmTask || 0, w = k === "stars" ? "no Mar Aberto" : "aqui"; return mmTaskOf(k) === "rare" ? "Investigue: pesque um peixe raro ou melhor " + w + " (" + n + " de 1)" : "Investigue: pesque " + mmTaskN(k) + " peixes à noite " + w + " (" + n + " de " + mmTaskN(k) + ")"; }
+function mmLeg(e, k, t, g) {
+	let o = k && e.diary?.notes?.[k];
+	if (!o || e.diary.focus !== k || o.step >= 4) return;
+	if (g === 4 && o.wait) {
+		let c = Math.min(180, o.wait * .3 - (o.mmCut || 0));
+		c > 0 && (o.next -= c, o.mmCut = (o.mmCut || 0) + c);
+	}
+	if (o.step === 3 && !mmTaskOk(k, o)) {
+		let f = t?.fish, w = typeof ub !== "undefined" ? ub?.weather : null;
+		if (f && (mmTaskOf(k) === "rare" ? (globalThis.mmSpecies?.[f.id]?.rank ?? 0) >= 2 : (w?.night ?? 0) > .6)) {
+			o.mmTask = (o.mmTask || 0) + 1;
+			globalThis.mmLegToast?.(Hl[k].name + " · investigação", mmTaskOk(k, o) ? "Tarefa feita! Agora é esperar a próxima pista." : mmTaskTxt(k, o));
+		}
+	}
 }
 var lu = (e, t) => Math.max(0, e.next - t);
+globalThis.mmLegToast = (a, b) => {
+	let d = document, x = d.getElementById("mmLegToast");
+	x || (x = d.createElement("button"), x.id = "mmLegToast", x.type = "button", x.onclick = () => x.hidden = !0, d.body.append(x));
+	x.innerHTML = "<small>Lendas</small><strong></strong><span></span>", x.querySelector("strong").textContent = a, x.querySelector("span").textContent = b, x.hidden = !1;
+	clearTimeout(x.mmT), x.mmT = setTimeout(() => x.hidden = !0, 9e3);
+};
+setInterval(() => {
+	let g = globalThis.mmGame, b = g?.book, k = b?.diary?.focus, o = k && b.diary.notes?.[k];
+	if (!o || o.step >= 4 || o.clue || document.hidden || lu(o, g.t) > 0 || o.step === 2 && o.caught < tu[k][1] || !mmTaskOk(k, o) || o.mmReady === o.step) return;
+	o.mmReady = o.step, mmLegToast("Pista pronta · " + Hl[k].name, "Vá para a região da lenda e fique de olho no círculo dourado. Ele espera você.");
+}, 5e3);
 function uu(e, t, n) {
-	return e === "ship" && n.hour >= 5 ? "Volte entre 0h e 5h de Brasília." : (e === "kraken" && t.step === 3 || e === "vortex" || e === "wyrm") && n.storm <= .38 ? e === "wyrm" ? "Aguarde uma nevasca." : "Aguarde uma tempestade." : (e === "palace" || e === "sirens") && n.sea >= .38 ? "Espere o mar se acalmar." : e === "fox" && n.dusk <= .38 ? "Aguarde o amanhecer ou o entardecer." : e === "suns" && (n.night >= .1 || n.storm >= .25) ? "Aguarde o dia com céu limpo." : e === "compass" && n.night <= .65 ? "Aguarde a noite." : (e === "stars" || e === "stag") && (n.night <= (e === "stars" ? .65 : .6) || n.storm >= .38) ? "Aguarde uma noite sem temporal." : "";
+	return e === "ship" && n.hour >= 5 ? "Volte entre 0h e 5h (hora do mar)." : (e === "kraken" && t.step === 3 || e === "vortex" || e === "wyrm") && n.storm <= .38 ? e === "wyrm" ? "Aguarde uma nevasca." : "Aguarde uma tempestade." : (e === "palace" || e === "sirens") && n.sea >= .38 ? "Espere o mar se acalmar." : e === "fox" && n.dusk <= .38 ? "Aguarde o amanhecer ou o entardecer." : e === "suns" && (n.night >= .1 || n.storm >= .25) ? "Aguarde o dia com céu limpo." : e === "compass" && n.night <= .65 ? "Aguarde a noite." : (e === "stars" || e === "stag") && (n.night <= (e === "stars" ? .65 : .6) || n.storm >= .38) ? "Aguarde uma noite sem temporal." : "";
 }
 function du(e, t) {
 	let n = e.diary.notes.isle;
-	return e.diary.focus === "isle" && n && n.step < 4 && !lu(n, t) && (n.step !== 2 || n.caught >= tu.isle[1]);
+	return e.diary.focus === "isle" && n && n.step < 4 && !lu(n, t) && (n.step !== 2 || n.caught >= tu.isle[1]) && mmTaskOk("isle", n);
 }
 var fu = 3e4, pu = (e, t) => Math.max(0, e.ms + fu - t);
 function mu(e, t, n) {
 	let r = !1;
 	for (let i in e.notes) {
 		let a = e.notes[i];
-		!a.clue || pu(a.clue, t) > 0 || (eu(a, i, a.clue.started ?? n), delete a.clue, r = !0);
+		!a.clue || pu(a.clue, t) > 0 || (a.next = n + 90, delete a.clue, r = !0);
 	}
 	return r;
 }
@@ -15735,7 +15767,7 @@ function hu(e, t, n, i, a, o) {
 		};
 	}
 	let g = f.focus, _ = f.notes[g];
-	if (i > 0 && _ && _.step < 4 && !_.clue && lu(_, d) === 0 && (p === g || g === "stars" && !c && !l) && (_.step !== 2 || _.caught >= tu[g][1]) && !uu(g, _, u) && (_.clue = {
+	if (i > 0 && _ && _.step < 4 && !_.clue && lu(_, d) === 0 && (p === g || g === "stars" && !c && !l) && (_.step !== 2 || _.caught >= tu[g][1]) && mmTaskOk(g, _) && !uu(g, _, u) && (_.clue = {
 		id: g,
 		step: _.step,
 		slot: n,
@@ -15773,7 +15805,7 @@ function _u(e, t, n, r, i) {
 		strength: 1,
 		manual: !0
 	}, t.ms, o, s);
-	return u ? (delete c.clue, c.slot = l, c.step++, c.at = r, c.unread = !0, c.step < 4 ? eu(c, a, t.started ?? n) : (c.wait = c.repeat, c.next = n + c.wait, a === "kraken" && (c.stormSlot = Math.floor(t.ms / 203e3)), e.diary.focus = null), i.push({
+	return u ? (delete c.clue, c.slot = l, c.step++, c.at = r, c.unread = !0, c.mmT = 1, c.mmTask = 0, c.mmCut = 0, c.mmReady = 0, c.step < 4 ? eu(c, a, t.started ?? n) : (c.wait = c.repeat, c.next = n + c.wait, a === "kraken" && (c.stormSlot = Math.floor(t.ms / 203e3)), e.diary.focus = null), i.push({
 		...u,
 		step: c.step
 	}), !0) : !1;
@@ -16201,9 +16233,10 @@ function Au(e, i, a, o) {
 	if (!s) return e === "tusk" ? u ? "Procure o narval na travessia." : "Atravesse entre os dois mares." : "Pesque aqui para descobrir o rumor.";
 	if (s.step === 2 && s.caught < tu[e][1]) return "Pesque aqui · " + s.caught + " de " + tu[e][1] + " capturas";
 	let d = lu(s, a.t);
+	if (!mmTaskOk(e, s)) return mmTaskTxt(e, s) + (d > 0 ? " · busca em ~" + Math.ceil(d / 60) + " min" : "");
 	if (d > 0) {
 		let e = Math.ceil(d / 60);
-		return "Próxima busca em ~" + (e < 60 ? e + " min" : Math.floor(e / 60) + " h" + (e % 60 ? " " + e % 60 + " min" : ""));
+		return "Próxima busca em ~" + (e < 60 ? e + " min" : Math.floor(e / 60) + " h" + (e % 60 ? " " + e % 60 + " min" : "")) + (s.wait && (s.mmCut || 0) < s.wait * .3 ? " · fisgadas perfeitas aqui adiantam" : "");
 	}
 	return e === "tusk" ? u ? "Observe a espuma durante a travessia." : "Faça outra travessia para buscar a pista." : uu(e, s, o.weather) || "Em busca de pistas";
 }
@@ -23865,7 +23898,7 @@ function Lm({ book: e, save: t, content: n, apply: r, voyage: i, state: a, launc
      <em>${e.id === s.focus ? "Em curso" : s.notes[e.id]?.clue ? "Pista à vista" : f(e.id) === 4 ? "Concluída" : f(e.id) ? Zl[f(e.id)] : Ql[tu[e.id][0]][0]} ›</em></button>`, n = e.filter((e) => f(e.id)), r = jm.filter((e) => f(e.id) === 4);
 		return `<section class="paperLog missionBook"><h3>Expedições · ${m(jm)} / 14</h3>
    ${s.focus ? t(Hl[s.focus]) : "<p>Escolha uma lenda para começar. Só uma expedição fica ativa por vez.</p>"}
-   <p>O círculo dourado dura 30 segundos. Se perder a pista, aguarde outro encontro na mesma etapa.</p>
+   <p>Se perder o círculo dourado, ele volta em uns 2 minutos enquanto você estiver na região. Fisgadas perfeitas na região adiantam a busca, e a investigação pede uma tarefa (peixe raro ou pesca à noite). Um dia do mar dura 1 hora.</p>
    ${n.length ? "<h4>Para investigar</h4><div class=\"missionGrid\">" + n.map(t).join("") + "</div>" : ""}
    ${e.length > n.length ? "<h4>Outras lendas</h4><div class=\"missionGrid\">" + e.filter((e) => !f(e.id)).map(t).join("") + "</div>" : ""}
    ${r.length ? "<details><summary>Confirmadas · " + r.length + "</summary><div class=\"missionGrid\">" + r.map(t).join("") + "</div></details>" : ""}</section>`;
@@ -24879,8 +24912,8 @@ function jh({ dist: e, weather: t, phase: n, crossing: i, progress: a, polar: o 
 	Sh("mapPaper").refreshRoute();
 	let m = i ? "Travessia" : r(e, o).name, h = Sh("route"), g = p + " · " + m;
 	h.textContent !== g && (h.textContent = g);
-	let _ = Sh("chartWeather"), v = Sh("clock").textContent, y = t.phase + " · " + v + " BRT";
-	_.dataset.text !== y && (_.dataset.text = y, _.innerHTML = ym(t.icon) + "<span>" + t.phase + "</span><b>" + v + " <small>BRT</small></b>", _.title = "Horário de Brasília");
+	let _ = Sh("chartWeather"), v = Sh("clock").textContent, y = t.phase + " · " + v;
+	_.dataset.text !== y && (_.dataset.text = y, _.innerHTML = ym(t.icon) + "<span>" + t.phase + "</span><b>" + v + "</b>", _.title = "Hora do mar: um dia inteiro a cada 1 hora");
 }
 var Mh = [
 	[411, 117],
@@ -28291,7 +28324,7 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 			}, s);
 			return;
 		}
-		this.lastCatch = n, cu(e, this.previous, c, this.seed, this.sightings);
+		this.lastCatch = n, cu(e, this.previous, c, this.seed, this.sightings, this.mmGrade);
 		let d = !e.known[r], f = e.known[r] ??= {
 			at: c,
 			best: i,
