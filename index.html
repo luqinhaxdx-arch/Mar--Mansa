@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="a45038f48581">
+<html lang="pt-BR" data-release="a0146314a32e">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -1144,7 +1144,8 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 @media (orientation:landscape) and (max-height:520px){.ledger #content:has(>.spread){display:flex;flex-direction:column;overflow:hidden}.ledger #content>.spread{flex:1 1 auto;min-height:0;grid-template-columns:36% 64%}.ledger .spread>.indexLeaf{display:flex;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 9px}.ledger .spread>.inkLeaf{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px 15px}.ledger .indexLeaf .folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;white-space:nowrap}.ledger .indexLeaf button{flex:0 0 auto;min-height:44px;padding:4px 6px;gap:8px}.ledger .indexLeaf .etch{width:22%}.ledger .indexLeaf b{font-size:14px}.ledger .seascape{height:104px}.ledger .inkLeaf ol{margin:7px 0 5px}.ledger .nextTask{font-size:15px;margin:4px 0 7px}.ledger .logActions,.ledger .rewardLine{margin-top:5px}}
 @media (max-width:1100px){.mmShop .heading{position:relative;padding-right:62px!important}.mmShop .heading .mmClose{position:absolute;top:8px;right:12px;margin:0}}@media (max-width:800px){.mmShop .heading{flex-wrap:wrap!important;row-gap:6px!important;padding-right:14px!important}.mmShop .heading h2{padding-right:50px}.mmShop .mmShopTop{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:6px}.mmShop .mmShopTop .mmTabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 0 auto}.mmShop .mmShopTop .mmTabs button{flex:1 1 0;padding:5px 6px}}
 @media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}
-#tools #shop{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.05}#tools #shop .mmRate{display:block;font:800 10.5px/1 Nunito,sans-serif;color:#ffd77e;opacity:.92;margin-top:2px;letter-spacing:.02em;white-space:nowrap}#tools #shop .mmRate.mmBoost{color:#9ff5c9}#tools #shop .mmRate:empty{display:none}</style>
+#tools #shop{overflow:visible}#tools #shop .mmRate{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:3px;padding:5px 11px 5px 10px;border-radius:999px;background:#062536e6;border:1.5px solid #ffd77e;box-shadow:0 2px 6px #0007;font:900 17px/1 Nunito,sans-serif;color:#ffe08a;letter-spacing:.01em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 0 #0008}#tools #shop .mmRate.mmBoost{color:#9ff5c9;border-color:#9ff5c9}#tools #shop .mmRate:empty{display:none}@media (orientation:landscape) and (max-height:520px){#tools #shop .mmRate{font-size:13px;padding:3px 8px 3px 7px;right:calc(100% + 6px)}}
+</style>
 </head>
 <body>
 <section id="boarding">
@@ -28586,7 +28587,7 @@ for (let e of [
 function Ov() {
 	Ev();
 	let e = Q("h1 img").getBoundingClientRect(), t = Q("#tools").getBoundingClientRect(), n = e.right + 10, r = t.left - 14, i = r - n, a = i < 325, o = Math.min(1.28, Math.max(.74, innerHeight / 795), a ? innerWidth / 650 : i / 433), s = a ? innerWidth * .5 : Math.min(innerWidth * .5, r - o * 216);
-	Cv.style.width = o * 560 + "px", Cv.style.left = innerWidth * .5 + "px", Cv.style.top = Math.max(t.bottom + 3, innerHeight * (innerWidth / innerHeight > 1.95 ? .43 : .4)) + "px";
+	Cv.style.width = o * (innerHeight < 520 ? .78 : 1) * 560 + "px", Cv.style.left = s + "px", Cv.style.top = (a ? t.bottom + 3 : Math.max(3, innerHeight * .025)) + "px";
 }
 var kv = document.createElement("div");
 kv.className = "grain";

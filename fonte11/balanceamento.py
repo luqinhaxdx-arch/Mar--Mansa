@@ -164,7 +164,7 @@ once('let lt = () => e.getElementById("coinCount");',
      '\t\tsetInterval(mmHudRate, 3e3);')
 once('t.textContent = u(p.coins);', 't.textContent = u(p.coins), mmHudRate();')
 
-# ---------- Cartão do peixe pescado: no meio da tela, abaixo do barco ----------
-# Antes ficava no alto, colado no botão de moedas (Cv = canvas #catchCard).
-once('Cv.style.width = o * 560 + "px", Cv.style.left = s + "px", Cv.style.top = (a ? t.bottom + 3 : Math.max(3, innerHeight * .025)) + "px";',
-     'Cv.style.width = o * 560 + "px", Cv.style.left = innerWidth * .5 + "px", Cv.style.top = Math.max(t.bottom + 3, innerHeight * (innerWidth / innerHeight > 1.95 ? .43 : .4)) + "px";')
+# ---------- Cartão do peixe pescado: posição original (abaixo da barra de cima); no celular deitado
+# fica ~20% menor para não cobrir o barco ----------
+once('Cv.style.width = o * 560 + "px", Cv.style.left = s + "px",',
+     'Cv.style.width = o * (innerHeight < 520 ? .78 : 1) * 560 + "px", Cv.style.left = s + "px",')
