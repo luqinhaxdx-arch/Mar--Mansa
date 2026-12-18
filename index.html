@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="4a0a5ad8d7fb">
+<html lang="pt-BR" data-release="f554f78e36ba">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -1145,6 +1145,7 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 @media (max-width:1100px){.mmShop .heading{position:relative;padding-right:62px!important}.mmShop .heading .mmClose{position:absolute;top:8px;right:12px;margin:0}}@media (max-width:800px){.mmShop .heading{flex-wrap:wrap!important;row-gap:6px!important;padding-right:14px!important}.mmShop .heading h2{padding-right:50px}.mmShop .mmShopTop{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:6px}.mmShop .mmShopTop .mmTabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 0 auto}.mmShop .mmShopTop .mmTabs button{flex:1 1 0;padding:5px 6px}}
 @media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}
 #tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#tools #shop.mmRateMode.mmBoost #coinCount{color:#9ff5c9}.mmCoinHint{position:fixed;z-index:60;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#062536ee;border:1.5px solid #ffd77e;color:#ffe9be;font:900 13px/1 Nunito,sans-serif;white-space:nowrap;pointer-events:none;animation:mmHint 1.6s ease-out forwards}@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}#mmShopBtn{position:relative}@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}
+.mmReset .mmDanger{background:#a8321f!important;border-color:#ffb199!important;color:#fff!important}.mmReset .mmWarn{color:#ffb199}
 #clock::after{content:none}#mmLegToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:3px;padding:9px 18px;border-radius:16px;background:#062536f2;border:2px solid #ffd77e;color:#ffe9be;font:800 15px/1.2 Nunito,sans-serif;text-align:center;max-width:min(92vw,440px);cursor:pointer;box-shadow:0 8px 24px #0006}#mmLegToast small{color:#ffd77e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}#mmLegToast span{font-weight:700;font-size:13px;color:#cfe8f0}#mmLegToast[hidden]{display:none}@media (orientation:landscape) and (max-height:520px){#mmLegToast{top:calc(env(safe-area-inset-top,0px) + 58px);font-size:13px;padding:6px 14px}}
 </style>
 </head>
@@ -3159,7 +3160,7 @@ function I(e) {
 var he = (e, t) => (e === 4 ? 1 : e === 3 ? .5 : 0) * (16 + 4 * t), ge = (e) => [0, .15, .25, .35, .42, .5][e], _e = (e, t) => (e ? 1.1 : 1) * (t & 4 ? 1.25 : 1);
 function mmRamp(t) { return t < 30 ? 1 / 3 : t < 100 ? 1 / 3 + 2 / 3 * (t - 30) / 70 : 1; }
 function ve(e, t, r, i = 0, a = !0, o = -1, s = o, l = !0, u = !0, p = null) {
-	let m = se(e, t), h = o === null, g = fe(e, Math.max(t - 1, 0), s), _ = fe(e, t, o), v = g + 24, y = v + ((_ - g + 36) % 24 - 12), b = t ? 4.8 : 0, x = t ? (20 + 70 * m()) / _e(p?.[5], p?.[6]) : 0, S = t ? 1.36 + .44 * m() : 0, C = (45 + 195 * m()) * mmRamp(t), w = 1.24 + 1.41 * m(), T = 1.53 + .52 * m(), E = r + b + x + S + C, D = i === null ? null : i + E * 1e3, O = a && D !== null ? F(D) : P(E, e, D), k = y % 24, A = m() < .15, j = re(m(), i === null, u && l && !h, c(o) === 136), M = (r, i) => n(o) ? me(r, O, k, i, o) : h ? de(e, r, O, k, E, i) : pe(e, t, r, d(O, k), k, E, i, o, l ? ee : te), N = M(j, m()), ne = m() ** 1.6, ae = ie(m()), oe = p ? he(p[3], p[2]) / 100 : 0, ce = oe + (p?.[6] & 2 ? .35 : 0);
+	let m = se(e, t), h = o === null, g = fe(e, Math.max(t - 1, 0), s), _ = fe(e, t, o), v = g + 24, y = v + ((_ - g + 36) % 24 - 12), b = t ? 4.8 : 0, x = t ? (20 + 70 * m()) / _e(p?.[5], p?.[6]) : 0, S = t ? 1.36 + .44 * m() : 0, C = (32 + 136 * m()) * mmRamp(t), w = 1.24 + 1.41 * m(), T = 1.53 + .52 * m(), E = r + b + x + S + C, D = i === null ? null : i + E * 1e3, O = a && D !== null ? F(D) : P(E, e, D), k = y % 24, A = m() < .15 && t > 20, j = re(m(), i === null, u && l && !h, c(o) === 136), M = (r, i) => n(o) ? me(r, O, k, i, o) : h ? de(e, r, O, k, E, i) : pe(e, t, r, d(O, k), k, E, i, o, l ? ee : te), N = M(j, m()), ne = m() ** 1.6, ae = ie(m()), oe = p ? he(p[3], p[2]) / 100 : 0, ce = oe + (p?.[6] & 2 ? .35 : 0);
 	if (ce) {
 		let n = se(e ^ 351890115, t), r = n(), i = n(), a = n(), o = n(), s = f[0].chance + f[1].chance, c = f[2].chance + f[3].chance + f[4].chance;
 		if (N.rank < 2 && r * s < c * ce) {
@@ -3197,7 +3198,7 @@ function ve(e, t, r, i = 0, a = !0, o = -1, s = o, l = !0, u = !0, p = null) {
 		}
 	};
 	if (p) {
-		let [e, n, r, i, a] = p, o = C * (1 - .07 * e), s = p[7] == null ? o : Math.min(o, p[7] / 1e3), c = a - C * .07 * e - (p[6] & 1 ? s * (1 - 1 / 1.3) : 0);
+		let [e, n, r, i, a] = p, o = C * (1 - .09 * e), s = p[7] == null ? o : Math.min(o, p[7] / 1e3), c = a - C * .09 * e - (p[6] & 1 ? s * .5 : 0);
 		ue.baseWait = o, ue.phases.wait += c, ue.atBite += c, ue.phases.bite *= 1 + .2 * n;
 		let l = Math.imul(t * 7 + 3 ^ 2654435769, 2246822507);
 		l ^= l >>> 13, l = Math.imul(l, 3266489909), l ^= l >>> 16, (l >>> 0) / 4294967296 < [0, .2, .35, .5, .65, .8][n] && (ue.fish.escaped = !1), i && (ue.fish.escaped ? ue.fish.escaped = !1 : i === 1 && (ue.fish.kg = Math.round((le + (N.hi - le) * .2) * 1e3) / 1e3), (i === 1 || i === 4) && (ue.phases.reel *= 1 - ge(r)), ue.mmDone = !0), ue.end = ue.atBite + ue.phases.bite + ue.phases.reel;
@@ -14779,11 +14780,11 @@ function Dl(e, t, n) {
 	};
 	function l(e) {
 		let n = a.got === a.cap;
-		n && (r.perfectFlock = (r.perfectFlock || 0) + 1, t.progress()), s = {
+		n && (r.perfectFlock = (r.perfectFlock || 0) + 1, t.progress(), globalThis.mmGoldTide?.()), s = {
 			...a,
 			at: e
 		}, a = null, o = [];
-		let i = n ? "Todas as moedas coletadas!" : "Fim da revoada";
+		let i = n ? "Todas as moedas! Maré dourada ×2" : "Fim da revoada";
 		c(i + " · " + s.got + " de " + s.cap + " moedas"), s.message = i;
 	}
 	function u(o, u = Date.now()) {
@@ -14884,7 +14885,7 @@ var Ol = [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100], kl = [
 		cost: 70,
 		minutes: 15,
 		color: "#64e5cf",
-		effect: "Peixes aparecem 30% mais rápido.",
+		effect: "Peixes mordem 2× mais rápido.",
 		bit: 1
 	},
 	{
@@ -14902,7 +14903,7 @@ var Ol = [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100], kl = [
 		cost: 150,
 		minutes: 15,
 		color: "#ffd574",
-		effect: "Cada visita de animal traz o dobro de moedas."
+		effect: "Cada visita de animal traz o triplo de moedas."
 	},
 	{
 		id: "wind",
@@ -15716,10 +15717,10 @@ function mmLeg(e, k, t, g) {
 	}
 }
 var lu = (e, t) => Math.max(0, e.next - t);
-globalThis.mmLegToast = (a, b) => {
+globalThis.mmLegToast = (a, b, c) => {
 	let d = document, x = d.getElementById("mmLegToast");
 	x || (x = d.createElement("button"), x.id = "mmLegToast", x.type = "button", x.onclick = () => x.hidden = !0, d.body.append(x));
-	x.innerHTML = "<small>Lendas</small><strong></strong><span></span>", x.querySelector("strong").textContent = a, x.querySelector("span").textContent = b, x.hidden = !1;
+	x.innerHTML = "<small>" + (c || "Lendas") + "</small><strong></strong><span></span>", x.querySelector("strong").textContent = a, x.querySelector("span").textContent = b, x.hidden = !1;
 	clearTimeout(x.mmT), x.mmT = setTimeout(() => x.hidden = !0, 9e3);
 };
 setInterval(() => {
@@ -18232,7 +18233,7 @@ function Hu(e, t = {}, n = Math.random) {
 				};
 			}
 			if (a && !a.resolved && (i && (a.cat = !0), e - a.at >= 2.9 && (a.resolved = !0, !a.cat && n.pile > 0))) {
-				let e = n.pile >= id(n) * .25 ? Math.max(1, Math.round(n.pile * .05)) : 1;
+				let e = n.pile >= id(n) * .5 ? Math.max(1, Math.round(n.pile * .02)) : 1;
 				n.pile -= e, n.stolen += e, a.took = !0;
 			}
 			return a;
@@ -18455,7 +18456,7 @@ function td(e, t) {
 }
 //#endregion
 //#region public/v4/shipyard.js
-var nd = 3500, rd = [25, 40, 60, 90, 130, 180, 250], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;
+var mmVisV = 2, nd = 3500, rd = [120, 180, 250, 350, 500, 700, 1e3], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;
 // valor de cada visita (sem o bônus do mar)
 var mmCollT = -1e9, mmCollN = 0;
 function mmColl() { let t = performance.now(), b = globalThis.mmGame?.book?.known; if (b && t - mmCollT > 2e3) mmCollT = t, mmCollN = Object.keys(b).length; return 1 + .003 * mmCollN; }
@@ -18465,10 +18466,11 @@ function mmVal(e, o = {}) { return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0))
 function mmGain(e) { return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1); }
 function mmVis(e, o = {}) { return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0); }
 // renda de referência (moedas por hora de dia, sem itens), para mostrar na loja
-function mmFishH(e, o = {}) { return 3600 / (65 + 142.5 * (1 - .07 * (o.isca ?? e.upg?.isca ?? 0))) * (1 - .15 * (1 - [0, .2, .35, .5, .65, .8][o.linha ?? e.upg?.linha ?? 0])) / .85; }
-function mmRate(e, o = {}) { return Math.round((mmBase * mmVis(e, o) + mmFishH(e, o) * 1.24 * mmIce(e, o)) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }
+function mmFishH(e, o = {}) { return 3600 / (65 + 100 * (1 - .09 * (o.isca ?? e.upg?.isca ?? 0))) * (1 - .15 * (1 - [0, .2, .35, .5, .65, .8][o.linha ?? e.upg?.linha ?? 0])) / .85; }
+function mmTideK() { return (globalThis.mmCoins?.S?.tide || 0) > Date.now() ? 2 : 1; }
+function mmRate(e, o = {}) { return Math.round((mmBase * mmVisV * mmVis(e, o) + mmFishH(e, o) * 2.48 * mmIce(e, o)) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1)); }
 function mmDisc(e, t) { return [5, 8, 15, 30, 60, 150, 150, 400, 1e3][globalThis.mmSpecies?.[e]?.rank ?? 0] * (t ? 2 : 1); }
-function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 25) * (active ? mmFarolCap : 1) * mmVal(e, { active })); }
+function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) { return Math.round((rd[L] || 120) * mmVisV * (active ? mmFarolCap : 1) * mmVal(e, { active })); }
 function mmGold(g, e) { let k = mmGain(e) * mmVis(e); if (k > 1) { for (let b of g.birds) b.value = Math.max(1, Math.round(b.value * k)); g.cap = g.birds.reduce((s, b) => s + b.value, 0); } return g; }
 function id(e) {
 	return mmCapFor(e);
@@ -18573,19 +18575,23 @@ function dd() {
 			...p.upg
 		}, Al(p), p.diaryV1 ||= (p.legends = [], !0);
 		p.upg.petisco ??= 0, p.upg.gelo ??= 0, p.bal1 || (p.bal1 = 1, p.oldMax = { amigo: +(p.upg.amigo >= 4), caixa: +(p.upg.caixa >= 2) }, p.upg.amigo = [0, 1, 2, 4, 6][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));
+		globalThis.mmGoldTide = () => {
+			p.tide = Date.now() + 12e4, g();
+			e.hidden || setTimeout(() => globalThis.mmLegToast?.("Maré dourada!", "Todas as moedas valem o dobro por 2 minutos.", "Gold Fish"), 900);
+		};
 		let mmFish = (c) => {
 			let s = globalThis.mmSpecies?.[c?.id];
 			if (!s) return;
 			let k = p.combo || 0, w = Date.now();
 			w - (p.comboAt || 0) > 6e5 && (k = 0), p.comboAt = w, p.combo = c.escaped ? 0 : c.grade === 4 ? Math.min(10, k + 1) : c.grade === 3 ? k : 0;
 			if (c.escaped) return;
-			let t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, x = 1 + p.combo / 10, n = (p.ffrac || 0) + [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500][s.rank] * (c.variant ? 2 : 1) * t * x * mmIce(p) * mmGain(p), r = Math.floor(n);
+			let t = c.grade === 4 ? 2 : c.grade === 3 ? 1.5 : 1, x = 1 + p.combo / 10, n = (p.ffrac || 0) + [.8, 1.6, 5, 14, 40, 160, 160, 800, 3e3][s.rank] * (c.variant ? 2 : 1) * t * x * mmIce(p) * mmGain(p) * mmTideK(), r = Math.floor(n);
 			p.ffrac = Math.round((n - r) * 1e3) / 1e3;
 			let q = p.combo > 1 ? "Combo ×" + x.toLocaleString("pt-BR") + " · " : k > 2 && !p.combo ? "Combo perdido · " : "";
 			r > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), q + (t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha")), 1400);
 		};
 		let mmTake = (n = 1) => {
-			let v = (p.frac || 0) + n * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 2 : 1), k = Math.floor(v);
+			let v = (p.frac || 0) + n * mmVisV * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 3 : 1) * mmTideK(), k = Math.floor(v);
 			return p.frac = Math.round((v - k) * 1e3) / 1e3, k;
 		};
 		let m = () => {
@@ -18623,21 +18629,21 @@ function dd() {
 			{
 				id: "isca",
 				name: "Isca",
-				levels: [[20, 100], [50, 250], [120, 600], [250, 1400], [500, 3e3], [800, 6e3], [1200, 12e3], [1800, 24e3]],
-				now: (e) => e ? "Os peixes mordem " + e * 7 + "% mais rápido." : "Os peixes mordem no ritmo normal.",
-				next: (e) => "Peixes mordem " + (e + 1) * 7 + "% mais rápido. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { isca: e + 1 })) + " moedas/h."
+				levels: [[10, 100], [50, 250], [120, 600], [250, 1400], [500, 3e3], [800, 6e3], [1200, 12e3], [1800, 24e3]],
+				now: (e) => e ? "Os peixes mordem " + e * 9 + "% mais rápido." : "Os peixes mordem no ritmo normal.",
+				next: (e) => "Peixes mordem " + (e + 1) * 9 + "% mais rápido. Renda: ~" + u(mmRate(p)) + " → ~" + u(mmRate(p, { isca: e + 1 })) + " moedas/h."
 			},
 			{
 				id: "linha",
 				name: "Linha reforçada",
-				levels: [[40, 150], [150, 500], [350, 1500], [700, 4e3], [1200, 1e4]],
+				levels: [[25, 150], [150, 500], [350, 1500], [700, 4e3], [1200, 1e4]],
 				now: (e) => e ? "Fisgada " + e * 20 + "% mais longa e " + [0, 20, 35, 50, 65, 80][e] + "% menos peixes escapando." : "Linha comum.",
 				next: (e) => "Mais tempo para fisgar (+" + (e + 1) * 20 + "%) e " + [20, 35, 50, 65, 80][e] + "% menos peixes escapando."
 			},
 			{
 				id: "molinete",
 				name: "Molinete",
-				levels: [[30, 120], [120, 400], [300, 1200], [600, 3500], [1e3, 9e3]],
+				levels: [[20, 120], [120, 400], [300, 1200], [600, 3500], [1e3, 9e3]],
 				now: (e) => "Chance de raro a lendário ou variante: +" + he(3, e) + "% na boa, +" + he(4, e) + "% na perfeita." + (e ? " Recolhe " + Math.round(ge(e) * 100) + "% mais rápido na perfeita." : ""),
 				next: (e) => "Bônus de chance sobe para +" + he(3, e + 1) + "% e +" + he(4, e + 1) + "%. Recolhe " + Math.round(ge(e + 1) * 100) + "% mais rápido na perfeita."
 			},
@@ -18704,7 +18710,7 @@ function dd() {
 				name: "Gato",
 				need: 120,
 				price: 1e3,
-				power: "Bloqueia todos os roubos do papagaio pirata. Ele passa a cada 2 a 5 minutos e leva 1 moeda, ou 5% da pilha se a caixinha passar de 1/4.",
+				power: "Bloqueia todos os roubos do papagaio pirata. Ele passa a cada 2 a 5 minutos e leva 1 moeda, ou 2% da pilha se a caixinha passar da metade.",
 				skins: [
 					{
 						name: "Laranja",
@@ -19088,7 +19094,7 @@ function dd() {
 		function $e(t, n) {
 			if (t <= 0 || !x().includes("parrot")) return;
 			let r = $u(p, t);
-			let mmP = r ? Math.max(1, Math.round(2 * r * mmGain(p))) : 0;
+			let mmP = r ? Math.max(1, Math.round(2 * r * mmVisV * mmGain(p) * mmTideK())) : 0;
 			mmP && xe(mmP) && !e.hidden && t < 1 && n < 1 && ht("+" + mmP, mmP > 1 ? "O papagaio trouxe moedas" : "O papagaio trouxe uma moeda");
 			let i = (p.tripClock + 7.2) % 240;
 			if (i >= 9) {
@@ -19201,10 +19207,10 @@ function dd() {
 			it.textContent !== m && (it.textContent = m, rt.classList.toggle("mmFull", p.pile >= y()));
 		}
 		let lt = () => e.getElementById("coinCount"), mmHudRate = () => {
-			let t = e.getElementById("coinCount"), s = e.getElementById("shop"), n = p.effects?.whistle > (a()?.t ?? 0), r = u(mmRate(p) * (n ? 2 : 1));
+			let t = e.getElementById("coinCount"), s = e.getElementById("shop"), n = p.effects?.whistle > (a()?.t ?? 0), r = u(mmRate(p) * (n ? 2.5 : 1) * mmTideK());
 			if (!t || !s) return;
-			let i = "Você faz ~" + r + " moedas por hora (bichos e peixes, de dia)" + (n ? " · Apito ativo ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");
-			s.title !== i && (s.title = i), s.classList.toggle("mmRateMode", !!p.rateView), s.classList.toggle("mmBoost", n);
+			let i = "Você faz ~" + r + " moedas por hora (bichos e peixes, de dia)" + (n ? " · Apito ativo ×3" : "") + (mmTideK() > 1 ? " · Maré dourada ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");
+			s.title !== i && (s.title = i), s.classList.toggle("mmRateMode", !!p.rateView), s.classList.toggle("mmBoost", n || mmTideK() > 1);
 			p.rateView && (t.textContent = "+" + r + "/h");
 		};
 		setInterval(mmHudRate, 3e3);
@@ -19300,7 +19306,7 @@ function dd() {
 			_t || (_t = e.createElement("button"), _t.id = "mmCoinToast", _t.type = "button", t.append(_t), _t.onclick = () => _t.hidden = !0), _t.innerHTML = "<i>" + Ct + "</i><div><small>Papagaio do pirata</small><strong></strong><span></span></div>", _t.querySelector("strong").textContent = n, _t.querySelector("span").textContent = r, _t.hidden = !1, clearTimeout(vt), vt = setTimeout(() => _t.hidden = !0, 9e3);
 		}
 		function bt() {
-			p.tips.coin || e.hidden || d() || (p.tips.coin = 1, g(), setTimeout(() => xt("Moedas do mar!", "Os bichos do mar trazem moedas e deixam na caixinha do barco. " + i + " na pilha para guardar. A cada 2 a 5 minutos o pirata leva 1 moeda, ou 5% da pilha se a caixinha passar de 1/4."), 900));
+			p.tips.coin || e.hidden || d() || (p.tips.coin = 1, g(), setTimeout(() => xt("Moedas do mar!", "Os bichos do mar trazem moedas e deixam na caixinha do barco. " + i + " na pilha para guardar. A cada 2 a 5 minutos o pirata leva 1 moeda, ou 2% da pilha se a caixinha passar da metade."), 900));
 		}
 		function xt(n, r) {
 			let i = e.createElement("div");
@@ -29003,7 +29009,7 @@ function Uy() {
  <div class="option alertOption"><label for="notifyClue">Notificações de pistas no PC</label><input id="notifyClue" type="checkbox" aria-describedby="clueHelp"></div>
  <p class="sub" id="clueHelp"></p>
  <div class="option"><label for="volume">Volume do mar e dos avisos</label><input id="volume" type="range" min="0" max="100" value="${Math.round($.volume * 100)}"></div>
- ${globalThis.mmSettings?.() || ""}<p class="sub" id="info"></p><p class="sub" style="margin-top:10px">Maré Mansa 11.3.7 · A coleção fica salva neste navegador. ${globalThis.mmServer ? "O ranking sincroniza o tempo de jogo e as capturas. Só quem escolhe um apelido aparece no placar." : "O ranking da turma fica no link do jogo no ChatGPT."}</p>`;
+ ${globalThis.mmSettings?.() || ""}<div class="mmPrefs mmReset"><b>Começar do zero</b><p class="sub">Apaga a partida deste aparelho: peixes, moedas, melhorias, pets, lendas e conquistas. Se quiser guardar a atual, copie o código de backup antes.</p><div class="seg mmRow"><button type="button" id="mmResetAsk">Zerar partida</button></div><div id="mmResetSure" hidden><p class="sub mmWarn">Tem certeza? Isso não pode ser desfeito.</p><div class="seg mmRow"><button type="button" id="mmResetNo">Cancelar</button><button type="button" id="mmResetYes" class="mmDanger">Sim, apagar tudo</button></div></div></div><p class="sub" id="info"></p><p class="sub" style="margin-top:10px">Maré Mansa 11.3.7 · A coleção fica salva neste navegador. ${globalThis.mmServer ? "O ranking sincroniza o tempo de jogo e as capturas. Só quem escolhe um apelido aparece no placar." : "O ranking da turma fica no link do jogo no ChatGPT."}</p>`;
 	for (let e of bv("[data-level]")) e.onclick = () => {
 		$.quality = e.dataset.level, ib = 1, Yv = qv || !Jv.gpu, Xv = 0, Qv(), Kv(), Uy();
 	};
@@ -29017,6 +29023,17 @@ function Uy() {
 	}, Q("#volume").oninput = (e) => {
 		$.volume = e.target.value / 100, Ky($.volume > 0);
 	}, hb();
+	let mmRA = Q("#mmResetAsk"), mmRS = Q("#mmResetSure");
+	mmRA && (mmRA.onclick = () => { mmRS.hidden = !1, mmRA.hidden = !0; }, Q("#mmResetNo").onclick = () => { mmRS.hidden = !0, mmRA.hidden = !1; }, Q("#mmResetYes").onclick = () => {
+		globalThis.mmNoSave = !0;
+		try {
+			let e = {};
+			for (let t = 0; t < localStorage.length; t++) { let n = localStorage.key(t); /^mare/.test(n) && n !== "mare-mansa-antes-zerar" && (e[n] = localStorage.getItem(n)); }
+			try { localStorage.setItem("mare-mansa-antes-zerar", JSON.stringify(e)); } catch {}
+			for (let t of Object.keys(e)) localStorage.removeItem(t);
+		} catch {}
+		location.reload();
+	});
 }
 function Wy() {
 	Iv.classList.toggle("logbook", ny === "achievements"), Iv.classList.toggle("ledger", ny === "diary"), Iv.classList.toggle("narrow", ![

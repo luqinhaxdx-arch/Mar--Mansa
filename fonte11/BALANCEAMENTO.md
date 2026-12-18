@@ -21,20 +21,22 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Barco | Clássico ×1 · Farol ×1,5 · *próximo barco ×2,25 (sugestão: ×1,5 por barco)* |
 | Mar | Mar Aberto ×1 · Ártico ×1,25 · *próximo mar ×1,5* |
 | Visitas | `base × (1 + 12,5% × Amigo)` — Amigo vai até 8 (dobro) |
-| Caixinha | `visitas da caixinha × (Farol ×4) × valor da visita` — 25, 40, 60, 90, 130, 180, 250 visitas |
+| Caixinha | `visitas da caixinha × (Farol ×4) × valor da visita` — 120, 180, 250, 350, 500, 700, 1.000 visitas (Etapa 4; antes 25 a 250) |
 | Gold Fish | sorteio 15–50 × valor da visita × fator de visitas |
 | Papagaio pet | 2 visitas de valor a cada 4 min |
 | Baús e lendas ao vivo | valor antigo × valor da visita |
 | Lendas da expedição | o maior entre 500/1000 e 3 h/6 h de renda |
-| Pirata | passa a cada 2–5 min; leva 1 moeda, ou 5% da pilha com a caixinha acima de 1/4; o gato bloqueia |
-| Apito | visitas valem ×2 por 15 min |
-| Peixe pescado | vai para a caixinha: comum 0,4 · incomum 0,8 · raro 2,5 · muito raro 7 · épico 20 · lendário 80 · mítico 400 · único 1.500 (× valor da visita); fisgada perfeita ×2, boa ×1,5, variante ×2 |
+| Pirata | passa a cada 2–5 min; leva 1 moeda, ou 2% da pilha com a caixinha acima da metade; o gato bloqueia (Etapa 4) |
+| Apito | visitas valem ×3 por 15 min (Etapa 4) |
+| Peixe pescado | vai para a caixinha: comum 0,8 · incomum 1,6 · raro 5 · muito raro 14 · épico 40 · lendário 160 · mítico 800 · único 3.000 (× valor da visita; dobrado na Etapa 4); fisgada perfeita ×2, boa ×1,5, variante ×2 |
 | Descoberta | espécie nova 5 · 8 · 15 · 30 · 60 · 150 · 400 · 1.000 moedas pela raridade; variante nova ×2; conquista 5 |
-| Isca / Linha / Molinete | 8 / 5 / 5 níveis (isca −7% de espera por nível; linha até 80% menos escapes; molinete até 50% mais rápido na perfeita) |
+| Isca / Linha / Molinete | 8 / 5 / 5 níveis (isca −9% de espera por nível; linha até 80% menos escapes; molinete até 50% mais rápido na perfeita) |
 | Itens | preço = o maior entre o preço base e ~10 min da sua renda, subindo 5% nas 5 primeiras compras e 10% depois |
 | Combo (ativo) | cada fisgada perfeita seguida +10% nas moedas do peixe, até ×2 (10 seguidas); boa mantém; fisgada comum, escape ou 10 min parado zera |
 | Caixa de gelo | infinita, libera com 500 peixes; +25% nas moedas do peixe por nível; preço 300 × 1,18ⁿ |
 | Maré de principiante | primeiros 30 lançamentos: espera da mordida ×1/3; do 30 ao 100 volta aos poucos ao normal (`ritmo.py`) |
+| Etapa 4 (`ritmo.py`) | espera média 100 s (32–168 s); visita vale 2 moedas; caixinha 120/180/250/350/500/700/1.000 visitas; nenhum escape nos primeiros 20; Isca I com 10 peixes, Molinete I com 20, Linha I com 25; Isca especial 2× mais rápida |
+| Maré dourada | pegar todas as moedas de um Gold Fish: moedas de visitas, peixes e papagaio pet ×2 por 2 min |
 | Farol / pets | Farol 3.500 · Cachorro 650 · Gato 1.000 · Papagaio 1.300 |
 
 Preços: melhorias com fim sobem ~×1,7 por nível; o Petisco é infinito, preço ×1,2 por nível
@@ -52,7 +54,9 @@ sozinho até chegar um barco ou mar novo que multiplica tudo).
 - Aviso "Pista pronta" quando a lenda escolhida está esperando você na região dela.
 
 ## Como encaixar conteúdo novo
-1. Barco novo: um multiplicador de valor (×1,5 sobre o anterior) e de caixinha; preço ≈ 2–3 dias de renda de quem está monitorando.
+1. Barco novo (regra da Etapa 4): valor ×2 sobre o anterior e preço ~10× o anterior (planejado 250 mil, 2,5 mi, 25 mi).
+   Cada barco libera mais níveis de Isca, Linha e Molinete; Petisco e Caixa de gelo seguem sem limite
+   (simulação em `ANALISE-RITMO.md`: a melhor compra continua se pagando em ~8 h).
 2. Mar novo: um multiplicador de valor (×1,25 a ×1,5) e requisito de peixes/lendas.
 3. Rode o simulador com os três perfis (Ativo, Monitorando, AFK) e confira:
    pets/barco não chegam mais rápido que hoje; sempre há algo para comprar; Ativo rende

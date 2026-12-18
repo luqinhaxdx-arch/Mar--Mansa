@@ -97,7 +97,28 @@ de coleção e as descobertas.
 **Saves atuais:** nada é cobrado nem devolvido. Os níveis continuam os mesmos e a renda de todo mundo
 sobe na hora (~2×), e a caixinha fica maior.
 
+## Meio e fim de jogo (conferido antes de implementar)
+`node fonte11/simulador/fases.js` mostra, a cada fase (2 h a 300 h de jogo), a renda por hora, em quanto
+tempo a melhor compra se paga e quanto tempo leva para juntar o dinheiro dela.
+
+| Monitorando | 2 h | 24 h | 48 h | 96 h | 168 h | 300 h |
+|---|---|---|---|---|---|---|
+| Proposta sem barcos novos: renda/h | 404 | 3,4 mil | 14,5 mil | 26,7 mil | 33,7 mil | 40 mil |
+| Proposta sem barcos novos: compra se paga em | 3 h | 8 h | 57 h | 200 h | 484 h | 1.000 h |
+| Proposta + barcos futuros: compra se paga em | 3 h | 8 h | 8 h | 8 h | 8 h | 9 h |
+
+- **Começo e meio (até ~4 dias):** sempre há compra em 10 a 20 minutos, e ela se paga em poucas horas.
+- **Fim sem conteúdo novo:** a renda quase para de subir e as melhorias infinitas ficam caras demais. É o
+  ponto de entrar barco e mapa novo.
+- **Com barcos novos** (valor ×2 cada, preços 250 mil, 2,5 mi e 25 mi): o ritmo fica estável. Monitorando chega
+  ao Barco 3 com ~80 h e ao Barco 4 com ~230 h; AFK ao Barco 3 com ~130 h.
+- **Testado e descartado:** melhorias infinitas dobrando a cada 10 níveis (estilo Cookie Clicker). A renda
+  explode para bilhões por hora em 2 dias.
+- **Regra combinada:** dinheiro (Petisco, Caixa de gelo) sem limite; velocidade e chance (Isca, Linha,
+  Molinete) com limite que sobe a cada barco novo, para não deixar correr as lendas.
+
 ## Arquivos
 - `simulador/ritmo.js`: simulador (rode `node fonte11/simulador/ritmo.js hoje,rampa,H`).
 - `simulador/ritmo-propostas.js`: variações testadas (A a I; a proposta é a **H**).
 - `simulador/tabela.js`: gera as tabelas acima.
+- `simulador/fases.js`: tabela por fase (meio e fim de jogo), com e sem barcos futuros.

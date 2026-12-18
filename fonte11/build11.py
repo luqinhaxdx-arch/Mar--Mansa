@@ -206,6 +206,8 @@ css += ('#tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#t
         '@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}'
         '#mmShopBtn{position:relative}'
         '@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}\n')
+# Botão de zerar a partida (Configurações).
+css += '.mmReset .mmDanger{background:#a8321f!important;border-color:#ffb199!important;color:#fff!important}.mmReset .mmWarn{color:#ffb199}\n'
 # Relógio do jogo: sem "BRT"; aviso das lendas.
 css += ('#clock::after{content:none}'
         '#mmLegToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:3px;'
