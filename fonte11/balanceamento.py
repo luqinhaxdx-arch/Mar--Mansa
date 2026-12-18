@@ -153,16 +153,50 @@ once('\t\t\tlet s = p.active ? se : ce, c = p.pile, l = r * .118,', '\t\t\tlet s
 once(', ye = (e, t) => {\n\t\t\tlet n = p.active ? se : ce,', ', ye = (e, t) => {\n\t\t\te = Math.min(e, (p.active ? se : ce).length * 10 - 1);\n\t\t\tlet n = p.active ? se : ce,')
 once('let m = p.pile >= y() ? "Cheia" : String(p.pile);', 'let m = p.pile >= y() ? "Cheia" : p.pile.toLocaleString("pt-BR");')
 
-# ---------- HUD: renda dos bichos por hora, embaixo das moedas (como no Cookie Clicker) ----------
+# ---------- HUD: contador de moedas separado da Loja ----------
+# O botão de moedas (#shop) vira só contador: passar o mouse mostra a renda por hora; tocar/clicar
+# alterna entre "moedas que você tem" e "moedas por hora". A Loja ganha botão próprio (#mmShopBtn):
+# no PC fica ao lado do contador, lá em cima; no celular fica ao lado do Mapa (onde no PC fica o zoom).
 once('wt.innerHTML = "<i>" + St + "</i><span id=\\"coinCount\\">" + u(p.coins) + "</span><b id=\\"shopDot\\" hidden></b>"',
-     'wt.innerHTML = "<i>" + St + "</i><span id=\\"coinCount\\">" + u(p.coins) + "</span><small class=\\"mmRate\\" id=\\"mmRate\\"></small><b id=\\"shopDot\\" hidden></b>"')
+     'wt.innerHTML = "<i>" + St + "</i><span id=\\"coinCount\\">" + u(p.coins) + "</span>"')
+once('wt.className = "entry", wt.id = "shop", wt.title = "Loja do Porto", wt.setAttribute("aria-label", "Moedas e Loja do Porto"),',
+     'wt.className = "entry", wt.id = "shop", wt.title = "Moedas", wt.setAttribute("aria-label", "Moedas"),')
 once('let lt = () => e.getElementById("coinCount");',
      'let lt = () => e.getElementById("coinCount"), mmHudRate = () => {\n'
-     '\t\t\tlet t = e.getElementById("mmRate"), n = p.effects?.whistle > (a()?.t ?? 0), r = "+" + u(mmRate(p) * (n ? 2 : 1)) + "/h";\n'
-     '\t\t\tt && t.textContent !== r && (t.textContent = r, t.classList.toggle("mmBoost", n), t.title = "Renda dos bichos por hora de dia" + (n ? " (Apito ativo: ×2)" : ""));\n'
+     '\t\t\tlet t = e.getElementById("coinCount"), s = e.getElementById("shop"), n = p.effects?.whistle > (a()?.t ?? 0), r = u(mmRate(p) * (n ? 2 : 1));\n'
+     '\t\t\tif (!t || !s) return;\n'
+     '\t\t\tlet i = "Você faz ~" + r + " moedas por hora (bichos, de dia)" + (n ? " · Apito ativo ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");\n'
+     '\t\t\ts.title !== i && (s.title = i), s.classList.toggle("mmRateMode", !!p.rateView), s.classList.toggle("mmBoost", n);\n'
+     '\t\t\tp.rateView && (t.textContent = "+" + r + "/h");\n'
      '\t\t};\n'
      '\t\tsetInterval(mmHudRate, 3e3);')
 once('t.textContent = u(p.coins);', 't.textContent = u(p.coins), mmHudRate();')
+SHOP_SVG = ('<svg viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">'
+            '<path d=\\"M4.2 10.2h15.6v9.6q0 1.2-1.2 1.2H5.4q-1.2 0-1.2-1.2Z\\" fill=\\"#e6f7ff\\" stroke=\\"#0b4a5c\\" stroke-width=\\".9\\"/>'
+            '<path d=\\"M9.6 21v-5.4q0-.8.8-.8h3.2q.8 0 .8.8V21\\" fill=\\"#2c8fb5\\" stroke=\\"#0b4a5c\\" stroke-width=\\".8\\"/>'
+            '<path d=\\"M3 7.2 5 3h14l2 4.2q0 2.4-2.25 2.4T16.5 7.2q0 2.4-2.25 2.4T12 7.2q0 2.4-2.25 2.4T7.5 7.2q0 2.4-2.25 2.4T3 7.2Z\\" fill=\\"#e0522f\\" stroke=\\"#7a2410\\" stroke-width=\\".9\\" stroke-linejoin=\\"round\\"/>'
+            '<path d=\\"M7.5 7.2 8.6 3M12 7.2V3M16.5 7.2 15.4 3\\" stroke=\\"#fff1dc\\" stroke-width=\\"1.4\\"/>'
+            '<circle cx=\\"16.9\\" cy=\\"13.6\\" r=\\"1.9\\" fill=\\"#ffd75e\\" stroke=\\"#6b3d1c\\" stroke-width=\\".7\\"/></svg>')
+once('wt.onclick = () => Pt();',
+     'wt.onclick = () => {\n'
+     '\t\t\tp.rateView = !p.rateView, g(), ut();\n'
+     '\t\t\tlet t = e.createElement("div"), n = wt.getBoundingClientRect();\n'
+     '\t\t\te.querySelectorAll(".mmCoinHint").forEach((e) => e.remove()), t.className = "mmCoinHint", t.textContent = p.rateView ? "Moedas por hora" : "Suas moedas", t.style.left = n.left + n.width / 2 + "px", t.style.top = n.bottom + 6 + "px", e.body.append(t), setTimeout(() => t.remove(), 1600);\n'
+     '\t\t};\n'
+     '\t\tlet mmShopB = e.createElement("button");\n'
+     '\t\tmmShopB.className = "entry", mmShopB.id = "mmShopBtn", mmShopB.type = "button", mmShopB.title = "Loja do Porto", mmShopB.setAttribute("aria-label", "Loja do Porto"), '
+     'mmShopB.innerHTML = "<i>' + SHOP_SVG + '</i><span>Loja</span><b id=\\"shopDot\\" hidden></b>", mmShopB.onclick = () => Pt();\n'
+     '\t\tlet mmPlaceShop = () => {\n'
+     '\t\t\tlet t = e.getElementById("zoom"), n = t && getComputedStyle(t).display === "none", r = e.getElementById("mapBtn");\n'
+     '\t\t\tn && r ? r.nextElementSibling !== mmShopB && r.after(mmShopB) : wt.nextElementSibling !== mmShopB && wt.after(mmShopB);\n'
+     '\t\t\tmmShopB.classList.toggle("mmDockShop", !!n);\n'
+     '\t\t};\n'
+     '\t\tmmPlaceShop(), addEventListener("resize", mmPlaceShop), setTimeout(mmPlaceShop, 500), setTimeout(() => Lt(), 0);')
+# Tutorial: o passo das moedas fala do contador; o da Loja aponta para o botão novo.
+once('text: "Os animais deixam moedas na caixinha. " + o + " na pilha para guardar antes que o papagaio do pirata apareça! Na Loja do Porto há melhorias e pets. Com 100 capturas e 1.500 moedas, você pode comprar o Farol."',
+     'text: "Os animais deixam moedas na caixinha. " + o + " na pilha para guardar antes que o papagaio do pirata apareça! " + o + " neste contador para ver quantas moedas você faz por hora."')
+once('\t\t\t\tel: "#shop",\n\t\t\t\ttext: "Na aba Itens,',
+     '\t\t\t\tel: "#mmShopBtn",\n\t\t\t\ttext: "Na Loja do Porto há melhorias, pets e barcos. Com 100 capturas e 2.500 moedas, você pode comprar o Farol. Na aba Itens,')
 
 # ---------- Cartão do peixe pescado: posição original (abaixo da barra de cima); no celular deitado
 # fica ~20% menor para não cobrir o barco ----------

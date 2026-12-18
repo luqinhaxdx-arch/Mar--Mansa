@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="a0146314a32e">
+<html lang="pt-BR" data-release="00200af82613">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -1144,7 +1144,7 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 @media (orientation:landscape) and (max-height:520px){.ledger #content:has(>.spread){display:flex;flex-direction:column;overflow:hidden}.ledger #content>.spread{flex:1 1 auto;min-height:0;grid-template-columns:36% 64%}.ledger .spread>.indexLeaf{display:flex;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 9px}.ledger .spread>.inkLeaf{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px 15px}.ledger .indexLeaf .folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;white-space:nowrap}.ledger .indexLeaf button{flex:0 0 auto;min-height:44px;padding:4px 6px;gap:8px}.ledger .indexLeaf .etch{width:22%}.ledger .indexLeaf b{font-size:14px}.ledger .seascape{height:104px}.ledger .inkLeaf ol{margin:7px 0 5px}.ledger .nextTask{font-size:15px;margin:4px 0 7px}.ledger .logActions,.ledger .rewardLine{margin-top:5px}}
 @media (max-width:1100px){.mmShop .heading{position:relative;padding-right:62px!important}.mmShop .heading .mmClose{position:absolute;top:8px;right:12px;margin:0}}@media (max-width:800px){.mmShop .heading{flex-wrap:wrap!important;row-gap:6px!important;padding-right:14px!important}.mmShop .heading h2{padding-right:50px}.mmShop .mmShopTop{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:6px}.mmShop .mmShopTop .mmTabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 0 auto}.mmShop .mmShopTop .mmTabs button{flex:1 1 0;padding:5px 6px}}
 @media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}
-#tools #shop{overflow:visible}#tools #shop .mmRate{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:3px;padding:5px 11px 5px 10px;border-radius:999px;background:#062536e6;border:1.5px solid #ffd77e;box-shadow:0 2px 6px #0007;font:900 17px/1 Nunito,sans-serif;color:#ffe08a;letter-spacing:.01em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 0 #0008}#tools #shop .mmRate.mmBoost{color:#9ff5c9;border-color:#9ff5c9}#tools #shop .mmRate:empty{display:none}@media (orientation:landscape) and (max-height:520px){#tools #shop .mmRate{font-size:13px;padding:3px 8px 3px 7px;right:calc(100% + 6px)}}
+#tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#tools #shop.mmRateMode.mmBoost #coinCount{color:#9ff5c9}.mmCoinHint{position:fixed;z-index:60;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#062536ee;border:1.5px solid #ffd77e;color:#ffe9be;font:900 13px/1 Nunito,sans-serif;white-space:nowrap;pointer-events:none;animation:mmHint 1.6s ease-out forwards}@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}#mmShopBtn{position:relative}@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -19177,8 +19177,11 @@ function dd() {
 			it.textContent !== m && (it.textContent = m, rt.classList.toggle("mmFull", p.pile >= y()));
 		}
 		let lt = () => e.getElementById("coinCount"), mmHudRate = () => {
-			let t = e.getElementById("mmRate"), n = p.effects?.whistle > (a()?.t ?? 0), r = "+" + u(mmRate(p) * (n ? 2 : 1)) + "/h";
-			t && t.textContent !== r && (t.textContent = r, t.classList.toggle("mmBoost", n), t.title = "Renda dos bichos por hora de dia" + (n ? " (Apito ativo: ×2)" : ""));
+			let t = e.getElementById("coinCount"), s = e.getElementById("shop"), n = p.effects?.whistle > (a()?.t ?? 0), r = u(mmRate(p) * (n ? 2 : 1));
+			if (!t || !s) return;
+			let i = "Você faz ~" + r + " moedas por hora (bichos, de dia)" + (n ? " · Apito ativo ×2" : "") + ". " + (p.rateView ? "Clique para ver suas moedas." : "Clique para ver por hora.");
+			s.title !== i && (s.title = i), s.classList.toggle("mmRateMode", !!p.rateView), s.classList.toggle("mmBoost", n);
+			p.rateView && (t.textContent = "+" + r + "/h");
 		};
 		setInterval(mmHudRate, 3e3);
 		function ut() {
@@ -19282,7 +19285,7 @@ function dd() {
 		let St = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"13.2\" rx=\"9\" ry=\"8.6\" fill=\"#b8651c\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"8.6\" fill=\"url(#mmCg)\" stroke=\"#6b3d1c\" stroke-width=\".9\"/><circle cx=\"12\" cy=\"11.8\" r=\"6.1\" fill=\"none\" stroke=\"#e39a35\" stroke-width=\".9\"/><path d=\"M7.6 11.8q2.6-3.4 6.2 0q-3.6 3.4-6.2 0Zm6.1 0 2.6-1.9v3.8Z\" fill=\"#d98426\"/><ellipse cx=\"8.6\" cy=\"8\" rx=\"1.8\" ry=\".9\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(-38 8.6 8)\"/><defs><linearGradient id=\"mmCg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6c2\"/><stop offset=\".4\" stop-color=\"#ffd75e\"/><stop offset=\"1\" stop-color=\"#e2902c\"/></linearGradient></defs></svg>", Ct = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 20q-3-5 0-11q3-5 7-3q2 4-1 9q-2 4-6 5Z\" fill=\"#2ea14a\" stroke=\"#1d5f30\" stroke-width=\".8\"/><circle cx=\"14.6\" cy=\"6.6\" r=\"3.6\" fill=\"#e0352f\" stroke=\"#7a1f1c\" stroke-width=\".7\"/><path d=\"M17.4 5.6q2.6-.2 2.4 2.4q-.6 1.8-2 1.6q1-1.4-.4-1.8Z\" fill=\"#f2c14e\" stroke=\"#7a5a1c\" stroke-width=\".5\"/><circle cx=\"15.3\" cy=\"6.3\" r=\"1.3\" fill=\"#141414\"/><path d=\"M11.4 5.4l7-1\" stroke=\"#141414\" stroke-width=\".7\"/><path d=\"M8 13q-3 4-1 8l2-4Z\" fill=\"#2c6fd1\"/></svg>";
 		rt.querySelector(".mmPill i").innerHTML = St;
 		let wt = e.createElement("button");
-		wt.className = "entry", wt.id = "shop", wt.title = "Loja do Porto", wt.setAttribute("aria-label", "Moedas e Loja do Porto"), wt.innerHTML = "<i>" + St + "</i><span id=\"coinCount\">" + u(p.coins) + "</span><small class=\"mmRate\" id=\"mmRate\"></small><b id=\"shopDot\" hidden></b>", e.getElementById("tools")?.prepend(wt), dispatchEvent(new Event("resize"));
+		wt.className = "entry", wt.id = "shop", wt.title = "Moedas", wt.setAttribute("aria-label", "Moedas"), wt.innerHTML = "<i>" + St + "</i><span id=\"coinCount\">" + u(p.coins) + "</span>", e.getElementById("tools")?.prepend(wt), dispatchEvent(new Event("resize"));
 		let Tt = {
 			isca: "<svg viewBox=\"0 0 24 24\"><path d=\"M12 2v6\" stroke=\"#6b8a96\" stroke-width=\"1.3\"/><path d=\"M8.2 10q3.8-4 7.6 0q1.6 5-3.8 9.5q-5.4-4.5-3.8-9.5Z\" fill=\"#ff8a3d\" stroke=\"#7a3216\" stroke-width=\".9\"/><path d=\"M9.4 11.2q2.6-2.4 5.2 0\" stroke=\"#ffd2a1\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M12 19.5v2.2q0 1.4 1.6 1.2\" stroke=\"#6b8a96\" stroke-width=\"1.2\" fill=\"none\"/></svg>",
 			linha: "<svg viewBox=\"0 0 24 24\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.5\" ry=\"8.5\" fill=\"#1f7d8f\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"5.2\" ry=\"5.2\" fill=\"#c9f3f5\" stroke=\"#0b4a5c\" stroke-width=\".8\"/><path d=\"M6.6 9.2q5.4 2 10.8-.4M6.4 12.6q5.6 2 11.2-.4M7.2 15.8q4.8 1.6 9.6-.2\" stroke=\"#e9fbff\" stroke-width=\".9\" fill=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"#0b4a5c\"/></svg>",
@@ -19426,7 +19429,19 @@ function dd() {
 		function Pt(t) {
 			e.querySelectorAll("dialog[open]").forEach((e) => e !== Et && e.close()), t && (Ot = t), Et.open || Et.showModal(), kt(), Ft();
 		}
-		wt.onclick = () => Pt();
+		wt.onclick = () => {
+			p.rateView = !p.rateView, g(), ut();
+			let t = e.createElement("div"), n = wt.getBoundingClientRect();
+			e.querySelectorAll(".mmCoinHint").forEach((e) => e.remove()), t.className = "mmCoinHint", t.textContent = p.rateView ? "Moedas por hora" : "Suas moedas", t.style.left = n.left + n.width / 2 + "px", t.style.top = n.bottom + 6 + "px", e.body.append(t), setTimeout(() => t.remove(), 1600);
+		};
+		let mmShopB = e.createElement("button");
+		mmShopB.className = "entry", mmShopB.id = "mmShopBtn", mmShopB.type = "button", mmShopB.title = "Loja do Porto", mmShopB.setAttribute("aria-label", "Loja do Porto"), mmShopB.innerHTML = "<i><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.2 10.2h15.6v9.6q0 1.2-1.2 1.2H5.4q-1.2 0-1.2-1.2Z\" fill=\"#e6f7ff\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M9.6 21v-5.4q0-.8.8-.8h3.2q.8 0 .8.8V21\" fill=\"#2c8fb5\" stroke=\"#0b4a5c\" stroke-width=\".8\"/><path d=\"M3 7.2 5 3h14l2 4.2q0 2.4-2.25 2.4T16.5 7.2q0 2.4-2.25 2.4T12 7.2q0 2.4-2.25 2.4T7.5 7.2q0 2.4-2.25 2.4T3 7.2Z\" fill=\"#e0522f\" stroke=\"#7a2410\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M7.5 7.2 8.6 3M12 7.2V3M16.5 7.2 15.4 3\" stroke=\"#fff1dc\" stroke-width=\"1.4\"/><circle cx=\"16.9\" cy=\"13.6\" r=\"1.9\" fill=\"#ffd75e\" stroke=\"#6b3d1c\" stroke-width=\".7\"/></svg></i><span>Loja</span><b id=\"shopDot\" hidden></b>", mmShopB.onclick = () => Pt();
+		let mmPlaceShop = () => {
+			let t = e.getElementById("zoom"), n = t && getComputedStyle(t).display === "none", r = e.getElementById("mapBtn");
+			n && r ? r.nextElementSibling !== mmShopB && r.after(mmShopB) : wt.nextElementSibling !== mmShopB && wt.after(mmShopB);
+			mmShopB.classList.toggle("mmDockShop", !!n);
+		};
+		mmPlaceShop(), addEventListener("resize", mmPlaceShop), setTimeout(mmPlaceShop, 500), setTimeout(() => Lt(), 0);
 		function Ft() {
 			p.tips.shop || setTimeout(() => {
 				if (!Et.open || Et.querySelector(".mmTip")) return;
@@ -19538,11 +19553,11 @@ function fd() {
 			},
 			{
 				el: "#shop",
-				text: "Os animais deixam moedas na caixinha. " + o + " na pilha para guardar antes que o papagaio do pirata apareça! Na Loja do Porto há melhorias e pets. Com 100 capturas e 1.500 moedas, você pode comprar o Farol."
+				text: "Os animais deixam moedas na caixinha. " + o + " na pilha para guardar antes que o papagaio do pirata apareça! " + o + " neste contador para ver quantas moedas você faz por hora."
 			},
 			{
-				el: "#shop",
-				text: "Na aba Itens, a compra ativa o efeito na hora por 15 minutos de jogo. Combine itens diferentes e acompanhe o tempo restante na lateral da tela."
+				el: "#mmShopBtn",
+				text: "Na Loja do Porto há melhorias, pets e barcos. Com 100 capturas e 2.500 moedas, você pode comprar o Farol. Na aba Itens, a compra ativa o efeito na hora por 15 minutos de jogo. Combine itens diferentes e acompanhe o tempo restante na lateral da tela."
 			},
 			{
 				el: "#collection",

@@ -195,13 +195,13 @@ css += ('@media (max-width:1100px){.mmShop .heading{position:relative;padding-ri
 # Celulares de até 720 px deitados: o botão do mar ("Mar Aberto · hora · clima") tinha 264 px
 # de área de toque e cobria o botão do Aquário. Fica mais estreito (o texto já cabia).
 css += '@media (max-width:720px) and (orientation:landscape){#map{width:196px!important;padding:6px 4px 2px!important}}\n'
-# Renda por hora: selinho logo abaixo do botão de moedas (balanceamento).
-css += ('#tools #shop{overflow:visible}'
-        '#tools #shop .mmRate{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:3px;'
-        'padding:5px 11px 5px 10px;border-radius:999px;background:#062536e6;border:1.5px solid #ffd77e;box-shadow:0 2px 6px #0007;'
-        'font:900 17px/1 Nunito,sans-serif;color:#ffe08a;letter-spacing:.01em;white-space:nowrap;pointer-events:none;text-shadow:0 1px 0 #0008}'
-        '#tools #shop .mmRate.mmBoost{color:#9ff5c9;border-color:#9ff5c9}#tools #shop .mmRate:empty{display:none}'
-        '@media (orientation:landscape) and (max-height:520px){#tools #shop .mmRate{font-size:13px;padding:3px 8px 3px 7px;right:calc(100% + 6px)}}\n')
+# Contador de moedas (alterna moedas / por hora) e botão próprio da Loja (balanceamento).
+css += ('#tools #shop.mmRateMode #coinCount{color:#ffe08a;text-transform:none}#tools #shop.mmRateMode.mmBoost #coinCount{color:#9ff5c9}'
+        '.mmCoinHint{position:fixed;z-index:60;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#062536ee;'
+        'border:1.5px solid #ffd77e;color:#ffe9be;font:900 13px/1 Nunito,sans-serif;white-space:nowrap;pointer-events:none;animation:mmHint 1.6s ease-out forwards}'
+        '@keyframes mmHint{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}'
+        '#mmShopBtn{position:relative}'
+        '@media (max-width:1180px) and (min-height:521px){#tools #mmShopBtn{width:58px;padding:0!important}#tools #mmShopBtn span{display:none}#tools #mmShopBtn i{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}\n')
 assert '</style' not in css and '</script' not in js
 import os
 if os.environ.get('MM_DEBUG'):
