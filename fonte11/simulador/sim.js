@@ -8,8 +8,8 @@ const FISH_H = 14.5;                                        // medido (isca 0)
 const VIS_DAY = 55 * .82, VIS_NIGHT = 37 * .82;
 
 const PROFILES = {
-  ativo:       { hoursDay: 3, night: 0.6, collectEvery: 60,    gold: .85, label: 'Ativo (em casa, jogando)' },
-  monitorando: { hoursDay: 8, night: 0,   collectEvery: 1800,  gold: .35, label: 'Monitorando (2º monitor)' },
+  ativo:       { hoursDay: 3, night: 0.6, collectEvery: 60,    gold: .85, hook: 1.5, label: 'Ativo (em casa, jogando)' },
+  monitorando: { hoursDay: 8, night: 0,   collectEvery: 1800,  gold: .35, hook: 1.1, label: 'Monitorando (2º monitor)' },
   afk:         { hoursDay: 8, night: 0,   collectEvery: 7200,  gold: 0,   label: 'AFK (aba aberta)' },
 };
 
@@ -42,6 +42,7 @@ function run(cfg, prof, days = 120, log = false) {
       while (fishAcc >= 1) {
         fishAcc--; st.fish++;
         let r = Math.random() * 100, k = 0; while (k < 8 && (r -= RANK_W[k]) > 0) k++;
+        if (cfg.fishCoin) { const v0 = cfg.fishCoin(st, k) * (prof.hook || 1), v = cfg.fishToPile ? Math.min(v0, Math.max(0, cfg.cap(st) - st.pile)) : v0; if (cfg.fishToPile) st.pile += v; else { st.coins += v; st.earned += v; } st.fishEarned = (st.fishEarned || 0) + v; }
         if (SEA[k] && Math.random() < 1 - st.known[k] / SEA[k]) { st.known[k]++; const v = cfg.discovery(st, k); st.coins += v; st.earned += v; }
         if (Math.random() < .065) { const v = Math.random() < .37 / .82 ? cfg.chest(st) : 0; st.coins += v; st.earned += v; }
       }

@@ -60,3 +60,28 @@ exports.proposta = {
     return o;
   },
 };
+
+// ---------- Etapa 2 (proposta): peixe vale moeda, pesca com mais níveis ----------
+const FISH_VAL = [.4, .8, 2.5, 7, 20, 80, 80, 400, 1500];
+const DISC = [5, 8, 15, 30, 60, 150, 150, 400, 1000];
+const FISHING2 = {
+  isca: [[20,100],[50,250],[120,600],[250,1400],[500,3000],[800,6000],[1200,12000],[1800,24000]],
+  linha: [[40,150],[150,500],[350,1500],[700,4000],[1200,10000]],
+  molinete: [[30,120],[120,400],[300,1200],[600,3500],[1000,9000]],
+};
+const fishRate2 = (st) => 3600 / (65 + 142.5 * (1 - .07 * (st.lv.isca || 0))) * (1 - .15 * (1 - [0, .2, .35, .5, .65, .8][st.lv.linha || 0])) / .85;
+exports.etapa2 = {
+  ...exports.proposta, name: 'Etapa 2',
+  fishRate: fishRate2,
+  fishCoin: (st, k) => FISH_VAL[k] * V(st),
+  discovery: (st, k) => DISC[k],
+  shop: (st) => {
+    const lv = (id) => P[id].cost.map((c, i) => [P[id].fish?.[i] || 0, c]);
+    const o = baseShop(st, { ...FISHING2, amigo: lv('amigo'), caixa: lv('caixa') }, PETS, [P.farol.fish, P.farol.cost]);
+    const L = st.lv.petisco || 0;
+    o.push({ name: 'petisco ' + (L + 1), fish: 0, cost: Math.round(P.petisco.base * P.petisco.grow ** L), apply: (s) => s.lv.petisco = L + 1 });
+    return o;
+  },
+};
+exports.etapa2b = { ...exports.etapa2, name: 'Etapa 2 (peixes na caixinha)', fishToPile: true };
+exports.etapa2c = { ...exports.etapa2b, name: 'Etapa 2 (Farol 3500)', shop: (st) => exports.etapa2b.shop(st).map(o => o.name === 'Farol' ? { ...o, cost: 3500 } : o) };
