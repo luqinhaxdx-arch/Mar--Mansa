@@ -1,0 +1,13 @@
+# Patch notes do Maré Mansa
+
+Cada atualização tem um arquivo aqui, com a data no nome. Todo arquivo começa com um **Resumo**
+(o que muda para quem joga, em poucas linhas) e depois traz os **Detalhes** (números exatos de
+balanceamento, para conferir e ajustar depois).
+
+| Data | Versão | O que mudou |
+|---|---|---|
+| 18/12/2026 | [Maré de principiante](2026-12-18-mare-de-principiante.md) | Os primeiros peixes de um save novo vêm bem mais rápido |
+| 13 a 17/12/2026 | [Balanceamento, Etapas 1 a 3, e lendas](2026-12-17-etapas-1-a-3-e-lendas.md) | Economia de moedas, pesca, combos, relógio do mar e lendas mais dinâmicas (resumo do que veio antes das patch notes) |
+
+As regras do sistema de balanceamento ficam em [`fonte11/BALANCEAMENTO.md`](../fonte11/BALANCEAMENTO.md),
+e as análises de ritmo em [`fonte11/ANALISE-RITMO.md`](../fonte11/ANALISE-RITMO.md).

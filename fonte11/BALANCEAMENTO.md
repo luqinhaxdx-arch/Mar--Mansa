@@ -34,6 +34,7 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Itens | preço = o maior entre o preço base e ~10 min da sua renda, subindo 5% nas 5 primeiras compras e 10% depois |
 | Combo (ativo) | cada fisgada perfeita seguida +10% nas moedas do peixe, até ×2 (10 seguidas); boa mantém; fisgada comum, escape ou 10 min parado zera |
 | Caixa de gelo | infinita, libera com 500 peixes; +25% nas moedas do peixe por nível; preço 300 × 1,18ⁿ |
+| Maré de principiante | primeiros 30 lançamentos: espera da mordida ×1/3; do 30 ao 100 volta aos poucos ao normal (`ritmo.py`) |
 | Farol / pets | Farol 3.500 · Cachorro 650 · Gato 1.000 · Papagaio 1.300 |
 
 Preços: melhorias com fim sobem ~×1,7 por nível; o Petisco é infinito, preço ×1,2 por nível

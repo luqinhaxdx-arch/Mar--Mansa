@@ -147,6 +147,8 @@ once('globalThis.mmExtras.follow = yy,',
 exec((here / 'balanceamento.py').read_text(encoding='utf-8'))
 # Relógio do jogo (dia de 1 h) e lendas mais dinâmicas.
 exec((here / 'lendas.py').read_text(encoding='utf-8'))
+# Ritmo (Maré de principiante e próximos ajustes de ritmo).
+exec((here / 'ritmo.py').read_text(encoding='utf-8'))
 
 # 3) Imagens que o código carrega pelo nome viram dados embutidos.
 pages = {n: uri(n + '.webp') for n in ('boreal', 'sea-a', 'sea-b', 'sea-c')}

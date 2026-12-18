@@ -25,4 +25,4 @@ A pasta `fonte/` guarda a versão 7.1.0 antiga, só como histórico.
 
 ## Balanceamento (Etapas 1, 2 e 3)
 Economia de moedas refeita: veja `BALANCEAMENTO.md`. As mudanças ficam em `balanceamento.py`
-(carregado pelo `build11.py`); relógio do mar e lendas em `lendas.py`. Simulador em `simulador/` (`node fonte11/simulador/report.js`).
+(carregado pelo `build11.py`); relógio do mar e lendas em `lendas.py`; ritmo (Maré de principiante) em `ritmo.py`. Patch notes em `patch-notes/` na raiz; análise de ritmo em `ANALISE-RITMO.md`. Simulador em `simulador/` (`node fonte11/simulador/report.js`).

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="567cc8cc5d41">
+<html lang="pt-BR" data-release="4a0a5ad8d7fb">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = /(^|\.)chatgpt\.site$/.test(location.hostname);</script>
@@ -3157,8 +3157,9 @@ function I(e) {
 	return t <= .100000001 ? 4 : t <= .240000001 ? 3 : 2;
 }
 var he = (e, t) => (e === 4 ? 1 : e === 3 ? .5 : 0) * (16 + 4 * t), ge = (e) => [0, .15, .25, .35, .42, .5][e], _e = (e, t) => (e ? 1.1 : 1) * (t & 4 ? 1.25 : 1);
+function mmRamp(t) { return t < 30 ? 1 / 3 : t < 100 ? 1 / 3 + 2 / 3 * (t - 30) / 70 : 1; }
 function ve(e, t, r, i = 0, a = !0, o = -1, s = o, l = !0, u = !0, p = null) {
-	let m = se(e, t), h = o === null, g = fe(e, Math.max(t - 1, 0), s), _ = fe(e, t, o), v = g + 24, y = v + ((_ - g + 36) % 24 - 12), b = t ? 4.8 : 0, x = t ? (20 + 70 * m()) / _e(p?.[5], p?.[6]) : 0, S = t ? 1.36 + .44 * m() : 0, C = 45 + 195 * m(), w = 1.24 + 1.41 * m(), T = 1.53 + .52 * m(), E = r + b + x + S + C, D = i === null ? null : i + E * 1e3, O = a && D !== null ? F(D) : P(E, e, D), k = y % 24, A = m() < .15, j = re(m(), i === null, u && l && !h, c(o) === 136), M = (r, i) => n(o) ? me(r, O, k, i, o) : h ? de(e, r, O, k, E, i) : pe(e, t, r, d(O, k), k, E, i, o, l ? ee : te), N = M(j, m()), ne = m() ** 1.6, ae = ie(m()), oe = p ? he(p[3], p[2]) / 100 : 0, ce = oe + (p?.[6] & 2 ? .35 : 0);
+	let m = se(e, t), h = o === null, g = fe(e, Math.max(t - 1, 0), s), _ = fe(e, t, o), v = g + 24, y = v + ((_ - g + 36) % 24 - 12), b = t ? 4.8 : 0, x = t ? (20 + 70 * m()) / _e(p?.[5], p?.[6]) : 0, S = t ? 1.36 + .44 * m() : 0, C = (45 + 195 * m()) * mmRamp(t), w = 1.24 + 1.41 * m(), T = 1.53 + .52 * m(), E = r + b + x + S + C, D = i === null ? null : i + E * 1e3, O = a && D !== null ? F(D) : P(E, e, D), k = y % 24, A = m() < .15, j = re(m(), i === null, u && l && !h, c(o) === 136), M = (r, i) => n(o) ? me(r, O, k, i, o) : h ? de(e, r, O, k, E, i) : pe(e, t, r, d(O, k), k, E, i, o, l ? ee : te), N = M(j, m()), ne = m() ** 1.6, ae = ie(m()), oe = p ? he(p[3], p[2]) / 100 : 0, ce = oe + (p?.[6] & 2 ? .35 : 0);
 	if (ce) {
 		let n = se(e ^ 351890115, t), r = n(), i = n(), a = n(), o = n(), s = f[0].chance + f[1].chance, c = f[2].chance + f[3].chance + f[4].chance;
 		if (N.rank < 2 && r * s < c * ce) {
