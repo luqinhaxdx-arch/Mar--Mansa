@@ -37,7 +37,7 @@ const HOJE = {
 const aBordo = (s, id) => !!s.pets[id] && (s.farol || s.pet1 === id);
 function novoEstado() { return { t: 0, moedas: 0, pilha: 0, ganho: 0, peixes: 0, esp: 0, lv: {}, farol: false, pets: {}, marcos: {}, roubo: 0, gastoUpg: 0 }; }
 const L = (s, id) => s.lv[id] || 0;
-const V = (c, s) => c.valorVisita * (1 + c.petiscoPct / 100 * L(s, 'petisco')) * (s.farol ? c.farolMult : 1) * (1 + .003 * s.esp);
+const V = (c, s) => c.valorVisita * (1 + c.petiscoPct / 100 * L(s, 'petisco')) * (s.farol ? c.farolMult : 1) * (1 + .003 * s.esp) * (c.barcoMult || 2) ** (s.barco || 0);
 function peixesH(c, s) {
   let espera = c.espera * (1 - c.iscaPct * L(s, 'isca'));
   if (c.rampa) espera *= c.rampa(s.peixes);
@@ -67,8 +67,11 @@ function simula(c, p, horasMax = 24 * 14, longo = false) {
   for (s.t = 0; s.t < horasMax * 60; s.t++) {
     const hDia = (s.t / 60) % 24;
     if (longo) for (const d of [1, 3, 7, 14, 30]) if (s.t === d * 24 * 60 - 1) (s.renda ??= {})['dia ' + d] = Math.round(rendaH(c, s, p));
+    if (longo && hDia < p.horasDia && [2, 6, 12, 24, 48, 96, 168, 300].includes(hJogo / 60 + 1 / 60) ) {}
+
     if (hDia >= p.horasDia) continue; // fora da sessão
     hJogo++;
+    if (longo && [2, 6, 12, 24, 48, 96, 168, 300].includes(hJogo / 60)) (s.fotos ??= []).push({ h: hJogo / 60, renda: Math.round(rendaH(c, s, p)), retorno: s.ultimaMelhor?.retorno, juntar: s.ultimaMelhor?.juntar, barco: s.farol ? 1 + (s.barco || 0) : 0, lv: { ...s.lv } });
     // visitas e peixes caem na caixinha
     const visH = c.visitasH * (1 + c.amigoPct / 100 * L(s, 'amigo')) + (aBordo(s, 'parrot') ? c.papagaioVisitasH : 0);
     const peixesMin = peixesH(c, s) / 60;
@@ -89,6 +92,8 @@ function simula(c, p, horasMax = 24 * 14, longo = false) {
     if (hJogo >= prox) {
       prox = hJogo + 5;
       if (!s.farol && s.peixes >= c.farol[0] && s.moedas >= c.farol[1]) { s.moedas -= c.farol[1]; s.farol = true; marca('Farol'); }
+      const nb = s.farol && c.barcos?.[s.barco || 0];
+      if (nb && s.moedas >= nb) { s.moedas -= nb; s.barco = (s.barco || 0) + 1; marca('Barco ' + (s.barco + 2)); }
       for (const [id, [need, preco]] of Object.entries(c.pets)) if (!s.pets[id] && s.peixes >= need && s.moedas >= preco && (s.farol ? id !== p.pet1 : id === p.pet1)) { s.moedas -= preco; s.pets[id] = 1; s.pet1 ??= id; marca('pet ' + id); }
       for (let k = 0; k < 4; k++) {
         const base = rendaH(c, s, p), cands = opcoes(c, s).map((o) => {
@@ -99,7 +104,9 @@ function simula(c, p, horasMax = 24 * 14, longo = false) {
         }).sort((a, b) => a.retorno - b.retorno);
         const b = cands[0];
         // guardando para o Farol: só compra o que se paga rápido
-        const limite = s.farol ? (longo ? 1e9 : 6) : 3;
+        const proxBarco = s.farol && c.barcos?.[s.barco || 0];
+        const limite = s.farol ? (longo ? (proxBarco ? 8 : 1e9) : 6) : 3;
+        if (longo && k === 0) s.ultimaMelhor = b ? { retorno: b.retorno, juntar: b.custo / Math.max(1, base) } : null;
         if (!b || b.retorno > limite || s.moedas < b.custo) break;
         s.moedas -= b.custo; s.gastoUpg += b.custo; b.aplica();
       }
