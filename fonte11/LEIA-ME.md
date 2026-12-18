@@ -1,3 +1,5 @@
+> **Histórico.** O jogo agora é gerado pela `fonte12/` (versão 11.5.2, que já inclui tudo daqui). Esta pasta continua com o simulador e as regras do balanceamento.
+
 # Fonte da versão 11.3.7 (Segredos do Oceano)
 
 Esta é a versão que o jogo usa agora (`index.html` da raiz). Ela foi feita no ChatGPT a partir da 7.1.0 deste repositório e trouxe muita coisa nova: Ártico (257 espécies), barco Farol com 2 pets, itens da loja, Gold Fish, Diário de Bordo com expedições, Personalizar, ranking e mais. Ela já inclui tudo da 7.1.0: pets 3D, moedas, tutorial, garrafas, clima e camada de celular.
