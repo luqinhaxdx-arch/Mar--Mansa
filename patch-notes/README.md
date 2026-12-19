@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 19/12/2026 | [Animal Rush mais visível](2026-12-19-animal-rush-visual.md) | Moedas do Rush voam até a carteira, carteira brilha e o painel mostra o total |
 | 19/12/2026 | [Cronômetro do tubarão](2026-12-19-cronometro-tubarao.md) | O castigo do tubarão/orca agora mostra um cronômetro no painel |
 | 19/12/2026 | [Lendas e fisgada perfeita](2026-12-19-lendas-perfeitas.md) | A fisgada perfeita adianta todas as esperas das lendas, inclusive a reaparição e o Narval |
 | 19/12/2026 | [Pirata mais esperto](2026-12-19-pirata.md) | O pirata leva 10% da pilha, e o Pirata Dourado fica mais fácil de tocar |

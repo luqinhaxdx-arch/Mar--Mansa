@@ -138,3 +138,23 @@ once('\tstack.prepend(timer);\n\tlet last = 0;\n\treturn (g, p, scene, ratio) =>
      '\tlet last = 0, lastPause = 0;\n\treturn (g, p, scene, ratio) => {\n'
      '\t\t{ const sl = g.book.sharkLine, left = sl && sl.turn === g.book.turns ? Math.max(0, Math.ceil(sl.back + 2 - g.t)) : 0;\n'
      '\t\t  if (left !== lastPause) { lastPause = left; pause.hidden = !left; pause.querySelector("strong").textContent = "00:" + String(Math.min(59, left)).padStart(2, "0"); } }\n')
+# ---------- Animal Rush visível: moedas voam do bicho para a carteira (19/12/2026) ----------
+once('\tctx.restore();\n\tif (age >= 3.2) return;\n\tconst f = Math.max(0, (age - 2.4) / .8);',
+     '\tctx.restore();\n\tif (age >= 2.4) return;\n\tglobalThis.mmRushCoin = [x + dir * size * .7, y + size * .12];\n\tconst f = Math.max(0, (age - 2.4) / .8);')
+once('due: Math.min(rush.count, index + (age >= 3.2 ? 1 : 0)),', 'due: Math.min(rush.count, index + (age >= 2.4 ? 1 : 0)),')
+once("""						p.coins += share, p.earned += share, p.rush.got = (p.rush.got || 0) + share;
+						ut(), g();""", """						p.coins += share, p.earned += share, p.rush.got = (p.rush.got || 0) + share;
+						if (!e.hidden && n < 1) {
+							const q = globalThis.mmRushCoin ? ot(globalThis.mmRushCoin) : [innerWidth / 2, innerHeight / 3];
+							mt([q[0], q[1] - 18], "+" + u(share), null), dt(q, Math.min(5, share), ut);
+							const rb = e.querySelector("#animalRush b"); rb && (rb.textContent = "+" + u(p.rush.got));
+						} else ut();
+						g();""")
+once('#fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}',
+     '#fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}\n'
+     '#shop.mmRushOn{box-shadow:0 0 0 2px #ffd35a,0 0 18px 4px #ffc93ccc;animation:mmRushGlow 1s ease-in-out infinite alternate}\n'
+     '@keyframes mmRushGlow{from{box-shadow:0 0 0 2px #ffd35a,0 0 8px 1px #ffc93c88}to{box-shadow:0 0 0 2px #fff0a8,0 0 22px 6px #ffc93cdd}}')
+once('if (p.rush && Bt !== Math.floor(e.t)) rushTimer(rushState(p.rush, e.t)?.seconds || 0);',
+     'if (p.rush && Bt !== Math.floor(e.t)) rushTimer(rushState(p.rush, e.t)?.seconds || 0);\n'
+     '\t\t\tdocument.getElementById("shop")?.classList.toggle("mmRushOn", !!(p.rush && rushState(p.rush, e.t)?.seconds));')
+once('\t\t\t\trushTimer(60);\n', '\t\t\t\trushTimer(60);\n\t\t\t\t{ const rb = e.querySelector("#animalRush b"); rb && (rb.textContent = "+0"); }\n')

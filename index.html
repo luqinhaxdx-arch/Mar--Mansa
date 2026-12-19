@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="6454491a66d1">
+<html lang="pt-BR" data-release="7730240441da">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -1212,6 +1212,8 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 #effectTimers #fishRush:not([hidden]){border-color:#ffe293;background:linear-gradient(125deg,#135574,#102949);padding:5px;gap:4px}
 #fishRush span{display:grid;text-align:center;gap:2px;flex:1}
 #fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}
+#shop.mmRushOn{box-shadow:0 0 0 2px #ffd35a,0 0 18px 4px #ffc93ccc;animation:mmRushGlow 1s ease-in-out infinite alternate}
+@keyframes mmRushGlow{from{box-shadow:0 0 0 2px #ffd35a,0 0 8px 1px #ffc93c88}to{box-shadow:0 0 0 2px #fff0a8,0 0 22px 6px #ffc93cdd}}
 #effectTimers #sharkPause:not([hidden]){border-color:#ff8f7a;background:linear-gradient(125deg,#5a2230,#2a0f1d);padding:5px;gap:4px}
 #sharkPause span{display:grid;text-align:center;gap:2px;flex:1}
 #sharkPause b{color:#ffb4a3;font:400 13px/1 Paytone,Nunito,sans-serif}
@@ -1426,7 +1428,7 @@ function rushState(rush, t) {
 	const age = elapsed - index * period;
 	return {
 		seconds: Math.ceil(60 - elapsed),
-		due: Math.min(rush.count, index + (age >= 3.2 ? 1 : 0)),
+		due: Math.min(rush.count, index + (age >= 2.4 ? 1 : 0)),
 		index,
 		age
 	};
@@ -1491,7 +1493,8 @@ function drawRush(ctx, state, deck, unit, coin) {
 	ctx.arc(.43, -.11, .05, 0, 7);
 	ctx.fill();
 	ctx.restore();
-	if (age >= 3.2) return;
+	if (age >= 2.4) return;
+	globalThis.mmRushCoin = [x + dir * size * .7, y + size * .12];
 	const f = Math.max(0, (age - 2.4) / .8);
 	ctx.save();
 	ctx.translate(deck[0] + (x + dir * size * .7 - deck[0]) * (1 - f), y + (deck[1] - y) * f * f + size * .12 * (1 - f));
@@ -19874,7 +19877,12 @@ function dd() {
 						p.rush.paid++;
 						const share = Math.max(1, Math.round(mmRate(p) * .1 / Math.max(1, p.rush.count) * goldCombo(p, t.t)));
 						p.coins += share, p.earned += share, p.rush.got = (p.rush.got || 0) + share;
-						ut(), g();
+						if (!e.hidden && n < 1) {
+							const q = globalThis.mmRushCoin ? ot(globalThis.mmRushCoin) : [innerWidth / 2, innerHeight / 3];
+							mt([q[0], q[1] - 18], "+" + u(share), null), dt(q, Math.min(5, share), ut);
+							const rb = e.querySelector("#animalRush b"); rb && (rb.textContent = "+" + u(p.rush.got));
+						} else ut();
+						g();
 					}
 					if (!state.seconds) {
 						p.rush.got && !e.hidden && ht("+" + u(p.rush.got) + " moedas", "Animal Rush · direto na carteira");
@@ -19949,6 +19957,7 @@ function dd() {
 				reserve(p, a().t, 60, "rush");
 				p.rush = startRush(a().t, mmVis(p));
 				rushTimer(60);
+				{ const rb = e.querySelector("#animalRush b"); rb && (rb.textContent = "+0"); }
 				globalThis.mmLegToast?.("Animal Rush!", "Por 1 minuto, os bichos trazem moedas direto para a carteira.", "Pirata Dourado");
 			} else if (manual) ht("Xô, pirata!", "Moedas protegidas");
 			m();
@@ -20546,6 +20555,7 @@ function dd() {
 		const rushTimer = mountRush(e.getElementById("effectTimers"));
 		a().portTick = (e) => {
 			if (p.rush && Bt !== Math.floor(e.t)) rushTimer(rushState(p.rush, e.t)?.seconds || 0);
+			document.getElementById("shop")?.classList.toggle("mmRushOn", !!(p.rush && rushState(p.rush, e.t)?.seconds));
 			e.friend = Fl(p, e.t);
 			let t = Math.floor(e.t);
 			Bt !== t && (zt(e.t), Et.open && Ot === "items" && Bu(Dt, p, e.t, St), Bt = t);
