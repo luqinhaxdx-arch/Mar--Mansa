@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="9b58e1e705d4">
+<html lang="pt-BR" data-release="6454491a66d1">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -1212,6 +1212,9 @@ dialog.ledger{width:min(990px,95vw);max-width:96vw;max-height:95dvh;background:r
 #effectTimers #fishRush:not([hidden]){border-color:#ffe293;background:linear-gradient(125deg,#135574,#102949);padding:5px;gap:4px}
 #fishRush span{display:grid;text-align:center;gap:2px;flex:1}
 #fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}
+#effectTimers #sharkPause:not([hidden]){border-color:#ff8f7a;background:linear-gradient(125deg,#5a2230,#2a0f1d);padding:5px;gap:4px}
+#sharkPause span{display:grid;text-align:center;gap:2px;flex:1}
+#sharkPause b{color:#ffb4a3;font:400 13px/1 Paytone,Nunito,sans-serif}
 
 /* Guia da Benedita */
 #mmTut{cursor:default;z-index:55}
@@ -1598,8 +1601,16 @@ function mountHunt(main, stack, click) {
 	timer.title = "Fishing Rush · até 75% menos espera e peixe valendo ×2";
 	timer.innerHTML = "<svg aria-hidden=\"true\" viewBox=\"0 0 36 36\"><path d=\"M2 18Q12 6 24 13L34 8 31 18 34 28 24 23Q11 30 2 18\" fill=\"#63edeb\" stroke=\"#eaffff\"/><circle cx=\"9\" cy=\"17\" r=\"2\" fill=\"#0b3443\"/><path d=\"M22 1 12 21H19L15 35 28 14H21L27 1Z\" stroke=\"#805321\" fill=\"#ffe077\"/></svg><span><b>−75%</b><strong role=\"timer\" aria-label=\"Fishing Rush\"></strong></span>";
 	stack.prepend(timer);
-	let last = 0;
+	const pause = document.createElement("div");
+	pause.id = "sharkPause";
+	pause.hidden = true;
+	pause.title = "Pesca interrompida pelo predador";
+	pause.innerHTML = "<svg aria-hidden=\"true\" viewBox=\"0 0 36 36\"><path d=\"M2 22Q14 12 27 17L34 12 32 21 34 30 26 25Q13 31 2 22\" fill=\"#8fa7b8\" stroke=\"#e9f3ff\"/><path d=\"M13 16 17 5 21 16Z\" fill=\"#8fa7b8\" stroke=\"#e9f3ff\"/><circle cx=\"8\" cy=\"21\" r=\"1.8\" fill=\"#0b2233\"/><path d=\"M4 25h7\" stroke=\"#0b2233\"/></svg><span><b>Pausa</b><strong role=\"timer\" aria-label=\"Pesca interrompida\"></strong></span>";
+	stack.prepend(pause);
+	let last = 0, lastPause = 0;
 	return (g, p, scene, ratio) => {
+		{ const sl = g.book.sharkLine, left = sl && sl.turn === g.book.turns ? Math.max(0, Math.ceil(sl.back + 2 - g.t)) : 0;
+		  if (left !== lastPause) { lastPause = left; pause.hidden = !left; pause.querySelector("strong").textContent = "00:" + String(Math.min(59, left)).padStart(2, "0"); } }
 		const h = g.book.predator, v = scene.visit, animal = v?.animals[0];
 		const left = Math.max(0, Math.ceil((p.fishingUntil || 0) - g.t));
 		if (left !== last) {

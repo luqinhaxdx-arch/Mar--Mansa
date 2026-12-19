@@ -123,3 +123,18 @@ once("""	let o = k && e.diary?.notes?.[k];
 	if (e.diary.focus !== k || o.step >= 4) return;""")
 once('mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g);', 'mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g), mmLeg(e, "tusk", t, g);')
 once('(t.slot = m.slot, t.next = d + t.wait, v === "kraken"', '(t.slot = m.slot, t.next = d + t.wait, t.mmCut = 0, v === "kraken"')
+# ---------- Cronômetro do castigo do tubarão/orca (19/12/2026) ----------
+once('#fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}',
+     '#fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}\n'
+     '#effectTimers #sharkPause:not([hidden]){border-color:#ff8f7a;background:linear-gradient(125deg,#5a2230,#2a0f1d);padding:5px;gap:4px}\n'
+     '#sharkPause span{display:grid;text-align:center;gap:2px;flex:1}\n'
+     '#sharkPause b{color:#ffb4a3;font:400 13px/1 Paytone,Nunito,sans-serif}')
+once('\tstack.prepend(timer);\n\tlet last = 0;\n\treturn (g, p, scene, ratio) => {\n',
+     '\tstack.prepend(timer);\n'
+     '\tconst pause = document.createElement("div");\n\tpause.id = "sharkPause";\n\tpause.hidden = true;\n'
+     '\tpause.title = "Pesca interrompida pelo predador";\n'
+     '\tpause.innerHTML = "<svg aria-hidden=\\"true\\" viewBox=\\"0 0 36 36\\"><path d=\\"M2 22Q14 12 27 17L34 12 32 21 34 30 26 25Q13 31 2 22\\" fill=\\"#8fa7b8\\" stroke=\\"#e9f3ff\\"/><path d=\\"M13 16 17 5 21 16Z\\" fill=\\"#8fa7b8\\" stroke=\\"#e9f3ff\\"/><circle cx=\\"8\\" cy=\\"21\\" r=\\"1.8\\" fill=\\"#0b2233\\"/><path d=\\"M4 25h7\\" stroke=\\"#0b2233\\"/></svg><span><b>Pausa</b><strong role=\\"timer\\" aria-label=\\"Pesca interrompida\\"></strong></span>";\n'
+     '\tstack.prepend(pause);\n'
+     '\tlet last = 0, lastPause = 0;\n\treturn (g, p, scene, ratio) => {\n'
+     '\t\t{ const sl = g.book.sharkLine, left = sl && sl.turn === g.book.turns ? Math.max(0, Math.ceil(sl.back + 2 - g.t)) : 0;\n'
+     '\t\t  if (left !== lastPause) { lastPause = left; pause.hidden = !left; pause.querySelector("strong").textContent = "00:" + String(Math.min(59, left)).padStart(2, "0"); } }\n')
