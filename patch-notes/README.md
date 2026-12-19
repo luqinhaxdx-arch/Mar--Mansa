@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 19/12/2026 | [Pirata mais esperto](2026-12-19-pirata.md) | O pirata leva 10% da pilha, e o Pirata Dourado fica mais fácil de tocar |
 | 19/12/2026 | [Bônus dourados](2026-12-19-bonus-dourados.md) | Animal Rush e Fishing Rush mais fortes, Combo dourado ×5/×10 e pirata + tubarão juntos |
 | 19/12/2026 | [Caixinha menor](2026-12-19-caixinha-menor.md) | A caixinha começa com 60 visitas em vez de 120, e a Caixinha maior vale a pena desde cedo |
 | 19/12/2026 | [Fishing Rush](2026-12-19-fishing-rush.md) | O bônus do Tubarão/Orca Dourada só conta tempo com a linha na água |

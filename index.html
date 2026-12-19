@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="ce7d28266178">
+<html lang="pt-BR" data-release="2a85be858ad7">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -1399,7 +1399,7 @@ function mountBonuses(stack, save, coin, refreshIncome) {
 //#endregion
 //#region public/v4/rush.js
 function scare(raid, now, point, manual) {
-	if (!raid || raid.cat || raid.resolved || now - raid.at >= 2.9) return false;
+	if (!raid || raid.cat || raid.resolved || now - raid.at >= (raid.gold ? 3.6 : 2.9)) return false;
 	raid.resolved = true;
 	raid.fled = {
 		at: now,
@@ -1678,10 +1678,10 @@ function pirate(start, clock = {}, random = Math.random, capacity = () => 120, c
 					raid.cat = true;
 					changed();
 				}
-				if (t - raid.at >= 2.9) {
+				if (t - raid.at >= (raid.gold ? 3.6 : 2.9)) {
 					raid.resolved = true;
 					if (!raid.cat && wallet.pile > 0) {
-						const loss = wallet.pile >= capacity(wallet) * .5 ? Math.max(1, Math.round(wallet.pile * .02)) : 1;
+						const loss = Math.max(1, Math.ceil(wallet.pile * .1));
 						wallet.pile -= loss;
 						wallet.stolen += loss;
 						raid.took = true;
@@ -1767,8 +1767,8 @@ function chapters(touch, discoveries) {
 			const total = globalThis.mmGame?.book?.total || 0;
 			return (total < 100 ? "Capturas para liberar a compra · " + total + "/100, incluindo repetidas. " : "Você já atingiu as 100 capturas. ") + "O Farol custa 3.500 moedas, leva dois pets, navega 10% mais rápido e recebe 50% mais moedas por visita.";
 		}, "mmShopBtn")),
-		chapter("Piratas e predadores", "bottle", step("Proteja a pilha", "O pirata comum vem a cada 2 a 4 minutos. Se a caixa estiver vazia, ele tenta de novo em 30 a 60 segundos. " + act + " nele antes do roubo ou recolha a pilha. Ele leva 1 moeda ou cerca de 2% se a caixa já estiver pela metade.", pile), step("Três segundos para reagir", "Tubarão no Mar Aberto ou orca no Ártico? " + act + " no círculo em até 3 segundos. Se passar do tempo, a mordida atrasa de 12 a 25 segundos. Sua coleção fica intacta."), step("Dourado à vista", "O Pirata Dourado tem seu próprio relógio de 18 a 28 minutos. Ele pode chegar junto com outro bônus dourado, e aí vem o Combo dourado. O gato espanta os dois piratas.")),
-		chapter("Eventos dourados", "sun", step("Gold Fish · fisgada manual", "O peixe dourado aparece sem silhueta e não é pescado sozinho. " + act + " no mar ao ver “Gold Fish · Agora!”. Se conseguir, prepare-se para a revoada.", "bob"), step("Revoada · 20 segundos", act + " em cada papagaio com moedas. Só as aves acertadas pagam. Complete a revoada para ganhar a Maré Dourada, que dobra as moedas de peixes e visitas por 2 minutos."), step("Pirata Dourado · Animal Rush", "Sem o gato, " + act.toLowerCase() + " no Pirata Dourado. Só recolher a pilha afasta a ave sem dar o bônus. Por 1 minuto, os bichos trazem cerca de 6 minutos da sua renda, direto na carteira (não precisa de espaço na caixa)."), step("Tubarão ou Orca · Fishing Rush", "Após 20 a 30 minutos, procure um encontro favorável. Sem o cachorro, espante o predador dourado pelo círculo. A espera pela mordida cai até 75% por 90 segundos de linha na água: o tempo pausa enquanto o barco navega. Cada peixe pescado no bônus vale ×2. A espera mais curta não se soma à Isca especial."), step("Quando vem o próximo?", "Confira o cronômetro na lateral. O mesmo bônus dourado espera pelo menos 5 minutos de jogo para voltar. Bônus diferentes podem se encontrar: dois juntos rendem ×5 e três juntos ×10 (Combo dourado). Trocar de mar não reinicia a espera pelo predador dourado.")),
+		chapter("Piratas e predadores", "bottle", step("Proteja a pilha", "O pirata comum vem a cada 2 a 4 minutos. Se a caixa estiver vazia, ele tenta de novo em 30 a 60 segundos. " + act + " nele antes do roubo ou recolha a pilha. Ele leva 10% da pilha (no mínimo 1 moeda).", pile), step("Três segundos para reagir", "Tubarão no Mar Aberto ou orca no Ártico? " + act + " no círculo em até 3 segundos. Se passar do tempo, a mordida atrasa de 12 a 25 segundos. Sua coleção fica intacta."), step("Dourado à vista", "O Pirata Dourado tem seu próprio relógio de 18 a 28 minutos. Ele pode chegar junto com outro bônus dourado, e aí vem o Combo dourado. O gato espanta os dois piratas.")),
+		chapter("Eventos dourados", "sun", step("Gold Fish · fisgada manual", "O peixe dourado aparece sem silhueta e não é pescado sozinho. " + act + " no mar ao ver “Gold Fish · Agora!”. Se conseguir, prepare-se para a revoada.", "bob"), step("Revoada · 20 segundos", act + " em cada papagaio com moedas. Só as aves acertadas pagam. Complete a revoada para ganhar a Maré Dourada, que dobra as moedas de peixes e visitas por 2 minutos."), step("Pirata Dourado · Animal Rush", "Sem o gato, " + act.toLowerCase() + " no Pirata Dourado. Recolher a pilha não espanta o Pirata Dourado: toque nele, inclusive quando estiver pousado nas moedas. Por 1 minuto, os bichos trazem cerca de 6 minutos da sua renda, direto na carteira (não precisa de espaço na caixa)."), step("Tubarão ou Orca · Fishing Rush", "Após 20 a 30 minutos, procure um encontro favorável. Sem o cachorro, espante o predador dourado pelo círculo. A espera pela mordida cai até 75% por 90 segundos de linha na água: o tempo pausa enquanto o barco navega. Cada peixe pescado no bônus vale ×2. A espera mais curta não se soma à Isca especial."), step("Quando vem o próximo?", "Confira o cronômetro na lateral. O mesmo bônus dourado espera pelo menos 5 minutos de jogo para voltar. Bônus diferentes podem se encontrar: dois juntos rendem ×5 e três juntos ×10 (Combo dourado). Trocar de mar não reinicia a espera pelo predador dourado.")),
 		chapter("Rotas e Ártico", "atlas", step("Monte uma rota", "Selecione a região no mapa. Escolha uma espécie da lista ou pesque sem alvo. Confirme o destino. O alvo aumenta suas chances, mas outros peixes ainda podem morder.", "mapBtn"), step("Explore outras águas", "Use a rota automática para voltar a circular. Confira também o horário e o clima exigidos por cada espécie. O barco termina a pesca em andamento antes de partir.", "mapBtn"), step("Fique de olho nas condições", "No Mar Aberto, o monstro só aparece na Fossa. Quando um peixe exige um fenômeno, escolher a região é apenas o primeiro passo. Confira o requisito no mapa.", "mapBtn"), step("Travessia para o Ártico", () => {
 			const count = discoveries();
 			return (count < 50 ? "Suas descobertas no Mar Aberto · " + count + "/50. Conte cada espécie ou variante uma vez. " : "Passagem liberada! Selecione a travessia no mapa. ") + "A viagem leva de 4 a 11 minutos. A pesca recomeça na chegada.";
@@ -19926,7 +19926,7 @@ function dd() {
 		t.append(pirateHit);
 		let piratePoint = null;
 		function repel$1(manual) {
-			if (!Ne || x().includes("cat") || Ne.cat || Ne.resolved || a().t - Ne.at >= 2.9) return;
+			if (!Ne || x().includes("cat") || Ne.cat || Ne.resolved || a().t - Ne.at >= (Ne.gold ? 3.6 : 2.9)) return;
 			const point = piratePoint?.raid === Ne ? piratePoint : {
 				x: -2,
 				y: 0
@@ -20021,7 +20021,7 @@ function dd() {
 				x: l / r,
 				y: u / r
 			};
-			pirateHit.hidden = !!(Ne.cat || Ne.resolved || n >= 2.9 || a().paused);
+			pirateHit.hidden = !!(Ne.cat || Ne.resolved || n >= (Ne.gold ? 3.6 : 2.9) || a().paused);
 			if (!pirateHit.hidden) {
 				const [px, py] = ot([l, cy]), size = Math.max(48, ot([r * 1.42, 0])[0]);
 				pirateHit.style.width = pirateHit.style.height = size + "px";
@@ -20283,10 +20283,11 @@ function dd() {
 		}
 		rt.addEventListener("pointerdown", (e) => {
 			e.stopPropagation(), e.preventDefault();
+			if (Ne?.gold && !pirateHit.hidden && !e.button) { const q = pirateHit.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) { repel$1(!0); return; } }
 			let t = p.pile;
 			if (!t) return;
 			let n = rt.getBoundingClientRect();
-			repel$1(false), p.pile = 0, p.coins += t, m(), ut(), globalThis.mmHaptic?.(2), mt([n.left + n.width / 2, n.top], "+" + t + (t > 1 ? " moedas" : " moeda"), null), dt([n.left + n.width / 2, n.top + n.height / 2], t);
+			Ne?.gold || repel$1(false), p.pile = 0, p.coins += t, m(), ut(), globalThis.mmHaptic?.(2), mt([n.left + n.width / 2, n.top], "+" + t + (t > 1 ? " moedas" : " moeda"), null), dt([n.left + n.width / 2, n.top + n.height / 2], t);
 		}), rt.addEventListener("click", (e) => e.stopPropagation());
 		let ft = {
 			kraken: 1,

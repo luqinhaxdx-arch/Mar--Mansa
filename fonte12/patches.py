@@ -90,3 +90,18 @@ once('Depois de cada bônus dourado há pelo menos 5 minutos de jogo de interval
 once('"+800% de visitas com moedas por 1 minuto."', '"Por 1 minuto, os bichos trazem moedas direto para a carteira."')
 once('(pausa enquanto o barco navega). Não acumula com a Isca Especial."', '(pausa enquanto o barco navega). Peixe vale ×2. A espera não acumula com a Isca Especial."')
 once('<span><b>+800%</b>', '<span><b>Rush</b>')
+# ---------- Pirata leva 10% da pilha; recolher com o Pirata Dourado na tela dá o bônus (19/12/2026) ----------
+once('const loss = wallet.pile >= capacity(wallet) * .5 ? Math.max(1, Math.round(wallet.pile * .02)) : 1;',
+     'const loss = Math.max(1, Math.ceil(wallet.pile * .1));')
+once('Ele leva 1 moeda ou cerca de 2% se a caixa já estiver pela metade.', 'Ele leva 10% da pilha (no mínimo 1 moeda).')
+once('Só recolher a pilha afasta a ave sem dar o bônus.', 'Recolher a pilha não espanta o Pirata Dourado: toque nele, inclusive quando estiver pousado nas moedas.')
+# Pirata Dourado: dá para tocar durante todo o tempo pousado (até 3,6 s); recolher não o espanta;
+# toque nas moedas em cima dele conta como toque nele.
+once('if (!raid || raid.cat || raid.resolved || now - raid.at >= 2.9) return false;', 'if (!raid || raid.cat || raid.resolved || now - raid.at >= (raid.gold ? 3.6 : 2.9)) return false;')
+once('\t\t\t\tif (t - raid.at >= 2.9) {\n\t\t\t\t\traid.resolved = true;', '\t\t\t\tif (t - raid.at >= (raid.gold ? 3.6 : 2.9)) {\n\t\t\t\t\traid.resolved = true;')
+once('Ne.cat || Ne.resolved || a().t - Ne.at >= 2.9) return;', 'Ne.cat || Ne.resolved || a().t - Ne.at >= (Ne.gold ? 3.6 : 2.9)) return;')
+once('pirateHit.hidden = !!(Ne.cat || Ne.resolved || n >= 2.9 || a().paused);', 'pirateHit.hidden = !!(Ne.cat || Ne.resolved || n >= (Ne.gold ? 3.6 : 2.9) || a().paused);')
+once('repel$1(false), p.pile = 0', 'Ne?.gold || repel$1(false), p.pile = 0')
+once('rt.addEventListener("pointerdown", (e) => {\n\t\t\te.stopPropagation(), e.preventDefault();\n',
+     'rt.addEventListener("pointerdown", (e) => {\n\t\t\te.stopPropagation(), e.preventDefault();\n'
+     '\t\t\tif (Ne?.gold && !pirateHit.hidden && !e.button) { const q = pirateHit.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) { repel$1(!0); return; } }\n')
