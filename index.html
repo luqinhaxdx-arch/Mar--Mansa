@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="37a07e0c9e7e">
+<html lang="pt-BR" data-release="3feab83d382f">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -29984,7 +29984,7 @@ var ib = Jv.gpu ? 1 : .87, ab = 0, ob = 0, sb = performance.now(), cb = 0, lb = 
 function mb() {
 	Ov();
 	let e = document.hidden && qy, t = e ? qy.innerWidth : innerWidth, n = e ? qy.innerHeight : innerHeight, r = Math.min(devicePixelRatio, 2), i = Zv(), a = Math.min(r, Math.sqrt((i === "eco" ? 448e3 : i === "high" ? 52e5 : i === "low" ? 9e5 : 292e4) / (t * n))) * (i === "auto" ? ib : i === "low" ? .88 : i === "eco" ? .82 : 1), o = Math.max(2, Math.round(t * a)), s = Math.max(2, Math.round(n * a));
-	(xv.width !== o || xv.height !== s) && (xv.width = o, xv.height = s, db = -1);
+	(xv.width !== o || xv.height !== s) && (xv.width = o, xv.height = s, db = -1, globalThis.mmDrawn && Tb(!0));
 }
 function hb() {
 	Q("#info") && (Q("#info").textContent = (Jv.gpu ? "Three.js com WebGL" : "Three.js em modo de compatibilidade") + " · " + (Zv() === "eco" ? "Notebook · " : "") + (ab || "…") + " FPS");
@@ -30093,7 +30093,7 @@ function Tb(e = !1) {
 var Db = 0;
 function Ob() {
 	let e = performance.now(), t = Math.min(pb(), $.limit, $y() && document.hidden ? 60 : 120), n = 1e3 / t;
-	if ((!document.hidden || $y()) && (e - cb >= n - .8 || db < 0) && (cb = e - Math.max(0, Math.min(n * .85, e - cb - n)), bb(), Tb(), ob++, Db += performance.now() - e, e - sb > 1600)) {
+	if ((!document.hidden || $y()) && (e - cb >= n - .8 || db < 0) && (cb = e - Math.max(0, Math.min(n * .85, e - cb - n)), bb(), Tb(), globalThis.mmDrawn = 1, ob++, Db += performance.now() - e, e - sb > 1600)) {
 		ab = Math.round(ob * 1e3 / (e - sb));
 		let r = Db / ob;
 		ob = 0, Db = 0, sb = e, !Yv && !_y.paused && $.quality === "auto" && !Iv.open && !$y() && (Xv = ab < Math.min(22, t * .67) || r > 43 ? Xv + 1 : 0, Xv >= 3 ? (Yv = !0, Qv()) : (r > n * .92 || ab < Math.min($.limit, pb(), 60) * .63) && ib > .74 ? (ib = Math.max(.74, ib - .07), mb()) : r < n * .52 && ab >= Math.min(60, $.limit) * .87 && ib < 1 && (ib = Math.min(1, ib + .04), mb())), gb(), hb();

@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 19/12/2026 | [Piscadas pretas](2026-12-19-piscadas-pretas.md) | Correção: a tela não pisca mais preto quando o jogo ajusta a resolução |
 | 18/12/2026 | [Versão 11.5.2](2026-12-18-versao-11-5-2.md) | Tubarões e orcas, bônus dourados (Animal Rush e Fishing Rush), painel de bônus e Guia da Benedita |
 | 18/12/2026 | [Etapa 4: Ritmo](2026-12-18-etapa-4-ritmo.md) | Pesca mais rápida, visita e peixe valendo o dobro, caixinha maior, pirata mais leve, Maré dourada e botão de zerar a partida |
 | 18/12/2026 | [Maré de principiante](2026-12-18-mare-de-principiante.md) | Os primeiros peixes de um save novo vêm bem mais rápido |
