@@ -21,7 +21,7 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Barco | Clássico ×1 · Farol ×1,5 · *próximo barco ×2,25 (sugestão: ×1,5 por barco)* |
 | Mar | Mar Aberto ×1 · Ártico ×1,25 · *próximo mar ×1,5* |
 | Visitas | `base × (1 + 12,5% × Amigo)` — Amigo vai até 8 (dobro) |
-| Caixinha | `visitas da caixinha × (Farol ×4) × valor da visita` — 120, 180, 250, 350, 500, 700, 1.000 visitas (Etapa 4; antes 25 a 250) |
+| Caixinha | `visitas da caixinha × (Farol ×4) × valor da visita` — 60, 100, 160, 250, 400, 650, 1.000 visitas (19/12/2026; antes 120 a 1.000) |
 | Gold Fish | sorteio 15–50 × valor da visita × fator de visitas |
 | Papagaio pet | 2 visitas de valor a cada 4 min |
 | Baús e lendas ao vivo | valor antigo × valor da visita |

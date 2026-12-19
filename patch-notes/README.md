@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 19/12/2026 | [Caixinha menor](2026-12-19-caixinha-menor.md) | A caixinha começa com 60 visitas em vez de 120, e a Caixinha maior vale a pena desde cedo |
 | 19/12/2026 | [Fishing Rush](2026-12-19-fishing-rush.md) | O bônus do Tubarão/Orca Dourada só conta tempo com a linha na água |
 | 19/12/2026 | [Piscadas pretas](2026-12-19-piscadas-pretas.md) | Correção: a tela não pisca mais preto quando o jogo ajusta a resolução |
 | 18/12/2026 | [Versão 11.5.2](2026-12-18-versao-11-5-2.md) | Tubarões e orcas, bônus dourados (Animal Rush e Fishing Rush), painel de bônus e Guia da Benedita |

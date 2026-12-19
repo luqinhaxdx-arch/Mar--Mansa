@@ -23,3 +23,6 @@ once('"Até 75% menos espera por 90 s. Não acumula com a Isca Especial."',
      '"Até 75% menos espera por 90 s de linha na água (pausa enquanto o barco navega). Não acumula com a Isca Especial."')
 once('A espera pela mordida cai até 75% por 90 segundos.',
      'A espera pela mordida cai até 75% por 90 segundos de linha na água: o tempo pausa enquanto o barco navega.')
+# ---------- Caixinha inicial menor: 60 visitas (19/12/2026) ----------
+once('rd = [\n\t120,\n\t180,\n\t250,\n\t350,\n\t500,\n\t700,\n\t1e3\n]',
+     'rd = [\n\t60,\n\t100,\n\t160,\n\t250,\n\t400,\n\t650,\n\t1e3\n]')
