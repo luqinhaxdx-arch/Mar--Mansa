@@ -174,6 +174,12 @@ once('\t\tglobalThis.mmChest = (t) => {', r'''		{
 				if (s.last && s.last !== today && s.last !== yest) s.streak = 0, s.total = 0, s.last = "";
 				return { s, today, done: s.last === today, day: s.last === today ? (s.streak - 1) % 5 + 1 : s.streak % 5 + 1 };
 			};
+			const pirate = () => {
+				const bk = globalThis.mmGame?.book;
+				if (!bk?.unlocked || !(p.daily?.costumes > 0) || bk.unlocked.includes("hat-5")) return false;
+				bk.unlocked.push("hat-5"), (bk.unread ??= []).push("hat-5"), globalThis.mmSave?.();
+				return true;
+			};
 			const pay = (min, at) => {
 				const v = Math.max(5, Math.round(mmRate(p) * min / 60));
 				p.coins += v, p.earned += v, g(), dt(at, Math.min(10, v), ut);
@@ -202,7 +208,7 @@ once('\t\tglobalThis.mmChest = (t) => {', r'''		{
 					got.push("Pirata Dourado chega em até 5 min" + (x().includes("cat") ? " (deixe o gato em terra!)" : ""));
 				}
 				s.last = today, s.streak++, s.total++;
-				if (s.total % 20 === 0) s.costumes = (s.costumes || 0) + 1, got.push("20 dias seguidos! Fantasia exclusiva garantida");
+				if (s.total % 20 === 0) s.costumes = (s.costumes || 0) + 1, got.push(pirate() ? "20 dias seguidos! Fantasia de Capitão Pirata liberada: vista em Personalizar › Chapéu" : "20 dias seguidos! Fantasia exclusiva garantida");
 				g(), m(), ut(), render(box, got);
 			};
 			const render = (box, got) => {
@@ -211,7 +217,7 @@ once('\t\tglobalThis.mmChest = (t) => {', r'''		{
 				box.innerHTML = "<small>Presente diário da Benedita</small><h3>" + (done ? "Volte amanhã!" : "Dia " + day + " de 5") + "</h3><ol>" +
 					DAYS.map((q, i) => "<li class=\"" + (i + 1 < day || done && i + 1 === day ? "ok" : i + 1 === day ? "now" : "") + "\"><b>" + (i + 1) + "</b><strong>" + q.t + "</strong><span>" + q.d + "</span></li>").join("") + "</ol>" +
 					(got ? "<p class=\"mmDailyGot\">" + got.map(l).join("<br>") + "</p>" : "") +
-					"<p class=\"mmDailyNote\">Dias seguidos: <b>" + s.total + "</b> · faltam " + toTwenty + " para a <b>fantasia exclusiva</b>" + (s.costumes ? " (você já garantiu " + s.costumes + ")" : "") + ". Se pular um dia, a sequência zera.</p>" +
+					"<p class=\"mmDailyNote\">Dias seguidos: <b>" + s.total + "</b> · faltam " + toTwenty + " para a <b>fantasia de Capitão Pirata</b>" + (s.costumes ? " (você já garantiu " + s.costumes + ")" : "") + ". Se pular um dia, a sequência zera.</p>" +
 					"<button class=\"mmDailyBtn\" type=\"button\">" + (done ? "Fechar" : "Pegar presente") + "</button>";
 				box.querySelector(".mmDailyBtn").onclick = () => done ? box.remove() : claim(box);
 			};
@@ -225,6 +231,7 @@ once('\t\tglobalThis.mmChest = (t) => {', r'''		{
 			const check = () => {
 				let tut = {};
 				try { tut = JSON.parse(localStorage.getItem("mare-mansa-tutorial") || "{}"); } catch {}
+				pirate() && globalThis.mmLegToast?.("Fantasia liberada!", "Capitão Pirata: vista em Personalizar › Chapéu.", "Presente de 20 dias");
 				if (e.hidden || !tut.done || e.querySelector("dialog[open]") || e.getElementById("mmDaily")) return;
 				state().done || open();
 			};
@@ -245,3 +252,28 @@ once('#fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}',
      '#mmDaily .mmDailyGot{margin:10px 0 0;color:#ffe08a;font-weight:900}\n#mmDaily .mmDailyNote{margin:10px 0 0;font-size:12px;color:#cfe3ea;font-weight:600}\n'
      '#mmDaily .mmDailyBtn{margin-top:10px;padding:9px 26px;border-radius:14px;border:0;background:linear-gradient(180deg,#ffe08a,#f5b83d);color:#3a2408;font:400 17px/1 Paytone,Nunito,sans-serif;cursor:pointer}\n'
      '@media(max-height:430px){#mmDaily{padding:8px 12px}#mmDaily h3{font-size:19px;margin:2px 0 6px}#mmDaily li span{display:none}#mmDaily .mmDailyNote{margin-top:6px}}')
+# ---------- Fantasia Capitão Pirata (chapéu nº 5): 20 dias seguidos do presente diário (19/12/2026) ----------
+once('\t\t"Boina de lã"\n\t],', '\t\t"Boina de lã",\n\t\t"Capitão Pirata"\n\t],')
+once('\t\t"b061cb 61378d"\n\t],', '\t\t"b061cb 61378d",\n\t\t"1d1a24 e2b047"\n\t],')
+once('sg = Object.keys(ng).flatMap((e) => e === "crew" ? [] : ng[e].slice(1).map((t, n) => e + "-" + (n + 1)))',
+     'sg = Object.keys(ng).flatMap((e) => e === "crew" ? [] : ng[e].slice(1).map((t, n) => e + "-" + (n + 1))).filter((k) => k !== "hat-5")')
+once('ym("lock") + "Encontre em um baú"', 'ym("lock") + (c === "hat" && i === 5 ? "Presente de 20 dias seguidos" : "Encontre em um baú")')
+once('pl(o, t.shirt ? s : 14644230,', 'pl(o, t.shirt || t.hat === 5 && !t.ink?.hat ? s : 14644230,')
+once('\tlet n = t.crew === 1, r = t.winter ? [', '\tlet n = t.crew === 1, r = t.winter && t.hat !== 5 ? [')
+once('][t.scarf || 0];\n', '][t.scarf || 0];\n\tconst mmPir = t.hat === 5 && !t.ink?.hat;\n\tif (mmPir) o = 9312812, s = 6950939, c = 9312812, l = 2301225, u = 1972516, d = 9312812;\n')
+once('\t} else if (t.hat === 1) {', r'''	} else if (mmPir) {
+		const K = 1907492, Au = 14855996;
+		fl(y, K, 0, .06, 0, .64, .66, .08, 28), G(y, K, 0, .3, 0, .56, .5, .56, 24), fl(y, 9312812, 0, .12, 0, .6, .62, .1, 28);
+		for (let k = 0; k < 3; k++) {
+			const f = Math.PI / 3 + k * 2 * Math.PI / 3, w = G(y, K, Math.sin(f) * .44, .36, Math.cos(f) * .44, .8, .4, .07, 22);
+			w.rotation.order = "YXZ", w.rotation.set(.32, f, 0);
+			const a0 = f - Math.PI / 3, a1 = f + Math.PI / 3;
+			pl(y, Au, [Math.sin(a0) * .9, .34, Math.cos(a0) * .9], [Math.sin(f) * .58, .72, Math.cos(f) * .58], .026), pl(y, Au, [Math.sin(f) * .58, .72, Math.cos(f) * .58], [Math.sin(a1) * .9, .34, Math.cos(a1) * .9], .026);
+		}
+		for (let k = 0; k < 3; k++) { const f = k * 2 * Math.PI / 3; G(y, Au, Math.sin(f) * .9, .34, Math.cos(f) * .9, .05); }
+		G(y, 16249329, 0, .5, .76, .11, .1, .05, 14);
+		for (let e of [-1, 1]) G(y, K, e * .038, .51, .805, .026, .03, .02, 8), pl(y, 16249329, [-.11 * e, .37, .78], [.11 * e, .28, .78], .017);
+		G(g, 1446420, .239, .045, .615, .13, .14, .05, 14);
+		pl(g, 1446420, [.32, .12, .6], [.62, .22, .16], .02), pl(g, 1446420, [.16, .13, .63], [-.42, .36, .5], .02);
+	} else if (t.hat === 1) {''')
+once('e.unlocked.filter((e) => !ag(e)).length', 'e.unlocked.filter((e) => !ag(e) && e !== "hat-5").length')

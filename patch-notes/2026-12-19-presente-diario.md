@@ -4,7 +4,7 @@
 
 - Novo **presente diário**: ao abrir o jogo num dia novo, aparece um cartão com 5 dias de prêmios crescentes.
 - **Se pular um dia, a sequência zera**, inclusive a contagem dos 20 dias.
-- A cada **20 dias seguidos**, o jogador garante uma **fantasia exclusiva** pro marinheiro e pra marinheira. A fantasia ainda vai ser criada. Quem completar os 20 dias antes disso recebe a fantasia quando ela for lançada.
+- Com **20 dias seguidos**, o jogador libera a **fantasia de Capitão Pirata** pro Seu Chico e pra Dona Rosa (veja [Fantasia de Capitão Pirata](2026-12-19-fantasia-pirata.md)).
 
 ## Detalhes
 

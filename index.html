@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="39f2180d0ab8">
+<html lang="pt-BR" data-release="04772b358fea">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -20362,6 +20362,12 @@ function dd() {
 				if (s.last && s.last !== today && s.last !== yest) s.streak = 0, s.total = 0, s.last = "";
 				return { s, today, done: s.last === today, day: s.last === today ? (s.streak - 1) % 5 + 1 : s.streak % 5 + 1 };
 			};
+			const pirate = () => {
+				const bk = globalThis.mmGame?.book;
+				if (!bk?.unlocked || !(p.daily?.costumes > 0) || bk.unlocked.includes("hat-5")) return false;
+				bk.unlocked.push("hat-5"), (bk.unread ??= []).push("hat-5"), globalThis.mmSave?.();
+				return true;
+			};
 			const pay = (min, at) => {
 				const v = Math.max(5, Math.round(mmRate(p) * min / 60));
 				p.coins += v, p.earned += v, g(), dt(at, Math.min(10, v), ut);
@@ -20390,7 +20396,7 @@ function dd() {
 					got.push("Pirata Dourado chega em até 5 min" + (x().includes("cat") ? " (deixe o gato em terra!)" : ""));
 				}
 				s.last = today, s.streak++, s.total++;
-				if (s.total % 20 === 0) s.costumes = (s.costumes || 0) + 1, got.push("20 dias seguidos! Fantasia exclusiva garantida");
+				if (s.total % 20 === 0) s.costumes = (s.costumes || 0) + 1, got.push(pirate() ? "20 dias seguidos! Fantasia de Capitão Pirata liberada: vista em Personalizar › Chapéu" : "20 dias seguidos! Fantasia exclusiva garantida");
 				g(), m(), ut(), render(box, got);
 			};
 			const render = (box, got) => {
@@ -20399,7 +20405,7 @@ function dd() {
 				box.innerHTML = "<small>Presente diário da Benedita</small><h3>" + (done ? "Volte amanhã!" : "Dia " + day + " de 5") + "</h3><ol>" +
 					DAYS.map((q, i) => "<li class=\"" + (i + 1 < day || done && i + 1 === day ? "ok" : i + 1 === day ? "now" : "") + "\"><b>" + (i + 1) + "</b><strong>" + q.t + "</strong><span>" + q.d + "</span></li>").join("") + "</ol>" +
 					(got ? "<p class=\"mmDailyGot\">" + got.map(l).join("<br>") + "</p>" : "") +
-					"<p class=\"mmDailyNote\">Dias seguidos: <b>" + s.total + "</b> · faltam " + toTwenty + " para a <b>fantasia exclusiva</b>" + (s.costumes ? " (você já garantiu " + s.costumes + ")" : "") + ". Se pular um dia, a sequência zera.</p>" +
+					"<p class=\"mmDailyNote\">Dias seguidos: <b>" + s.total + "</b> · faltam " + toTwenty + " para a <b>fantasia de Capitão Pirata</b>" + (s.costumes ? " (você já garantiu " + s.costumes + ")" : "") + ". Se pular um dia, a sequência zera.</p>" +
 					"<button class=\"mmDailyBtn\" type=\"button\">" + (done ? "Fechar" : "Pegar presente") + "</button>";
 				box.querySelector(".mmDailyBtn").onclick = () => done ? box.remove() : claim(box);
 			};
@@ -20413,6 +20419,7 @@ function dd() {
 			const check = () => {
 				let tut = {};
 				try { tut = JSON.parse(localStorage.getItem("mare-mansa-tutorial") || "{}"); } catch {}
+				pirate() && globalThis.mmLegToast?.("Fantasia liberada!", "Capitão Pirata: vista em Personalizar › Chapéu.", "Presente de 20 dias");
 				if (e.hidden || !tut.done || e.querySelector("dialog[open]") || e.getElementById("mmDaily")) return;
 				state().done || open();
 			};
@@ -26451,7 +26458,8 @@ var tg = {
 		"Gorro do norte",
 		"Boné de capitão",
 		"Palha trançada",
-		"Boina de lã"
+		"Boina de lã",
+		"Capitão Pirata"
 	],
 	scarf: [
 		"Vermelho",
@@ -26542,7 +26550,7 @@ Object.assign(rg, {
 	pennant: "Bandeiras",
 	relic: "Tesouros"
 });
-var ag = (e) => !!ig[e.split("-")[0]], og = Object.entries(ig).flatMap(([e, t]) => t.slice(1).map((t, n) => e + "-" + (n + 1))), sg = Object.keys(ng).flatMap((e) => e === "crew" ? [] : ng[e].slice(1).map((t, n) => e + "-" + (n + 1))), cg = [...sg, ...og];
+var ag = (e) => !!ig[e.split("-")[0]], og = Object.entries(ig).flatMap(([e, t]) => t.slice(1).map((t, n) => e + "-" + (n + 1))), sg = Object.keys(ng).flatMap((e) => e === "crew" ? [] : ng[e].slice(1).map((t, n) => e + "-" + (n + 1))).filter((k) => k !== "hat-5"), cg = [...sg, ...og];
 function lg(e) {
 	let [t, n] = e.split("-");
 	return (ng[t] ?? ig[t])[n];
@@ -27021,7 +27029,8 @@ var Mg = (e) => document.querySelector(e), Ng = {
 		"c43b42 ffd771",
 		"fffce1 183959",
 		"e1af71 ffeb94",
-		"b061cb 61378d"
+		"b061cb 61378d",
+		"1d1a24 e2b047"
 	],
 	scarf: [
 		"d74233 b5261c",
@@ -27095,7 +27104,7 @@ function Ig({ book: e, world: t, apply: n, save: r, counts: i }) {
     <section>
      <div class="postcard"><canvas width="640" height="400" id="fittingCanvas" aria-label="Prévia de ${Ng[c][i]}"></canvas></div>
      <div class="caption"><strong>${Ng[c][i]}</strong><span>${d ? "Em uso" : m ? "Disponível" : "Prévia"}</span></div>
-     <button id="equip" class="back" ${d || !m ? "disabled" : ""}>${d ? ym("check") + "Em uso" : m ? c === "crew" ? "Escolher " + Ng[c][i] : "Equipar" : ym("lock") + "Encontre em um baú"}</button>
+     <button id="equip" class="back" ${d || !m ? "disabled" : ""}>${d ? ym("check") + "Em uso" : m ? c === "crew" ? "Escolher " + Ng[c][i] : "Equipar" : ym("lock") + (c === "hat" && i === 5 ? "Presente de 20 dias seguidos" : "Encontre em um baú")}</button>
     </section>
     <section>
      <div class="seg">${["Personagem", "Barco e vara"].map((e, t) => "<button data-section=\"" + t + "\" class=\"" + (t === h ? "active" : "") + "\">" + e + (a.slice(t * 5, t ? void 0 : 5).some(g) ? _ : "") + "</button>").join("")}</div>
@@ -27105,7 +27114,7 @@ function Ig({ book: e, world: t, apply: n, save: r, counts: i }) {
 			return "<button aria-label=\"" + t + ", " + o + "\" aria-pressed=\"" + (n === i) + "\" class=\"" + (n === i ? "highlight" : "") + "\" data-item=\"" + n + "\"><i style=\"--a:#" + r + ";--b:#" + a + "\"></i><span>" + t + "</span>" + (e.unread.includes(c + "-" + n) ? "<b>Nova</b>" : e.gear[c] === n && !e.diary?.worn[c] ? ym("check") : p(n) ? "" : ym("lock")) + "</button>";
 		}).join("")}</div>
     </section></div>
-    <div class="lootHint"><strong>✦ &nbsp;${e.unlocked.filter((e) => !ag(e)).length} / ${sg.length} peças</strong>
+    <div class="lootHint"><strong>✦ &nbsp;${e.unlocked.filter((e) => !ag(e) && e !== "hat-5").length} / ${sg.length} peças</strong>
     <p>Os baús também trazem decorações para o aquário. Chance de 6,5% por captura. O primeiro baú vem até a 10ª captura e os próximos em até 24 capturas cada. Abra com 4 ${globalThis.mmTouch ? "toques" : "cliques"} para liberar uma peça inédita.</p></div>`, S(e)) {
 			let i = document.createElement("div");
 			i.className = "parka", i.innerHTML = "<strong>Casaco do Ártico</strong>" + [
@@ -28203,7 +28212,7 @@ function R_(e, t = 0, n) {
 	}
 }
 function z_(e, t) {
-	let n = t.crew === 1, r = t.winter ? [
+	let n = t.crew === 1, r = t.winter && t.hat !== 5 ? [
 		14765352,
 		560283,
 		8537517
@@ -28239,6 +28248,8 @@ function z_(e, t) {
 		[13803775, 8996046],
 		[16766536, 16741636]
 	][t.scarf || 0];
+	const mmPir = t.hat === 5 && !t.ink?.hat;
+	if (mmPir) o = 9312812, s = 6950939, c = 9312812, l = 2301225, u = 1972516, d = 9312812;
 	if (!t.cabin) for (let n of [-1, 1]) {
 		let r = n * .225;
 		pl(e, l, [
@@ -28350,7 +28361,7 @@ function z_(e, t) {
 		];
 		pl(a, r || s, l, u, .207, .16), G(a, r || s, ...l, .202), G(o, r || s, ...u, .17), pl(o, c, u, d, .169, .135);
 		let f = il(...d).lerp(il(...u), .17);
-		pl(o, t.shirt ? s : 14644230, [...f], d, .144, .133), r && (pl(o, r, u, d, .201, .165), G(o, A_, ...f, .189)), G(o, r ? S_ : i, ...d, .166, .163, .164), G(o, r ? S_ : i, d[0] - .025, d[1] + .094, d[2] + .012, .081);
+		pl(o, t.shirt || t.hat === 5 && !t.ink?.hat ? s : 14644230, [...f], d, .144, .133), r && (pl(o, r, u, d, .201, .165), G(o, A_, ...f, .189)), G(o, r ? S_ : i, ...d, .166, .163, .164), G(o, r ? S_ : i, d[0] - .025, d[1] + .094, d[2] + .012, .081);
 	}
 	let g = al(e, -.023, 1.386, 0);
 	g.rotation.y = 1.005, g.rotation.x = .065, G(g, a, 0, .025, -.12, .659, .633, .603, 24), G(g, i, 0, 0, .04, .62, .595, .57, 26);
@@ -28413,6 +28424,20 @@ function z_(e, t) {
 			G(y, e % 2 ? A_ : 16772820, .68 * H(t), .69 * U(t) - .43, .29, .155, .177, .154, 10);
 		}
 		fl(y, r, 0, .13, 0, .73, .743, .178, 26), G(y, A_, 0, .76, .04, .185);
+	} else if (mmPir) {
+		const K = 1907492, Au = 14855996;
+		fl(y, K, 0, .06, 0, .64, .66, .08, 28), G(y, K, 0, .3, 0, .56, .5, .56, 24), fl(y, 9312812, 0, .12, 0, .6, .62, .1, 28);
+		for (let k = 0; k < 3; k++) {
+			const f = Math.PI / 3 + k * 2 * Math.PI / 3, w = G(y, K, Math.sin(f) * .44, .36, Math.cos(f) * .44, .8, .4, .07, 22);
+			w.rotation.order = "YXZ", w.rotation.set(.32, f, 0);
+			const a0 = f - Math.PI / 3, a1 = f + Math.PI / 3;
+			pl(y, Au, [Math.sin(a0) * .9, .34, Math.cos(a0) * .9], [Math.sin(f) * .58, .72, Math.cos(f) * .58], .026), pl(y, Au, [Math.sin(f) * .58, .72, Math.cos(f) * .58], [Math.sin(a1) * .9, .34, Math.cos(a1) * .9], .026);
+		}
+		for (let k = 0; k < 3; k++) { const f = k * 2 * Math.PI / 3; G(y, Au, Math.sin(f) * .9, .34, Math.cos(f) * .9, .05); }
+		G(y, 16249329, 0, .5, .76, .11, .1, .05, 14);
+		for (let e of [-1, 1]) G(y, K, e * .038, .51, .805, .026, .03, .02, 8), pl(y, 16249329, [-.11 * e, .37, .78], [.11 * e, .28, .78], .017);
+		G(g, 1446420, .239, .045, .615, .13, .14, .05, 14);
+		pl(g, 1446420, [.32, .12, .6], [.62, .22, .16], .02), pl(g, 1446420, [.16, .13, .63], [-.42, .36, .5], .02);
 	} else if (t.hat === 1) {
 		G(y, 10298182, 0, .183, 0, .657, .531, .62, 24), fl(y, 14565984, 0, .068, 0, .702, .694, .226, 28);
 		for (let e = 0; e < 28; e++) fl(y, 16413805, H(e * tl / 28) * .697, .077, U(e * tl / 28) * .697, .025, .025, .18, 6);

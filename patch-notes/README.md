@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 19/12/2026 | [Fantasia de Capitão Pirata](2026-12-19-fantasia-pirata.md) | Fantasia exclusiva pros dois personagens, liberada com 20 dias seguidos |
 | 19/12/2026 | [Presente diário](2026-12-19-presente-diario.md) | Prêmios por 5 dias seguidos (zera se pular) e fantasia exclusiva a cada 20 dias |
 | 19/12/2026 | [Animal Rush mais visível](2026-12-19-animal-rush-visual.md) | Moedas do Rush voam até a carteira, carteira brilha e o painel mostra o total |
 | 19/12/2026 | [Cronômetro do tubarão](2026-12-19-cronometro-tubarao.md) | O castigo do tubarão/orca agora mostra um cronômetro no painel |
