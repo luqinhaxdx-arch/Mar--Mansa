@@ -26,3 +26,9 @@ Object.assign(module.exports, {
   K: { ...H0, nome: 'K: H + caixinha 80→1.000', caps: [80, 130, 200, 300, 450, 700, 1000] },
   L: { ...H0, nome: 'L: H + caixinha 45→1.000', caps: [45, 80, 130, 220, 380, 620, 1000] },
 });
+const J0 = module.exports.J;
+Object.assign(module.exports, {
+  P5: { ...J0, nome: 'P5: J + pirata leva 5% da pilha', piraLimiar: 0, piraPct: .05 },
+  P10: { ...J0, nome: 'P10: J + pirata leva 10% da pilha', piraLimiar: 0, piraPct: .10 },
+  P15: { ...J0, nome: 'P15: J + pirata leva 15% da pilha', piraLimiar: 0, piraPct: .15 },
+});
