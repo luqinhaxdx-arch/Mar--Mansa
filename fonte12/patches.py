@@ -333,3 +333,21 @@ once("Ne?.gold || repel$1(false), p.pile = 0, p.coins += t,", "p.pile = 0, p.coi
 once('" nele antes do roubo ou recolha a pilha.', '" nele antes do roubo. Enquanto ele estiver na tela, a caixinha fica trancada.')
 once("Recolher a pilha não espanta o Pirata Dourado: toque nele, inclusive quando estiver pousado nas moedas.", "Com o pirata na tela a caixinha fica trancada: toque nele, inclusive quando estiver pousado nas moedas.")
 once("Se o pirata vier, acerte a ave ou recolha a pilha antes do roubo.", "Se o pirata vier, a caixinha tranca: acerte a ave antes do roubo.")
+
+# ---- Peixe em branco no cartao: se o desenho 3D sair vazio, desenha sem a placa de video
+once("const lost = n && gl.isContextLost();", "if (this.mmSoft && performance.now() - this.mmSoft > 3e4) this.mmSoft = 0;\n\t\t\tconst lost = n && (gl.isContextLost() || !!this.mmSoft);")
+once("return !!n && !t.isContextLost();", "return !!n && !t.isContextLost() && !this.mmSoft;")
+once("""	let m = !sf.gpu && n === 1 ? .625 : n;
+	return sf.render(i, 360 * m, 232 * m, 133 * m, .137);""", """	let m = !sf.gpu && n === 1 ? .625 : n, mmOut = sf.render(i, 360 * m, 232 * m, 133 * m, .137), mmNow = performance.now();
+	if (sf.gpu && mmNow - (sf.mmSeen || 0) > 900) {
+		sf.mmSeen = mmNow;
+		let q = (uf.mmQ ||= document.createElement("canvas")), x = q.getContext("2d", { willReadFrequently: !0 });
+		q.width = 24, q.height = 16, x.clearRect(0, 0, 24, 16), x.drawImage(mmOut, 0, 0, 24, 16);
+		let d = x.getImageData(0, 0, 24, 16).data, z = 0;
+		for (let k = 3; k < d.length; k += 4) z += d[k];
+		if (z < 255) {
+			sf.mmSoft = mmNow, m = n === 1 ? .625 : n;
+			return sf.render(i, 360 * m, 232 * m, 133 * m, .137);
+		}
+	}
+	return mmOut;""")

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="20175aea5092">
+<html lang="pt-BR" data-release="6e754258de54">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -15549,12 +15549,13 @@ function Sl() {
 	});
 	return {
 		get gpu() {
-			return !!n && !t.isContextLost();
+			return !!n && !t.isContextLost() && !this.mmSoft;
 		},
 		camera: a,
 		canvas: e,
 		render(t, o, s, c, l = 0, u = 0, d = 0) {
-			const lost = n && gl.isContextLost();
+			if (this.mmSoft && performance.now() - this.mmSoft > 3e4) this.mmSoft = 0;
+			const lost = n && (gl.isContextLost() || !!this.mmSoft);
 			const surface = lost ? spare ??= document.createElement("canvas") : e;
 			if (surface.width !== o || surface.height !== s) if (n && !lost) n.setSize(o, s, false);
 			else {
@@ -22784,8 +22785,19 @@ function uf(e, t = 0, n = 1, r = 0) {
 		e.needsUpdate = !0;
 	}
 	o.needsUpdate = !0, i.rotation.set(.051 * H(u * .71), t, -.063 + .045 * U(u * .42), "YXZ");
-	let m = !sf.gpu && n === 1 ? .625 : n;
-	return sf.render(i, 360 * m, 232 * m, 133 * m, .137);
+	let m = !sf.gpu && n === 1 ? .625 : n, mmOut = sf.render(i, 360 * m, 232 * m, 133 * m, .137), mmNow = performance.now();
+	if (sf.gpu && mmNow - (sf.mmSeen || 0) > 900) {
+		sf.mmSeen = mmNow;
+		let q = (uf.mmQ ||= document.createElement("canvas")), x = q.getContext("2d", { willReadFrequently: !0 });
+		q.width = 24, q.height = 16, x.clearRect(0, 0, 24, 16), x.drawImage(mmOut, 0, 0, 24, 16);
+		let d = x.getImageData(0, 0, 24, 16).data, z = 0;
+		for (let k = 3; k < d.length; k += 4) z += d[k];
+		if (z < 255) {
+			sf.mmSoft = mmNow, m = n === 1 ? .625 : n;
+			return sf.render(i, 360 * m, 232 * m, 133 * m, .137);
+		}
+	}
+	return mmOut;
 }
 function df(e, t = 0) {
 	let n = e * 5 + t;
