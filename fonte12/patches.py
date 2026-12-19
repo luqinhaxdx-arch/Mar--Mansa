@@ -158,3 +158,90 @@ once('if (p.rush && Bt !== Math.floor(e.t)) rushTimer(rushState(p.rush, e.t)?.se
      'if (p.rush && Bt !== Math.floor(e.t)) rushTimer(rushState(p.rush, e.t)?.seconds || 0);\n'
      '\t\t\tdocument.getElementById("shop")?.classList.toggle("mmRushOn", !!(p.rush && rushState(p.rush, e.t)?.seconds));')
 once('\t\t\t\trushTimer(60);\n', '\t\t\t\trushTimer(60);\n\t\t\t\t{ const rb = e.querySelector("#animalRush b"); rb && (rb.textContent = "+0"); }\n')
+# ---------- Presente diário: 5 dias, perder um dia zera; a cada 20 dias seguidos, fantasia exclusiva (19/12/2026) ----------
+once('\t\tglobalThis.mmChest = (t) => {', r'''		{
+			const DAYS = [
+				{ t: "10 min de renda", d: "Saquinho de moedas" },
+				{ t: "Isca especial", d: "15 min de espera pela metade" },
+				{ t: "20 min de renda", d: "+ baú com cor de pet" },
+				{ t: "Apito grátis", d: "15 min de visitas ×3" },
+				{ t: "Baú da Maré", d: "1 h de renda + Pirata Dourado" }
+			];
+			const ymd = (ms) => { const z = new Date(ms); return z.getFullYear() + "-" + String(z.getMonth() + 1).padStart(2, "0") + "-" + String(z.getDate()).padStart(2, "0"); };
+			const state = () => {
+				const s = p.daily ??= { last: "", streak: 0, total: 0, costumes: 0 };
+				const today = ymd(Date.now()), yest = ymd(Date.now() - 864e5);
+				if (s.last && s.last !== today && s.last !== yest) s.streak = 0, s.total = 0, s.last = "";
+				return { s, today, done: s.last === today, day: s.last === today ? (s.streak - 1) % 5 + 1 : s.streak % 5 + 1 };
+			};
+			const pay = (min, at) => {
+				const v = Math.max(5, Math.round(mmRate(p) * min / 60));
+				p.coins += v, p.earned += v, g(), dt(at, Math.min(10, v), ut);
+				return v;
+			};
+			const claim = (box) => {
+				const { s, today, done, day } = state();
+				if (done) return;
+				const r = box.getBoundingClientRect(), at = [r.left + r.width / 2, r.top + r.height / 2], got = [];
+				const item = (id) => { const k = kl.find((x) => x.id === id); k && Ml(p, k, a().t); };
+				if (day === 1) got.push("+" + u(pay(10, at)) + " moedas");
+				else if (day === 2) item("fast"), got.push("Isca especial por 15 min");
+				else if (day === 3) {
+					got.push("+" + u(pay(20, at)) + " moedas");
+					const own = Object.keys(p.pets).filter((k) => p.pets[k].skins.length < b[k].skins.length);
+					if (own.length) {
+						const k = own[Math.floor(Math.random() * own.length)], have = p.pets[k].skins, free = b[k].skins.map((x, i) => i).filter((i) => !have.includes(i)), o = free[Math.floor(Math.random() * free.length)];
+						have.push(o), got.push("Nova cor para o " + b[k].name.toLowerCase() + ": " + b[k].skins[o].name);
+					} else got.push("+" + u(pay(10, at)) + " moedas do baú");
+				} else if (day === 4) item("whistle"), got.push("Apito por 15 min");
+				else {
+					got.push("+" + u(pay(60, at)) + " moedas");
+					const c = p.pirateClock ??= {};
+					c.goldNext = Math.min(c.goldNext ?? Infinity, a().t + 60 + Math.floor(Math.random() * 240));
+					p.goldRestK && (p.goldRestK.rush = 0);
+					got.push("Pirata Dourado chega em até 5 min" + (x().includes("cat") ? " (deixe o gato em terra!)" : ""));
+				}
+				s.last = today, s.streak++, s.total++;
+				if (s.total % 20 === 0) s.costumes = (s.costumes || 0) + 1, got.push("20 dias seguidos! Fantasia exclusiva garantida");
+				g(), m(), ut(), render(box, got);
+			};
+			const render = (box, got) => {
+				const { s, done, day } = state();
+				const toTwenty = 20 - s.total % 20;
+				box.innerHTML = "<small>Presente diário da Benedita</small><h3>" + (done ? "Volte amanhã!" : "Dia " + day + " de 5") + "</h3><ol>" +
+					DAYS.map((q, i) => "<li class=\"" + (i + 1 < day || done && i + 1 === day ? "ok" : i + 1 === day ? "now" : "") + "\"><b>" + (i + 1) + "</b><strong>" + q.t + "</strong><span>" + q.d + "</span></li>").join("") + "</ol>" +
+					(got ? "<p class=\"mmDailyGot\">" + got.map(l).join("<br>") + "</p>" : "") +
+					"<p class=\"mmDailyNote\">Dias seguidos: <b>" + s.total + "</b> · faltam " + toTwenty + " para a <b>fantasia exclusiva</b>" + (s.costumes ? " (você já garantiu " + s.costumes + ")" : "") + ". Se pular um dia, a sequência zera.</p>" +
+					"<button class=\"mmDailyBtn\" type=\"button\">" + (done ? "Fechar" : "Pegar presente") + "</button>";
+				box.querySelector(".mmDailyBtn").onclick = () => done ? box.remove() : claim(box);
+			};
+			const open = () => {
+				if (e.getElementById("mmDaily")) return;
+				const box = e.createElement("div");
+				box.id = "mmDaily", box.setAttribute("role", "dialog"), box.setAttribute("aria-label", "Presente diário");
+				t.append(box), render(box);
+			};
+			globalThis.mmDaily = open;
+			const check = () => {
+				let tut = {};
+				try { tut = JSON.parse(localStorage.getItem("mare-mansa-tutorial") || "{}"); } catch {}
+				if (e.hidden || !tut.done || e.querySelector("dialog[open]") || e.getElementById("mmDaily")) return;
+				state().done || open();
+			};
+			setTimeout(check, 5e3), setInterval(check, 6e4);
+		}
+		globalThis.mmChest = (t) => {''')
+once('#fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}',
+     '#fishRush b{color:#ffda78;font:400 14px/1 Paytone,Nunito,sans-serif}\n'
+     '#mmDaily{position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,94vw);max-height:94vh;overflow:auto;box-sizing:border-box;padding:14px 16px;border-radius:18px;background:linear-gradient(160deg,#0b3a52f5,#041d31f5);border:2px solid #ffd77e;box-shadow:0 8px 30px #000a;color:#f6ecd5;font:700 14px/1.25 Nunito,sans-serif;text-align:center}\n'
+     '#mmDaily small{display:block;color:#ffd77e;letter-spacing:.12em;text-transform:uppercase;font-weight:900;font-size:12px}\n'
+     '#mmDaily h3{margin:4px 0 10px;font:400 24px/1.1 Paytone,Nunito,sans-serif;color:#fff3cf}\n'
+     '#mmDaily ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}\n'
+     '#mmDaily li{display:grid;gap:2px;padding:6px 4px;border-radius:12px 4px;border:1px solid #8bdcce55;background:#062536cc;opacity:.75}\n'
+     '#mmDaily li b{font:400 18px/1 Paytone,Nunito,sans-serif;color:#9fd6e6}\n'
+     '#mmDaily li strong{font-size:13px;color:#fff}\n#mmDaily li span{font-size:11px;color:#bcd3dc;font-weight:600}\n'
+     '#mmDaily li.now{opacity:1;border-color:#ffd77e;background:linear-gradient(160deg,#5a4512,#2a2006);box-shadow:0 0 12px #ffc93c88}\n#mmDaily li.now b{color:#ffd77e}\n'
+     '#mmDaily li.ok{opacity:1;border-color:#5fe0b0}\n#mmDaily li.ok b{color:#5fe0b0}\n#mmDaily li:last-child strong{color:#ffd77e}\n'
+     '#mmDaily .mmDailyGot{margin:10px 0 0;color:#ffe08a;font-weight:900}\n#mmDaily .mmDailyNote{margin:10px 0 0;font-size:12px;color:#cfe3ea;font-weight:600}\n'
+     '#mmDaily .mmDailyBtn{margin-top:10px;padding:9px 26px;border-radius:14px;border:0;background:linear-gradient(180deg,#ffe08a,#f5b83d);color:#3a2408;font:400 17px/1 Paytone,Nunito,sans-serif;cursor:pointer}\n'
+     '@media(max-height:430px){#mmDaily{padding:8px 12px}#mmDaily h3{font-size:19px;margin:2px 0 6px}#mmDaily li span{display:none}#mmDaily .mmDailyNote{margin-top:6px}}')

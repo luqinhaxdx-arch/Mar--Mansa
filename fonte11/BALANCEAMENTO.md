@@ -28,6 +28,7 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Lendas da expedição | o maior entre 500/1000 e 3 h/6 h de renda |
 | Pirata | passa a cada 2–4 min; leva 10% da pilha (no mínimo 1); o gato bloqueia (19/12/2026; antes 1 moeda ou 2% acima da metade) |
 | Bônus dourados | Animal Rush = 10% de 1 h de renda em 1 min, direto na carteira; Fishing Rush = espera −75% e peixe ×2; Combo dourado: 2 bônus juntos ×5, 3 juntos ×10; cada bônus espera 5 min para repetir ele mesmo (19/12/2026) |
+| Presente diário | dia 1: 10 min de renda · 2: Isca especial 15 min · 3: 20 min de renda + cor de pet · 4: Apito 15 min · 5: 1 h de renda + Pirata Dourado em até 5 min; pular um dia zera; 20 dias seguidos = fantasia exclusiva (19/12/2026) |
 | Apito | visitas valem ×3 por 15 min (Etapa 4) |
 | Peixe pescado | vai para a caixinha: comum 0,8 · incomum 1,6 · raro 5 · muito raro 14 · épico 40 · lendário 160 · mítico 800 · único 3.000 (× valor da visita; dobrado na Etapa 4); fisgada perfeita ×2, boa ×1,5, variante ×2 |
 | Descoberta | espécie nova 5 · 8 · 15 · 30 · 60 · 150 · 400 · 1.000 moedas pela raridade; variante nova ×2; conquista 5 |
