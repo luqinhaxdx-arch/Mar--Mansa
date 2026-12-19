@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="2a85be858ad7">
+<html lang="pt-BR" data-release="9b58e1e705d4">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -16503,7 +16503,7 @@ function su(e, t, n, r, i, a) {
 }
 function cu(e, t, n, i, a, g) {
 	let k = ru[r(t.target, !!t.polar).id];
-	su(e, k, t.end, n, i, a), t.polar || su(e, "stars", t.end, n, i, a), mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g);
+	su(e, k, t.end, n, i, a), t.polar || su(e, "stars", t.end, n, i, a), mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g), mmLeg(e, "tusk", t, g);
 }
 var mmTaskOf = (k) => ({
 	ship: "rare",
@@ -16521,11 +16521,12 @@ function mmTaskTxt(k, o) {
 }
 function mmLeg(e, k, t, g) {
 	let o = k && e.diary?.notes?.[k];
-	if (!o || e.diary.focus !== k || o.step >= 4) return;
-	if (g === 4 && o.wait) {
-		let c = Math.min(180, o.wait * .3 - (o.mmCut || 0));
+	if (!o) return;
+	if (g === 4 && o.wait && !o.clue && o.next > (t?.end ?? -Infinity)) {
+		let c = Math.min(180, o.wait * .3 - (o.mmCut || 0), o.next - (t?.end ?? o.next));
 		c > 0 && (o.next -= c, o.mmCut = (o.mmCut || 0) + c);
 	}
+	if (e.diary.focus !== k || o.step >= 4) return;
 	if (o.step === 3 && !mmTaskOk(k, o)) {
 		let f = t?.fish, w = typeof ub !== "undefined" ? ub?.weather : null;
 		if (f && (mmTaskOf(k) === "rare" ? (globalThis.mmSpecies?.[f.id]?.rank ?? 0) >= 2 : (w?.night ?? 0) > .6)) {
@@ -16605,7 +16606,7 @@ function hu(e, t, n, i, a, o) {
 	if (i > 0 && m.strength >= .15) {
 		f.notes[v] || ou(e, v, d, n, a, o);
 		let t = f.notes[v];
-		t.step === 4 && lu(t, d) === 0 && Yl(e, m, n, s, c) && (t.slot = m.slot, t.next = d + t.wait, v === "kraken" && (t.stormSlot = Math.floor(n / 203e3)));
+		t.step === 4 && lu(t, d) === 0 && Yl(e, m, n, s, c) && (t.slot = m.slot, t.next = d + t.wait, t.mmCut = 0, v === "kraken" && (t.stormSlot = Math.floor(n / 203e3)));
 	}
 	m.step = au(e, v) || 1, m.step === 4 && e.legends[v]?.slot !== m.slot && (m.step = 1), t.legend = m, v === "kraken" && m.step === 4 && (t.weather = {
 		...u,

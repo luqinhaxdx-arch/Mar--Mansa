@@ -49,7 +49,7 @@ sozinho até chegar um barco ou mar novo que multiplica tudo).
   Ranking e datas do diário continuam no horário real.
 - Espera por etapa (não mudou): Incomum 10–20 min · Rara 25–45 · Lendária 1–2 h · Mítica 3–5 h.
 - Pista perdida: o círculo dourado volta em ~90 s (antes a espera inteira era sorteada de novo).
-- Fisgada perfeita na região da lenda escolhida: −3 min na espera da etapa, no máximo 30% dela.
+- Fisgada perfeita na região de qualquer lenda (Chuva de meteoros: Mar Aberto; Narval: qualquer mar): −3 min em qualquer espera, inclusive a reaparição, no máximo 30% de cada espera (19/12/2026).
 - Etapa 3 (Investigação) pede uma tarefa: 1 peixe raro ou melhor (Navio, Meteoros, Cervo, Bússola, Raposa)
   ou 3 peixes à noite (as outras). A Travessia (narval) não tem tarefa.
 - Aviso "Pista pronta" quando a lenda escolhida está esperando você na região dela.

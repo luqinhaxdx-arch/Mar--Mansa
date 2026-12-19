@@ -105,3 +105,21 @@ once('repel$1(false), p.pile = 0', 'Ne?.gold || repel$1(false), p.pile = 0')
 once('rt.addEventListener("pointerdown", (e) => {\n\t\t\te.stopPropagation(), e.preventDefault();\n',
      'rt.addEventListener("pointerdown", (e) => {\n\t\t\te.stopPropagation(), e.preventDefault();\n'
      '\t\t\tif (Ne?.gold && !pirateHit.hidden && !e.button) { const q = pirateHit.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) { repel$1(!0); return; } }\n')
+# ---------- Fisgada perfeita adianta todas as etapas com tempo das lendas (19/12/2026) ----------
+# Antes: só a lenda selecionada no diário, só etapas 1 a 3, e o Narval nunca (acontece na travessia).
+# Agora: qualquer lenda da região onde você pesca (+ Chuva de meteoros no Mar Aberto, + Narval em qualquer mar),
+# em qualquer etapa com espera, inclusive a reaparição depois de completa. Teto continua: 3 min por perfeita, 30% da espera.
+once("""	let o = k && e.diary?.notes?.[k];
+	if (!o || e.diary.focus !== k || o.step >= 4) return;
+	if (g === 4 && o.wait) {
+		let c = Math.min(180, o.wait * .3 - (o.mmCut || 0));
+		c > 0 && (o.next -= c, o.mmCut = (o.mmCut || 0) + c);
+	}""", """	let o = k && e.diary?.notes?.[k];
+	if (!o) return;
+	if (g === 4 && o.wait && !o.clue && o.next > (t?.end ?? -Infinity)) {
+		let c = Math.min(180, o.wait * .3 - (o.mmCut || 0), o.next - (t?.end ?? o.next));
+		c > 0 && (o.next -= c, o.mmCut = (o.mmCut || 0) + c);
+	}
+	if (e.diary.focus !== k || o.step >= 4) return;""")
+once('mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g);', 'mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g), mmLeg(e, "tusk", t, g);')
+once('(t.slot = m.slot, t.next = d + t.wait, v === "kraken"', '(t.slot = m.slot, t.next = d + t.wait, t.mmCut = 0, v === "kraken"')

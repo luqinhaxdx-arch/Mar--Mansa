@@ -33,7 +33,7 @@ if p.exists():
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
     dbg = ('\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, '
-           'mmRate, mmCapFor, mmVal, mmFishH, mmDisc, mmColl, mmIce, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n')
+           'mmRate, mmCapFor, mmVal, mmFishH, mmDisc, mmColl, mmIce, mmLeg, cu, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n')
     i = h.rindex('</script>')
     h = h[:i] + dbg + h[i:]
     out = pathlib.Path(os.environ['MM_DEBUG'])
