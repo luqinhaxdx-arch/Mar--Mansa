@@ -6,6 +6,8 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 19/12/2026 | [Pirata tranca a caixinha](2026-12-19-pirata-tranca-caixinha.md) | Com o pirata na tela, só dá para espantá-lo; a caixinha fica trancada |
+| 19/12/2026 | [Caminhada do Farol](2026-12-19-caminhada-farol.md) | Pescador dá passos de verdade no barco do Farol, pés presos no chão, braço oposto à perna |
 | 19/12/2026 | [Fantasia de Capitão Pirata](2026-12-19-fantasia-pirata.md) | Fantasia exclusiva pros dois personagens, liberada com 20 dias seguidos |
 | 19/12/2026 | [Presente diário](2026-12-19-presente-diario.md) | Prêmios por 5 dias seguidos (zera se pular) e fantasia exclusiva a cada 20 dias |
 | 19/12/2026 | [Animal Rush mais visível](2026-12-19-animal-rush-visual.md) | Moedas do Rush voam até a carteira, carteira brilha e o painel mostra o total |

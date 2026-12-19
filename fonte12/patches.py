@@ -277,3 +277,59 @@ once('\t} else if (t.hat === 1) {', r'''	} else if (mmPir) {
 		pl(g, 1446420, [.32, .12, .6], [.62, .22, .16], .02), pl(g, 1446420, [.16, .13, .63], [-.42, .36, .5], .02);
 	} else if (t.hat === 1) {''')
 once('e.unlocked.filter((e) => !ag(e)).length', 'e.unlocked.filter((e) => !ag(e) && e !== "hat-5").length')
+
+# ---- Farol: caminhada refinada (passos presos ao chao, bota nivelada, braco oposto a perna)
+once("""K(i, 7549471, .16, -.32, 0, .396, .242, .306, .082), K(i, i_, .163, -.436, 0, .42, .09, .324, .036), yl(i), {""", """(i.mmA = al(null, .083, -.367, 0)), K(i.mmA, 7549471, .077, .047, 0, .396, .242, .306, .082), K(i.mmA, i_, .08, -.069, 0, .42, .09, .324, .036), yl(i), yl(i.mmA), i.add(i.mmA), {
+			ankle: i.mmA,""")
+once("""return (e, t) => {
+		for (let { hip: n, knee: i, side: a } of r) n.rotation.z = -1.47 * e + a * t * .46, i.rotation.z = 1.395 * e - .44 * Math.max(0, a * t);""", """return (e, t, c) => {
+		for (let { hip: n, knee: i, side: a, ankle: o } of r) {
+			let m = c?.legs.find((e) => e.sd === a);
+			m ? (n.rotation.z = -1.47 * e + m.da, i.rotation.z = 1.395 * e + m.db, o.rotation.z = -(m.da + m.db)) : (n.rotation.z = -1.47 * e + a * t * .46, i.rotation.z = 1.395 * e - .44 * Math.max(0, a * t), o.rotation.z = 0);
+		}""")
+once("function v_(e, t, n, r, i, a) {", """var mmWalkT = null;
+function mmWalk(E, A, D) {
+	if (!mmWalkT) {
+		let T = [0], px = 0, pz = 0;
+		for (let q = 0; q <= 96; q++) {
+			let e = q / 96, x = 1.38 - 1.63 * W((e - .24) / .49), z = .014 + 1.1 * W((e - .14) / .24) - 1.55 * W((e - .69) / .26);
+			q && T.push(T[q - 1] + Math.hypot(x - px, z - pz)), px = x, pz = z;
+		}
+		mmWalkT = T;
+	}
+	let T = mmWalkT, L = T[96], f = nl(E) * 96, q = Math.min(95, Math.floor(f)), s = T[q] + (T[q + 1] - T[q]) * (f - q), n = Math.max(1, Math.round(L / 1.3)), amp = Math.min(.55, L / n / 4 / .79), ph = (A ? -1 : 1) * n * s / L, env = nl(D * 1.6) * W(s / .35) * W((L - s) / .35);
+	let leg = (sd) => {
+		let u = ((ph + (sd > 0 ? 0 : .5)) % 1 + 1) % 1;
+		if (u < .5) return [amp * (1 - 4 * u), 0];
+		u = (u - .5) * 2;
+		return [-amp * Math.cos(V * u), Math.sin(V * u)];
+	};
+	let c0 = -.075 * D, foot = (da, db) => {
+		let a = -1.47 * D + da, c = a + 1.395 * D + db;
+		return .17 + .488 * Math.sin(a) + .083 * Math.sin(c) - .367 * Math.cos(c) + .08 * Math.sin(c0) - .069 * Math.cos(c0) - .045;
+	}, legs = [-1, 1].map((sd) => {
+		let [o, l] = leg(sd);
+		return { sd, da: Math.asin(env * o) + .25 * env * l, db: -1.1 * env * l };
+	});
+	return { legs, j: env * leg(1)[0] / amp, g: .813 * (foot(0, 0) - Math.min(...legs.map((e) => foot(e.da, e.db)))) };
+}
+function v_(e, t, n, r, i, a) {""")
+once("N = W((E - .125) / .245) * (1 - W((E - .916) / .084));", "N = W((E - .125) / .245) * (1 - W((E - .916) / .084)), mmW = mmWalk(E, A, D);\n\t\tj = mmW.j;")
+once(".048 * Math.abs(j)", "mmW.g")
+once("i(D, j)", "i(D, j, mmW)")
+once("n.grip = g.set(.21 + .29 * j, .108, .493)", "n.grip = g.set(.21 - .24 * j, .108, .493)")
+once("o.rotation.y = -(A ? 0 : V * W((E - .14) / .26)) - V / 2 * F", "o.rotation.y = -(A ? 0 : V * W((E - .14) / .26)) - V / 2 * F + (A ? V / 2 * H(V * W((E - .13) / .3)) : 0)")
+
+# ---- Pirata na tela trava a caixinha: so da para espantar
+once("""			if (Ne?.gold && !pirateHit.hidden && !e.button) { const q = pirateHit.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) { repel$1(!0); return; } }
+			let t = p.pile;""", """			if (Ne && !Ne.cat && !Ne.resolved) {
+				if (!pirateHit.hidden && !e.button) { const q = pirateHit.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) { repel$1(!0); return; } }
+				const now = a().t;
+				p.pile && now - (globalThis.mmPirLock || -9) > 1.5 && (globalThis.mmPirLock = now, globalThis.mmHaptic?.(1), ht("Caixinha trancada!", "Espante o " + (Ne.gold ? "Pirata Dourado" : "papagaio do pirata") + " primeiro"));
+				return;
+			}
+			let t = p.pile;""")
+once("Ne?.gold || repel$1(false), p.pile = 0, p.coins += t,", "p.pile = 0, p.coins += t,")
+once('" nele antes do roubo ou recolha a pilha.', '" nele antes do roubo. Enquanto ele estiver na tela, a caixinha fica trancada.')
+once("Recolher a pilha não espanta o Pirata Dourado: toque nele, inclusive quando estiver pousado nas moedas.", "Com o pirata na tela a caixinha fica trancada: toque nele, inclusive quando estiver pousado nas moedas.")
+once("Se o pirata vier, acerte a ave ou recolha a pilha antes do roubo.", "Se o pirata vier, a caixinha tranca: acerte a ave antes do roubo.")
