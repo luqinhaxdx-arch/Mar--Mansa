@@ -19,3 +19,10 @@ Object.assign(module.exports, {
   H: v('H: visita 2 + peixe 2× + caixinha grande', { ...base, valorVisita: 2, moedaPeixe: 2.5, caps: [120, 180, 250, 350, 500, 700, 1000] }),
   I: v('I: visita 2,25 + peixe 2,25× + caixinha grande', { ...base, valorVisita: 2.25, moedaPeixe: 2.8, caps: [120, 180, 250, 350, 500, 700, 1000] }),
 });
+// Caixinha menor no começo (19/12/2026): o upgrade passa a valer a pena cedo, AFK precisa coletar mais.
+const H0 = module.exports.H;
+Object.assign(module.exports, {
+  J: { ...H0, nome: 'J: H + caixinha 60→1.000', caps: [60, 100, 160, 250, 400, 650, 1000] },
+  K: { ...H0, nome: 'K: H + caixinha 80→1.000', caps: [80, 130, 200, 300, 450, 700, 1000] },
+  L: { ...H0, nome: 'L: H + caixinha 45→1.000', caps: [45, 80, 130, 220, 380, 620, 1000] },
+});
