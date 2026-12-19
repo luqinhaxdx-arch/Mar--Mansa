@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="973cc91724bb">
+<html lang="pt-BR" data-release="ce7d28266178">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -1432,8 +1432,8 @@ function mountRush(stack) {
 	const row = document.createElement("div");
 	row.id = "animalRush";
 	row.hidden = true;
-	row.title = "Animal Rush · +800% de visitas de animais com moedas";
-	row.innerHTML = "<svg viewBox=\"0 0 38 38\" aria-hidden=\"true\"><path fill=\"#ffbe38\" stroke=\"#ffc\" d=\"M5 19C2 5 14 1 23 6L21 14Q32 20 20 28L10 35Z\"/><path fill=\"#fff6ca\" d=\"M22 6Q36 7 33 23Q30 16 20 16Z\"/><path fill=\"#b85415\" d=\"M7 18Q19 17 19 22L8 31Z\"/><circle cx=\"16\" cy=\"11\" r=\"3\" fill=\"#142336\"/><path fill=\"#fff49b\" d=\"m29 22 2 5 5 2-5 1-2 6-2-6-5-1 5-2Z\"/></svg><span><b>+800%</b><strong role=\"timer\" aria-label=\"Animal Rush · tempo restante\"></strong></span>";
+	row.title = "Animal Rush · cerca de 6 minutos da sua renda em 1 minuto, direto na carteira";
+	row.innerHTML = "<svg viewBox=\"0 0 38 38\" aria-hidden=\"true\"><path fill=\"#ffbe38\" stroke=\"#ffc\" d=\"M5 19C2 5 14 1 23 6L21 14Q32 20 20 28L10 35Z\"/><path fill=\"#fff6ca\" d=\"M22 6Q36 7 33 23Q30 16 20 16Z\"/><path fill=\"#b85415\" d=\"M7 18Q19 17 19 22L8 31Z\"/><circle cx=\"16\" cy=\"11\" r=\"3\" fill=\"#142336\"/><path fill=\"#fff49b\" d=\"m29 22 2 5 5 2-5 1-2 6-2-6-5-1 5-2Z\"/></svg><span><b>Rush</b><strong role=\"timer\" aria-label=\"Animal Rush · tempo restante\"></strong></span>";
 	stack.prepend(row);
 	const clock = row.querySelector("strong");
 	let previous = 0;
@@ -1499,11 +1499,18 @@ function drawRush(ctx, state, deck, unit, coin) {
 //#region public/v4/predator.js
 const predator = (k) => k === "orca" || k === "shark";
 const nextHunt = (t, rng = Math.random) => t + 1200 + 600 * rng();
-function freeGold(p, t) {
-	return t >= (p.goldRest || 0) && !(p.tide > Date.now()) && !(p.rush && t < p.rush.start + 60) && !(p.fishingUntil > t);
+function goldOn(p, t) {
+	return { tide: p.tide > Date.now(), rush: !!(p.rush && t < p.rush.start + 60), fish: p.fishingUntil > t };
 }
-function reserve(p, t, duration) {
-	p.goldRest = Math.max(p.goldRest || 0, t + duration + 300);
+function freeGold(p, t, k) {
+	return t >= (p.goldRestK?.[k] || 0) && !goldOn(p, t)[k];
+}
+function reserve(p, t, duration, k) {
+	(p.goldRestK ??= {})[k] = Math.max(p.goldRestK[k] || 0, t + duration + 300);
+}
+function goldCombo(p, t) {
+	const o = goldOn(p, t), n = o.tide + o.rush + o.fish;
+	return n >= 3 ? 10 : n === 2 ? 5 : 1;
 }
 function encounter(g, state, visit, p, dog, busy, rng = Math.random) {
 	const { book: b } = g, now = state.t;
@@ -1519,7 +1526,7 @@ function encounter(g, state, visit, p, dog, busy, rng = Math.random) {
 		return 0;
 	}
 	if (!visit || !predator(visit.kind) || visit.alpha <= .2 || visit.age < 4.2 || visit.age > 9.1 || visit.slot === event?.slot || state.phase !== "wait" || state.crossing || busy || g.p.atBite - now < 5 || b.sharkLine?.back + 2 > now || p.fishingUntil > now) return 0;
-	const gold = now >= p.huntDue && freeGold(p, now);
+	const gold = now >= p.huntDue && freeGold(p, now, "fish");
 	if (gold) p.huntDue = nextHunt(now, rng);
 	b.predator = {
 		slot: visit.slot,
@@ -1537,9 +1544,9 @@ function repel(g, p, dog) {
 	if (!h?.pending || g.paused || dog || g.phase !== "wait" || g.t >= h.until || h.turn !== g.book.turns) return false;
 	h.pending = false;
 	h.fled = g.t;
-	if (h.gold && freeGold(p, g.t)) {
+	if (h.gold && freeGold(p, g.t, "fish")) {
 		p.fishingUntil = g.t + 90;
-		reserve(p, g.t, 90);
+		reserve(p, g.t, 90, "fish");
 		return "rush";
 	}
 	return "safe";
@@ -1588,7 +1595,7 @@ function mountHunt(main, stack, click) {
 	main.append(hit);
 	timer.id = "fishRush";
 	timer.hidden = true;
-	timer.title = "Fishing Rush · até 75% menos espera pela mordida";
+	timer.title = "Fishing Rush · até 75% menos espera e peixe valendo ×2";
 	timer.innerHTML = "<svg aria-hidden=\"true\" viewBox=\"0 0 36 36\"><path d=\"M2 18Q12 6 24 13L34 8 31 18 34 28 24 23Q11 30 2 18\" fill=\"#63edeb\" stroke=\"#eaffff\"/><circle cx=\"9\" cy=\"17\" r=\"2\" fill=\"#0b3443\"/><path d=\"M22 1 12 21H19L15 35 28 14H21L27 1Z\" stroke=\"#805321\" fill=\"#ffe077\"/></svg><span><b>−75%</b><strong role=\"timer\" aria-label=\"Fishing Rush\"></strong></span>";
 	stack.prepend(timer);
 	let last = 0;
@@ -1651,7 +1658,7 @@ function pirate(start, clock = {}, random = Math.random, capacity = () => 120, c
 					changed();
 					return null;
 				}
-				if (!due && (busy || !freeGold(wallet, t) || clock.next - t < 30 || t - (clock.lastNormal ?? -Infinity) < 30)) return null;
+				if (!due && (busy || !freeGold(wallet, t, "rush") || clock.next - t < 30 || t - (clock.lastNormal ?? -Infinity) < 30)) return null;
 				const at = due ? Math.max(clock.next, t - 4) : t;
 				if (due) {
 					clock.lastNormal = at;
@@ -1760,8 +1767,8 @@ function chapters(touch, discoveries) {
 			const total = globalThis.mmGame?.book?.total || 0;
 			return (total < 100 ? "Capturas para liberar a compra · " + total + "/100, incluindo repetidas. " : "Você já atingiu as 100 capturas. ") + "O Farol custa 3.500 moedas, leva dois pets, navega 10% mais rápido e recebe 50% mais moedas por visita.";
 		}, "mmShopBtn")),
-		chapter("Piratas e predadores", "bottle", step("Proteja a pilha", "O pirata comum vem a cada 2 a 4 minutos. Se a caixa estiver vazia, ele tenta de novo em 30 a 60 segundos. " + act + " nele antes do roubo ou recolha a pilha. Ele leva 1 moeda ou cerca de 2% se a caixa já estiver pela metade.", pile), step("Três segundos para reagir", "Tubarão no Mar Aberto ou orca no Ártico? " + act + " no círculo em até 3 segundos. Se passar do tempo, a mordida atrasa de 12 a 25 segundos. Sua coleção fica intacta."), step("Dourado à vista", "O Pirata Dourado tem seu próprio relógio de 18 a 28 minutos. Se outro bônus dourado estiver em curso, ele só pode vir 5 minutos após o fim. O gato espanta os dois piratas.")),
-		chapter("Eventos dourados", "sun", step("Gold Fish · fisgada manual", "O peixe dourado aparece sem silhueta e não é pescado sozinho. " + act + " no mar ao ver “Gold Fish · Agora!”. Se conseguir, prepare-se para a revoada.", "bob"), step("Revoada · 20 segundos", act + " em cada papagaio com moedas. Só as aves acertadas pagam. Complete a revoada para ganhar a Maré Dourada, que dobra as moedas de peixes e visitas por 2 minutos."), step("Pirata Dourado · Animal Rush", "Sem o gato, " + act.toLowerCase() + " no Pirata Dourado. Só recolher a pilha afasta a ave sem dar o bônus. Por 1 minuto, você recebe 800% mais visitas com moedas. Deixe espaço na caixa."), step("Tubarão ou Orca · Fishing Rush", "Após 20 a 30 minutos, procure um encontro favorável. Sem o cachorro, espante o predador dourado pelo círculo. A espera pela mordida cai até 75% por 90 segundos de linha na água: o tempo pausa enquanto o barco navega. Esse efeito não se soma à Isca especial."), step("Quando vem o próximo?", "Confira o cronômetro na lateral. Depois de cada bônus dourado há pelo menos 5 minutos de jogo de intervalo. Trocar de mar não reinicia a espera pelo predador dourado.")),
+		chapter("Piratas e predadores", "bottle", step("Proteja a pilha", "O pirata comum vem a cada 2 a 4 minutos. Se a caixa estiver vazia, ele tenta de novo em 30 a 60 segundos. " + act + " nele antes do roubo ou recolha a pilha. Ele leva 1 moeda ou cerca de 2% se a caixa já estiver pela metade.", pile), step("Três segundos para reagir", "Tubarão no Mar Aberto ou orca no Ártico? " + act + " no círculo em até 3 segundos. Se passar do tempo, a mordida atrasa de 12 a 25 segundos. Sua coleção fica intacta."), step("Dourado à vista", "O Pirata Dourado tem seu próprio relógio de 18 a 28 minutos. Ele pode chegar junto com outro bônus dourado, e aí vem o Combo dourado. O gato espanta os dois piratas.")),
+		chapter("Eventos dourados", "sun", step("Gold Fish · fisgada manual", "O peixe dourado aparece sem silhueta e não é pescado sozinho. " + act + " no mar ao ver “Gold Fish · Agora!”. Se conseguir, prepare-se para a revoada.", "bob"), step("Revoada · 20 segundos", act + " em cada papagaio com moedas. Só as aves acertadas pagam. Complete a revoada para ganhar a Maré Dourada, que dobra as moedas de peixes e visitas por 2 minutos."), step("Pirata Dourado · Animal Rush", "Sem o gato, " + act.toLowerCase() + " no Pirata Dourado. Só recolher a pilha afasta a ave sem dar o bônus. Por 1 minuto, os bichos trazem cerca de 6 minutos da sua renda, direto na carteira (não precisa de espaço na caixa)."), step("Tubarão ou Orca · Fishing Rush", "Após 20 a 30 minutos, procure um encontro favorável. Sem o cachorro, espante o predador dourado pelo círculo. A espera pela mordida cai até 75% por 90 segundos de linha na água: o tempo pausa enquanto o barco navega. Cada peixe pescado no bônus vale ×2. A espera mais curta não se soma à Isca especial."), step("Quando vem o próximo?", "Confira o cronômetro na lateral. O mesmo bônus dourado espera pelo menos 5 minutos de jogo para voltar. Bônus diferentes podem se encontrar: dois juntos rendem ×5 e três juntos ×10 (Combo dourado). Trocar de mar não reinicia a espera pelo predador dourado.")),
 		chapter("Rotas e Ártico", "atlas", step("Monte uma rota", "Selecione a região no mapa. Escolha uma espécie da lista ou pesque sem alvo. Confirme o destino. O alvo aumenta suas chances, mas outros peixes ainda podem morder.", "mapBtn"), step("Explore outras águas", "Use a rota automática para voltar a circular. Confira também o horário e o clima exigidos por cada espécie. O barco termina a pesca em andamento antes de partir.", "mapBtn"), step("Fique de olho nas condições", "No Mar Aberto, o monstro só aparece na Fossa. Quando um peixe exige um fenômeno, escolher a região é apenas o primeiro passo. Confira o requisito no mapa.", "mapBtn"), step("Travessia para o Ártico", () => {
 			const count = discoveries();
 			return (count < 50 ? "Suas descobertas no Mar Aberto · " + count + "/50. Conte cada espécie ou variante uma vez. " : "Passagem liberada! Selecione a travessia no mapa. ") + "A viagem leva de 4 a 11 minutos. A pesca recomeça na chegada.";
@@ -15573,7 +15580,7 @@ function Dl(e, t, n) {
 		c(i + " · " + s.got + " de " + s.cap + " moedas"), s.message = i;
 	}
 	function u(o, u = Date.now()) {
-		if (a && u >= a.deadline && l(u), s && u - s.at >= 3200 && (s = null), !i && !a && !s && !e.paused && !t.raiding?.() && !e.book.predator?.pending && freeGold(r, e.t) && e.t >= r.nextGold && o.phase === "wait" && o.elapsed > 3 && !o.sharkLine && o.coffeeAge < 0 && e.p.atBite - e.t > 35 && (i = {
+		if (a && u >= a.deadline && l(u), s && u - s.at >= 3200 && (s = null), !i && !a && !s && !e.paused && !t.raiding?.() && !e.book.predator?.pending && freeGold(r, e.t, "tide") && e.t >= r.nextGold && o.phase === "wait" && o.elapsed > 3 && !o.sharkLine && o.coffeeAge < 0 && e.p.atBite - e.t > 35 && (i = {
 			start: e.t,
 			duration: 4.6,
 			done: !1,
@@ -19412,7 +19419,7 @@ function dd() {
 			6
 		][p.upg.amigo] ?? p.upg.amigo), p.bal2 || (p.bal2 = 1, p.oldMax ??= {}, p.oldMax.isca = +(p.upg.isca >= 5), p.oldMax.linha = +(p.upg.linha >= 3), p.oldMax.molinete = +(p.upg.molinete >= 3));
 		globalThis.mmGoldTide = () => {
-			reserve(p, a().t, 120), p.tide = Date.now() + tideDuration, g(), updateBonuses();
+			reserve(p, a().t, 120, "tide"), p.tide = Date.now() + tideDuration, g(), updateBonuses();
 			e.hidden || setTimeout(() => globalThis.mmLegToast?.("Maré dourada!", "Moedas de peixes e visitas em dobro por 2 minutos.", "Gold Fish"), 900);
 		};
 		let mmFish = (c) => {
@@ -19435,7 +19442,9 @@ function dd() {
 			][s.rank] * (c.variant ? 2 : 1) * t * x * mmIce(p) * mmGain(p) * mmTideK(), r = Math.floor(n);
 			p.ffrac = Math.round((n - r) * 1e3) / 1e3;
 			let q = p.combo > 1 ? "Combo ×" + x.toLocaleString("pt-BR") + " · " : k > 2 && !p.combo ? "Combo perdido · " : "";
-			r > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), q + (t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha")), 1400);
+			let mmFr = p.fishingUntil + 20 > (a()?.t ?? 0) ? 2 * goldCombo(p, a().t) : 1, mmEx = mmFr > 1 ? Math.max(1, Math.round(n * (mmFr - 1))) : 0;
+			mmEx && (p.coins += mmEx, p.earned += mmEx, ut(), g(), q = "Fishing Rush ×" + mmFr + " · " + q);
+			r > 0 && (xe(r) || mmEx) && !e.hidden && setTimeout(() => ht("+" + u(r + mmEx) + (r + mmEx > 1 ? " moedas" : " moeda"), q + (t === 2 ? "Fisgada perfeita: o peixe vale o dobro" : t > 1 ? "Boa fisgada: +50% no peixe" : "Pelo peixe, na caixinha")), 1400);
 		};
 		let mmTake = (n = 1) => {
 			let v = (p.frac || 0) + n * mmVisV * mmGain(p) * (p.effects?.whistle > (a()?.t ?? 0) ? 3 : 1) * mmTideK(), k = Math.floor(v);
@@ -19845,16 +19854,18 @@ function dd() {
 		a().onSeaTime = (t, n) => {
 			t.friend = Fl(p, t.t);
 			let r = p.slot, i = p.pile < y();
+			{ const k = goldCombo(p, t.t); k > (p.mmComboShown || 1) && !e.hidden && globalThis.mmLegToast?.("Combo dourado ×" + k + "!", (k > 5 ? "Três" : "Dois") + " bônus dourados ao mesmo tempo: eles rendem " + k + "× mais.", "Combo"); p.mmComboShown = k; }
 			if (p.rush) {
 				const state = rushState(p.rush, t.t);
 				if (state) {
 					while (p.rush.paid < state.due) {
 						p.rush.paid++;
-						if (p.pile < y()) xe(mmTake());
-						else if (!e.hidden && n < 1) Oe();
-						g();
+						const share = Math.max(1, Math.round(mmRate(p) * .1 / Math.max(1, p.rush.count) * goldCombo(p, t.t)));
+						p.coins += share, p.earned += share, p.rush.got = (p.rush.got || 0) + share;
+						ut(), g();
 					}
 					if (!state.seconds) {
+						p.rush.got && !e.hidden && ht("+" + u(p.rush.got) + " moedas", "Animal Rush · direto na carteira");
 						delete p.rush;
 						rushTimer(0);
 						g();
@@ -19887,9 +19898,9 @@ function dd() {
 		a().guardLine = (game, state) => {
 			if (game.paused) return;
 			{ let dt = mmRushT == null ? 0 : state.t - mmRushT; mmRushT = state.t;
-			  if (dt > 0 && dt <= 5 && p.fishingUntil > state.t - dt && state.phase !== "wait") p.fishingUntil += dt, p.goldRest = Math.max(p.goldRest || 0, p.fishingUntil + 300); }
+			  if (dt > 0 && dt <= 5 && p.fishingUntil > state.t - dt && state.phase !== "wait") p.fishingUntil += dt, (p.goldRestK ??= {}).fish = Math.max(p.goldRestK.fish || 0, p.fishingUntil + 300); }
 			const prior = game.book.predator;
-			const penalty = encounter(game, state, Yu(state), p, Ce(), game.gold?.animating || game.gold?.banner || !!Ne);
+			const penalty = encounter(game, state, Yu(state), p, Ce(), game.gold?.animating || game.gold?.banner);
 			const event = game.book.predator;
 			if (event !== prior) {
 				if (event.gold) {
@@ -19922,11 +19933,11 @@ function dd() {
 			};
 			const won = scare(Ne, a().t, point, manual);
 			pirateHit.hidden = true;
-			if (won && freeGold(p, a().t)) {
-				reserve(p, a().t, 60);
+			if (won && freeGold(p, a().t, "rush")) {
+				reserve(p, a().t, 60, "rush");
 				p.rush = startRush(a().t, mmVis(p));
 				rushTimer(60);
-				globalThis.mmLegToast?.("Animal Rush!", "+800% de visitas com moedas por 1 minuto.", "Pirata Dourado");
+				globalThis.mmLegToast?.("Animal Rush!", "Por 1 minuto, os bichos trazem moedas direto para a carteira.", "Pirata Dourado");
 			} else if (manual) ht("Xô, pirata!", "Moedas protegidas");
 			m();
 		}
@@ -19958,7 +19969,7 @@ function dd() {
 		function Ie(t, n) {
 			let r = p.stolen;
 			const previous = Ne;
-			Ne = Me.tick(t, p, x().includes("cat"), a().book.predator?.pending || a().gold?.animating || a().gold?.banner);
+			Ne = Me.tick(t, p, x().includes("cat"), a().gold?.animating || a().gold?.banner);
 			if (previous !== Ne) {
 				pirateHit.hidden = true;
 				if (Ne) {
@@ -20514,7 +20525,7 @@ function dd() {
 			if (!result) return;
 			if (result === "rush") {
 				speedUp(game, p, game.t);
-				globalThis.mmLegToast?.("Fishing Rush!", "Até 75% menos espera por 90 s de linha na água (pausa enquanto o barco navega). Não acumula com a Isca Especial.", game.book.predator.kind === "orca" ? "Orca Dourada" : "Tubarão Dourado");
+				globalThis.mmLegToast?.("Fishing Rush!", "Até 75% menos espera por 90 s de linha na água (pausa enquanto o barco navega). Peixe vale ×2. A espera não acumula com a Isca Especial.", game.book.predator.kind === "orca" ? "Orca Dourada" : "Tubarão Dourado");
 			} else ht("Perigo afastado!", "A pesca continua");
 			m();
 			Kv();

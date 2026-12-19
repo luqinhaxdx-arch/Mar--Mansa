@@ -27,6 +27,7 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Baús e lendas ao vivo | valor antigo × valor da visita |
 | Lendas da expedição | o maior entre 500/1000 e 3 h/6 h de renda |
 | Pirata | passa a cada 2–5 min; leva 1 moeda, ou 2% da pilha com a caixinha acima da metade; o gato bloqueia (Etapa 4) |
+| Bônus dourados | Animal Rush = 10% de 1 h de renda em 1 min, direto na carteira; Fishing Rush = espera −75% e peixe ×2; Combo dourado: 2 bônus juntos ×5, 3 juntos ×10; cada bônus espera 5 min para repetir ele mesmo (19/12/2026) |
 | Apito | visitas valem ×3 por 15 min (Etapa 4) |
 | Peixe pescado | vai para a caixinha: comum 0,8 · incomum 1,6 · raro 5 · muito raro 14 · épico 40 · lendário 160 · mítico 800 · único 3.000 (× valor da visita; dobrado na Etapa 4); fisgada perfeita ×2, boa ×1,5, variante ×2 |
 | Descoberta | espécie nova 5 · 8 · 15 · 30 · 60 · 150 · 400 · 1.000 moedas pela raridade; variante nova ×2; conquista 5 |
@@ -57,6 +58,7 @@ sozinho até chegar um barco ou mar novo que multiplica tudo).
 1. Barco novo (regra da Etapa 4): valor ×2 sobre o anterior e preço ~10× o anterior (planejado 250 mil, 2,5 mi, 25 mi).
    Cada barco libera mais níveis de Isca, Linha e Molinete; Petisco e Caixa de gelo seguem sem limite
    (simulação em `ANALISE-RITMO.md`: a melhor compra continua se pagando em ~8 h).
+   - Barcos e itens caros também pedem uma coleção de peixes, não só moedas (trava contra o Combo dourado, 19/12/2026).
 2. Mar novo: um multiplicador de valor (×1,25 a ×1,5) e requisito de peixes/lendas.
 3. Rode o simulador com os três perfis (Ativo, Monitorando, AFK) e confira:
    pets/barco não chegam mais rápido que hoje; sempre há algo para comprar; Ativo rende

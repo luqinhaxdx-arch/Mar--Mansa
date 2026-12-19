@@ -18,7 +18,7 @@ once('\t\ta().guardLine = (game, state) => {\n\t\t\tif (game.paused) return;',
      '\t\ta().guardLine = (game, state) => {\n'
      '\t\t\tif (game.paused) return;\n'
      '\t\t\t{ let dt = mmRushT == null ? 0 : state.t - mmRushT; mmRushT = state.t;\n'
-     '\t\t\t  if (dt > 0 && dt <= 5 && p.fishingUntil > state.t - dt && state.phase !== "wait") p.fishingUntil += dt, p.goldRest = Math.max(p.goldRest || 0, p.fishingUntil + 300); }')
+     '\t\t\t  if (dt > 0 && dt <= 5 && p.fishingUntil > state.t - dt && state.phase !== "wait") p.fishingUntil += dt, (p.goldRestK ??= {}).fish = Math.max(p.goldRestK.fish || 0, p.fishingUntil + 300); }')
 once('"Até 75% menos espera por 90 s. Não acumula com a Isca Especial."',
      '"Até 75% menos espera por 90 s de linha na água (pausa enquanto o barco navega). Não acumula com a Isca Especial."')
 once('A espera pela mordida cai até 75% por 90 segundos.',
@@ -26,3 +26,67 @@ once('A espera pela mordida cai até 75% por 90 segundos.',
 # ---------- Caixinha inicial menor: 60 visitas (19/12/2026) ----------
 once('rd = [\n\t120,\n\t180,\n\t250,\n\t350,\n\t500,\n\t700,\n\t1e3\n]',
      'rd = [\n\t60,\n\t100,\n\t160,\n\t250,\n\t400,\n\t650,\n\t1e3\n]')
+# ---------- Bônus dourados (19/12/2026) ----------
+# 1) Bônus diferentes podem se encontrar; cada um só espera 5 min para repetir ele mesmo.
+once("""function freeGold(p, t) {
+	return t >= (p.goldRest || 0) && !(p.tide > Date.now()) && !(p.rush && t < p.rush.start + 60) && !(p.fishingUntil > t);
+}
+function reserve(p, t, duration) {
+	p.goldRest = Math.max(p.goldRest || 0, t + duration + 300);
+}""", """function goldOn(p, t) {
+	return { tide: p.tide > Date.now(), rush: !!(p.rush && t < p.rush.start + 60), fish: p.fishingUntil > t };
+}
+function freeGold(p, t, k) {
+	return t >= (p.goldRestK?.[k] || 0) && !goldOn(p, t)[k];
+}
+function reserve(p, t, duration, k) {
+	(p.goldRestK ??= {})[k] = Math.max(p.goldRestK[k] || 0, t + duration + 300);
+}
+function goldCombo(p, t) {
+	const o = goldOn(p, t), n = o.tide + o.rush + o.fish;
+	return n >= 3 ? 10 : n === 2 ? 5 : 1;
+}""")
+once('const gold = now >= p.huntDue && freeGold(p, now);', 'const gold = now >= p.huntDue && freeGold(p, now, "fish");')
+once('if (h.gold && freeGold(p, g.t)) {\n\t\tp.fishingUntil = g.t + 90;\n\t\treserve(p, g.t, 90);',
+     'if (h.gold && freeGold(p, g.t, "fish")) {\n\t\tp.fishingUntil = g.t + 90;\n\t\treserve(p, g.t, 90, "fish");')
+once('(busy || !freeGold(wallet, t) ||', '(busy || !freeGold(wallet, t, "rush") ||')
+once('!e.book.predator?.pending && freeGold(r, e.t) &&', '!e.book.predator?.pending && freeGold(r, e.t, "tide") &&')
+once('reserve(p, a().t, 120), p.tide = Date.now() + tideDuration,', 'reserve(p, a().t, 120, "tide"), p.tide = Date.now() + tideDuration,')
+once('if (won && freeGold(p, a().t)) {\n\t\t\t\treserve(p, a().t, 60);', 'if (won && freeGold(p, a().t, "rush")) {\n\t\t\t\treserve(p, a().t, 60, "rush");')
+# 2) Pirata e tubarão podem aparecer juntos (antes um segurava o outro).
+once('game.gold?.animating || game.gold?.banner || !!Ne);', 'game.gold?.animating || game.gold?.banner);')
+once('x().includes("cat"), a().book.predator?.pending || a().gold?.animating', 'x().includes("cat"), a().gold?.animating')
+# 3) Animal Rush: ~6 min de renda, direto na carteira, x Combo dourado.
+once("""						p.rush.paid++;
+						if (p.pile < y()) xe(mmTake());
+						else if (!e.hidden && n < 1) Oe();
+						g();
+					}
+					if (!state.seconds) {
+						delete p.rush;""", """						p.rush.paid++;
+						const share = Math.max(1, Math.round(mmRate(p) * .1 / Math.max(1, p.rush.count) * goldCombo(p, t.t)));
+						p.coins += share, p.earned += share, p.rush.got = (p.rush.got || 0) + share;
+						ut(), g();
+					}
+					if (!state.seconds) {
+						p.rush.got && !e.hidden && ht("+" + u(p.rush.got) + " moedas", "Animal Rush · direto na carteira");
+						delete p.rush;""")
+# 4) Fishing Rush: peixe vale x2 (x Combo dourado); o extra vai direto para a carteira.
+once("""			r > 0 && xe(r) && !e.hidden && setTimeout(() => ht("+" + u(r) + (r > 1 ? " moedas" : " moeda"), q +""",
+     """			let mmFr = p.fishingUntil + 20 > (a()?.t ?? 0) ? 2 * goldCombo(p, a().t) : 1, mmEx = mmFr > 1 ? Math.max(1, Math.round(n * (mmFr - 1))) : 0;
+			mmEx && (p.coins += mmEx, p.earned += mmEx, ut(), g(), q = "Fishing Rush ×" + mmFr + " · " + q);
+			r > 0 && (xe(r) || mmEx) && !e.hidden && setTimeout(() => ht("+" + u(r + mmEx) + (r + mmEx > 1 ? " moedas" : " moeda"), q +""")
+# 5) Aviso de Combo dourado.
+once('\t\t\tif (p.rush) {\n\t\t\t\tconst state = rushState(p.rush, t.t);',
+     '\t\t\t{ const k = goldCombo(p, t.t); k > (p.mmComboShown || 1) && !e.hidden && globalThis.mmLegToast?.("Combo dourado ×" + k + "!", (k > 5 ? "Três" : "Dois") + " bônus dourados ao mesmo tempo: eles rendem " + k + "× mais.", "Combo"); p.mmComboShown = k; }\n'
+     '\t\t\tif (p.rush) {\n\t\t\t\tconst state = rushState(p.rush, t.t);')
+# 6) Textos dos bônus dourados.
+once('row.title = "Animal Rush · +800% de visitas de animais com moedas";', 'row.title = "Animal Rush · cerca de 6 minutos da sua renda em 1 minuto, direto na carteira";')
+once('timer.title = "Fishing Rush · até 75% menos espera pela mordida";', 'timer.title = "Fishing Rush · até 75% menos espera e peixe valendo ×2";')
+once('Por 1 minuto, você recebe 800% mais visitas com moedas. Deixe espaço na caixa.', 'Por 1 minuto, os bichos trazem cerca de 6 minutos da sua renda, direto na carteira (não precisa de espaço na caixa).')
+once('o tempo pausa enquanto o barco navega. Esse efeito não se soma à Isca especial.', 'o tempo pausa enquanto o barco navega. Cada peixe pescado no bônus vale ×2. A espera mais curta não se soma à Isca especial.')
+once('Se outro bônus dourado estiver em curso, ele só pode vir 5 minutos após o fim.', 'Ele pode chegar junto com outro bônus dourado, e aí vem o Combo dourado.')
+once('Depois de cada bônus dourado há pelo menos 5 minutos de jogo de intervalo.', 'O mesmo bônus dourado espera pelo menos 5 minutos de jogo para voltar. Bônus diferentes podem se encontrar: dois juntos rendem ×5 e três juntos ×10 (Combo dourado).')
+once('"+800% de visitas com moedas por 1 minuto."', '"Por 1 minuto, os bichos trazem moedas direto para a carteira."')
+once('(pausa enquanto o barco navega). Não acumula com a Isca Especial."', '(pausa enquanto o barco navega). Peixe vale ×2. A espera não acumula com a Isca Especial."')
+once('<span><b>+800%</b>', '<span><b>Rush</b>')
