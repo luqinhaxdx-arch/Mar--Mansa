@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 20/12/2026 | [Amazônia](2026-12-20-amazonia.md) | Mapa novo: rio na floresta com 12 lugares, 120 peixes, 7 lendas, macaco-prego, jacaré, Piracema, Pororoca e Encontro das Águas |
 | 20/12/2026 | [Farol mais rápido](2026-12-20-farol-mais-rapido.md) | Farol navega 1,3 vez mais rápido que o Clássico (antes 1,1 vez) |
 | 19/12/2026 | [Peixe em branco](2026-12-19-peixe-em-branco.md) | Cartão de captura não fica mais sem o desenho do peixe depois de horas aberto |
 | 19/12/2026 | [Pirata tranca a caixinha](2026-12-19-pirata-tranca-caixinha.md) | Com o pirata na tela, só dá para espantá-lo; a caixinha fica trancada |
