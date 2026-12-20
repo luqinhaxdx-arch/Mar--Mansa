@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="83a25de1ed6d">
+<html lang="pt-BR" data-release="167c864fee22">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -1650,7 +1650,7 @@ function mountHunt(main, stack, click) {
 		hit.style.width = size + "px";
 		hit.style.height = Math.max(56, size * .49) + "px";
 		hit.classList.toggle("glint", h.gold);
-		const label = h.kind === "orca" ? h.gold ? "Orca Dourada" : "Orca" : h.gold ? "Tubarão Dourado" : "Tubarão";
+		const label = h.kind === "orca" ? h.gold ? "Orca Dourada" : "Orca" : globalThis.mmWorldNow === 2 ? h.gold ? "Jacaré Dourado" : "Jacaré-açu" : h.gold ? "Tubarão Dourado" : "Tubarão";
 		const message = label + " · " + Math.ceil(h.until - g.t) + "s";
 		if (hit.lastChild.textContent !== message) {
 			hit.setAttribute("aria-label", "Espantar " + label);
@@ -19054,6 +19054,120 @@ function Pu() {
 				let a = n ? u(t * 22) : 0;
 				e.wL.rotation.set(0, 0, n ? -(1.25 + .75 * a) : -.03 - .02 * u(t * 2)), e.wR.rotation.set(0, 0, n ? 1.25 + .75 * a : .03 + .02 * u(t * 2)), e.head.rotation.set(n ? -.55 : .1 * u(t * 1.7) + .12 * i, n ? 0 : .5 * u(t * .55), n ? 0 : .2 * u(t * .9)), e.tail.rotation.x = n ? -.35 : .05 * u(t * 2), e.y0 === void 0 && (e.y0 = e.root.position.y), e.root.position.y = e.y0 + (n ? .04 * a : 0), e.wL.scale.setScalar(n ? 1.45 : 1), e.wR.scale.setScalar(n ? 1.45 : 1);
 			}
+			function mmMk(e) {
+				let G = !!(e && e.golden), C = G ? {
+					fur: "#f2a81c",
+					dark: "#a85a0a",
+					face: "#fff1b0",
+					skin: "#ffd98a"
+				} : {
+					fur: "#7a5233",
+					dark: "#2e1e14",
+					face: "#ead3a8",
+					skin: "#c99a7a"
+				}, o = t(), s = t(o), c = t(o, 0, .43, .03), A1 = t(o, -.105, .345, .01), A2 = t(o, .105, .345, .01), m = t(o, 0, .13, -.085), b = t(c, 0, -.052, .06), p = t(c, 0, -.068, .128), fc = _(C.face), dk = _(C.dark);
+				j(s, T([
+					[0, .07],
+					[.085, .09],
+					[.118, .15],
+					[.124, .23],
+					[.11, .3],
+					[.086, .36],
+					[.058, .4],
+					[0, .42]
+				], 36, 24), C.fur, {
+					s: [1, 1, .86],
+					r: [.1, 0, 0],
+					paint: (e, t, n) => {
+						e.lerp(fc, M(t, 0, .31, .07, .085, .09, .07, .55) * f(-.1, .5, n.z)), N(e, t, .05);
+					}
+				});
+				j(c, O(), C.fur, {
+					s: [.1, .094, .094],
+					paint: (e, t, n, r) => {
+						let i = f(.32, .58, r.y);
+						e.lerp(fc, f(.1, .6, n.z) * (1 - i) * f(.55, .2, r.y)), e.lerp(dk, i * .92), N(e, t, .04);
+					}
+				}), j(c, O(), C.dark, {
+					p: [0, .07, -.012],
+					s: [.068, .032, .07]
+				}), j(c, O(), C.face, {
+					p: [0, -.028, .07],
+					s: [.052, .038, .042]
+				}), j(c, O(), C.dark, {
+					p: [0, -.012, .108],
+					s: [.016, .009, .009]
+				});
+				for (let e of [-1, 1]) j(c, O(), "#1a1210", {
+					p: [e * .034, .014, .084],
+					s: [.016, .019, .012],
+					flat: !0
+				}), j(c, O(), "#ffffff", {
+					p: [e * .029, .021, .095],
+					s: [.005, .005, .004],
+					flat: !0
+				}), j(c, O(), C.skin, {
+					p: [e * .097, .002, -.004],
+					s: [.02, .03, .013]
+				});
+				j(b, O(), C.face, {
+					p: [0, -.006, .012],
+					s: [.04, .017, .034]
+				});
+				for (let [e, n] of [[A1, -1], [A2, 1]]) j(e, k([
+					[0, 0, 0],
+					[n * .018, -.09, .028],
+					[n * .01, -.185, .05]
+				], (e) => .033 - .011 * e, 16, 10), C.fur, {
+					paint: (e, t, n, r) => e.lerp(dk, f(-.13, -.18, r.y))
+				}), j(e, O(), C.dark, {
+					p: [n * .01, -.195, .052],
+					s: [.028, .024, .027]
+				});
+				for (let e of [-1, 1]) j(s, k([
+					[e * .062, .12, .02],
+					[e * .075, .085, .1],
+					[e * .07, .02, .11]
+				], (e) => .042 - .012 * e, 16, 10), C.fur), j(s, O(), C.dark, {
+					p: [e * .07, .012, .14],
+					s: [.03, .018, .048]
+				});
+				j(m, k([
+					[0, 0, 0],
+					[0, -.05, -.1],
+					[0, .01, -.22],
+					[0, .15, -.27],
+					[0, .26, -.22],
+					[0, .28, -.14]
+				], (e) => .027 - .011 * e, 28, 10), C.fur, {
+					paint: (e, t, n, r) => e.lerp(dk, .5 * f(.2, .28, r.y))
+				}), i(p, "#f2c14e", 0, 0, 0, .052, .052, .014, 18).rotation.x = l / 2, r(p, "#d9962a", 0, 0, .008, .03, .03, .004);
+				let w = [
+					[0, .22, 0, .13],
+					[0, .43, .03, .1],
+					[0, .4, .15, .035],
+					[0, .1, -.1, .03]
+				];
+				for (let e of [-1, 1]) w.push([e * .12, .25, -.02, .05], [e * .06, .04, .08, .03]);
+				let E = ae({
+					id: "monkey",
+					root: o,
+					body: s,
+					head: c,
+					jaw: b,
+					wL: A1,
+					wR: A2,
+					coin: p,
+					tail: m,
+					top: .58
+				}, w);
+				return E.coin.visible = !1, E.pose = mmMkPose, E.pitch = .5, E;
+			}
+			function mmMkPose(e, t, n, r) {
+				e.coin.visible = !!r;
+				let i = n || r ? 0 : Math.max(0, u(t * 4)) * f(.6, .85, u(t * .6)), a = n ? u(t * 16) : 0;
+				e.jaw.rotation.x = .55 * i, e.wL.rotation.set(n ? -.7 : .12 * u(t * 1.3), 0, n ? -(1.5 + .45 * a) : -.1 - .05 * u(t * 2)), e.wR.rotation.set(n ? -.7 : .12 * u(t * 1.3 + 1), 0, n ? 1.5 + .45 * a : .1 + .05 * u(t * 2)), e.head.rotation.set(n ? -.45 : .08 * u(t * 1.7) + .12 * i, n ? 0 : .45 * u(t * .5), 0), e.tail.rotation.set(.18 * u(t * 1.1), .4 * u(t * .8), 0);
+			}
 			let pe = {
 				dog: oe,
 				cat: ce,
@@ -19066,6 +19180,7 @@ function Pu() {
 			globalThis.mmPet3D = {
 				build: (e, t) => pe[e](t),
 				thief: (e) => de(e, !0),
+				monkey: (e) => mmMk(e),
 				pose: (e, t, n = 0, r) => me[e.id](e, t, n, r),
 				poseParrot: fe,
 				render(e, t, n, r, i = .4, a = .126) {
@@ -20009,9 +20124,9 @@ function dd() {
 					m();
 					Kv();
 				} else g();
-				if (event.pending && !e.hidden) ht((event.kind === "orca" ? "Orca" : "Tubarão") + (event.gold ? event.kind === "orca" ? " Dourada" : " Dourado" : ""), i + " no círculo " + (event.gold ? "para ativar Fishing Rush!" : "para espantar!"));
+				if (event.pending && !e.hidden) ht((event.kind === "orca" ? "Orca" : globalThis.mmWorldNow === 2 ? "Jacaré" : "Tubarão") + (event.gold ? event.kind === "orca" ? " Dourada" : " Dourado" : ""), i + " no círculo " + (event.gold ? "para ativar Fishing Rush!" : "para espantar!"));
 			}
-			if (ud(game, state, penalty) && !e.hidden) ht(event.kind === "orca" ? "Orca!" : "Tubarão!", "Pesca interrompida por " + penalty + " s");
+			if (ud(game, state, penalty) && !e.hidden) ht(event.kind === "orca" ? "Orca!" : globalThis.mmWorldNow === 2 ? "Jacaré!" : "Tubarão!", "Pesca interrompida por " + penalty + " s");
 			if (!state.sharkLine && p.fishingUntil > state.t && state.phase === "wait") speedUp(game, p, state.t);
 		};
 		function je(e, t, r, i) {
@@ -20054,7 +20169,7 @@ function dd() {
 			if (!ev.detail && !pirateHit.hidden && !a().paused) repel$1(true);
 		};
 		function Fe() {
-			!Pe || e.hidden || d() || (yt("O papagaio do pirata passou por aqui", "Levou " + Pe + (Pe > 1 ? " moedas" : " moeda") + " da caixinha. Leve o gato a bordo para proteger a pilha!"), Pe = 0);
+			!Pe || e.hidden || d() || (yt(globalThis.mmWorldNow === 2 ? "O macaco-prego passou por aqui" : "O papagaio do pirata passou por aqui", "Levou " + Pe + (Pe > 1 ? " moedas" : " moeda") + " da caixinha. Leve o gato a bordo para proteger a pilha!"), Pe = 0);
 		}
 		let L = Fe;
 		for (let e of [
@@ -20076,7 +20191,7 @@ function dd() {
 			if (previous !== Ne) {
 				pirateHit.hidden = true;
 				if (Ne) {
-					const name = Ne.gold ? "Pirata Dourado" : "Papagaio do pirata";
+					const name = globalThis.mmWorldNow === 2 ? Ne.gold ? "Macaco Dourado" : "Macaco-prego" : Ne.gold ? "Pirata Dourado" : "Papagaio do pirata";
 					pirateHit.setAttribute("aria-label", "Espantar " + name);
 					if (Ne.gold && !e.hidden && n < 1 && !Ne.resolved) ht(name, Ne.cat ? "O gato vai espantá-lo" : i + " nele para ativar Animal Rush!");
 				}
@@ -20084,7 +20199,7 @@ function dd() {
 			if (p.stolen > r) {
 				m();
 				let t = p.stolen - r;
-				e.hidden || n > 1 || d() ? Pe += t : ht("−" + t + (t === 1 ? " moeda" : " moedas"), "O papagaio do pirata atacou a caixinha");
+				e.hidden || n > 1 || d() ? Pe += t : ht("−" + t + (t === 1 ? " moeda" : " moedas"), (globalThis.mmWorldNow === 2 ? "O macaco-prego atacou a caixinha" : "O papagaio do pirata atacou a caixinha"));
 			}
 		}
 		function Le(e, t) {
@@ -20108,7 +20223,7 @@ function dd() {
 					let e = s(2.2, 4.4, n);
 					m = -1, l = c[0] - r * .8 - (c[0] - o[0]) * e, u = c[1] - r * 1.1 - r * 3.4 * e + Math.sin(n * 9) * r * .05 * (1 - e);
 				}
-				n > 2 && !Ne.said && (Ne.said = 1, ht("Xô, papagaio!", "O gato protegeu suas moedas"));
+				n > 2 && !Ne.said && (Ne.said = 1, ht(globalThis.mmWorldNow === 2 ? "Xô, macaco!" : "Xô, papagaio!", "O gato protegeu suas moedas"));
 			} else if (n < 2.2) {
 				let e = s(0, 2.2, n);
 				l = o[0] + (c[0] - o[0]) * e, u = o[1] + (c[1] - o[1]) * e - Math.sin(e * Math.PI) * r * .6;
@@ -20153,7 +20268,7 @@ function dd() {
 				e.restore();
 			}
 			if (ze) {
-				tt(e, Ze(Ne.gold ? "goldThief" : "thief", () => ze.thief(color)), l, u, m, t / 1e3, d, f, r * 1.55);
+				tt(e, globalThis.mmWorldNow === 2 ? Ze(Ne.gold ? "goldMonkey" : "monkey", () => ze.monkey(color)) : Ze(Ne.gold ? "goldThief" : "thief", () => ze.thief(color)), l, u, m, t / 1e3, d, f, r * 1.55);
 				return;
 			}
 			e.save(), e.translate(l, u), e.scale(m * r * .016, r * .016), ae(e, color, t / 1e3, d, f, !0), e.restore();
@@ -20253,7 +20368,7 @@ function dd() {
 			i === "dog" && (Qe(i, t, r, n), f = He), i === "cat" && (f = Qe(i, t, r, n)), e.save(), e.translate(l[0], l[1]), e.rotate(d), e.scale(u, u), F(e, "#0a2b4840", 0, 1, 22, 4), i === "dog" ? ne(e, a, o, f) : i === "cat" ? ie(e, a, o, f) : ae(e, a, o, 0, !1), e.restore();
 		}
 		function tt(e, t, n, r, i, a, o, s, c) {
-			t.root.rotation.set(o ? 1.05 : 0, i * (o ? 1.25 : .75), 0, "YXZ"), ze.poseParrot(t, a, o, s);
+			t.root.rotation.set(o ? t.pitch ?? 1.05 : 0, i * (o ? 1.25 : .75), 0, "YXZ"), (t.pose || ze.poseParrot)(t, a, o, s);
 			let l = ze.render(t.root, 176, 176, 1.1, .3), u = c * 1.1;
 			e.drawImage(l, n - u / 2, r - u * (o ? .55 : .77), u, u);
 		}
@@ -20389,7 +20504,7 @@ function dd() {
 			if (Ne && !Ne.cat && !Ne.resolved) {
 				if (!pirateHit.hidden && !e.button) { const q = pirateHit.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) { repel$1(!0); return; } }
 				const now = a().t;
-				p.pile && now - (globalThis.mmPirLock || -9) > 1.5 && (globalThis.mmPirLock = now, globalThis.mmHaptic?.(1), ht("Caixinha trancada!", "Espante o " + (Ne.gold ? "Pirata Dourado" : "papagaio do pirata") + " primeiro"));
+				p.pile && now - (globalThis.mmPirLock || -9) > 1.5 && (globalThis.mmPirLock = now, globalThis.mmHaptic?.(1), ht("Caixinha trancada!", "Espante o " + (globalThis.mmWorldNow === 2 ? Ne.gold ? "Macaco Dourado" : "macaco-prego" : Ne.gold ? "Pirata Dourado" : "papagaio do pirata") + " primeiro"));
 				return;
 			}
 			let t = p.pile;
@@ -20516,7 +20631,7 @@ function dd() {
 			d() || e.hidden || mt(at ? ot([(at[0] + at[2]) / 2, at[1]]) : le ? ot(le(p.active ? -2.92 : -1.64, de + .3, 0)) : [innerWidth * .4, innerHeight * .5], t, n);
 		}, _t, vt;
 		function yt(n, r) {
-			_t || (_t = e.createElement("button"), _t.id = "mmCoinToast", _t.type = "button", t.append(_t), _t.onclick = () => _t.hidden = !0), _t.innerHTML = "<i>" + Ct + "</i><div><small>Papagaio do pirata</small><strong></strong><span></span></div>", _t.querySelector("strong").textContent = n, _t.querySelector("span").textContent = r, _t.hidden = !1, clearTimeout(vt), vt = setTimeout(() => _t.hidden = !0, 9e3);
+			_t || (_t = e.createElement("button"), _t.id = "mmCoinToast", _t.type = "button", t.append(_t), _t.onclick = () => _t.hidden = !0), _t.innerHTML = "<i>" + Ct + "</i><div><small>" + (globalThis.mmWorldNow === 2 ? "Macaco-prego" : "Papagaio do pirata") + "</small><strong></strong><span></span></div>", _t.querySelector("strong").textContent = n, _t.querySelector("span").textContent = r, _t.hidden = !1, clearTimeout(vt), vt = setTimeout(() => _t.hidden = !0, 9e3);
 		}
 		function bt() {
 			p.tips.coin || e.hidden || d() || (p.tips.coin = 1, g(), setTimeout(() => xt("Moedas do mar!", "A caixinha recebe moedas de peixes e visitas. " + i + " na pilha para guardar. Se o pirata vier, a caixinha tranca: acerte a ave antes do roubo."), 900));
@@ -20712,7 +20827,7 @@ function dd() {
 			if (!result) return;
 			if (result === "rush") {
 				speedUp(game, p, game.t);
-				globalThis.mmLegToast?.("Fishing Rush!", "Até 75% menos espera por 90 s de linha na água (pausa enquanto o barco navega). Peixe vale ×2. A espera não acumula com a Isca Especial.", game.book.predator.kind === "orca" ? "Orca Dourada" : "Tubarão Dourado");
+				globalThis.mmLegToast?.("Fishing Rush!", "Até 75% menos espera por 90 s de linha na água (pausa enquanto o barco navega). Peixe vale ×2. A espera não acumula com a Isca Especial.", game.book.predator.kind === "orca" ? "Orca Dourada" : globalThis.mmWorldNow === 2 ? "Jacaré Dourado" : "Tubarão Dourado");
 			} else ht("Perigo afastado!", "A pesca continua");
 			m();
 			Kv();
@@ -23648,6 +23763,51 @@ function Wf(e, t, n, r, i, a, o, s) {
 	}
 	e.restore();
 }
+var mmAmzNow = () => globalThis.mmWorldNow === 2;
+function mmJacare(e, t, n, r, i, a, o, s = null, gold = !1) {
+	e.save(), e.translate(t, n), e.rotate(s ?? -.05 + .05 * H(i * .61)), e.scale(r * o * .8, r * .8), e.globalAlpha = a;
+	let D = gold ? "#b0670c" : "#2a3321", B = gold ? "#f0b030" : "#4d5d34", L = gold ? "#fff2a8" : "#cfc190", S = gold ? "#7c4406" : "#1a2015", w = H(2.6 * i), v = .5 + .5 * H(i * .7);
+	e.save(), e.translate(44, 2), e.rotate(.13 * w), Z(e, D, "M0 -13Q40 -11 72 -5Q98 -1 128 2Q98 6 72 8Q40 12 0 12Z"), Z(e, B, "M2 -11Q40 -9 72 -4Q98 0 126 2Q90 -2 70 -2Q40 -5 2 -6Z");
+	for (let t = 0; t < 8; t++) Y(e, S, 4 + t * 15, -11.5 + t * 1.15, 10 + t * 15, -19.5 + t * 2, 16 + t * 15, -10.5 + t * 1.2);
+	e.restore(), Z(e, S, "M22 8Q34 26 20 32L8 30Q16 21 9 10Z"), Z(e, D, "M-72 -8Q-40 -21 0 -19Q32 -17 48 -11L48 12Q20 20 -20 19Q-56 17 -74 8Z"), Z(e, L, "M-72 6Q-40 16 -10 17Q26 17 48 10L48 14Q20 22 -20 21Q-56 19 -74 9Z"), Z(e, B, "M-68 -9Q-30 -20 10 -19Q32 -17 46 -12Q10 -15 -68 -6Z");
+	for (let t = 0; t < 11; t++) J(e, S, -62 + t * 10.5, -17.5 + .6 * Math.abs(t - 5), 3.4, 2.4), J(e, B, -62.6 + t * 10.5, -18.4 + .6 * Math.abs(t - 5), 1.4, 1);
+	Z(e, S, "M-50 10Q-43 27 -57 31L-66 29Q-57 22 -61 12Z"), e.save(), e.translate(-72, 0), e.rotate(-.05 * v), Z(e, D, "M2 -11Q-20 -15 -40 -10Q-60 -7 -68 -3Q-64 2 -40 1Q-20 2 2 5Z"), Z(e, B, "M0 -10Q-20 -13 -40 -9Q-58 -6 -66 -3Q-50 -6 -40 -6Q-20 -8 0 -6Z");
+	for (let t = 0; t < 8; t++) Y(e, "#f4f0dc", -61 + t * 7, .5, -58.5 + t * 7, 4.5, -56 + t * 7, .5);
+	e.save(), e.rotate(.12 * v), Z(e, L, "M2 5Q-25 5 -64 1Q-62 6 -40 8Q-20 11 2 12Z");
+	for (let t = 0; t < 7; t++) Y(e, "#f4f0dc", -58 + t * 7, 3, -55.5 + t * 7, -.5, -53 + t * 7, 3);
+	e.restore(), J(e, D, -10, -12, 8.5, 6.5), J(e, gold ? "#fff6b0" : "#e8c43a", -10, -14, 3.4, 2.8), J(e, "#111", -10, -14, 1, 2.5), J(e, D, -63, -5, 3.6, 2.6), J(e, S, -64, -6.5, 1, .8), e.restore(), e.restore();
+}
+function mmBoto(e, t) {
+	let { x: n, angle: r, dir: i, scale: a, beat: o } = t, g = t.gold, P = g ? "#f0b030" : "#d9808f", Q = g ? "#ffe07a" : "#f2b5bf", R = g ? "#fff6c8" : "#fbe1e4", S = g ? "#b0670c" : "#b55d6c";
+	e.save(), e.translate(n, t.cy), e.scale(i * a, a), e.rotate(r), e.save(), e.translate(-42, 4), e.rotate(.44 * H(o - .82) - .24 * r), Z(e, S, "M8-9Q-19-5-37 4Q-53-5-70-1Q-58 11-41 10Q-45 19-59 25Q-38 30-28 12Q-12 6 9 8Z"), e.restore(), Z(e, S, "M14 8Q6 24 -6 28Q4 14 2 8Z"), Z(e, P, "M-46 4Q-30-12 0-16Q22-20 38-15Q52-11 55-4Q68-4 86-1Q88 2 84 4Q68 6 55 6Q40 16 10 16Q-25 16-46 6Z"), Z(e, R, "M-40 7Q-20 14 10 15Q36 15 52 6Q62 6 82 3Q68 7 55 8Q40 18 10 18Q-25 17-40 7Z"), Z(e, Q, "M-30-6Q0-16 36-13Q10-10-30-2Z"), Y(e, S, -8, -15, 4, -21, 16, -16), Z(e, S, "M20 9Q14 24 2 28Q10 16 8 9Z"), J(e, "#3a1a22", 45, -6, 1.7, 1.7), J(e, "#ffffff", 45.5, -6.6, .6, .6), e.restore();
+}
+function mmGullPal(e, t) {
+	if (e.world !== 2) return null;
+	return Math.floor(t.slot || 0) % 2 ? {
+		k: 2,
+		wf: "#15151a",
+		wn: "#1f1f26",
+		tip: "#0c0c10",
+		bd: "#1a1a1f",
+		bl: "#fff4d0",
+		bk: "#26262c",
+		bs: "#0e0e12",
+		hd: "#1c1c22",
+		ft: "#5a7ad0"
+	} : {
+		k: 1,
+		wf: "#2c6fd1",
+		wn: "#e0322a",
+		tip: "#1d4fa8",
+		bd: "#d42a22",
+		bl: "#e5402e",
+		bk: "#f2c230",
+		bs: "#2c6fd1",
+		hd: "#e0322a",
+		ft: "#5a4a48"
+	};
+}
+
 function Gf(e, t, n, r, i, a, o, s = null, c = !1, gold = false) {
 	e.save(), e.translate(t, n), e.rotate(s ?? -.12 + .09 * H(i * .61)), e.scale(r * o, r), e.globalAlpha = a;
 	let l = 2.94 * i + .58 * H(1.2 * i), u = H(l), d = U(l);
@@ -23835,7 +23995,7 @@ function np(e, t, n, r) {
 		let f = n.y(l);
 		if (s.cy = rl(f, t.Y, W(u / (125 * a))) + u, !(!r && u > (c === "orca" ? 185 : 112) * a)) {
 			s.gold = i.gold;
-			if (c === "pod" ? $f(e, s) : c === "orca" ? Nf(e, s, o, r, t.budget) : c === "shark" ? Gf(e, l, s.cy, d, t.t, e.globalAlpha, 1, s.angle, i.arctic, i.gold) : c === "turtle" ? If(e, l, s.cy, d, t.t, e.globalAlpha, s.angle) : (e.save(), e.translate(l, s.cy), e.scale(s.dir * d, d), e.rotate(s.angle), Qf(e, o, s.pup, Uu(o, 3.46, 6.75), s.dive), e.restore()), r && !t.budget && s.cy > f + 33 * a) for (let n = 0; n < 13; n++) {
+			if (c === "pod" ? (t.world === 2 ? mmBoto(e, s) : $f(e, s)) : c === "orca" ? Nf(e, s, o, r, t.budget) : c === "shark" ? (t.world === 2 ? mmJacare(e, l, s.cy, d, t.t, e.globalAlpha, 1, s.angle, i.gold) : Gf(e, l, s.cy, d, t.t, e.globalAlpha, 1, s.angle, i.arctic, i.gold)) : c === "turtle" ? If(e, l, s.cy, d, t.t, e.globalAlpha, s.angle) : (e.save(), e.translate(l, s.cy), e.scale(s.dir * d, d), e.rotate(s.angle), Qf(e, o, s.pup, Uu(o, 3.46, 6.75), s.dive), e.restore()), r && !t.budget && s.cy > f + 33 * a) for (let n = 0; n < 13; n++) {
 				let r = q(n * .25 + t.t * (.71 + .062 * n), 1), i = l - (c === "shark" ? -1 : s.dir || 1) * d * (57 + 110 * r + 12 * U(n)), o = s.cy - d * (5 + 74 * r + 11 * H(n * 23));
 				e.beginPath(), e.arc(i, o, d * (.63 + n % 4 * .61), 0, tl), e.lineWidth = a * .87, e.strokeStyle = "#d4ffff8c", e.stroke();
 			}
@@ -23865,14 +24025,15 @@ function rp(e, t, n) {
 function ip(e, t, n, r, i) {
 	let a = t.visit;
 	if (a?.kind !== "gull" || a.alpha < .01) return;
+	let mmP = mmGullPal(t, a) || {};
 	let { age: o, landing: s, depart: c, alpha: l } = a, u = 1 - s, d = c, { w: f, t: p, u: m } = t, h = H(o * 10.5 + .48 * U(o * 3.19)), g = 1 - Uu(o, 3.74, 8.08, .62, .38), _ = n - (n + m * 2) * u + (f - n + m * 3) * d, v = r - m * (2.54 * u + 1.02 * H(u * V) + 6 * d + 1.55 * H(V * d) + .12 * g * h), y = Uu(o, 4.8, 5.7, .37, .4) + Uu(o, 6.43, 7.16, .32, .31), b = Uu(o, 3.74, 4.4, .16, .45) + Uu(o, 7.57, 8.12, .38, .16);
 	e.save(), e.globalAlpha = l * (1 - .3 * t.weather.light), e.translate(_, v), e.rotate(-i * (1 - g)), e.scale(m * .016, m * .016), J(e, "#0a2b4860", 0, 0, 16 * (1 - g), 2);
-	for (let t of [-1, 1]) Jd(e, "#d37523", 2, t * 5, -12, t * 6 - 9 * g, -2 - 6 * g, t * 6 + 6 - 11 * g, -1 - 6 * g);
+	for (let t of [-1, 1]) Jd(e, mmP.ft || "#d37523", 2, t * 5, -12, t * 6 - 9 * g, -2 - 6 * g, t * 6 + 6 - 11 * g, -1 - 6 * g);
 	e.translate(0, -16 + 4 * b + 4 * y), e.rotate(.47 * y - .24 * g);
 	let x = (t) => {
-		e.save(), e.translate(-1, -3), e.scale(1, g * (.47 + .71 * h) * (t ? .78 : 1)), e.rotate(t ? .45 : -.35), Z(e, t ? "#85bacb" : "#fffbe6", "M-9 3C-13-26-28-40-52-56Q-21-48-4-30Q7-14 6 0Z"), Z(e, "#133653", "M-52-56Q-34-51-21-43L-28-37Z"), e.restore();
+		e.save(), e.translate(-1, -3), e.scale(1, g * (.47 + .71 * h) * (t ? .78 : 1)), e.rotate(t ? .45 : -.35), Z(e, t ? mmP.wf || "#85bacb" : mmP.wn || "#fffbe6", "M-9 3C-13-26-28-40-52-56Q-21-48-4-30Q7-14 6 0Z"), Z(e, mmP.tip || "#133653", "M-52-56Q-34-51-21-43L-28-37Z"), e.restore();
 	};
-	g > .01 && x(!0), Z(e, "#d4e8ee", "M-9-3L-31-8-17 3Q3 18 14 0L14-9Q7-4-9-3"), J(e, "#fffbed", 2, -2, 14, 8, .03), Z(e, "#77a7ba", "M9-3Q2-11-24-2Q-8 2 3 3Z"), Z(e, "#17304b", "M-24-2L-13-5-11 1Z"), g > .01 && x(!1), e.translate(11, -7), e.rotate(.41 * y + .12 * H(3 * p)), J(e, "#fffef6", 0, 0, 8, 8.3), Y(e, "#ffa41f", 6, -2, 18, 1, 12, 4, 6, 3), J(e, "#142241", 3, -1, 1.72, 1.94), globalThis.mmBeak?.(e, a), e.restore();
+	g > .01 && x(!0), mmP.k && (Z(e, mmP.k === 1 ? "#d42a22" : "#15151a", "M-18-5L-52 3-51 8-16 2Z"), mmP.k === 1 && Z(e, "#2c6fd1", "M-38 0L-52 3-51 8-37 4Z")), Z(e, mmP.bd || "#d4e8ee", "M-9-3L-31-8-17 3Q3 18 14 0L14-9Q7-4-9-3"), J(e, mmP.bl || "#fffbed", 2, -2, 14, 8, .03), Z(e, mmP.bk || "#77a7ba", "M9-3Q2-11-24-2Q-8 2 3 3Z"), Z(e, mmP.bs || "#17304b", "M-24-2L-13-5-11 1Z"), g > .01 && x(!1), e.translate(11, -7), e.rotate(.41 * y + .12 * H(3 * p)), J(e, mmP.hd || "#fffef6", 0, 0, 8, 8.3), mmP.k === 2 ? (J(e, "#fff4d0", 1, 3.5, 5.8, 4.6), J(e, "#5a9ad0", 3, -1, 3, 3), Z(e, "#ff9a1f", "M5-5Q20-9 31-2Q26 3 6 3Z"), Z(e, "#ffd23a", "M5-5Q20-9 31-2Q20-4 6-1Z"), J(e, "#1a1a1f", 30, -1.5, 1.6, 2.2)) : mmP.k === 1 ? (J(e, "#f6f1e6", 2.5, .5, 4.4, 3.8), Z(e, "#f1e6d0", "M5-5Q17-7 15 6Q12 2 6 3Z"), Z(e, "#26262c", "M6 2Q11 2 13 6Q9 4 6 4Z")) : Y(e, "#ffa41f", 6, -2, 18, 1, 12, 4, 6, 3), J(e, "#142241", 3, -1, 1.72, 1.94), globalThis.mmBeak?.(e, a), e.restore();
 }
 function ap(e, t, n, r) {
 	if (!r.mist) return;
@@ -29398,7 +29559,7 @@ function tv(e, t = {}, n = !1) {
 			sun: oe * (.321 + .043 * H((pe.hour - 9) * tl / 24)),
 			castX: Math.min((me ? 7 : 5.74) + .18 * H(p * 1.29) + re * .52, (oe - ue) / le - .48)
 		};
-		t.cold >= .57 !== l && (l = !l, f(c, o)), I.wind = Gu(p, pe), I.visit = ed(I), m.update(I, I.castX), td(m, I), A - te > 12 && (k += 24), A = te, I.dist = k + te;
+		t.cold >= .57 !== l && (l = !l, f(c, o)), globalThis.mmWorldNow = I.world || 0, I.wind = Gu(p, pe), I.visit = ed(I), m.update(I, I.castX), td(m, I), A - te > 12 && (k += 24), A = te, I.dist = k + te;
 		let he = M !== oe || N !== se || Math.abs(n - P) > .001;
 		(he || p < j || j < 0 || pe.flash > .01 || p - j > 1 / (o ? 6 : ie > .015 ? 34 : 13)) && ((M !== oe || N !== se) && (g.width = oe, g.height = Math.ceil(se * .485), M = oe, N = se), af(_, I), Vp(_, I), mmJSky(_, I), Gd(_, I), j = p, P = n), r.drawImage(g, 0, 0), of(r, I), G_(r, I, m), Hd(r, I, !1), globalThis.mmFog?.(r, I), I.cold && (r.save(), r.globalAlpha = I.cold * .42, r.fillStyle = "#519bdc", r.fillRect(0, fe, oe, de - fe + 90), r.restore(), Hp(r, I), Ff(r, I)), mmJWater(r, I), hm(r, I);
 		let ge = K_(r, I, m);

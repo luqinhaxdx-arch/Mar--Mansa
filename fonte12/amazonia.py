@@ -612,3 +612,35 @@ once('Wp(r, I), d && Bg(r, I, ve, d)', 'Wp(r, I), mmJAir(r, I), d && Bg(r, I, ve
 once('update({ t: e, dist: t, sail: n = 0, phase: r, f: i = 0, weather: a, miss: o, sharkLine: s, cabin: c }, l) {\n\t\tthis.large = c, this.miss = o, this.weather = a, this.sea = a?.sea || 0, this.exposure = 1;',
      'update({ t: e, dist: t, sail: n = 0, phase: r, f: i = 0, weather: a, miss: o, sharkLine: s, cabin: c, jungle: mmJg = 0 }, l) {\n\t\tthis.large = c, this.miss = o, this.weather = a, this.sea = (a?.sea || 0) * (1 - .55 * mmJg), this.exposure = 1 - .35 * mmJg;')
 once('l = s.shower * (1 - W((t.cold - .17) / .61));', 'l = Math.min(1, s.shower * (1 - W((t.cold - .17) / .61)) * (1 + .6 * (t.jungle || 0)));')
+
+# ---------------------------------------------------------------- bichos da Amazônia
+# macaco-prego (3D, no lugar do papagaio pirata), jacaré (no lugar do tubarão), boto (golfinhos), arara/tucano (gaivota)
+_AW = 'globalThis.mmWorldNow === 2'
+once('t.cold >= .57 !== l && (l = !l, f(c, o)), I.wind = Gu(p, pe)', 't.cold >= .57 !== l && (l = !l, f(c, o)), globalThis.mmWorldNow = I.world || 0, I.wind = Gu(p, pe)')
+once('function Gf(e, t, n, r, i, a, o, s = null, c = !1, gold = false) {', (here / 'amazonia' / 'bichos.js').read_text(encoding='utf-8') + '\nfunction Gf(e, t, n, r, i, a, o, s = null, c = !1, gold = false) {')
+once('c === "pod" ? $f(e, s) : c === "orca" ? Nf(e, s, o, r, t.budget) : c === "shark" ? Gf(e, l, s.cy, d, t.t, e.globalAlpha, 1, s.angle, i.arctic, i.gold)',
+     'c === "pod" ? (t.world === 2 ? mmBoto(e, s) : $f(e, s)) : c === "orca" ? Nf(e, s, o, r, t.budget) : c === "shark" ? (t.world === 2 ? mmJacare(e, l, s.cy, d, t.t, e.globalAlpha, 1, s.angle, i.gold) : Gf(e, l, s.cy, d, t.t, e.globalAlpha, 1, s.angle, i.arctic, i.gold))')
+# arara / tucano pousando no barco
+once('\tif (a?.kind !== "gull" || a.alpha < .01) return;\n', '\tif (a?.kind !== "gull" || a.alpha < .01) return;\n\tlet mmP = mmGullPal(t, a) || {};\n')
+once('for (let t of [-1, 1]) Jd(e, "#d37523", 2,', 'for (let t of [-1, 1]) Jd(e, mmP.ft || "#d37523", 2,')
+once('e.rotate(t ? .45 : -.35), Z(e, t ? "#85bacb" : "#fffbe6", "M-9 3C-13-26-28-40-52-56Q-21-48-4-30Q7-14 6 0Z"), Z(e, "#133653",',
+     'e.rotate(t ? .45 : -.35), Z(e, t ? mmP.wf || "#85bacb" : mmP.wn || "#fffbe6", "M-9 3C-13-26-28-40-52-56Q-21-48-4-30Q7-14 6 0Z"), Z(e, mmP.tip || "#133653",')
+once('g > .01 && x(!0), Z(e, "#d4e8ee", "M-9-3L-31-8-17 3Q3 18 14 0L14-9Q7-4-9-3"), J(e, "#fffbed", 2, -2, 14, 8, .03), Z(e, "#77a7ba", "M9-3Q2-11-24-2Q-8 2 3 3Z"), Z(e, "#17304b", "M-24-2L-13-5-11 1Z"), g > .01 && x(!1), e.translate(11, -7), e.rotate(.41 * y + .12 * H(3 * p)), J(e, "#fffef6", 0, 0, 8, 8.3), Y(e, "#ffa41f", 6, -2, 18, 1, 12, 4, 6, 3), J(e, "#142241", 3, -1, 1.72, 1.94)',
+     'g > .01 && x(!0), mmP.k && (Z(e, mmP.k === 1 ? "#d42a22" : "#15151a", "M-18-5L-52 3-51 8-16 2Z"), mmP.k === 1 && Z(e, "#2c6fd1", "M-38 0L-52 3-51 8-37 4Z")), Z(e, mmP.bd || "#d4e8ee", "M-9-3L-31-8-17 3Q3 18 14 0L14-9Q7-4-9-3"), J(e, mmP.bl || "#fffbed", 2, -2, 14, 8, .03), Z(e, mmP.bk || "#77a7ba", "M9-3Q2-11-24-2Q-8 2 3 3Z"), Z(e, mmP.bs || "#17304b", "M-24-2L-13-5-11 1Z"), g > .01 && x(!1), e.translate(11, -7), e.rotate(.41 * y + .12 * H(3 * p)), J(e, mmP.hd || "#fffef6", 0, 0, 8, 8.3), mmP.k === 2 ? (J(e, "#fff4d0", 1, 3.5, 5.8, 4.6), J(e, "#5a9ad0", 3, -1, 3, 3), Z(e, "#ff9a1f", "M5-5Q20-9 31-2Q26 3 6 3Z"), Z(e, "#ffd23a", "M5-5Q20-9 31-2Q20-4 6-1Z"), J(e, "#1a1a1f", 30, -1.5, 1.6, 2.2)) : mmP.k === 1 ? (J(e, "#f6f1e6", 2.5, .5, 4.4, 3.8), Z(e, "#f1e6d0", "M5-5Q17-7 15 6Q12 2 6 3Z"), Z(e, "#26262c", "M6 2Q11 2 13 6Q9 4 6 4Z")) : Y(e, "#ffa41f", 6, -2, 18, 1, 12, 4, 6, 3), J(e, "#142241", 3, -1, 1.72, 1.94)')
+# macaco-prego em 3D: mesmo sistema de peças do cachorro, gato e papagaio
+once('\t\t\tlet pe = {\n\t\t\t\tdog: oe,', (here / 'amazonia' / 'macaco.js').read_text(encoding='utf-8') + '\t\t\tlet pe = {\n\t\t\t\tdog: oe,')
+once('\t\t\t\tthief: (e) => de(e, !0),\n', '\t\t\t\tthief: (e) => de(e, !0),\n\t\t\t\tmonkey: (e) => mmMk(e),\n')
+once('t.root.rotation.set(o ? 1.05 : 0, i * (o ? 1.25 : .75), 0, "YXZ"), ze.poseParrot(t, a, o, s);', 't.root.rotation.set(o ? t.pitch ?? 1.05 : 0, i * (o ? 1.25 : .75), 0, "YXZ"), (t.pose || ze.poseParrot)(t, a, o, s);')
+once('tt(e, Ze(Ne.gold ? "goldThief" : "thief", () => ze.thief(color)), l, u, m, t / 1e3, d, f, r * 1.55);',
+     'tt(e, ' + _AW + ' ? Ze(Ne.gold ? "goldMonkey" : "monkey", () => ze.monkey(color)) : Ze(Ne.gold ? "goldThief" : "thief", () => ze.thief(color)), l, u, m, t / 1e3, d, f, r * 1.55);')
+# nomes nos avisos
+once('const name = Ne.gold ? "Pirata Dourado" : "Papagaio do pirata";', 'const name = ' + _AW + ' ? Ne.gold ? "Macaco Dourado" : "Macaco-prego" : Ne.gold ? "Pirata Dourado" : "Papagaio do pirata";')
+once('ht("Xô, papagaio!", "O gato protegeu suas moedas")', 'ht(' + _AW + ' ? "Xô, macaco!" : "Xô, papagaio!", "O gato protegeu suas moedas")')
+once('"O papagaio do pirata atacou a caixinha")', '(' + _AW + ' ? "O macaco-prego atacou a caixinha" : "O papagaio do pirata atacou a caixinha"))')
+once('yt("O papagaio do pirata passou por aqui",', 'yt(' + _AW + ' ? "O macaco-prego passou por aqui" : "O papagaio do pirata passou por aqui",')
+once('"Espante o " + (Ne.gold ? "Pirata Dourado" : "papagaio do pirata") + " primeiro"', '"Espante o " + (' + _AW + ' ? Ne.gold ? "Macaco Dourado" : "macaco-prego" : Ne.gold ? "Pirata Dourado" : "papagaio do pirata") + " primeiro"')
+once('const label = h.kind === "orca" ? h.gold ? "Orca Dourada" : "Orca" : h.gold ? "Tubarão Dourado" : "Tubarão";', 'const label = h.kind === "orca" ? h.gold ? "Orca Dourada" : "Orca" : ' + _AW + ' ? h.gold ? "Jacaré Dourado" : "Jacaré-açu" : h.gold ? "Tubarão Dourado" : "Tubarão";')
+once('ht((event.kind === "orca" ? "Orca" : "Tubarão") + (event.gold ? event.kind === "orca" ? " Dourada" : " Dourado" : ""),', 'ht((event.kind === "orca" ? "Orca" : ' + _AW + ' ? "Jacaré" : "Tubarão") + (event.gold ? event.kind === "orca" ? " Dourada" : " Dourado" : ""),')
+once('ht(event.kind === "orca" ? "Orca!" : "Tubarão!", "Pesca interrompida por "', 'ht(event.kind === "orca" ? "Orca!" : ' + _AW + ' ? "Jacaré!" : "Tubarão!", "Pesca interrompida por "')
+once('game.book.predator.kind === "orca" ? "Orca Dourada" : "Tubarão Dourado")', 'game.book.predator.kind === "orca" ? "Orca Dourada" : ' + _AW + ' ? "Jacaré Dourado" : "Tubarão Dourado")')
+once('<div><small>Papagaio do pirata</small>', '<div><small>" + (' + _AW + ' ? "Macaco-prego" : "Papagaio do pirata") + "</small>')
