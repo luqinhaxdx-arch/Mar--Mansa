@@ -764,3 +764,5 @@ once('\t\tfunction nt(e, t, n, r, i) {',
 \t\t\t}
 \t\t}
 \t\tfunction nt(e, t, n, r, i) {''')
+# mapa do Ártico: os nomes desenhados são só os 12 lugares do Ártico (antes "slice(12)" pegava também os da Amazônia)
+once('\tfor (let e of t.slice(12)) {\n\t\tlet [t, r] = rh(e.mid, !0);', '\tfor (let e of t.slice(12, 24)) {\n\t\tlet [t, r] = rh(e.mid, !0);')

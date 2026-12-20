@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 20/12/2026 | [Correção: nomes no mapa do Ártico](2026-12-20-mapa-artico.md) | A Carta do Ártico mostrava os nomes da Amazônia; agora mostra os do Ártico |
 | 20/12/2026 | [Papagaio vira macaco na Amazônia](2026-12-20-macaco-pet.md) | Na Amazônia o papagaio de estimação voa embora e o macaco-prego toma o lugar dele (e traz as moedas) |
 | 20/12/2026 | [Amazônia: visual novo](2026-12-20-amazonia-visual.md) | 7 lendas redesenhadas, céu e nuvens novos, floresta com volume, jacaré e boto novos, peixes da Piracema detalhados |
 | 20/12/2026 | [Amazônia](2026-12-20-amazonia.md) | Mapa novo: rio na floresta com 12 lugares, 120 peixes, 7 lendas, macaco-prego, jacaré, Piracema, Pororoca e Encontro das Águas |
