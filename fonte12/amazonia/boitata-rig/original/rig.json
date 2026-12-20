@@ -1,0 +1,32 @@
+{
+  "canvas": [
+    1600,
+    1600
+  ],
+  "layers_back_to_front": [
+    "01-base-vitoria-regia-agua.png",
+    "02-fumaca.png",
+    "03-corpo-enrolado.png",
+    "04-cabeca-pescoco.png",
+    "05-fogo-quadro-1.png",
+    "05-fogo-quadro-2.png",
+    "05-fogo-quadro-3.png"
+  ],
+  "pivots_px": {
+    "cabeca_pescoco": [
+      650,
+      760
+    ],
+    "corpo": [
+      800,
+      1180
+    ]
+  },
+  "animation": {
+    "cabeca": "rotacao pequena 1.8deg e avanco leve no pivo do pescoco",
+    "fogo": "alternar 3 quadros a 8-10fps com brilho/opacidade pulsante",
+    "fumaca": "subir devagar e desvanecer em loop",
+    "base": "fixa"
+  },
+  "notes": "Fogo em 3 quadros conforme feedback; camadas alinhadas com sobreposicao."
+}

@@ -1,0 +1,4 @@
+BOITATÁ — KIT RIG EM CAMADAS (Maré Mansa)
+Ordem: base, fumaça, corpo enrolado, cabeça/pescoço, fogo quadros 1-3.
+Prompt para o Claude:
+"Integre o Boitatá usando o kit em camadas anexado, sem redesenhar e sem balançar a imagem inteira. Faça backup/branch, teste só ele na Amazônia no tamanho real e mostre antes/depois + GIF. Monte as camadas alinhadas na ordem do rig.json, cabeça/pescoço com rotação pequena no pivô, corpo com respiração leve, base fixa, fumaça subindo e desvanecendo, fogo alternando os 3 quadros a 8-10fps com brilho pulsante. Ela precisa continuar ameaçadora, nada fofa."
