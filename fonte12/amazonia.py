@@ -586,3 +586,16 @@ once('''"Passagem liberada! Selecione a travessia no mapa. ") + "A viagem leva d
 			const [n, a, ok] = globalThis.mmAmzReq?.() || [0, 0, false];
 			return ok ? "Rota liberada! No mapa, escolha Viajar à Amazônia. Do Mar Aberto a viagem passa pelo Ártico e leva de 11 a 17 minutos. Do Ártico, leva de 4 a 11 minutos. Os peixes do rio rendem mais." : "Para liberar a Amazônia: pesque 1.000 peixes (" + n.toLocaleString("pt-BR") + "/1.000) e descubra 40 espécies do Ártico (" + a + "/40). Peixes repetidos também contam nos 1.000.";
 		}, "mapBtn")),''')
+
+# ---------------------------------------------------------------- cenário da floresta (desenho em amazonia/cena.js)
+once('function Vp(e, { H: t, w: n, h: r, dist: i, t: a, cold: o, weather: s, budget: c }) {', (here / 'amazonia' / 'cena.js').read_text(encoding='utf-8') + '\nfunction Vp(e, { H: t, w: n, h: r, dist: i, t: a, cold: o, weather: s, budget: c }) {')
+once('af(_, I), Vp(_, I), Gd(_, I)', 'af(_, I), Vp(_, I), mmJSky(_, I), Gd(_, I)')
+once('Hp(r, I), Ff(r, I)), hm(r, I);', 'Hp(r, I), Ff(r, I)), mmJWater(r, I), hm(r, I);')
+once('Hd(x, I, !0), Zf(x, I), Up(x, I), gm(x, I)', 'Hd(x, I, !0), Zf(x, I), Up(x, I), mmJUnder(x, I), gm(x, I)')
+once('o || q_(r, I, m, ge), J_(r, I, m, ge)', 'o || q_(r, I, m, ge), mmJNear(r, I, ge), J_(r, I, m, ge)')
+once('Wp(r, I), d && Bg(r, I, ve, d)', 'Wp(r, I), mmJAir(r, I), d && Bg(r, I, ve, d)')
+# chuva tropical: um pouco mais forte na floresta
+# rio: ondas mais baixas que no mar (o barco balança menos)
+once('update({ t: e, dist: t, sail: n = 0, phase: r, f: i = 0, weather: a, miss: o, sharkLine: s, cabin: c }, l) {\n\t\tthis.large = c, this.miss = o, this.weather = a, this.sea = a?.sea || 0, this.exposure = 1;',
+     'update({ t: e, dist: t, sail: n = 0, phase: r, f: i = 0, weather: a, miss: o, sharkLine: s, cabin: c, jungle: mmJg = 0 }, l) {\n\t\tthis.large = c, this.miss = o, this.weather = a, this.sea = (a?.sea || 0) * (1 - .55 * mmJg), this.exposure = 1 - .35 * mmJg;')
+once('l = s.shower * (1 - W((t.cold - .17) / .61));', 'l = Math.min(1, s.shower * (1 - W((t.cold - .17) / .61)) * (1 + .6 * (t.jungle || 0)));')
