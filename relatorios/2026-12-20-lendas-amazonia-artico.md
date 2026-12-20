@@ -1,7 +1,7 @@
 # Lendas da Amazônia no estilo do Ártico
 - Data: 20/12/2026
-- Branch e commits: `boitata-rig` (baseado em `cc8e6bc`; novo commit: "Lendas da Amazônia no estilo do Ártico: Boitatá, Boto, Mula, Onça e Naiá")
-- Publicado no ar? Não (aguardando aprovação do dono; `main` e `amazonia` não foram alterados)
+- Branch e commits: `boitata-rig` → `amazonia` → `main` (`36b2ac9` "Lendas da Amazônia no estilo do Ártico: Boitatá, Boto, Mula, Onça e Naiá")
+- Publicado no ar? Sim (`version.txt`: `86e552e21e2c`, incluindo o Mapinguari em camadas que já estava na base do branch `boitata-rig`)
 - O que o dono pediu: inicialmente integrar o Boitatá pelo kit em camadas; no meio do diagnóstico do kit, mudou de direção e pediu para refazer o Boitatá e o resto das lendas da Amazônia que sobraram (Boto, Mula sem cabeça, Onça Lendária e Naiá) no estilo de arte das lendas do Ártico, sem terminar a integração do kit do Boitatá.
 
 ## O que foi feito
@@ -18,7 +18,7 @@
 
 ## Problemas e pendências
 - O kit `fonte12/amazonia/boitata-rig/` continuou guardado sem uso no branch, pois o dono optou por refazer o Boitatá no estilo das lendas do Ártico (além de o kit original apresentar verde-escuro vazado, camada de fumaça quase vazia e deslocamento dos olhos nos quadros 2 e 3 do fogo).
-- Aguardando o "pode colocar no jogo" do dono para levar `boitata-rig` (que já inclui o Mapinguari em camadas) para `amazonia` e `main`.
+- Publicado na `main` após aprovação do dono ("Pode colocar no jogo!").
 
 ## Save
 - Confirmado: nenhuma chave (`mare-mansa-*`), formato de save ou `build12.py` mudou, e nenhum `localStorage.clear` ou `removeItem` foi adicionado ao código do jogo.
