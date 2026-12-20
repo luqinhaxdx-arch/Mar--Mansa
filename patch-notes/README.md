@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 20/12/2026 | [Lendas da Amazônia no estilo do Ártico](2026-12-20-lendas-amazonia-artico.md) | Boitatá, Boto, Mula sem cabeça, Onça Lendária e Naiá refeitos no estilo das lendas do Ártico |
 | 20/12/2026 | [Mapinguari em camadas](2026-12-20-mapinguari-camadas.md) | Mapinguari com o desenho do kit, animado por partes (braços, respiração, olho, boca) |
 | 20/12/2026 | [Iara em camadas](2026-12-20-iara-camadas.md) | Iara com o desenho do kit, animada por partes (cauda, cabelo, respiração, olhos) |
 | 20/12/2026 | [Correção: nomes no mapa do Ártico](2026-12-20-mapa-artico.md) | A Carta do Ártico mostrava os nomes da Amazônia; agora mostra os do Ártico |

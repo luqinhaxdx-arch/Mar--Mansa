@@ -1,286 +1,465 @@
 // Maré Mansa · Amazônia: as 7 lendas desenhadas no estilo das lendas do Ártico.
 // Cada lenda é desenhada numa tela à parte (com reflexo na água, brilho e faíscas), igual à raposa e ao cervo.
 // Coordenadas locais: chão/água em y = 0, a lenda olha para a esquerda (para o barco).
+// ---------------------------------------------------------------- auxiliares no estilo das lendas do Ártico
 function mmArtRos(e, x, y, r, a = 0) {
-	// roseta de onça: anel quebrado escuro com miolo alaranjado
-	J(e, "#b8681e", x, y, r * .62, r * .5, a);
-	e.strokeStyle = "#20140b", e.lineWidth = r * .32, e.lineCap = "round";
+	// roseta de onça-pintada: miolo âmbar escuro cercado por arcos quebrados e ponto central
+	J(e, "#a85614b8", x, y, r * .68, r * .54, a);
+	e.strokeStyle = "#1c1008", e.lineWidth = r * .34, e.lineCap = "round";
 	for (let k = 0; k < 4; k++) {
-		let b = a + k * 1.62 + .3 * Math.sin(x * 3 + k);
-		e.beginPath(), e.ellipse(x, y, r, r * .82, a, b, b + 1.05), e.stroke();
+		let b = a + k * 1.58 + .28 * Math.sin(x * 3 + k);
+		e.beginPath(), e.ellipse(x, y, r, r * .8, a, b, b + 1.02), e.stroke();
 	}
+	r > 6.5 && J(e, "#221309", x + .6, y, r * .18, r * .16);
 }
-function mmArtFur(e, c, x, y, a, l, w) {
-	// tufo de pelo: folha fina e curva
+function mmArtWave(e, x, t, r, n = 16, c1 = "#fff2d0", c2 = "#ff9a3a") {
+	// espuma, anéis e respingos na linha d'água (padrão da função wp do Ártico)
+	mp(e, x, 0, 0, () => {
+		for (let k = 0; k < 3; k++) {
+			let z = q(t * .78 + k * .33, 1);
+			e.save(), e.globalAlpha *= (1 - z) * .85, e.beginPath(), e.ellipse(0, -1, r * (.5 + .85 * z), 2 + 5.5 * z, 0, Math.PI + .2, tl - .2), e.strokeStyle = c1, e.lineWidth = 1.8, e.stroke(), e.restore();
+		}
+		for (let k = 0; k < n; k++) {
+			let z = q(t * (1 + k * .018) + k * .61, 1), a = Math.sin(481 * k), ox = (k % 2 ? 1 : -1) * r * (.28 + .21 * a + .54 * z), oy = -z * (1 - z) * (54 + 46 * a) - 1;
+			J(e, k % 3 ? c1 + "d8" : c2, ox, oy, (1 - z) * 1.5 + .35, (1 - z) * 3.1 + .3, (k % 2 ? .6 : -.6) * Math.cos(z * Math.PI));
+		}
+		for (let k = 0; k < 13; k++) J(e, k % 3 ? c1 : c2, k * r / 7 - r, -1 + 1.4 * Math.cos(k + t * 3), r * (.12 + .06 * Math.cos(k)), .9 + .95 * (1 + Math.sin(t * 6 + k)));
+	});
+}
+function mmArtFlameSpire(e, x, y, a, s, glow, blue = 0) {
+	// língua de chama facetada no estilo das barbatanas luminosas (Ep) do Dragão do Ártico
 	mp(e, x, y, a, () => {
-		e.beginPath(), e.moveTo(0, 0), e.quadraticCurveTo(l * .5, -w, l, 0), e.quadraticCurveTo(l * .5, w * .4, 0, 0), e.fillStyle = c, e.fill();
+		e.scale(s, s);
+		let g = blue
+			? hp(e, -48, 0, 4, -2, "#fffce8", "#7cf4ff", "#2588f0", "#ff6a18")
+			: hp(e, -48, 0, 4, -2, "#fffbe0", "#ffd448", "#ff6d18", "#9e1c06");
+		Z(e, g, "M8 9Q-16 -7 -52 -5Q-14 -14 -6 -31Q-9 -13 7 -10Z");
+		Z(e, blue ? "#d8ffff" : "#fff2a8", "M-52 -5L-8 -13L-24 -7L6 -5Q-25 -9 -52 -5");
+		Z(e, blue ? "#1c4fb8" : "#b8240a", "M-23 -7L8 6L10 -4Z");
+		glow > .65 && _p(e, -38, -7, 2.5, blue ? "#7cf4ff" : "#ffe078");
 	});
 }
 function mmArtBlink(t) {
-	return 1 - .95 * Math.max(0, Math.cos(t * 1.43)) ** 240;
+	return 1 - .96 * Math.max(0, Math.cos(t * 1.43)) ** 230;
 }
-// ---------------------------------------------------------------- Onça Lendária (sentada, olhando o barco)
-function mmArtOnca(e, t) {
-	let br = Math.sin(t * 1.6), tw = Math.sin(t * .9), ear = Math.max(0, Math.sin(t * 2.3)) ** 12;
-	let coat = hp(e, 0, -150, 0, 0, "#f3b13c", "#e7962a", "#d27e1f", "#b8661a");
-	// rabo, atrás de tudo, balançando
-	mp(e, 86, -20, .1 * tw, () => {
-		let T = "M0 0C30 -6 54 -30 56 -62C58 -88 44 -108 52 -126C56 -134 66 -134 68 -126C60 -104 74 -86 72 -58C70 -20 40 8 2 12Z";
-		Z(e, "#7a4512", T), Z(e, hp(e, 0, -120, 60, 10, "#ffcc62", "#e7962a", "#b0611a"), T);
+// ---------------------------------------------------------------- Onça Lendária (estilo Raposa das Neves: planos facetados, pelos yp, rosetas e brilho de luar)
+function mmArtOnca(e, t, B) {
+	let br = Math.sin(2 * t), sw = Math.sin(t * 1.35), ear = Math.max(0, Math.cos(t * 2.1)) ** 10;
+	let coat = hp(e, -10, -135, 30, 0, "#fff2c2", "#f6b842", "#d9811e", "#8f450e");
+	let lit = hp(e, -60, -110, 20, -10, "#fff9dc", "#f7c75e", "#c9741a");
+	// barranco / pedra com musgo sob as patas (ancora a onça na margem, como o gelo da Raposa)
+	mp(e, 10, 4, 0, () => {
+		Z(e, "#182816", "M-128 2L-114 -8L92 -9L132 2L98 14L-74 16L-116 9Z");
+		Z(e, "#3b6826", "M-128 2L-92 -10L-58 -7L6 -13L98 -9L132 2L34 9L-56 7Z");
+		Z(e, "#7cb04890", "M-112 0L-66 -9L-12 -11L46 -9L98 -5L34 3L-54 2Z");
+		J(e, "#0c140a9c", -6, 0, 86, 5);
+		for (let k = 0; k < 6; k++) yp(e, k % 2 ? "#5a9032" : "#8ec852", -88 + k * 34, -4 + (k % 2) * 3, -1.3 + .4 * Math.sin(k * 2) + .04 * sw, .7, .45);
+	});
+	// cauda longa e fluida atrás do corpo, no estilo da cauda da Raposa
+	mp(e, 62, -16, .06 * sw, () => {
+		let T = "M-6 8C34 16 112 4 134 -46L122 -38Q144 -80 116 -120L116 -108Q96 -140 62 -128Q84 -120 88 -94Q92 -66 56 -32Q32 -14 -4 -8Z";
+		Z(e, hp(e, 120, -125, 40, 10, "#ffe89a", "#e8982a", "#9c4d10", "#3a1c08"), T);
 		e.save(), e.clip(mmArtPath(e, T));
-		for (let [x, y, r] of [[24, -4, 6], [46, -24, 6], [56, -50, 5.5], [58, -76, 5], [54, -100, 4.4]]) mmArtRos(e, x, y, r, .5);
-		Z(e, "#1d130b", "M48 -124C52 -134 70 -136 70 -120C66 -118 56 -116 48 -124Z"), e.restore();
-	});
-	// pernas de trás (lado de lá, mais escuras)
-	Z(e, "#8a4c14", "M-4 -70C-8 -44 -6 -20 -2 -6C-8 -4 -8 2 0 2L22 2C26 0 26 -6 20 -8C20 -30 22 -52 26 -72Z");
-	// corpo
-	let B = "M-62 -150C-72 -112 -66 -66 -46 -38C-20 -10 30 -2 72 -2C100 -2 108 -24 102 -50C96 -78 68 -96 40 -106C14 -118 -10 -146 -22 -170Z";
-	Z(e, "#6a3a10", B), e.save(), e.translate(0, br * .8), Z(e, coat, B), e.save(), e.clip(mmArtPath(e, B));
-	// barriga e peito claros
-	Z(e, hp(e, -60, -100, -20, -20, "#fff3d6", "#f6dcae", "#f6dcae00"), "M-70 -130C-70 -90 -62 -50 -30 -24C-10 -10 30 -4 60 -2L60 20L-80 20Z");
-	// sombra das costas e luz no lombo
-	Z(e, "#9a520f55", "M-20 -150C10 -126 50 -112 80 -92C100 -78 112 -58 110 -40L120 -40L120 -160Z");
-	Z(e, "#ffd98a8c", "M-22 -138C4 -118 40 -104 68 -88C40 -98 10 -110 -14 -126Z");
-	for (let [x, y, r, a] of [[-12, -112, 8, .2], [10, -96, 9, .1], [34, -88, 9.5, -.1], [58, -76, 9, -.2], [80, -60, 8, -.3], [-2, -80, 7.5, .3], [22, -66, 8.5, 0], [46, -56, 8.5, -.2], [70, -38, 8, -.4], [-24, -92, 7, .4], [-6, -54, 6.5, .2], [16, -36, 7, 0], [92, -30, 6, -.5], [-32, -60, 5.5, .3]]) mmArtRos(e, x, y, r, a);
-	e.restore();
-	// coxa de trás (lado de cá), com contorno de luz
-	let K = "M14 -40C14 -72 44 -86 72 -80C100 -72 108 -40 98 -18C90 -4 70 2 48 2C26 2 14 -14 14 -40Z";
-	Z(e, hp(e, 30, -84, 80, 0, "#ffc457", "#e18d26", "#b86419"), K), e.save(), e.clip(mmArtPath(e, K));
-	for (let [x, y, r, a] of [[40, -62, 8, .2], [66, -64, 8.5, -.1], [86, -44, 7.5, -.4], [36, -34, 7.5, .1], [60, -36, 8, 0], [82, -16, 6, -.3], [44, -10, 6, .2]]) mmArtRos(e, x, y, r, a);
-	Z(e, "#ffe7a861", "M22 -56C30 -76 52 -84 72 -80C52 -78 34 -70 22 -56Z"), e.restore();
-	// pata de trás apoiada no chão
-	Z(e, "#6a3a10", "M12 -10C14 -18 40 -18 46 -8C48 -2 44 3 36 3L18 3C10 3 9 -4 12 -10Z"), Z(e, hp(e, 0, -16, 0, 3, "#f8dcaa", "#e2a85c"), "M14 -9C16 -16 38 -16 44 -7C45 -2 42 1 36 1L18 1C12 1 11 -4 14 -9Z");
-	for (let k = 0; k < 3; k++) Jd(e, "#8a5a2a", 1.2, 20 + k * 7, -3, 20 + k * 7, 1);
-	e.restore();
-	// pata da frente (lado de lá)
-	let G = "M-26 -84C-30 -56 -28 -26 -24 -8C-30 -6 -30 2 -22 2L2 2C6 0 6 -6 0 -8C0 -32 2 -60 6 -84Z";
-	Z(e, hp(e, -28, 0, 6, 0, "#c98a46", "#b06a22", "#8a4c14"), G), e.save(), e.clip(mmArtPath(e, G));
-	for (let [x, y] of [[-16, -70], [-6, -58], [-18, -46], [-6, -34], [-14, -22]]) J(e, "#2a1a0e", x, y, 2.4, 2);
-	e.restore();
-	// pata da frente (lado de cá)
-	let F = "M-58 -84C-62 -54 -60 -26 -56 -9C-63 -7 -64 2 -55 3L-28 3C-21 1 -21 -7 -28 -9C-28 -32 -26 -60 -22 -86Z";
-	Z(e, "#6a3a10", F), Z(e, hp(e, -60, 0, -22, 0, "#f8d08a", "#eba23c", "#c9761f"), F), e.save(), e.clip(mmArtPath(e, F));
-	for (let [x, y] of [[-46, -70], [-36, -58], [-48, -46], [-34, -36], [-44, -24], [-30, -18], [-52, -60], [-40, -80]]) J(e, "#2a1a0e", x, y, 2.6, 2.2);
-	Z(e, "#fff2d680", "M-58 -84C-62 -54 -60 -26 -56 -9L-50 -9C-54 -30 -54 -60 -52 -84Z");
-	e.restore();
-	for (let k = 0; k < 3; k++) Jd(e, "#9a6a3a", 1.3, -50 + k * 7, -3, -50 + k * 7, 2);
-	// cabeça (3/4, olhando para a esquerda): larga e pesada como a de uma onça adulta
-	mp(e, -50, -176 + br * 1.2, .04 * Math.sin(t * .5), () => {
-		e.scale(.86, .86);
-		// orelhas pequenas e redondas, bem separadas
-		for (let [x, s, a] of [[-30, 1, -.45], [24, -1, .4]]) mp(e, x, -30, a + (s > 0 ? -.25 * ear : 0), () => {
-			Z(e, "#4a2a0c", "M-12 6C-14 -8 -8 -18 0 -18C9 -17 13 -6 10 6Z"), Z(e, "#e99a34", "M-9 4C-11 -6 -6 -14 0 -14C7 -13 10 -5 8 4Z"), Z(e, "#f8dcb0", "M-5 4C-6 -3 -3 -8 0 -8C4 -8 5 -3 4 4Z"), Z(e, "#1f140b", "M-12 -2C-10 -12 -4 -18 2 -18C-2 -12 -6 -8 -12 -2Z");
-		});
-		// cara larga com papada
-		let Hd = "M-50 2C-52 -22 -30 -38 -4 -38C24 -38 46 -22 44 0C44 14 36 24 26 30C14 38 -18 38 -30 30C-42 24 -50 14 -50 2Z";
-		Z(e, "#5a300c", Hd), Z(e, hp(e, 0, -38, 0, 36, "#f5b444", "#e8962a", "#cf7e22"), Hd), e.save(), e.clip(mmArtPath(e, Hd));
-		// papada e focinho em tom creme (sem bochechas brancas de gatinho)
-		Z(e, hp(e, 0, 0, 0, 36, "#f3c27a", "#fbe6c4"), "M-26 4C-30 22 -16 36 -2 36C14 36 26 22 22 4C14 -2 -18 -2 -26 4Z");
-		Z(e, "#fff4de", "M-14 18C-16 28 -8 34 -2 34C6 34 12 28 10 18C4 22 -8 22 -14 18Z");
-		// pintas da testa e das bochechas
-		for (let [x, y, r] of [[-10, -30, 2.4], [2, -32, 2.6], [14, -29, 2.4], [-22, -26, 2.2], [-4, -22, 2], [8, -22, 2.1], [24, -24, 2.2], [-32, -16, 2.4], [32, -14, 2.4], [-40, -4, 2.2], [38, -2, 2.2], [-38, 10, 2], [34, 12, 2], [-30, 20, 1.8], [28, 22, 1.8], [-6, -12, 1.6], [6, -12, 1.6]]) J(e, "#24170c", x, y, r, r * .9);
-		Z(e, "#ffd47a70", "M-34 -26C-20 -36 6 -38 28 -30C6 -32 -16 -30 -34 -26Z"), Z(e, "#9a520f40", "M-50 2C-48 18 -38 28 -26 32C-38 32 -50 20 -50 2Z");
+		Z(e, "#fff4c690", "M126 -54Q140 -116 74 -126Q108 -114 106 -76Q102 -36 30 -8Q98 -16 126 -54");
+		for (let [x, y, r] of [[34, -4, 6.2], [62, -16, 6.5], [88, -36, 6.2], [108, -62, 6], [116, -90, 5.5], [102, -114, 5]]) mmArtRos(e, x, y, r, -.4);
+		Z(e, "#180f08", "M62 -128Q92 -138 114 -116Q98 -108 82 -116Q72 -122 62 -128Z");
 		e.restore();
-		// olhos dourados que brilham
-		let bl = mmArtBlink(t);
-		for (let [x, s] of [[-20, 1], [14, -1]]) mp(e, x, -9, s * .1, () => {
-			e.scale(s * 1.15, bl * 1.15), Z(e, "#2a170a", "M-10 1C-5 -7 6 -7 10 -1C6 5 -5 6 -10 1Z"), Z(e, hp(e, 0, -6, 0, 5, "#fff6b0", "#ffc02a", "#e07a10"), "M-7.5 .5C-4 -5 5 -5 7.5 -1C4 3.5 -4 4 -7.5 .5Z"), J(e, "#140a04", .5, -.6, 1.6, 4), J(e, "#ffffff", 3, -2.4, 1.5, 1.2);
-		});
-		gp(e, -20, -9, 13, "#ffd040"), gp(e, 14, -9, 13, "#ffd040");
-		// marcas escuras que descem dos olhos
-		mmArtStroke(e, "#3a220e", 1.6, "M-27 -6C-28 2 -26 8 -20 12"), mmArtStroke(e, "#3a220e", 1.6, "M21 -6C22 2 19 8 13 12");
-		// focinho largo, nariz e boca
-		Z(e, "#b9764a", "M-12 6C-12 0 10 0 10 6C8 12 4 15 -1 15C-6 15 -10 12 -12 6Z"), Z(e, "#3a2016", "M-11 5C-11 1 9 1 9 5C7 9 3 11 -1 11C-5 11 -9 9 -11 5Z"), Z(e, "#d9a090", "M-6 3C-4 1.5 2 1.5 4 3C2 4.6 -4 4.6 -6 3Z");
-		mmArtStroke(e, "#3a2016", 1.6, "M-1 11L-1 19M-1 19C-5 21 -10 22 -15 22M-1 19C3 21 8 22 13 22");
-		for (let k = 0; k < 4; k++) J(e, "#3a2016", -10 + (k % 2) * -4, 17 + k * 2, .9, .9), J(e, "#3a2016", 8 + (k % 2) * 4, 17 + k * 2, .9, .9);
-		for (let k = 0; k < 3; k++) mmArtStroke(e, "#fff8e6b0", .9, "M-16 " + (18 + k * 3) + "Q-34 " + (14 + k * 5) + " -50 " + (12 + k * 8)), mmArtStroke(e, "#fff8e6b0", .9, "M14 " + (18 + k * 3) + "Q32 " + (14 + k * 5) + " 46 " + (12 + k * 8));
+		for (let k = 0; k < 6; k++) yp(e, k % 2 ? "#ffd46890" : "#b86416a0", 54 + k * 12, -14 - k * 16, 2.3 + .04 * sw, 1.05, .42);
 	});
-	// pelos do peito
-	for (let k = 0; k < 6; k++) mmArtFur(e, k % 2 ? "#fff6e2" : "#f4d9a8", -66 + k * 2, -132 + k * 11, 2.5 + .05 * k, 9, 3);
+	// pata dianteira de lá (mais escura, dando profundidade)
+	Z(e, "#7a3b0e", "M-34 -102L-74 -90L-72 -15Q-92 -12 -86 -2H-50L-30 -20Z");
+	// tronco sentado (planos facetados, sem contorno cartoon)
+	let Bd = "M66 -22Q84 -74 34 -110L42 -100Q6 -122 -14 -136L-62 -118Q-86 -84 -50 -60L-26 -4Q46 8 66 -22Z";
+	Z(e, coat, Bd);
+	e.save(), e.clip(mmArtPath(e, Bd));
+	Z(e, hp(e, -68, -116, -10, -24, "#fff8e0", "#fae0a2", "#e8a43a00"), "M-84 -126L-20 -132L-14 -10L-86 -4Z");
+	Z(e, "#fff4c678", "M44 -106Q14 -124 -22 -132L-48 -116Q4 -110 38 -90Z");
+	Z(e, "#6a300866", "M46 -98Q80 -70 66 -20L32 -2Q48 -46 28 -86Z");
+	for (let [x, y, r, a] of [[-12, -104, 7.8, .2], [10, -90, 8.6, .1], [32, -80, 8.8, -.1], [52, -64, 8, -.3], [-2, -72, 7.6, .3], [22, -60, 8.2, 0], [44, -44, 7.8, -.2], [-22, -82, 6.8, .4], [-8, -46, 6.5, .2], [14, -32, 7.2, 0], [56, -24, 6.4, -.4]]) mmArtRos(e, x, y, r, a);
+	e.restore();
+	// coxa dobrada de cá (recortada com luz lunar quente, igual à bp)
+	let Th = "M56 -12Q68 -52 38 -74L42 -67Q12 -94 -8 -80L0 -78Q-34 -62 -24 -18L-38 -13Q-50 -9 -46 -3L24 -3Z";
+	Z(e, "#7a3b0e", "M58 -14Q70 -78 4 -86Q-36 -90 -36 -38L-46 -11Q-64 -4 -52 -1L32 0Z");
+	Z(e, lit, Th);
+	e.save(), e.clip(mmArtPath(e, Th));
+	Z(e, "#fff5ca88", "M42 -68Q14 -92 -10 -78Q14 -82 36 -56Z");
+	for (let [x, y, r, a] of [[34, -56, 7.6, -.1], [12, -62, 8, .1], [-8, -50, 7.4, .2], [28, -32, 7.8, -.2], [6, -30, 7.4, 0], [-16, -22, 6.4, .2], [16, -10, 6, -.1]]) mmArtRos(e, x, y, r, a);
+	e.restore();
+	// pata dianteira de cá (firme e forte)
+	let Fp = "M-30 -90L-68 -96L-60 -12Q-78 -11 -76 -2L-42 -2Z";
+	Z(e, hp(e, -68, -70, -34, -6, "#ffeaad", "#f2ae3a", "#9c4c12"), Fp);
+	Z(e, "#fff7d8c0", "M-44 -64L-56 -16Q-78 -15 -76 -2L-62 -3L-60 -10L-58 -3L-44 -3Z");
+	for (let [x, y] of [[-54, -76], [-44, -62], [-56, -48], [-44, -36], [-54, -22]]) J(e, "#221208", x, y, 2.7, 2.2);
+	// peito peludo em camadas (yp como na Raposa)
+	mp(e, -46, -98 + br, 0, () => {
+		Z(e, hp(e, 0, -20, -16, 56, "#fff7df", "#fce09e", "#e59a32", "#a05214"), "M22 -24Q56 -10 64 14L50 8L52 24L34 16Q36 32 10 52L12 38L0 58Q-16 40 -14 32L-18 46Q-36 30 -38 10L-42 18Q-48 -2 -28 -24Z");
+		for (let k = 0; k < 8; k++) yp(e, k % 3 ? "#fff8e69a" : "#e89830a0", 24 - k * 6.5, 2 + Math.sin(k) * 5, -1.15 - k * .12 + .02 * br, .8 + .32 * Math.sin(k + 1), .62);
+	});
+	// cabeça 3/4 de onça adulta (imponente, angular, nada fofa)
+	mp(e, -52, -130 + br * 1.4, .06 * Math.sin(.75 * t) + .04, () => {
+		// orelhas redondas e laterais de onça-pintada (nada pontudas)
+		for (let [s, ox, oy] of [[-1, -30, -21], [1, 28, -22]]) mp(e, ox, oy, s * (.24 + .14 * ear), () => {
+			e.scale(s, 1);
+			Z(e, "#1e1208", "M-13 4C-16 -14 -4 -24 6 -23C16 -22 18 -8 12 7Z");
+			Z(e, hp(e, 2, -20, 0, 4, "#f4b43e", "#d67d1e", "#7a3b0e"), "M-9 4C-11 -10 -2 -18 5 -17C12 -16 13 -6 8 5Z");
+			Z(e, "#fff0c4", "M-5 2C-6 -6 -1 -11 3 -10C7 -9 8 -3 5 2Z");
+		});
+		// crânio largo com bochechas facetadas e mandíbula pesada de onça adulta
+		let Hd = "M-44 -12Q-42 -34 -18 -38L-22 -41L-6 -39Q24 -40 42 -14L50 -10L43 0L52 4Q44 20 26 26L28 30Q14 40 2 43L-16 43Q-30 37 -40 24L-49 17Q-53 2 -44 -12Z";
+		Z(e, hp(e, -16, -40, 8, 43, "#fff2bd", "#f3b03a", "#d67c1c", "#8f450e"), Hd);
+		Z(e, "#fff8d890", "M-32 -28Q-6 -40 26 -28Q4 -32 -24 -22Z");
+		// papada e focinho largo e forte (onça adulta)
+		Z(e, hp(e, -8, 2, -6, 43, "#f6c978", "#fff3d4"), "M-28 12Q-25 38 -7 41Q11 41 16 14Q4 4 -22 6Z");
+		// manchas da testa e bochechas
+		for (let [x, y, r] of [[-18, -28, 2.5], [-6, -31, 2.7], [8, -29, 2.6], [22, -24, 2.5], [-28, -20, 2.3], [32, -14, 2.6], [38, -2, 2.5], [34, 12, 2.3], [-36, -4, 2.2], [-34, 10, 2], [24, 20, 2], [-14, -17, 1.9], [4, -17, 2]]) J(e, "#1e1108", x, y, r, r * .88);
+		// olhos felinos dourados maiores sob sobrancelha marcada e feroz
+		let bl = mmArtBlink(t + .6);
+		for (let [s, ex] of [[-1, -22], [1, 10]]) {
+			mp(e, ex, -7, s * .17, () => {
+				e.scale(s * 1.12, 1.12);
+				Z(e, "#5c2606", "M-13 2Q-2 -12 15 -4Q8 6 -10 5Z");
+				e.scale(1, bl);
+				Z(e, "#1a0c04", "M-11 1Q-2 -9 13 -3Q6 5 -11 1Z");
+				J(e, hp(e, 0, -6, 0, 5, "#fffab8", "#ffc42e", "#d46a0c"), 0, -.2, 6.4, 4.5);
+				J(e, "#140802", -.6, -.3, 1.5, 4.2);
+				J(e, "#ffffff", 2.4, -2, 1.8, 1.4);
+			});
+			gp(e, ex, -7, 17, "#ffd040");
+			for (let k = 0; k < 3; k++) yp(e, k === 1 ? "#d8842290" : "#fff5d298", -4 + s * (16 + k * 4), 16 + k * 3, s === 1 ? 2.9 : .25, .9, .4);
+		}
+		// sobrancelha severa + listras lacrimais
+		Z(e, "#3e1b06", "M-36 -15Q-22 -20 -8 -12Q-20 -13 -33 -10ZM0 -12Q14 -20 28 -14Q14 -13 0 -9Z");
+		mmArtStroke(e, "#2a1408", 1.8, "M-30 -2Q-31 8 -24 14M18 -2Q20 8 12 14");
+		// focinho largo, trufa escura e boca séria
+		Z(e, "#9c5c38", "M-20 12Q-20 4 -6 4Q6 4 6 12Q2 19 -7 19Q-16 19 -20 12Z");
+		Z(e, "#22100a", "M-18 11Q-18 6 -6 6Q4 6 4 11Q1 16 -7 16Q-15 16 -18 11Z");
+		J(e, "#d69a8880", -9, 9, 4.5, 1.2);
+		mmArtStroke(e, "#22100a", 1.7, "M-7 16L-7 25M-7 25Q-13 28 -20 27M-7 25Q0 28 7 27");
+		for (let k = 0; k < 3; k++) mmArtStroke(e, "#fff7dfb0", .95, "M-22 " + (22 + k * 3) + "Q-40 " + (19 + k * 5) + " -54 " + (18 + k * 7)), mmArtStroke(e, "#fff7dfb0", .95, "M10 " + (22 + k * 3) + "Q28 " + (19 + k * 5) + " 42 " + (18 + k * 7));
+		// marca dourada cintilante na testa (como a gema da Raposa das Neves)
+		Y(e, "#c4680c", -13, -27, -6, -37, 1, -27, -6, -18), Y(e, "#fff6b0", -10, -27, -6, -34, -2, -27, -6, -21);
+		_p(e, -6, -27, 2.8 + .9 * Math.sin(t * 3), "#ffe278");
+	});
+	// brilho de moedas ao luar em algumas rosetas
+	if (!B) for (let [k, x, y] of [[0, -10, -104], [1, 22, -60], [2, 34, -56], [3, 6, -30], [4, 88, -36]]) {
+		let s = Math.max(0, Math.sin(t * 2.2 + k * 1.4)) ** 3;
+		s > .08 && _p(e, x, y, 1.8 + 2.6 * s, "#ffe066");
+	}
 }
-// ---------------------------------------------------------------- Boto cor-de-rosa (salta rio abaixo; o chapéu branco boia na água)
+// ---------------------------------------------------------------- Boto cor-de-rosa (estilo Narval de Ouro: arco majestoso, textura perolada, espuma wp e chapéu branco)
 var mmArtBotoB = "M-96 3C-86 1 -74 -1 -66 -3C-64 -15 -58 -27 -42 -29C-30 -30 -24 -25 -14 -25C10 -25 40 -19 62 -10C72 -6 80 -4 86 -3L86 4C68 9 44 17 16 20C-12 22 -34 20 -50 13C-62 9 -78 7 -96 7Z";
 function mmArtBotoBody(e, t) {
-	let w = Math.sin(t * 9);
-	// cauda
-	mp(e, 84, 0, .28 * w, () => {
-		let T = "M-2 -2C8 -12 22 -21 32 -19C26 -10 21 -3 19 1C23 6 28 13 32 20C20 20 8 12 -2 5Z";
-		Z(e, "#8a3f58", T), Z(e, hp(e, 0, -20, 0, 20, "#c97890", "#e99aae", "#b85f7a"), T), Z(e, "#ffe2ea66", "M2 -2C10 -10 20 -16 28 -17C20 -12 12 -6 4 0Z");
+	// usado também pelos botos visitantes em bichos.js (sem contorno grosso de cartoon)
+	let w = Math.sin(t * 8.5);
+	mp(e, 84, 0, .26 * w, () => {
+		let T = "M-2 -2C8 -12 24 -22 34 -19C26 -10 21 -3 19 1C24 6 29 14 34 21C20 20 8 12 -2 5Z";
+		Z(e, hp(e, 0, -20, 0, 20, "#a84464", "#ec92ac", "#7a2c48"), T), Z(e, "#fff0f490", "M2 -2C10 -10 21 -16 30 -17C20 -12 12 -6 4 0Z");
 	});
-	// nadadeira de lá
-	Z(e, "#a24f6a", "M-20 10C-14 22 -2 30 8 30C4 22 -2 16 -6 10Z");
-	// corpo
+	Z(e, "#8e3a58", "M-20 10C-14 22 -2 30 8 30C4 22 -2 16 -6 10Z");
 	let B = mmArtPath(e, mmArtBotoB);
-	e.strokeStyle = "#7c344c", e.lineWidth = 3, e.stroke(B), e.fillStyle = hp(e, 0, -28, 0, 20, "#b9677f", "#e88fa5", "#f6b3c2", "#ffe3e9"), e.fill(B), e.save(), e.clip(B);
-	Z(e, "#a9506a55", "M-60 -30C-30 -24 20 -20 70 -8L90 -8L90 -40L-60 -40Z");
-	Z(e, "#fff2f5c8", "M-52 -16C-34 -24 0 -22 40 -15C4 -17 -30 -17 -52 -13Z");
-	Z(e, "#ffffff70", "M-88 4C-70 6 -50 12 -20 16C10 18 36 14 60 8C36 18 0 22 -30 19C-56 16 -76 9 -88 6Z");
-	// manchas cinza-rosadas, típicas do boto
-	for (let [x, y, r] of [[-10, -12, 6], [14, -8, 5], [34, -6, 4.4], [-22, 2, 4], [50, -2, 3.6]]) e.globalAlpha *= .3, J(e, "#8a3f58", x, y, r, r * .6, .2), e.globalAlpha /= .3;
+	e.fillStyle = hp(e, 0, -29, 0, 21, "#ffe8ef", "#f29ab4", "#c95b7d", "#7d2b48"), e.fill(B), e.save(), e.clip(B);
+	Z(e, "#fff7fa98", "M-58 -16C-34 -27 4 -24 46 -14C8 -19 -32 -19 -58 -12Z");
+	Z(e, "#fff0f578", "M-88 4C-68 7 -46 13 -16 17C14 19 40 15 64 8C38 19 2 23 -28 20C-56 17 -76 10 -88 6Z");
+	for (let k = 0; k < 14; k++) J(e, k % 2 ? "#fff4f880" : "#8c355445", -48 + k * 9.5, -14 + Math.sin(k * 2.3) * 11, 2.2 + (k % 3), 1.1, -.2);
 	e.restore();
-	// crista baixa no lugar da barbatana
-	Z(e, "#a24f6a", "M4 -23C12 -31 26 -31 36 -20Z"), Z(e, "#f3b3c4", "M8 -23C14 -28 24 -28 31 -21Z");
-	// boca, olho, respiradouro
-	mmArtStroke(e, "#7c344c", 1.4, "M-93 4C-80 5 -70 5 -60 2"), mmArtStroke(e, "#ffe3e9", 1, "M-90 6C-80 7 -70 7 -62 5");
-	J(e, "#3a1420", -44, -8, 3.2, 2.8), J(e, "#ffffff", -43, -9, 1.1, 1), mmArtStroke(e, "#a24f6a", 1.2, "M-38 -27C-35 -29 -31 -29 -29 -27");
-	// nadadeira de cá
-	mp(e, -24, 12, .25 * Math.sin(t * 9 + 1), () => {
-		let P = "M0 0C4 14 14 24 26 26C22 16 14 6 8 -1Z";
-		Z(e, "#8a3f58", P), Z(e, hp(e, 0, 0, 20, 24, "#f6b3c2", "#d07a92"), P);
+	Z(e, "#d87694", "M4 -23C12 -30 26 -30 36 -20Z"), Z(e, "#ffdfe8", "M9 -23C14 -27 24 -27 30 -21Z");
+	mmArtStroke(e, "#7c2e4a", 1.2, "M-93 4C-80 5 -70 5 -60 2");
+	J(e, "#280c18", -44, -8, 2.8, 2.5), J(e, "#ffffff", -43, -9, 1.1, 1);
+	mp(e, -24, 12, .22 * Math.sin(t * 8.5 + 1), () => {
+		Z(e, hp(e, 0, 0, 22, 24, "#ffd4e0", "#c25878", "#7e2d4a"), "M0 0C4 14 14 24 26 26C22 16 14 6 8 -1Z");
 	});
 }
-function mmArtHat(e, x, y, a, s) {
+function mmArtHat(e, x, y, a, s, t = 0) {
 	mp(e, x, y, a, () => {
-		e.scale(s, s), J(e, "#00000030", 0, 4, 30, 4);
-		Z(e, "#d8d0c0", "M-30 0C-30 -6 30 -6 30 0C30 5 -30 5 -30 0Z"), Z(e, hp(e, 0, -6, 0, 4, "#fffef8", "#ece4d2"), "M-29 -1C-29 -6 29 -6 29 -1C29 3 -29 3 -29 -1Z");
-		Z(e, hp(e, -14, 0, 14, 0, "#e6ddca", "#fffdf6", "#ded4c0"), "M-15 -3C-16 -14 -12 -22 0 -22C12 -22 16 -14 15 -3Z"), Z(e, "#c9bfa9", "M-6 -21C-2 -18 2 -18 6 -21C3 -23 -3 -23 -6 -21Z");
-		Z(e, "#2a2420", "M-15.5 -8C-6 -6 6 -6 15.5 -8L15.2 -4C6 -2 -6 -2 -15.2 -4Z"), Z(e, "#5a4c44", "M-15 -7.5C-6 -5.6 6 -5.6 15 -7.5L15 -6.8C6 -5 -6 -5 -15 -6.8Z");
+		e.scale(s, s);
+		J(e, "#0b1e2855", 0, 3, 33, 4.5);
+		Z(e, hp(e, -32, -4, 32, 4, "#b8c0c8", "#ffffff", "#fff5dc", "#c4bab0"), "M-32 0C-32 -7 32 -7 32 0C32 5 -32 5 -32 0Z");
+		Z(e, "#ffffff", "M-29 -1C-24 -5 24 -5 29 -1C16 -2 -16 -2 -29 -1Z");
+		Z(e, hp(e, -16, -22, 16, 0, "#d4dce2", "#ffffff", "#fff9eb", "#c8beae"), "M-16 -3C-17 -15 -13 -24 0 -24C13 -24 17 -15 16 -3Z");
+		Z(e, "#c6bcb0", "M-7 -22C-2 -18 2 -18 7 -22C3 -25 -3 -25 -7 -22Z");
+		Z(e, hp(e, -16, 0, 16, 0, "#1c1824", "#4a2438", "#1c1824"), "M-16.5 -9C-6 -6.5 6 -6.5 16.5 -9L16.2 -4.5C6 -2.5 -6 -2.5 -16.2 -4.5Z");
+		Z(e, "#ffdf89", "M-15.5 -8.5C-6 -6.4 6 -6.4 15.5 -8.5L15.5 -7.5C6 -5.5 -6 -5.5 -15.5 -7.5Z");
+		_p(e, 14, -18, 2.2 + 1.1 * Math.sin(t * 3), "#ffdf89");
 	});
 }
 function mmArtBoto(e, t, B) {
-	let k = t * .42 % 1, air = k < .6, s = k / .6;
-	// chapéu boiando atrás
-	mmArtHat(e, 150 + 10 * Math.sin(t * .4), -3 + 2.5 * Math.sin(t * 1.5), .07 * Math.sin(t * 1.2), 1.15);
-	for (let j = 0; j < 2; j++) {
-		let q = (t * .5 + j * .5) % 1;
-		e.globalAlpha = (1 - q) * .7, e.beginPath(), e.ellipse(150, 1, 30 + 30 * q, 3 + 4 * q, 0, 0, tl), e.strokeStyle = "#ffe8ee", e.lineWidth = 1.6, e.stroke(), e.globalAlpha = 1;
+	let n = t * 1.15, r = Math.cos(n), bob = 8 * Math.sin(n * .48);
+	let bodyGrad = hp(e, 0, -90, -34, -10, "#fff2f6", "#f7a4be", "#d05d82", "#742446", "#3d1636");
+	let bellyGrad = hp(e, 4, -18, -28, 30, "#fffdf6", "#ffe9ee", "#f3b8c8", "#c26c88");
+	// chapéu branco lendário boiando na água logo à frente do boto
+	let hx = -132 + 8 * Math.sin(t * .45), hy = -3 + 2 * Math.sin(t * 1.6);
+	gp(e, hx, hy - 8, 34, "#ffd8e8");
+	mmArtHat(e, hx, hy, .07 * Math.sin(t * 1.3), 1.15, t);
+	for (let k = 0; k < 2; k++) {
+		let z = q(t * .52 + k * .5, 1);
+		e.save(), e.globalAlpha *= (1 - z) * .8, e.beginPath(), e.ellipse(hx, -1, 32 + 34 * z, 2.5 + 4 * z, 0, Math.PI, tl), e.strokeStyle = "#fff2f6", e.lineWidth = 1.7, e.stroke(), e.restore();
 	}
-	if (air) {
-		let x = 100 - 200 * s, y = -Math.sin(Math.PI * s) * 125, dx = -200, dy = -125 * Math.PI * Math.cos(Math.PI * s);
-		// rastro de gotas
-		for (let j = 1; j < 9; j++) {
-			let u = s - j * .022;
-			if (u < 0) break;
-			J(e, j % 2 ? "#fff3f6" : "#ffc4d2", 100 - 200 * u + 4 * Math.sin(j * 7), -Math.sin(Math.PI * u) * 125 + 5 * j, 2.6 - j * .2, 3 - j * .2);
+	// corpo do boto emergindo em arco majestoso (espelhado para olhar para a esquerda, estilo Narval de Ouro)
+	mp(e, 24, -48 - 28 * r + bob, .08 + .15 * Math.sin(n), () => {
+		// cauda bifurcada lá atrás
+		mp(e, 108, 84, .28 * Math.sin(n), () => {
+			Z(e, bodyGrad, "M-18 -20L10 12Q26 -22 90 -15Q46 16 28 26Q58 44 50 76Q24 64 8 44L-22 -2Z");
+			Z(e, "#ffe4ec88", "M-12 -14L10 10Q28 -18 82 -14Q38 4 14 14Z");
+		});
+		// nadadeira peitoral de lá (curta e curva como a do boto real)
+		mp(e, -34, 4, -.26 * Math.cos(n * 1.6), () => {
+			e.scale(.78, .78);
+			Z(e, "#8e3456", "M12 -14Q-20 20 -26 52Q-36 42 -36 22Q-40 -6 -14 -26Z");
+			Z(e, "#f7a8c2", "M-12 6Q-24 30 -26 52Q-14 28 -12 6");
+		});
+		// silhueta principal de boto amazônico (bico fino longo + melão + dorso arqueado com crista baixa)
+		let Bd = "M126 102Q124 14 68 -18Q34 -42 0 -52C-34 -80 -82 -86 -98 -56Q-114 -44 -146 -32Q-148 -24 -106 -22Q-88 -16 -72 -12Q-20 8 24 44Q64 80 114 114Z";
+		Z(e, bodyGrad, Bd);
+		e.save(), e.clip(mmArtPath(e, Bd));
+		// barriga perolada creme-rosada
+		Z(e, bellyGrad, "M118 114Q44 42 14 12Q-22 -22 -52 -26Q-84 -36 -112 -32L-146 -12L122 132Z");
+		// linhas sutis de dobras/fluxo (como no Tp)
+		for (let k = 0; k < 6; k++) e.beginPath(), e.moveTo(-94 + 7 * k, -34 + 2 * k), e.bezierCurveTo(-42 + k * 9, -12 + k, 42 - k * 2, 28 + 3 * k, 64, 84), e.strokeStyle = "#a8446858", e.lineWidth = 1.1, e.stroke();
+		// manchas peroladas e douradas características do estilo Ártico
+		if (!B) for (let k = 0; k < 110; k++) {
+			let px = 118 - q(k * 47.6, 214), py = -38 + .44 * px + ((px + 18) * .048) ** 2 + 26 * Math.sin(55 * k);
+			J(e, ["#ffdf89", "#fff2f69c", "#f498b4", "#ffd2e0", "#8e2e52"][k % 5], px, py, 1 + 1.6 * (1 + Math.cos(k * 495)), .55 + 1.2 * Math.abs(Math.sin(k)), .5);
 		}
-		mp(e, x, y, Math.atan2(-dy, -dx), () => mmArtBotoBody(e, t));
-		s < .3 && mmArtSplash(e, 100, 0, 34, s / .3, 0, 11);
-	} else {
-		let q = (k - .6) / .4;
-		mmArtSplash(e, -100, 0, 40, Math.min(1, q * 1.3), 0, 12);
-	}
-}
-// ---------------------------------------------------------------- fogo (Mula e Boitatá)
-// língua de fogo que nasce em (0,0) e sobe até (dx,-h); w = largura da base
-function mmArtTongue(e, c, w, h, dx, t, k) {
-	let a = Math.sin(t * 11 + k * 2.3) * w * .35, b = Math.sin(t * 7 + k) * w * .3;
-	e.beginPath(), e.moveTo(-w, 0), e.bezierCurveTo(-w * 1.1, -h * .35, -w * .3 + a, -h * .55, dx + b * .5, -h), e.bezierCurveTo(w * .5 + a, -h * .6, w * 1.15, -h * .3, w, 0), e.quadraticCurveTo(0, w * .5, -w, 0), e.fillStyle = c, e.fill();
-}
-function mmArtFire(e, x, y, w, h, lean, t, k = 0, blue = 0) {
-	mp(e, x, y, 0, () => {
-		let C = blue ? [["#1f4fd0d0", 1], ["#2f9cffd8", .82], ["#ffb43ae0", .58], ["#fff4c4", .34]] : [["#b8200cd0", 1], ["#ff5a1ae0", .84], ["#ffa52ee8", .6], ["#fff2b0", .36]];
-		for (let j = 0; j < 3; j++) {
-			let o = (j - 1) * w * .55, hh = h * (j === 1 ? 1 : .7 + .15 * Math.sin(t * 5 + j + k)), f = .85 + .15 * Math.sin(t * 13 + j * 3 + k);
-			for (let [c, z] of C) mp(e, o, 0, 0, () => mmArtTongue(e, c, w * z * (j === 1 ? 1 : .7), hh * z * f, lean * hh * z, t, j + k));
-		}
-	});
-}
-function mmArtEmbers(e, x, y, n, t, sp, up, col) {
-	for (let j = 0; j < n; j++) {
-		let z = q(t * sp + j * .618, 1), px = x + (j * 37 % 50 - 25) - z * up * .6 + 8 * Math.sin(t * 3 + j), py = y - z * up;
-		e.globalAlpha = (1 - z) * .95, J(e, j % 3 ? col : "#fff4c0", px, py, 2.2 * (1 - z) + .6, 2.2 * (1 - z) + .6);
-	}
-	e.globalAlpha = 1;
-}
-// ---------------------------------------------------------------- Mula sem cabeça (galopa pela margem, fogo no lugar da cabeça)
-function mmArtLeg2(e, x, y, a, b, l1, l2, w1, w2, c1, c2, shoe) {
-	mp(e, x, y, a, () => {
-		e.beginPath(), e.moveTo(-w1, -6), e.bezierCurveTo(-w1 * 1.15, l1 * .4, -w2 * 1.5, l1 * .8, -w2 * 1.1, l1), e.lineTo(w2 * 1.1, l1), e.bezierCurveTo(w2 * 1.4, l1 * .7, w1 * .9, l1 * .3, w1, -6), e.closePath(), e.fillStyle = c1, e.fill();
-		mp(e, 0, l1, b, () => {
-			J(e, c2, 0, 0, w2 * 1.2, w2 * 1.1), e.beginPath(), e.moveTo(-w2 * .8, 0), e.lineTo(-w2 * .62, l2 - 8), e.quadraticCurveTo(-w2 * .9, l2 - 3, -w2 * .7, l2), e.lineTo(w2 * 1.1, l2), e.quadraticCurveTo(w2, l2 - 6, w2 * .7, l2 - 9), e.lineTo(w2 * .8, 0), e.closePath(), e.fillStyle = c2, e.fill();
-			// casco e ferradura em brasa
-			e.beginPath(), e.moveTo(-w2 * .95, l2 - 1), e.lineTo(w2 * 1.3, l2 - 1), e.lineTo(w2 * 1.55, l2 + 8), e.lineTo(-w2 * 1.05, l2 + 8), e.closePath(), e.fillStyle = "#15100c", e.fill();
-			X(e, shoe, -w2 * 1.1, l2 + 6.2, w2 * 2.7, 2.4);
+		// luz de recorte (rim-light) brilhante no dorso e melão
+		Z(e, "#ffd8e690", "M116 50Q70 -26 4 -50Q-48 -84 -92 -62Q-34 -78 20 -28Q68 -10 116 50");
+		Z(e, "#ffffffc4", "M118 52Q92 -18 8 -50Q76 -20 118 52M-6 -52Q-66 -92 -96 -58Q-58 -82 -6 -52");
+		e.restore();
+		// bico e sorriso sutil do boto
+		Z(e, "#6a203e", "M-144 -29Q-118 -27 -84 -24L-82 -21Q-114 -24 -144 -27Z");
+		Z(e, "#fff4f8c0", "M-144 -32Q-120 -38 -98 -48Q-118 -35 -144 -30Z");
+		// sobrancelha suave e olho expressivo que pisca (vp)
+		Z(e, "#5a1b36", "M-44 -42Q-56 -56 -76 -50L-66 -49Q-54 -37 -44 -42Z");
+		mp(e, -64, -46, 0, () => {
+			e.scale(1, mmArtBlink(t - .7));
+			J(e, "#3a1024", 0, 0, 6.2, 5.6);
+			J(e, "#d86a42", -1, 0, 3.8, 3.8);
+			J(e, "#180610", -1.5, 0, 2.8, 3.2);
+			J(e, "#ffffff", -2.4, -1.6, 1.7, 1.6);
+		});
+		// nadadeira peitoral de cá (curva elegante com borda dourada luminosa)
+		mp(e, 4, 2, -.15 * Math.sin(t * 2), () => {
+			e.scale(.82, .82);
+			Z(e, "#ffe4a8", "M-3 -10C13 -6 84 -14 104 38C68 18 36 44 -6 3Z");
+			Z(e, bodyGrad, "M-4 -9C13 -2 80 -13 100 34C66 16 38 42 -6 2Z");
+			Z(e, "#ffd0e0a0", "M-4 -9C24 4 72 -8 94 26C58 -4 32 16 -4 -9");
+			for (let k = 0; k < 14; k++) J(e, k % 2 ? "#ffdf89" : "#ffe8f0", 20 + k * 3.8, 8 + .62 * k + 4 * Math.sin(24 * k), 1.8 + Math.sin(k), .9, .6);
 		});
 	});
+	// espuma realista e gotas brilhando na água (estilo wp)
+	mmArtWave(e, 86 - 10 * r, t, 86, B ? 14 : 30, "#fff2f6", "#ff9ac0");
+	if (!B) for (let k = 0; k < 14; k++) {
+		let z = q(t * .54 + k * .293, 1);
+		_p(e, 128 - z * 34 + Math.sin(k * 37) * 48, -76 * z + 12 * Math.sin(k) - 8, .3 + 2.6 * Math.sin(z * Math.PI), k % 2 ? "#ffdf89" : "#ffd0e2");
+	}
+}
+// ---------------------------------------------------------------- Mula sem cabeça (estilo Cervo de Cristal: galope articulado xp, planos de fogo e crina em 7 camadas)
+function mmArtMulaLeg(e, x, y, ph, front, back, t) {
+	let lift = Math.max(0, Math.sin(ph)), sx = x + 26 * Math.cos(ph) + (front ? 2 : -14), sy = -6 - (front ? 34 : 22) * lift;
+	let bend = (front ? 1 : -1) * (10 + lift * (front ? 16 : 8)), mx = (x + sx) * .5 + bend, my = y * .45 + sy * .55 - 4 * lift;
+	let seg = (x1, y1, x2, y2, w1, w2) => {
+		let len = Math.hypot(x2 - x1, y2 - y1);
+		mp(e, x1, y1, Math.atan2(y1 - y2, x1 - x2) + Math.PI / 2, () => {
+			let g = back ? "#261412" : hp(e, -w1, 0, w1, 1, "#20100e", "#5e2d1e", "#d46a28");
+			e.beginPath(), e.moveTo(-w1, 0), e.quadraticCurveTo(-w1 * .9, len * .48, -w2, len), e.lineTo(w2, len), e.quadraticCurveTo(w1 * .5, len * .58, w1, 0), e.arc(0, 0, w1, 0, -Math.PI, !0), e.fillStyle = g, e.fill();
+			back || Y(e, "#ffb860a0", w1 * .72, 0, w2, len, w1 * .84, len * .5);
+		});
+	};
+	seg(x, y, mx, my, front ? 10 : 16, 5.2), seg(mx, my, sx, sy, 5.2, 3.2);
+	mp(e, sx, sy, lift * 1.05, () => {
+		Z(e, back ? "#1e100d" : "#24120e", "M-4 -2L4 -2L12 6L-6 7Z");
+		Z(e, "#ff8820", "M-5 5L12 5L11 7.5L-6 7.5Z");
+		Z(e, "#fff0a0", "M3 0L12 6L8 6.5Z");
+		Z(e, "#ff9e3880", "M-4 -8L3 -5L8 1L2 0L-6 2Z");
+	});
+	!back && lift < .02 && _p(e, sx, -1, 3.6 + 1.8 * Math.cos(ph), "#ffbe48");
 }
 function mmArtMula(e, t, B) {
-	let ph = t * 8.5, bob = -5 * Math.abs(Math.sin(ph)), gl = .75 + .25 * Math.sin(t * 13), L = (o) => Math.sin(ph + o);
-	let dk = "#1a120d", c1 = "#3e2c22", c2 = "#2c2018", sh = Md("#ff8a2a", "#fff0a0", gl * .5);
+	let n = t * 3.1, bob = 3.2 * Math.sin(n * 2), hy = -84 + bob, gl = .78 + .22 * Math.sin(t * 11);
 	// pernas de lá
-	mmArtLeg2(e, 34, -84 + bob, .55 * L(2.4), .9 * Math.max(0, L(3.4)), 40, 44, 11, 5, c2, dk, sh);
-	mmArtLeg2(e, -48, -88 + bob, -.5 * L(.9), -.8 * Math.max(0, L(1.9)) + .15, 42, 44, 14, 5, c2, dk, sh);
-	// rabo de fogo, varrido para trás
-	mp(e, -80, -118 + bob, -1.15 + .12 * Math.sin(t * 6), () => {
-		mmArtFire(e, 0, 0, 12, 78, -.35, t, 7), mmArtFire(e, 6, 4, 8, 52, -.5, t, 9);
-	});
-	mp(e, 0, bob, 0, () => {
-		let Bd = "M-78 -120C-70 -132 -50 -134 -32 -128C-10 -122 14 -124 34 -130C52 -140 70 -152 84 -164L102 -142C92 -126 80 -108 72 -96C64 -84 50 -78 40 -80C20 -82 -20 -84 -40 -82C-56 -80 -70 -86 -80 -96C-86 -104 -86 -114 -78 -120Z";
-		Z(e, "#0e0a07", Bd), e.save(), e.translate(1.2, 1.2), Z(e, hp(e, 0, -150, 0, -78, "#5e4434", "#3e2c22", "#2a1e17", "#1a130e"), Bd), e.restore();
-		e.save(), e.clip(mmArtPath(e, Bd));
-		// luz do fogo no pescoço e nas costas
-		Z(e, hp(e, 110, -160, 10, -110, "#ffb04ae0", "#ff7a2a70", "#ff7a2a00"), "M-40 -140C10 -128 50 -146 90 -170L130 -170L130 -90L-40 -110Z");
-		Z(e, hp(e, -90, -130, -50, -100, "#ff9a3aa0", "#ff7a2a00"), "M-90 -140L-40 -140L-40 -80L-90 -80Z");
-		// músculos: espádua e anca
-		mmArtStroke(e, "#0e0a0790", 2.2, "M30 -126C40 -110 44 -96 40 -82M-30 -126C-44 -110 -58 -100 -78 -98M-6 -84C10 -82 24 -82 38 -82");
-		Z(e, "#ffd89a30", "M-70 -124C-50 -130 -36 -128 -22 -124C-40 -124 -56 -122 -70 -118Z");
-		e.restore();
-		// crina de fogo ao longo do pescoço
-		for (let j = 0; j < 5; j++) mmArtFire(e, 40 + j * 10, -134 - j * 6.5, 5, 22 + 6 * Math.sin(t * 9 + j), -.9, t, j + 3);
-		// arreio quebrado com corrente
-		mmArtStroke(e, "#6a4a2a", 4, "M82 -150C74 -136 70 -122 72 -108"), J(e, "#d9b45a", 77, -136, 3.2, 3.2);
-		e.strokeStyle = "#b09878", e.lineWidth = 1.7;
-		for (let j = 0; j < 5; j++) e.beginPath(), e.ellipse(72 - j * 4 + 3 * Math.sin(t * 6 + j), -106 + j * 6, 2.4, 3.4, .5, 0, tl), e.stroke();
-		// o fogo no lugar da cabeça
-		gp(e, 100, -168, 70, "#ff9030");
-		mp(e, 93, -153, .55, () => {
-			mmArtFire(e, 0, 0, 22, 100, -.75, t, 0), mmArtFire(e, -14, 4, 12, 56, -.9, t, 4), mmArtFire(e, 14, 2, 12, 60, -.6, t, 5);
-		});
-		J(e, "#fff2b0", 93, -153, 12, 6, .65), J(e, "#ffffff", 93, -153, 6, 3, .65);
+	mmArtMulaLeg(e, -64, hy, n + Math.PI * .54, !1, !0, t);
+	mmArtMulaLeg(e, 38, hy, n + Math.PI, !0, !0, t);
+	// rabo de fogo em camadas fluidas (como a cauda do Cervo de Cristal)
+	mp(e, -84, hy - 12, .16 * Math.sin(t * 2.4), () => {
+		Z(e, hp(e, 8, -8, -106, 36, "#fff2a0", "#ff841c", "#b81d0a"), "M10 -10C-36 -22 -42 32 -112 22Q-94 32 -66 29Q-80 42 -102 42Q-48 54 -30 20L-38 33Q-14 26 6 4Z");
+		Z(e, "#fff4b0c8", "M6 -6C-30 -14 -42 22 -94 22Q-52 34 -32 10Q-14 14 4 0Z");
+		for (let k = 0; k < 6; k++) yp(e, k % 2 ? "#ffe878" : "#ff5a18", -8 - 14 * k, 2 + k * 5, -.42 + .24 * Math.cos(t * 5 + k), 1.4, .44);
 	});
 	// pernas de cá
-	mmArtLeg2(e, 48, -86 + bob, .55 * L(0), .9 * Math.max(0, L(1)), 40, 44, 13, 5.6, c1, c2, sh);
-	mmArtLeg2(e, -60, -92 + bob, -.55 * L(3.6), -.85 * Math.max(0, L(4.6)) + .15, 44, 44, 17, 5.6, c1, c2, sh);
-	mmArtEmbers(e, 0, -6, B ? 6 : 14, t, 1.4, 50, "#ffb040");
-}
-// ---------------------------------------------------------------- Boitatá (cobra de fogo que desliza sobre o rio, olhos enormes)
-function mmArtBoitata(e, t, B) {
-	let N = B ? 18 : 26, P = [];
-	for (let i = 0; i <= N; i++) {
-		let f = i / N;
-		P.push([-150 + i * 17 - 6 * Math.sin(t * 2 + i * .3), -10 + 32 * Math.sin(t * 3.2 - i * .42) * (.2 + .8 * f) - 30 * (1 - f) ** 2, 19 * (1 - .74 * f ** 1.3)]);
-	}
-	// chamas azuis e laranjas ao longo do corpo (de trás para frente)
-	e.save(), e.globalCompositeOperation = "lighter";
-	for (let i = N; i >= 1; i--) {
-		let [x, y, w] = P[i], [x0, y0] = P[i - 1], a = Math.atan2(y0 - y, x0 - x);
-		gp(e, x, y, w * 2.6, i % 2 ? "#2f7cff" : "#ff7a1e");
-		mp(e, x, y - w * .3, a * .3, () => mmArtFire(e, 0, 0, w * .8, w * (3.2 + .8 * Math.sin(t * 6 + i)), .75, t, i, i % 3 === 0 ? 0 : 1));
-	}
-	e.restore();
-	// o corpo: brasa dourada com escamas
-	for (let [c, z] of [["#7a1a06", 1.15], ["#e0501a", 1], ["#ffa53a", .7], ["#ffe08a", .4], ["#fffbe6", .16]]) {
-		e.strokeStyle = c, e.lineCap = "round", e.lineJoin = "round";
-		for (let i = 0; i < N; i++) e.lineWidth = (P[i][2] + P[i + 1][2]) * z, e.beginPath(), e.moveTo(P[i][0], P[i][1]), e.lineTo(P[i + 1][0], P[i + 1][1]), e.stroke();
-	}
-	// escamas de brasa
-	for (let i = 1; i < N; i += 1) {
-		let [x, y, w] = P[i];
-		e.globalAlpha = .55 + .45 * Math.sin(t * 8 + i), J(e, i % 2 ? "#3a7cff" : "#fff0b0", x, y - w * .35, w * .34, w * .22), e.globalAlpha = 1;
-	}
-	// cabeça
-	let [hx, hy] = P[0], [nx, ny] = P[2], ha = Math.atan2(ny - hy, nx - hx);
-	mp(e, hx + 6, hy, ha * .7, () => {
-		e.scale(1.3, 1.3), gp(e, -14, -4, 64, "#ffb040");
-		// crista de fogo atrás da cabeça
-		for (let j = 0; j < 5; j++) mmArtFire(e, 2 + j * 8, -10 + j, 6, 30 + 10 * Math.sin(t * 7 + j), .8, t, j + 20, j % 2);
-		// cabeça em cunha, com placas de brasa
-		let Hd = "M22 -12C8 -20 -12 -21 -30 -15C-42 -11 -52 -5 -54 1C-50 7 -38 9 -26 9C-10 11 8 11 22 8C28 4 28 -8 22 -12Z";
-		Z(e, "#4a0e02", Hd), e.save(), e.translate(.8, .8), Z(e, hp(e, 0, -21, 0, 11, "#ffe07a", "#ff9a2e", "#e0561a", "#9a2a08"), Hd), e.restore();
-		e.save(), e.clip(mmArtPath(e, Hd));
-		mmArtStroke(e, "#9a2a0890", 1.4, "M-40 -6C-30 -4 -20 -4 -10 -6M-6 -16C-2 -8 4 0 10 8M6 -18C10 -10 14 -2 18 6");
-		Z(e, "#fff6c090", "M18 -12C4 -18 -14 -18 -30 -13C-14 -15 2 -15 18 -10Z");
-		Z(e, "#ffe8a8", "M-52 2C-40 6 -20 8 0 8C-20 10 -40 9 -52 4Z"), e.restore();
-		// narina e boca
-		J(e, "#4a0e02", -46, -4, 1.8, 1.2, -.3), mmArtStroke(e, "#4a0e02", 1.5, "M-53 2C-40 4 -26 5 -12 4");
-		let tg = Math.max(0, Math.sin(t * 4)) * 16;
-		tg > 2 && mmArtStroke(e, "#ff3a6a", 1.8, "M-53 2L" + (-55 - tg) + " 2M" + (-55 - tg) + " 2L" + (-60 - tg) + " -2M" + (-55 - tg) + " 2L" + (-60 - tg) + " 6");
-		// olho enorme com sobrancelha de placa (cara brava)
-		gp(e, -22, -9, 30, "#fff0a0");
-		J(e, "#4a0e02", -22, -8, 10, 8.4), J(e, hp(e, 0, -16, 0, 0, "#ffffff", "#fff3a0", "#ffb020"), -22, -8, 8.4, 7), J(e, "#2a0800", -21, -8, 1.8, 6), J(e, "#ffffff", -25, -11, 2, 1.6);
-		Z(e, "#6a1604", "M-36 -14C-28 -20 -14 -20 -8 -14C-16 -15 -28 -13 -34 -10Z"), Z(e, "#ffb04a", "M-34 -15C-26 -19 -16 -19 -10 -15C-18 -16 -26 -15 -32 -13Z");
+	mmArtMulaLeg(e, -74, hy + 2, n + 1.54 * Math.PI, !1, !1, t);
+	mmArtMulaLeg(e, 32, hy + 4, n, !0, !1, t);
+	// corpo equino musculoso (planos facetados com luz quente do fogo para brilhar na mata escura)
+	mp(e, 0, bob, 0, () => {
+		let Bd = "M-88 -58Q-106 -110 -66 -110Q-20 -114 4 -116Q30 -120 48 -136L72 -120L52 -78Q40 -52 -2 -62Q-34 -72 -62 -62L-90 -48Z";
+		Z(e, hp(e, -10, -132, 8, -56, "#e88a32", "#74341e", "#3a1a14", "#1e0d0c", "#662e1c"), Bd);
+		// luz intensa do fogo nas costas e ombros (destaca contra a floresta noturna)
+		Z(e, hp(e, 72, -138, -70, -86, "#ffda78d8", "#ff8a2a98", "#ff7a2a00"), "M-92 -82Q-96 -114 -60 -109L4 -116Q32 -120 50 -136L70 -122L48 -98Q8 -96 -34 -94L-78 -88Z");
+		// facetas de músculos na espádua e garupa
+		Z(e, "#1a0a0870", "M-52 -96L-24 -104L-34 -76L-64 -64ZM-28 -68L-2 -95L8 -66Z");
+		Z(e, "#ffb85a60", "M12 -112Q36 -116 54 -130L46 -94Q26 -96 12 -112Z");
+		// pescoço poderoso + crina de fogo em 7 mechas facetadas (como no Cp)
+		mp(e, 38, -104, .04 * Math.sin(t * 2.2), () => {
+			for (let k = 0; k < 7; k++) mp(e, 20 - k * 4, -40 + k * 4.5, .14 * Math.sin(t * 5.2 + k * .6), () => {
+				e.scale(1 + k * .065, 1);
+				Z(e, ["#fff6b8", "#ff8a1e", "#ff4a12"][k % 3], "M6 -10C-38 -24 -56 20 -114 -4C-56 36 -38 2 0 6Z");
+			});
+			Z(e, hp(e, -18, -32, 34, 6, "#ffb04a", "#6e301c", "#2d1410", "#ff9836"), "M14 -56Q6 -28 -38 -8L-20 -8L-32 2L-14 0L-28 16L-12 10L-12 34L2 22L-2 40Q38 18 34 -14L42 -8L34 -28L44 -48Z");
+			Z(e, "#ffe088a0", "M16 -54L42 -48L34 -24L22 -14Q26 -34 16 -54Z");
+			// arreio e correntes douradas cintilantes no pescoço
+			Z(e, "#2c140e", "M28 -46L44 -40L38 -32L22 -38Z");
+			Z(e, "#ffd25a", "M29 -44L43 -39L41 -36L27 -41Z");
+			for (let k = 0; k < 5; k++) {
+				let cx = 26 - k * 4.5 + 3.5 * Math.sin(t * 6 + k), cy = -32 + k * 7;
+				e.strokeStyle = k % 2 ? "#ffe896" : "#d99228", e.lineWidth = 1.9, e.beginPath(), e.ellipse(cx, cy, 2.8, 3.8, .4, 0, tl), e.stroke();
+			}
+			// labaredas selvagens no lugar da cabeça (varridas para trás pelo galope, claramente fogo vivo)
+			mp(e, 34, -50, .18 + .09 * Math.sin(t * 4.2), () => {
+				gp(e, -6, -24, 96 * gl, "#ff7618");
+				gp(e, 0, -14, 52, "#ffe680");
+				// chamas longas varridas para trás pelo vento do galope
+				for (let [ox, oy, ang, sc] of [[-12, -4, -.35, 1.85], [-4, -14, -.68, 1.75], [6, -10, -1.05, 1.6], [12, -2, -1.35, 1.35], [-16, 4, -.12, 1.5], [2, -22, -.85, 1.4]]) {
+					let fl = .88 + .16 * Math.sin(t * 12 + ox);
+					mmArtFlameSpire(e, ox, oy, ang + .12 * Math.sin(t * 8 + oy), sc * fl, Math.sin(t * 7 + ox), 0);
+				}
+				// núcleo incandescente assimétrico jorrando do pescoço
+				let w1 = Math.sin(t * 11) * 7, w2 = Math.cos(t * 9) * 6;
+				Z(e, hp(e, 14, 6, -34, -68, "#ffffff", "#fff090", "#ff7c18", "#c82408"), "M-16 8C-24 -12 -18 -38 -42 -58C-18 -46 -12 -32 -16 -66C-4 -42 8 -34 14 -52C20 -26 22 -4 10 10Z");
+				Z(e, "#ffffff", "M-10 5C-14 -10 -12 -24 " + (-22 + w1) + " -38C-6 -26 2 -22 " + (6 + w2) + " -34C12 -16 12 -2 4 6Z");
+				// fumaça quente / brasa subindo e varrida para trás (como o hálito do Cervo)
+				let sm = q(.62 * t, 1);
+				e.save(), e.globalAlpha *= Math.sin(sm * Math.PI) * .38;
+				for (let k = 0; k < 5; k++) J(e, "#ffc888", -22 - sm * 78 - k * 8, -28 - sm * 38 + 6 * Math.sin(k + t * 3), 8 + 10 * sm, 4 + 7 * sm);
+				e.restore();
+			});
+		});
 	});
-	mmArtEmbers(e, 60, -20, B ? 6 : 16, t, .7, 120, "#ff9a3a");
+	// fagulhas de fogo voando com o galope
+	if (!B) for (let k = 0; k < 18; k++) {
+		let z = q(.28 * t + k * .618, 1);
+		_p(e, 60 - 175 * z + 30 * Math.cos(k * 7), -18 - 140 * z * (.6 + .4 * Math.sin(k * 13)), 2.2 * Math.sin(z * Math.PI), k % 2 ? "#ffe878" : "#ff8a2a");
+	}
+}
+// ---------------------------------------------------------------- Boitatá (estilo Serpente de Ymir: arco + pescoço erguido em S, escamas individuais, chamas facetadas e mandíbula feroz)
+function mmArtBoitata(e, t, B) {
+	// espelha no eixo X para a serpente olhar para a esquerda (em direção ao barco)
+	e.save(), e.scale(-1, 1);
+	let n = 1.08 * t, r = Math.sin(n), i = Math.cos(n);
+	let bodyGrad = hp(e, -48, -144, 58, -28, "#051b1a", "#0d4a44", "#082d2b", "#061718");
+	let bellyGrad = hp(e, -31, -148, 79, -22, "#9a2a06", "#ff841a", "#fff0a0", "#ff9e2a", "#a63008");
+	// arco do corpo saindo da água atrás (como na Serpente de Ymir)
+	mp(e, -134, 10 + 7 * Math.sin(n * 1.7), .03 * i, () => {
+		for (let k = 0; k <= 10; k++) {
+			let a = k * .264 + .2;
+			mmArtFlameSpire(e, -95 * Math.cos(a), -90 * Math.sin(a), a, .52 + .24 * Math.sin(a), Math.sin(k + t * 7), k % 4 === 0);
+		}
+		Z(e, hp(e, 0, -96, 0, 8, "#ff9a30", "#11544a", "#072826", "#164e44"), "M-109 3C-82 -132 57 -122 107 14L60 9C23 -43 -43 -64 -77 10Z");
+		Z(e, "#ffcf7080", "M-102 -8C-74 -126 50 -116 98 6C50 -106 -68 -116 -96 -2Z");
+		for (let k = 0; k < 15; k++) {
+			let a = k * .195 + .22;
+			mp(e, -87 * Math.cos(a), -80 * Math.sin(a), a, () => {
+				Z(e, "#28907c98", "M-4 -8Q0 -2 -4 7L14 0Z"), Z(e, "#061e1e", "M-3 -6L0 6L11 0Z");
+			});
+		}
+	});
+	mmArtWave(e, -142, t, 80, B ? 10 : 18, "#ffe4a0", "#ff7a1a");
+	// espinha do pescoço colossal erguido em S (52 segmentos, idêntico à geometria do Dp)
+	let o = [], N = B ? 32 : 52;
+	for (let k = 0; k <= N; k++) {
+		let u = k / N, a = tl * u - .25 * Math.sin(n);
+		let sx = 63 - 64 * u + 25 * Math.sin(a) + 21 * r * u * u, sy = 31 - (184 + 9 * i) * u;
+		let lx = -64 + 25 * tl * Math.cos(a) + 42 * r * u, ly = -184 - 9 * i, d = Math.atan2(lx, -ly);
+		let fw = 48 - 16 * u - 7 * Math.sin(u * Math.PI);
+		o.push({ x: sx, y: sy, w: fw, angle: d, at: (v) => [sx + Math.cos(d) * v * fw, sy + Math.sin(d) * v * fw] });
+	}
+	let strip = (a0, a1, fill) => {
+		e.beginPath();
+		for (let p of o) e.lineTo(...p.at(a0));
+		for (let k = N; k >= 0; k--) e.lineTo(...o[k].at(a1));
+		e.closePath(), e.fillStyle = fill, e.fill();
+	};
+	// chamas dorsais facetadas ao longo do pescoço (laranja-ouro + toques de fogo-fátuo azul)
+	for (let k = 4; k < N; k += B ? 2 : 3) {
+		let p = o[k], u = k / N;
+		mmArtFlameSpire(e, ...p.at(-.94), p.angle + .19 + .08 * Math.sin(t * 7 + k), .48 + u * .72, Math.sin(k + t * 6), k % 5 === 0);
+	}
+	// corpo, luz de recorte de brasa/fogo-fátuo e placas ventrais douradas
+	strip(-1, 1, bodyGrad);
+	strip(-1, -.88, "#ff9e2a");
+	strip(-.88, -.68, "#4ad4ff48");
+	strip(.08, 1, bellyGrad);
+	strip(.08, .38, "#94280688");
+	strip(.87, 1, "#fffbe0aa");
+	// escamas individuais + gomos da barriga ao longo de todo o pescoço
+	for (let k = 1; k < N; k += B ? 3 : 2) {
+		let p = o[k];
+		mp(e, p.x, p.y, p.angle, () => {
+			e.scale(p.w / 37, 1);
+			Z(e, "#6a1804b8", "M2 -2Q17 6 37 0Q15 11 2 1");
+			Z(e, "#fff8d0c4", "M12 6Q27 7 37 1L36 4Z");
+			for (let j = 0; j < 3; j++) mp(e, -6 - j * 10, j % 2 * 5, 0, () => {
+				Z(e, "#041616", "M-6 -5Q0 -1 6 -5L4 4L-1 10L-6 3Z");
+				Z(e, j === 0 ? "#125c50" : j === 1 ? "#0c4842" : "#186e5c", "M-5 -5Q1 -3 5 -5L3 2L-1 7L-5 2Z");
+				Z(e, "#3cc49e90", "M-5 -1L-1 6L3 2L-1 4");
+				(k + j) % 6 == 0 && J(e, "#ffcf5a", -1, 3, 1.5, .95);
+			});
+		});
+	}
+	// cabeça feroz e ameaçadora (estilo Dp, com crina de chamas, chifres ósseos, olho de brasa e mandíbula articulada)
+	let hd = o[N];
+	mp(e, hd.x, hd.y, -.08 + .09 * Math.sin(t * 1.4), () => {
+		gp(e, 46, -4, 72, "#ff8a20");
+		for (let k = 0; k < 5; k++) mmArtFlameSpire(e, 26 - k * 8, -12 + 8.5 * k, -.36 + k * .14 + .06 * Math.sin(t * 8 + k), 2.05 - k * .16, Math.cos(k + t * 7), k === 2);
+		// chifres/placas traseiras afiadas
+		for (let k of [0, 1]) mp(e, 54 - 19 * k, -17 + 5 * k, .16 * k, () => {
+			Z(e, hp(e, 0, -38, -6, 1, "#fff6c8", "#ff9a30", "#7c2e14", "#1b3a36", "#061616"), "M7 -6Q-57 -8 -110 -47Q-74 -5 -18 7L12 11Z");
+			Z(e, "#ffe49a", "M7 -6Q-57 -8 -110 -47Q-61 -6 6 -3Z");
+			for (let j = 0; j < 7; j++) {
+				let rx = -j * 12, ry = -6 - j * j * .39;
+				Y(e, "#061e1c99", rx, ry, rx - 9, ry + 10, rx - 6, ry + 1);
+			}
+		});
+		// crânio angular e placas faciais
+		Z(e, hp(e, 12, -43, 11, 23, "#ff9e34", "#115048", "#072624", "#0c3c36"), "M-25 14L-70 22L-42 6L-73 -1L-40 -15L-61 -34L-17 -20L-30 -41L6 -25L5 -44L31 -27L30 -40L57 -22Q78 -19 89 -2L120 8Q141 10 142 35L129 43L104 33L70 29L45 15L-2 33L16 11L-34 31Z");
+		Z(e, "#227868", "M-67 -32L-4 -10L-25 -36L39 -10L6 -42L54 -15L31 -39L67 -10L98 5L60 -3L30 -6L-23 -19Z");
+		Z(e, "#ffb84a90", "M-67 -1L-22 -11L31 -4L-16 -5L-68 14L-27 -3Z M-31 30L23 0L46 3L18 6Z");
+		Z(e, hp(e, 72, 10, 73, 41, "#082422", "#1a6458", "#f6a84a"), "M12 12L41 -8L83 4Q101 13 127 13L136 23L119 19L95 17L126 26L136 36L101 30L62 21L25 31L39 16Z");
+		// mandíbula inferior articulada com presas afiadas e língua bífida
+		let jaw = .04 + .12 * Math.max(0, Math.sin(n * 1.5)) ** 3;
+		mp(e, 57, 16, jaw, () => {
+			Z(e, "#280806", "M-14 -4L83 17L69 28L9 14L-22 14Z");
+			Z(e, "#8e1c14", "M-2 2L44 13L72 19L64 23L22 18Z");
+			Z(e, "#0b3430", "M-3 5L39 16L77 20L71 27L25 22L-18 11Z");
+			// presas brancas e língua de fogo
+			Z(e, "#fff4d0", "M33 17L71 24L67 31L65 25ZM25 20L0 17L-21 27L-8 15L-38 23L-9 7Z");
+			Y(e, "#fff6de", 48, 12, 54, 20, 58, 13), Y(e, "#fff6de", 66, 15, 72, 23, 75, 16);
+			if (jaw > .07) mmArtStroke(e, "#ff3a3a", 2.2, "M64 17Q92 22 114 20M114 20L125 14M114 20L124 27");
+		});
+		// presas superiores e detalhe do focinho
+		Y(e, "#fff8e0", 118, 28, 114, 41, 108, 29), Y(e, "#fff8e0", 98, 25, 95, 34, 90, 24);
+		Z(e, "#041616", "M34 -11Q78 -9 80 2Q89 6 106 6L75 7L58 1Z M112 12Q136 16 135 26L124 22Z");
+		Z(e, "#fff0a0", "M92 0Q114 3 126 10L134 15L116 8ZM4 -43L57 -17L45 -19Z");
+		// olho de fogo incandescente (ameaçador)
+		Z(e, "#ff4a0a", "M46 -10Q59 10 77 2L65 -9Z");
+		J(e, "#ffe466", 61, -2, 8, 3.8, .32);
+		J(e, "#2a0600", 62, -2, 1.7, 4.1, -.36);
+		gp(e, 61, -3, 18 + 3 * Math.sin(t * 5), "#ff9a18");
+		J(e, "#ffffff", 58, -4, 2.7, 1.3, .28);
+		for (let k = 0; k < 11; k++) Y(e, "#ffb84a", 14 + 9 * k, 7 + k, 21 + 9 * k, 8 + k, 18 + 9 * k, 10 + k);
+		// faíscas / bafo de brasa saindo da boca
+		for (let k = 0; k < 9; k++) {
+			let z = q(t * .68 + k * .15, 1);
+			J(e, k % 3 ? "#ffe888c0" : "#5ae0ffc0", 132 + 48 * z + Math.sin(k) * 11, 22 + 24 * z - 12 * z * z, 2.2 - z * 1.4, 2.2 - z * 1.4);
+		}
+	});
+	// espuma e brilho na base do pescoço e do arco na água
+	gp(e, 68, -4, 52, "#ff9024");
+	mmArtWave(e, 70, t, 102, B ? 16 : 36, "#fff4c8", "#ff8828");
+	mmArtWave(e, -138, t + .4, 96, B ? 10 : 20, "#ffe8b0", "#ff7a1a");
+	e.restore();
+	// brasas e faíscas azuis/douradas subindo em volta
+	if (!B) for (let k = 0; k < 18; k++) {
+		let z = q(t * .36 + k * .618, 1);
+		_p(e, -130 + 270 * q(k * .37, 1) + 18 * Math.sin(t * 2 + k), -14 - 210 * z, 1.4 + 2.2 * Math.sin(z * Math.PI), k % 3 ? "#ffd868" : "#5ce4ff");
+	}
 }
 // ---------------------------------------------------------------- Mapinguari (gigante peludo, um olho na testa, boca na barriga)
 function mmArtShagFill(e, fill, pt, n, L, droop, seed, a0 = -Math.PI, a1 = Math.PI) {
@@ -526,91 +705,95 @@ function mmArtIara(e, t, B) {
 		e.globalAlpha = Math.sin(Math.PI * z) * .9, gp(e, x + 4, y - 6, 16, "#ffd040"), mmArtNote(e, x, y, .8 + .3 * z, -.2 + .2 * Math.sin(t + k), k % 2), e.globalAlpha = 1;
 	}
 }
-// ---------------------------------------------------------------- Naiá (vitória-régia e o espírito que sobe para a lua)
+// ---------------------------------------------------------------- Naiá (estilo cristalino do Ártico: folhas facetadas, flor luminosa e espírito de véus fluidos)
 function mmArtPad(e, x, y, rx, ry, a0, t) {
-	// folha gigante de vitória-régia: borda levantada, avesso vermelho, nervuras
-	let h = rx * .13;
+	let h = rx * .14;
 	mp(e, x, y, 0, () => {
-		J(e, "#00000040", 3, h * .5, rx * 1.02, ry * 1.05);
-		J(e, hp(e, -rx, 0, rx, 0, "#5a0e1a", "#a02a3a", "#7a1a2a"), 0, 0, rx, ry);
-		J(e, "#3a6a1a", 0, -h * .55, rx * .965, ry * .9);
-		J(e, hp(e, 0, -ry, 0, ry, "#7ab83a", "#4f8f26", "#3a7420"), 0, -h * .45, rx * .93, ry * .84);
-		e.save(), e.beginPath(), e.ellipse(0, -h * .45, rx * .93, ry * .84, 0, 0, tl), e.clip();
-		e.strokeStyle = "#2f6a1a", e.lineWidth = 1;
-		for (let k = 0; k < 18; k++) { let a = a0 + k * tl / 18; e.beginPath(), e.moveTo(0, -h * .45), e.lineTo(Math.cos(a) * rx, -h * .45 + Math.sin(a) * ry), e.stroke(); }
-		e.strokeStyle = "#2f6a1a80";
-		for (let r of [.4, .7]) e.beginPath(), e.ellipse(0, -h * .45, rx * .93 * r, ry * .84 * r, 0, 0, tl), e.stroke();
-		J(e, "#ffffff1c", -rx * .3, -h * .45 - ry * .3, rx * .45, ry * .3);
+		J(e, "#04121455", 2, h * .5, rx * 1.03, ry * 1.06);
+		J(e, hp(e, -rx, 0, rx, 0, "#460b18", "#9c243a", "#5c1222"), 0, 0, rx, ry);
+		J(e, hp(e, 0, -ry, 0, ry, "#b4f0b8", "#3d8c42", "#17482a"), 0, -h * .48, rx * .95, ry * .87);
+		e.save(), e.beginPath(), e.ellipse(0, -h * .48, rx * .94, ry * .85, 0, 0, tl), e.clip();
+		// facetas de luar sobre a folha
+		Y(e, "#dfffe844", -rx * .9, -ry * .2, -rx * .1, -ry, rx * .6, -ry * .4, 0, 0);
+		Y(e, "#0c2e1e55", 0, 0, rx * .9, -ry * .2, rx * .6, ry * .9, -rx * .3, ry * .8);
+		e.strokeStyle = "#8ce0a860", e.lineWidth = 1;
+		for (let k = 0; k < 14; k++) { let a = a0 + k * tl / 14; e.beginPath(), e.moveTo(0, -h * .48), e.lineTo(Math.cos(a) * rx, -h * .48 + Math.sin(a) * ry), e.stroke(); }
+		e.strokeStyle = "#22583690";
+		for (let r of [.44, .74]) e.beginPath(), e.ellipse(0, -h * .48, rx * .92 * r, ry * .83 * r, 0, 0, tl), e.stroke();
 		e.restore();
-		// fenda da borda
-		Y(e, "#1f3a10", rx * .55, ry * .5, rx * .72, ry * .62, rx * .62, ry * .72);
-		// gotas brilhando
-		for (let k = 0; k < 2; k++) { let u = q(k * .37 + a0, 1); J(e, "#e8ffe8b0", Math.cos(u * 9) * rx * .5, -h * .45 + Math.sin(u * 9) * ry * .4, 1.2, .7); }
+		// fenda característica da vitória-régia + gotículas de luar
+		Y(e, "#0b2416", rx * .52, ry * .48, rx * .74, ry * .62, rx * .62, ry * .74);
+		J(e, "#e8fff8c8", -rx * .26, -h * .5 - ry * .28, rx * .2, ry * .08, -.2);
 	});
 }
 function mmArtLily(e, x, y, s, open, pink, t) {
-	// flor de vitória-régia: pétalas em camadas, de branca para rosa
 	mp(e, x, y, 0, () => {
 		e.scale(s, s);
-		gp(e, 0, -10, 60, pink > .5 ? "#ff9ac8" : "#e8f4ff");
-		let col = (k, l) => Md(Md("#ffffff", "#ffd8ea", l), Md("#ff8ab8", "#e0407a", l), pink);
+		gp(e, 0, -14, 72, pink > .5 ? "#ff9ed0" : "#bfe6ff");
+		let col = (l) => Md(Md("#ffffff", "#d8ecff", l), Md("#ff9ac8", "#e23a78", l), pink);
 		for (let layer = 0; layer < 4; layer++) {
-			let n = 12 - layer * 2, L = 32 - layer * 5, lift = (.3 + .7 * open) * (.35 + layer * .3);
+			let n = 12 - layer * 2, L = 34 - layer * 5, lift = (.32 + .68 * open) * (.35 + layer * .3);
 			for (let pass = 0; pass < 2; pass++) for (let k = 0; k < n; k++) {
 				let a = (k + layer * .5) / n * tl, sx = Math.cos(a), sy = Math.sin(a);
 				if ((sy < 0) != (pass == 0)) continue;
-				let tipX = sx * L * (1 - lift * .55), tipY = sy * L * .32 - lift * L * 1.05, w = L * .42;
-				e.beginPath(), e.moveTo(-sy * w * .3, sx * w * .1), e.quadraticCurveTo(tipX * .5 - sy * w, tipY * .5 + sx * w * .3 - 2, tipX, tipY), e.quadraticCurveTo(tipX * .5 + sy * w, tipY * .5 - sx * w * .3 - 2, sy * w * .3, -sx * w * .1), e.closePath();
-				e.fillStyle = hp(e, 0, 0, tipX, tipY, col(k, .9), col(k, 0)), e.fill(), e.strokeStyle = Md("#c8d8e0", "#b02a5a", pink) + "90", e.lineWidth = .7, e.stroke();
+				let tipX = sx * L * (1 - lift * .54), tipY = sy * L * .3 - lift * L * 1.08, w = L * .4;
+				e.beginPath(), e.moveTo(-sy * w * .28, sx * w * .1), e.quadraticCurveTo(tipX * .48 - sy * w, tipY * .5 + sx * w * .28 - 2, tipX, tipY), e.quadraticCurveTo(tipX * .48 + sy * w, tipY * .5 - sx * w * .28 - 2, sy * w * .28, -sx * w * .1), e.closePath();
+				e.fillStyle = hp(e, 0, 0, tipX, tipY, col(.85), col(.15), "#ffffff"), e.fill();
+				e.strokeStyle = "#ffffff90", e.lineWidth = .7, e.stroke();
 			}
 		}
-		J(e, "#f0c040", 0, -4 - 6 * open, 6, 3.4), J(e, "#fff0a0", -1, -5 - 6 * open, 3, 1.6);
+		gp(e, 0, -10 - 6 * open, 24, "#ffe27a");
+		J(e, "#f8c848", 0, -6 - 6 * open, 7.5, 4), J(e, "#fffbe0", -1, -7 - 6 * open, 4, 2);
 	});
 }
 function mmArtNaia(e, t, B) {
-	let sw = Math.sin(t * .8), rise = .5 + .5 * Math.sin(t * .5), open = .75 + .25 * Math.sin(t * .4), pink = .5 + .5 * Math.sin(t * .23);
-	// feixe de luar
-	e.save(), e.globalCompositeOperation = "lighter";
-	Z(e, hp(e, 0, -300, 0, -10, "#a8c8ff00", "#a8c8ff28", "#e8f0ff40"), "M-20 -300L20 -300L70 -12L-70 -12Z");
-	Z(e, hp(e, 0, -300, 0, -10, "#ffffff00", "#ffffff24"), "M-6 -300L6 -300L24 -16L-24 -16Z");
+	let sw = Math.sin(t * .9), rise = .5 + .5 * Math.sin(t * .55), open = .76 + .24 * Math.sin(t * .42), pink = .5 + .5 * Math.sin(t * .25);
+	// véus suaves de luar cristalino (sem trapézio duro)
+	e.save(), e.globalCompositeOperation = "screen";
+	for (let k = -2; k <= 2; k++) {
+		let w = 22 + Math.abs(k) * 14, ox = k * 24 + 5 * Math.sin(t * .5 + k);
+		Z(e, hp(e, ox, -295, ox, -14, "#8cc8ff00", "#bfe6ff24", "#ffdcf026", "#ffffff00"), "M" + (ox - w * .45) + " -295L" + (ox + w * .45) + " -295L" + (ox + w * 1.4) + " -14L" + (ox - w * 1.4) + " -14Z");
+	}
 	e.restore();
-	// folhas gigantes em volta
-	mmArtPad(e, -120, -26, 58, 13, .3, t), mmArtPad(e, 112, -24, 52, 12, 1.1, t), mmArtPad(e, 186, -14, 34, 8, 2, t), mmArtPad(e, -196, -12, 36, 8, 2.7, t);
-	mmArtPad(e, -60, -10, 50, 11, 1.7, t), mmArtPad(e, 70, -8, 56, 12, .8, t);
-	mmArtPad(e, 0, -2, 66, 14, 2.3, t);
-	// espírito de Naiá subindo, braços para a lua
-	let fy = -26 - 10 * rise;
-	e.save(), e.translate(0, fy), e.globalAlpha = .82;
-	gp(e, 0, -100, 90, "#bfe0ff");
-	// cabelo flutuando
-	e.beginPath(), e.moveTo(-8, -130), e.bezierCurveTo(-14, -150, 10, -160, 12, -138);
-	for (let k = 0; k < 4; k++) { let x = 16 + k * 10 + 6 * sw, y = -128 + k * 9 + 4 * Math.sin(t * 1.6 + k); e.quadraticCurveTo(x + 6, y - 6, x + 12, y + 2); }
-	e.bezierCurveTo(30, -96, 14, -110, 8, -120), e.closePath(), e.fillStyle = hp(e, 0, -150, 60, -90, "#e8f4ff", "#9ac4ffa0", "#6a9aff00"), e.fill();
-	// corpo de luz com vestido que vira fumaça
-	e.beginPath(), e.moveTo(-10, -112);
-	e.bezierCurveTo(-15, -128, -21, -146, -24 + sw, -166), e.lineTo(-20 + sw, -168), e.bezierCurveTo(-16, -150, -10, -134, -6, -122);
-	e.lineTo(6, -122), e.bezierCurveTo(10, -134, 16, -152, 20 - sw, -172), e.lineTo(24 - sw, -170), e.bezierCurveTo(21, -150, 15, -130, 10, -112);
-	e.bezierCurveTo(9, -102, 7, -96, 6, -88), e.bezierCurveTo(12, -72, 22 + 4 * sw, -56, 26 + 6 * sw, -40);
-	for (let k = 0; k < 5; k++) { let x = 26 - k * 13 + 5 * Math.sin(t * 2 + k), y = -40 + (k % 2 ? 8 : 0) + 8 * k / 4; e.quadraticCurveTo(x - 4, y + 10, x - 13, y); }
-	e.bezierCurveTo(-24 - 4 * sw, -56, -14, -72, -6, -88), e.bezierCurveTo(-7, -96, -9, -102, -10, -112), e.closePath();
-	e.fillStyle = hp(e, 0, -170, 0, -20, "#ffffff", "#d8ecff", "#9ac4ff80", "#6a9aff00"), e.fill();
-	mmArtStroke(e, "#ffffff80", 1.2, "M-4 -86C-8 -70 -12 -56 -16 -44M4 -86C6 -70 10 -56 14 -46");
-	// cabeça olhando para cima
-	J(e, "#ffffff", 0, -132, 8.5, 10, .1), J(e, "#cfe4ff", 2, -128, 6, 6);
-	mmArtStroke(e, "#6a8ac0a0", 1, "M-4 -134Q-2 -132 0 -134M3 -135Q5 -133 7 -135");
-	// mãos brilhando
-	gp(e, -22 + sw, -170, 14, "#ffffff"), gp(e, 22 - sw, -173, 14, "#ffffff");
-	e.restore();
-	// fiapos de luz descendo até a flor
-	e.save(), e.globalCompositeOperation = "lighter";
-	for (let k = 0; k < 3; k++) mmArtStroke(e, "#bfe0ff50", 2, "M" + (-8 + k * 8) + " " + (fy - 30) + "C" + (-14 + k * 14 + 6 * Math.sin(t * 2 + k)) + " " + (fy - 10) + " " + (k * 4 - 4) + " -30 " + (k * 3 - 3) + " -18");
-	e.restore();
-	// a flor
-	mmArtLily(e, 0, -12, 1.75, open, pink, t);
+	// anéis de luz na água + folhas gigantes em profundidade
+	mmArtWave(e, 0, t, 155, B ? 8 : 16, "#e8f8ff", "#9cd8ff");
+	mmArtPad(e, -124, -26, 60, 13, .3, t), mmArtPad(e, 118, -24, 54, 12, 1.1, t), mmArtPad(e, 192, -13, 36, 8, 2, t), mmArtPad(e, -198, -12, 38, 8, 2.7, t);
+	mmArtPad(e, -64, -10, 52, 11, 1.7, t), mmArtPad(e, 74, -8, 58, 12, .8, t);
+	mmArtPad(e, 0, -2, 68, 14, 2.3, t);
+	// espírito de Naiá erguendo-se em véus luminosos facetados (estilo Raposa/Cervo do Ártico)
+	let fy = -24 - 12 * rise;
+	mp(e, 0, fy, 0, () => {
+		gp(e, 0, -110, 105, pink > .5 ? "#ffc4e4" : "#9ce0ff");
+		// cabelos longos em mechas finas e curvas caindo suavemente ao vento noturno
+		for (let k = 0; k < 6; k++) mp(e, 4 + k * 1.4, -142 + k * 3.5, .07 * Math.sin(t * 1.8 + k * .65), () => {
+			let l = 48 + (k % 3) * 14, dr = 28 + k * 8;
+			Z(e, [hp(e, 0, 0, l, dr, "#ffffff", "#b8e4ffb0", "#8cc0ff00"), hp(e, 0, 0, l, dr, "#fff2fa", "#ffc6e4b0", "#ff9ac800")][k % 2], "M0 0C16 -6 34 8 " + l + " " + dr + "C" + (l * .62) + " " + (dr + 6) + " 18 14 2 8Z");
+		});
+		// véus laterais do vestido (planos translúcidos ondulando)
+		for (let s of [-1, 1]) mp(e, s * 6, -86, s * (.06 * sw), () => {
+			e.scale(s, 1);
+			Z(e, hp(e, 0, -24, 36, 68, "#ffffffd8", "#b4e4ff98", "#ffc2e240", "#8ab8ff00"), "M0 -18Q18 6 42 54L26 42Q32 62 12 72L14 52Q2 66 -6 56Z");
+			for (let k = 0; k < 4; k++) yp(e, k % 2 ? "#ffffffa0" : "#ffd6eca0", 10 + k * 6, 12 + k * 11, -.65 + .08 * sw, .95, .42);
+		});
+		// silhueta graciosa com braços erguidos para a lua
+		let Sp = "M-9 -118C-15 -134 -22 -152 -25 -174L-20 -176C-16 -156 -10 -138 -5 -126L5 -126C10 -138 16 -156 20 -178L25 -176C22 -154 15 -134 9 -118C8 -106 6 -96 7 -86C14 -68 24 -52 28 -32L14 -40L6 -20L-6 -32L-16 -18L-26 -34C-22 -54 -14 -70 -7 -86C-6 -96 -8 -106 -9 -118Z";
+		Z(e, hp(e, 0, -178, 0, -18, "#ffffff", "#e6f6ff", "#b8dcff98", "#ffc6e440"), Sp);
+		Z(e, "#ffffffc8", "M-4 -122C-10 -96 -14 -66 -18 -38C-10 -64 -6 -94 -2 -120ZM4 -122C10 -96 14 -66 18 -38C10 -64 6 -94 2 -120Z");
+		// cabeça erguida olhando a lua + coroa de estrelas
+		J(e, "#ffffff", 0, -138, 8.8, 10.4, .08);
+		J(e, "#d6ecff", 2, -135, 6.4, 6.8);
+		_p(e, 0, -153, 3.2 + 1.1 * Math.sin(t * 3), "#fff4b0");
+		// mãos brilhando com estrelas nascendo delas
+		gp(e, -22 + sw, -176, 18, "#ffffff"), gp(e, 22 - sw, -178, 18, "#ffffff");
+		_p(e, -22 + sw, -176, 3.8 + 1.2 * Math.sin(t * 4), "#ffe49a");
+		_p(e, 22 - sw, -178, 3.8 + 1.2 * Math.cos(t * 4), "#c0f4ff");
+	});
+	// a flor gigante da vitória-régia na frente da base do espírito
+	mmArtLily(e, 0, -12, 1.82, open, pink, t);
 	// estrelinhas subindo para a lua
-	for (let k = 0; k < (B ? 6 : 12); k++) {
-		let z = q(t * .1 + k / 12, 1), x = (k % 2 ? 1 : -1) * (10 + 50 * q(k * .618, 1)) * (1 - z * .6) + 8 * Math.sin(t + k), y = -20 - 260 * z;
-		e.globalAlpha = Math.sin(Math.PI * z), _p(e, x, y, 2 + 3 * q(k * .37, 1), k % 3 ? "#ffffff" : "#ffd8ea");
+	for (let k = 0; k < (B ? 8 : 16); k++) {
+		let z = q(t * .12 + k / 16, 1), px = (k % 2 ? 1 : -1) * (10 + 54 * q(k * .618, 1)) * (1 - z * .55) + 9 * Math.sin(t + k), py = -22 - 260 * z;
+		e.globalAlpha = Math.sin(Math.PI * z), _p(e, px, py, 2 + 2.8 * q(k * .37, 1), k % 3 ? "#fff4c0" : "#ffd0ea");
 	}
 	e.globalAlpha = 1;
 }
@@ -691,13 +874,13 @@ function mmArtMapRig(e, t, B) {
 }
 function mmArtLegCfg(id) {
 	return {
-		onca: { f: mmArtOnca, glow: "#ffcf40", sp: ["#fff6c0", "#ffd040"], refl: .45, water: 0, gy: -96, s: .74 },
-		mula: { f: mmArtMula, glow: "#ff7a2a", sp: ["#fff0b0", "#ff9a3a"], refl: .4, water: 0, gy: -90, s: .78 },
-		boitata: { f: mmArtBoitata, glow: "#ff8a2a", sp: ["#fff0b0", "#5aa8ff"], refl: 1, water: 1, gy: -40, fx: 60, fw: 200, s: .85 },
+		onca: { f: mmArtOnca, glow: "#ffd24a", sp: ["#fff7c8", "#ffd040"], refl: .45, water: 0, gy: -108, s: .84 },
+		mula: { f: mmArtMula, glow: "#ff7e28", sp: ["#fff2b4", "#ff9a3a"], refl: .45, water: 0, gy: -115, s: .92 },
+		boitata: { f: mmArtBoitata, glow: "#ff8828", sp: ["#fff3b8", "#58d4ff"], refl: 1, water: 1, gy: -115, fx: 0, fw: 185, s: 1.02 },
 		mapinguari: { f: (c, u, B) => mmArtMapRig(c, u, B) || mmArtMapinguari(c, u, B), glow: "#ff5a3a", sp: ["#ffd0b0", "#9adf6a"], refl: .35, water: 0, gy: -120, s: .72 },
 		iara: { f: (c, u, B) => mmArtIaraRig(c, u, B) || mmArtIara(c, u, B), glow: "#5ae0d0", sp: ["#fff6c0", "#8af0e0"], refl: 1, water: 1, gy: -110, fx: 10, fw: 110, s: .95 },
-		naia: { f: mmArtNaia, glow: "#bfd8ff", sp: ["#ffffff", "#ffc0dc"], refl: 1, water: 1, gy: -100, fx: 0, fw: 190, s: 1 },
-		boto: { f: mmArtBoto, glow: "#ff8fb0", sp: ["#fff0f4", "#ffb0c8"], refl: 1, water: 1, gy: -70, fx: 0, fw: 120, s: .9 }
+		naia: { f: mmArtNaia, glow: "#bfe0ff", sp: ["#ffffff", "#ffbce0"], refl: 1, water: 1, gy: -115, fx: 0, fw: 195, s: 1 },
+		boto: { f: mmArtBoto, glow: "#ff8fb8", sp: ["#fff4f8", "#ffd488"], refl: 1, water: 1, gy: -92, fx: 0, fw: 150, s: .94 }
 	}[id];
 }
 function mmArtLeg(e, t, n, id, x, y, g, ghost) {
