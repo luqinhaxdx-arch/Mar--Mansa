@@ -729,3 +729,38 @@ once('\t\tif (left !== last) {\n\t\t\tlast = left;', '\t\tglobalThis.mmRushOn = 
 once('q = "Fishing Rush ×" + mmFr + " · " + q);', 'q = (' + _AW + ' ? "Piracema ×" : "Fishing Rush ×") + mmFr + " · " + q);')
 once('(event.gold ? "para ativar Fishing Rush!" : "para espantar!")', '(event.gold ? ' + _AW + ' ? "para ativar a Piracema!" : "para ativar Fishing Rush!" : "para espantar!")')
 once('globalThis.mmLegToast?.("Fishing Rush!", "Até 75% menos espera', 'globalThis.mmLegToast?.(' + _AW + ' ? "Piracema!" : "Fishing Rush!", (' + _AW + ' ? "Os cardumes sobem o rio. " : "") + "Até 75% menos espera')
+# Amazônia: o papagaio de estimação vai embora voando e o macaco-prego toma o lugar dele no barco
+# (e é o macaco que sai e volta com moedas). Ao sair da Amazônia, o macaco pula fora e o papagaio volta.
+_MK = '(globalThis.mmWorldNow === 2)'
+once('\t\t\t\tparrot: (e, t, n) => fe(e, t, 0, !1)\n', '\t\t\t\tparrot: (e, t, n) => fe(e, t, 0, !1),\n\t\t\t\tmonkey: (e, t, n) => mmMkPose(e, t, 0, !1)\n')
+once('Ye = /* @__PURE__ */ new Map(), Xe = /* @__PURE__ */ new Map(),',
+     'Ye = /* @__PURE__ */ new Map(), mmSw = null, mmSwWas = null, Xe = /* @__PURE__ */ new Map(),')
+once('for (let [t, r] of Ye) (!n.includes(t) || r.skin !== p.pets[t].skin || r.root.parent !== e) && (',
+     'let mmK = ' + _MK + ';\n\t\t\tif (n.includes("parrot")) mmSwWas !== null && mmSwWas !== mmK && (mmSw = { at: r, mk: mmK }), mmSwWas = mmK;\n\t\t\telse mmSwWas = null, mmSw = null;\n\t\t\tmmSw && r - mmSw.at > 2600 && (mmSw = null);\n\t\t\tfor (let [t, r] of Ye) (!n.includes(t) || r.skin !== p.pets[t].skin || r.root.parent !== e || t === "parrot" && !!r.mk !== mmK) && (')
+once('n || (n = ze.build(a, D(a)), n.skin = p.pets[a].skin, Ye.set(a, n), e.add(n.root)), n.root.position.set(...Ke(a)), n.root.scale.setScalar(qe[a] * (p.active ? .84 : 1)), n.root.visible = !(a === "parrot" && Be);',
+     'n || (n = a === "parrot" && mmK ? Object.assign(ze.monkey({}), { mk: 1 }) : ze.build(a, D(a)), n.skin = p.pets[a].skin, Ye.set(a, n), e.add(n.root)), n.root.position.set(...Ke(a)), n.root.scale.setScalar(qe[a] * (n.mk ? 1.12 : 1) * (p.active ? .84 : 1)), n.root.visible = !(a === "parrot" && (Be || mmSw));')
+once('mmP && xe(mmP) && !e.hidden && t < 1 && n < 1 && ht("+" + mmP, mmP > 1 ? "O papagaio trouxe moedas" : "O papagaio trouxe uma moeda");',
+     'mmP && xe(mmP) && !e.hidden && t < 1 && n < 1 && ht("+" + mmP, ' + _MK + ' ? mmP > 1 ? "O macaco trouxe moedas" : "O macaco trouxe uma moeda" : mmP > 1 ? "O papagaio trouxe moedas" : "O papagaio trouxe uma moeda");')
+once('\t\t\tif (i === "parrot" && Be) {\n\t\t\t\tnt(e, a, r, le(c[0], c[1] + .3, c[2]), u);',
+     '\t\t\tif (i === "parrot" && mmSw && ze) {\n\t\t\t\tmmSwap(e, a, r, le(c[0], c[1] + .3, c[2]));\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (i === "parrot" && Be) {\n\t\t\t\tnt(e, a, r, le(c[0], c[1] + .3, c[2]), u);')
+once('tt(e, Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), l, u, d, n / 1e3, 1, f, o * qe.parrot);',
+     _MK + ' ? tt(e, Ze("tripMk", () => ze.monkey({})), l, u, d, n / 1e3, 1, f, o * qe.parrot * 1.12) : tt(e, Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), l, u, d, n / 1e3, 1, f, o * qe.parrot);')
+# a troca: quem sai voa/pula pra direita e some; quem chega vem da direita e pousa no lugar
+once('\t\tfunction nt(e, t, n, r, i) {',
+     '''\t\tfunction mmSwap(e, t, n, r) {
+\t\t\tlet a = (n - mmSw.at) / 1e3, o = ue, c = [e.canvas.width + o * 2, r[1] - o * 3.2];
+\t\t\tlet go = (k, from, to, w, d) => {
+\t\t\t\tlet q = k * k * (3 - 2 * k), x = from[0] + (to[0] - from[0]) * q, y = from[1] + (to[1] - from[1]) * q - Math.sin(q * Math.PI) * o * w;
+\t\t\t\treturn [x, y, d];
+\t\t\t};
+\t\t\tlet mkOut = !mmSw.mk, P = (mk) => mk ? Ze("tripMk", () => ze.monkey({})) : Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), S = (mk) => o * qe.parrot * (mk ? 1.12 : 1);
+\t\t\tif (a < 1.3) {
+\t\t\t\tlet k = Math.min(1, a / 1.3), [x, y] = go(k, r, c, mkOut ? .9 : .5);
+\t\t\t\ttt(e, P(mkOut), x, y, 1, n / 1e3, 1, !1, S(mkOut));
+\t\t\t}
+\t\t\tif (a > 1) {
+\t\t\t\tlet k = Math.min(1, (a - 1) / 1.5), [x, y] = go(k, c, r, mkOut ? .4 : .9);
+\t\t\t\ttt(e, P(!mkOut), x, y, -1, n / 1e3, k < .97 ? 1 : 0, !1, S(!mkOut));
+\t\t\t}
+\t\t}
+\t\tfunction nt(e, t, n, r, i) {''')

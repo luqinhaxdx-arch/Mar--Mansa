@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="0f68c0c90ac2">
+<html lang="pt-BR" data-release="52fb59ddc396">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -19198,7 +19198,8 @@ function Pu() {
 			}, me = {
 				dog: se,
 				cat: le,
-				parrot: (e, t, n) => fe(e, t, 0, !1)
+				parrot: (e, t, n) => fe(e, t, 0, !1),
+				monkey: (e, t, n) => mmMkPose(e, t, 0, !1)
 			}, I = null, he = () => I ||= e.Gc();
 			globalThis.mmPet3D = {
 				build: (e, t) => pe[e](t),
@@ -20334,7 +20335,7 @@ function dd() {
 			dog: .8,
 			cat: .7,
 			parrot: .55
-		}, Ye = /* @__PURE__ */ new Map(), Xe = /* @__PURE__ */ new Map(), Ze = (e, t) => Xe.get(e) || (Xe.set(e, t()), Xe.get(e));
+		}, Ye = /* @__PURE__ */ new Map(), mmSw = null, mmSwWas = null, Xe = /* @__PURE__ */ new Map(), Ze = (e, t) => Xe.get(e) || (Xe.set(e, t()), Xe.get(e));
 		function Qe(e, t, n, r) {
 			if (e === "dog") {
 				let e = t.visit, n = predator(e?.kind) && e.mmScared ? e.age : -1;
@@ -20350,10 +20351,14 @@ function dd() {
 			if (!ze) return;
 			let n = x(), r = performance.now(), i = Ue < 0 ? 0 : Math.min(.2, (r - Ue) / 1e3);
 			Ue = r;
-			for (let [t, r] of Ye) (!n.includes(t) || r.skin !== p.pets[t].skin || r.root.parent !== e) && (r.root.removeFromParent(), r.root.traverse((e) => e.geometry?.dispose()), Ye.delete(t));
+			let mmK = (globalThis.mmWorldNow === 2);
+			if (n.includes("parrot")) mmSwWas !== null && mmSwWas !== mmK && (mmSw = { at: r, mk: mmK }), mmSwWas = mmK;
+			else mmSwWas = null, mmSw = null;
+			mmSw && r - mmSw.at > 2600 && (mmSw = null);
+			for (let [t, r] of Ye) (!n.includes(t) || r.skin !== p.pets[t].skin || r.root.parent !== e || t === "parrot" && !!r.mk !== mmK) && (r.root.removeFromParent(), r.root.traverse((e) => e.geometry?.dispose()), Ye.delete(t));
 			for (let a of n) {
 				let n = Ye.get(a);
-				n || (n = ze.build(a, D(a)), n.skin = p.pets[a].skin, Ye.set(a, n), e.add(n.root)), n.root.position.set(...Ke(a)), n.root.scale.setScalar(qe[a] * (p.active ? .84 : 1)), n.root.visible = !(a === "parrot" && Be);
+				n || (n = a === "parrot" && mmK ? Object.assign(ze.monkey({}), { mk: 1 }) : ze.build(a, D(a)), n.skin = p.pets[a].skin, Ye.set(a, n), e.add(n.root)), n.root.position.set(...Ke(a)), n.root.scale.setScalar(qe[a] * (n.mk ? 1.12 : 1) * (p.active ? .84 : 1)), n.root.visible = !(a === "parrot" && (Be || mmSw));
 				let o = Qe(a, t, r, i);
 				ze.pose(n, a === "dog" ? t.t : r / 1e3, o, He), n.root.rotation.y = Je[a] + (a === "dog" ? .43 * o : 0);
 			}
@@ -20362,7 +20367,7 @@ function dd() {
 			if (t <= 0 || !x().includes("parrot")) return;
 			let r = $u(p, t);
 			let mmP = r ? Math.max(1, Math.round(2 * r * mmVisV * mmGain(p) * mmTideK())) : 0;
-			mmP && xe(mmP) && !e.hidden && t < 1 && n < 1 && ht("+" + mmP, mmP > 1 ? "O papagaio trouxe moedas" : "O papagaio trouxe uma moeda");
+			mmP && xe(mmP) && !e.hidden && t < 1 && n < 1 && ht("+" + mmP, (globalThis.mmWorldNow === 2) ? mmP > 1 ? "O macaco trouxe moedas" : "O macaco trouxe uma moeda" : mmP > 1 ? "O papagaio trouxe moedas" : "O papagaio trouxe uma moeda");
 			let i = (p.tripClock + 7.2) % 240;
 			if (i >= 9) {
 				Be = null;
@@ -20373,6 +20378,10 @@ function dd() {
 		function et(e, t, n, r, i) {
 			if (!le) return;
 			let a = D(i), o = r / 1e3, s = ue, c = Ke(i), l = le(c[0], c[1], c[2]), u = s * .0128, d = ve(c[0], c[1], c[2]) * .5;
+			if (i === "parrot" && mmSw && ze) {
+				mmSwap(e, a, r, le(c[0], c[1] + .3, c[2]));
+				return;
+			}
 			if (i === "parrot" && Be) {
 				nt(e, a, r, le(c[0], c[1] + .3, c[2]), u);
 				return;
@@ -20395,6 +20404,22 @@ function dd() {
 			let l = ze.render(t.root, 176, 176, 1.1, .3), u = c * 1.1;
 			e.drawImage(l, n - u / 2, r - u * (o ? .55 : .77), u, u);
 		}
+		function mmSwap(e, t, n, r) {
+			let a = (n - mmSw.at) / 1e3, o = ue, c = [e.canvas.width + o * 2, r[1] - o * 3.2];
+			let go = (k, from, to, w, d) => {
+				let q = k * k * (3 - 2 * k), x = from[0] + (to[0] - from[0]) * q, y = from[1] + (to[1] - from[1]) * q - Math.sin(q * Math.PI) * o * w;
+				return [x, y, d];
+			};
+			let mkOut = !mmSw.mk, P = (mk) => mk ? Ze("tripMk", () => ze.monkey({})) : Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), S = (mk) => o * qe.parrot * (mk ? 1.12 : 1);
+			if (a < 1.3) {
+				let k = Math.min(1, a / 1.3), [x, y] = go(k, r, c, mkOut ? .9 : .5);
+				tt(e, P(mkOut), x, y, 1, n / 1e3, 1, !1, S(mkOut));
+			}
+			if (a > 1) {
+				let k = Math.min(1, (a - 1) / 1.5), [x, y] = go(k, c, r, mkOut ? .4 : .9);
+				tt(e, P(!mkOut), x, y, -1, n / 1e3, k < .97 ? 1 : 0, !1, S(!mkOut));
+			}
+		}
 		function nt(e, t, n, r, i) {
 			let a = Be.age, o = ue, c = [e.canvas.width + o * 2, r[1] - o * 3.5], l, u, d = 1, f = !1;
 			if (a < 1.8) {
@@ -20412,7 +20437,7 @@ function dd() {
 				l = e[0] + (r[0] - e[0]) * t, u = e[1] - o * .5 + (r[1] - e[1] + o * .5) * t - Math.sin(t * Math.PI) * o * .3;
 			}
 			if (ze) {
-				tt(e, Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), l, u, d, n / 1e3, 1, f, o * qe.parrot);
+				(globalThis.mmWorldNow === 2) ? tt(e, Ze("tripMk", () => ze.monkey({})), l, u, d, n / 1e3, 1, f, o * qe.parrot * 1.12) : tt(e, Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), l, u, d, n / 1e3, 1, f, o * qe.parrot);
 				return;
 			}
 			e.save(), e.translate(l, u), e.scale(d * i, i), ae(e, t, n / 1e3, 1, f), e.restore();
