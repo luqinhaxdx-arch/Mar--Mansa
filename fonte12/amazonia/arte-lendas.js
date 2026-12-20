@@ -249,12 +249,6 @@ function mmArtBoitata(e, t, B) {
 	}
 	e.restore();
 	// o corpo: brasa dourada com escamas
-	let rib = (k, c) => {
-		e.beginPath();
-		for (let i = 0; i <= N; i++) i ? e.lineTo(P[i][0], P[i][1]) : e.moveTo(P[i][0], P[i][1]);
-		e.strokeStyle = c, e.lineCap = "round", e.lineJoin = "round";
-		for (let i = 0; i < N; i++) ;
-	};
 	for (let [c, z] of [["#7a1a06", 1.15], ["#e0501a", 1], ["#ffa53a", .7], ["#ffe08a", .4], ["#fffbe6", .16]]) {
 		e.strokeStyle = c, e.lineCap = "round", e.lineJoin = "round";
 		for (let i = 0; i < N; i++) e.lineWidth = (P[i][2] + P[i + 1][2]) * z, e.beginPath(), e.moveTo(P[i][0], P[i][1]), e.lineTo(P[i + 1][0], P[i + 1][1]), e.stroke();

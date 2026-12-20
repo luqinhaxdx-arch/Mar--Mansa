@@ -601,8 +601,9 @@ once('''"Passagem liberada! Selecione a travessia no mapa. ") + "A viagem leva d
 		}, "mapBtn")),''')
 
 # ---------------------------------------------------------------- cenário da floresta (desenho em amazonia/cena.js)
-once('function Vp(e, { H: t, w: n, h: r, dist: i, t: a, cold: o, weather: s, budget: c }) {', (here / 'amazonia' / 'cena.js').read_text(encoding='utf-8') + '\nfunction Vp(e, { H: t, w: n, h: r, dist: i, t: a, cold: o, weather: s, budget: c }) {')
-once('af(_, I), Vp(_, I), Gd(_, I)', 'af(_, I), Vp(_, I), mmJSky(_, I), Gd(_, I)')
+once('function Vp(e, { H: t, w: n, h: r, dist: i, t: a, cold: o, weather: s, budget: c }) {', (here / 'amazonia' / 'cena.js').read_text(encoding='utf-8') + '\n' + (here / 'amazonia' / 'ceu.js').read_text(encoding='utf-8') + '\nfunction Vp(e, { H: t, w: n, h: r, dist: i, t: a, cold: o, weather: s, budget: c }) {')
+# com a Amazônia cobrindo o céu inteiro, o céu do Mar Aberto nem é desenhado (mais leve)
+once('af(_, I), Vp(_, I), Gd(_, I)', '(I.jungle >= 1 || af(_, I)), Vp(_, I), mmJSky(_, I), Gd(_, I)')
 once('Hp(r, I), Ff(r, I)), hm(r, I);', 'Hp(r, I), Ff(r, I)), mmJWater(r, I), hm(r, I);')
 once('Hd(x, I, !0), Zf(x, I), Up(x, I), gm(x, I)', 'Hd(x, I, !0), Zf(x, I), Up(x, I), mmJUnder(x, I), gm(x, I)')
 once('o || q_(r, I, m, ge), J_(r, I, m, ge)', 'o || q_(r, I, m, ge), mmJNear(r, I, ge), J_(r, I, m, ge)')

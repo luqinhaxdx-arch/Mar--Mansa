@@ -1,17 +1,43 @@
 var mmJCol = ["#7a5a32", "#6e5230", "#2a2a20", "#3f5a36", "#6f5634", "#7a5c36", "#33382e", "#80643c", "#3d6a62", "#7c5e38", "#22261f", "#765838"],
 	mmJPlace = (e) => Math.floor(q(e, 24) / 2),
 	mmJMist = (e) => W((e.hour - 4.2) / 1.2) * (1 - W((e.hour - 8.2) / 1.6)) + .35 * e.storm;
-var mmJFC = [];
+var mmJFC = [], mmJDq = () => mmJBudget ? 1 : Math.min(2, globalThis.devicePixelRatio || 1), mmJBudget = 0;
+function mmJCrown2(e, x, y, R, a, b, c, k, flat, tex) {
+	// copa com volume: bolhas de folhagem, cada uma com luz em cima e sombra embaixo (como as nuvens)
+	let P = [[x, y + R * .12, R * .78]], n = flat ? 7 : 6, f = (i) => q(Math.sin((i + k * 97) * 12.9898) * 43758.55, 1);
+	for (let i = 0; i < n; i++) {
+		let t = Math.PI * (1.02 + .96 * i / (n - 1)), rx = flat ? 1.05 : .62, ry = flat ? .22 : .5;
+		P.push([x + Math.cos(t) * R * rx, y + Math.sin(t) * R * ry + R * .1, R * (flat ? .36 : .42) * (.8 + .4 * f(i))]);
+	}
+	P.push([x - R * .55, y + R * .4, R * .45], [x + R * .55, y + R * .38, R * .45]), flat && P.push([x - R * .95, y + R * .25, R * .3], [x + R * .95, y + R * .22, R * .3]);
+	P.sort((u, v) => u[1] - v[1]);
+	flat && (e.save(), e.translate(x, y), e.scale(1, .62), e.translate(-x, -y));
+	for (let [px, py, r] of P) {
+		let g = e.createLinearGradient(0, py - r, 0, py + r);
+		g.addColorStop(0, c), g.addColorStop(.38, b), g.addColorStop(1, a), e.fillStyle = g, e.beginPath(), e.arc(px, py, r, 0, tl), e.fill();
+	}
+	flat && e.restore();
+	// textura de folhas: pontinhos claros no alto e fendas escuras
+	if (tex) for (let i = 0; i < 7; i++) {
+		let u = f(i + 20), v = f(i + 40);
+		J(e, i % 3 ? c : a, x + (u - .5) * R * (flat ? 1.8 : 1.2), y + (v - .6) * R * (flat ? .3 : .7), R * .12, R * .06, u * 3);
+	}
+}
 function mmJCrown(e, x, y, R, a, b, c, k) {
 	J(e, a, x, y + R * .2, R * 1.08, R * .78), J(e, a, x - R * .62, y + R * .28, R * .55, R * .46), J(e, a, x + R * .66, y + R * .24, R * .52, R * .44), J(e, b, x - R * .32, y - R * .1, R * .58, R * .5), J(e, b, x + R * .3, y - R * .18, R * .55, R * .48), J(e, b, x + R * .2 * (k - .5), y - R * .42, R * .45, R * .38), J(e, c, x - R * .4, y - R * .28, R * .26, R * .17), J(e, c, x + R * .1, y - R * .56, R * .22, R * .14);
 }
-function mmJTile(L, n, lq) {
-	let key = Math.round(n) + "|" + lq, C = mmJFC[L];
+function mmJTile(L, n, lq, can) {
+	let dq = mmJDq(), key = Math.round(n) + "|" + lq + "|" + dq, C = mmJFC[L];
 	if (C && C.key === key) return C;
-	let [gs, y0, ys, r0, rs, c1, c2, c3] = [[.08, .3, .15, .06, .035, "#8db3a3", "#a0c2b0", "#bdd6c6"], [.12, .18, .13, .085, .045, "#447f53", "#579463", "#79b27c"], [.16, .13, .09, .095, .045, "#1c4a2e", "#27603a", "#3c7a46"]][L], g = Math.max(4, Math.round(n * gs)), N = Math.max(12, Math.min(40, Math.floor(4096 / g))), H = Math.max(2, Math.ceil(n)), cv = C?.cv || document.createElement("canvas"), m = lq / 16 * .55, D = (c) => Md(c, "#0c1a20", m);
-	cv.width = N * g, cv.height = H;
-	let e = cv.getContext("2d"), f = (i) => q(Math.sin(i * 12.9898 + L * 78.233) * 43758.5453, 1);
-	c1 = D(c1), c2 = D(c2), c3 = D(c3), e.clearRect(0, 0, cv.width, H), X(e, L === 2 ? D("#10281a") : c1, 0, n * (1 - y0 - (L === 2 ? .02 : 0)), cv.width, H);
+	// só a luz mudou: repinta uma camada por quadro e as outras esperam a vez (sem engasgo)
+	if (C && can && !can.v && C.key.split("|")[0] == Math.round(n) && C.dq === dq) return C;
+	can && (can.v = 0);
+	let [gs, y0, ys, r0, rs, c1, c2, c3] = [[.08, .3, .15, .06, .035, "#8db3a3", "#a0c2b0", "#bdd6c6"], [.12, .18, .13, .085, .045, "#447f53", "#579463", "#79b27c"], [.16, .13, .09, .095, .045, "#1c4a2e", "#27603a", "#3c7a46"]][L], g = Math.max(4, Math.round(n * gs)), N = Math.max(8, Math.min(40, Math.floor(4096 / (g * dq)))), H = Math.max(2, Math.ceil(n)), cv = C?.cv || document.createElement("canvas"), m = lq / 16 * .55, D = (c) => Md(c, "#0c1a20", m);
+	cv.width = N * g * dq, cv.height = H * dq;
+	let e = cv.getContext("2d");
+	e.setTransform(dq, 0, 0, dq, 0, 0);
+	let f = (i) => q(Math.sin(i * 12.9898 + L * 78.233) * 43758.5453, 1);
+	c1 = D(c1), c2 = D(c2), c3 = D(c3), e.clearRect(0, 0, N * g, H), X(e, L === 2 ? D("#10281a") : c1, 0, n * (1 - y0 - (L === 2 ? .02 : 0)), N * g, H);
 	let T = [];
 	for (let i = -3; i < N + 3; i++) {
 		let j = q(i, N), k = f(j), s = .55 * (.5 + .5 * Math.sin(j * 6.2832 * 3 / N + L)) + .45 * f(j + 91), x = i * g + g * .35 * (f(j + 17) - .5), y = n * (1 - y0 - ys * s), R = n * (r0 + rs * f(j + 33));
@@ -32,53 +58,49 @@ function mmJTile(L, n, lq) {
 		if (L === 1 && k > .9) {
 			let t = n * (1 - y0 - ys - .15), w = R * 2.1;
 			e.strokeStyle = D("#b9ab90"), e.lineWidth = Math.max(1, R * .14), e.beginPath(), e.moveTo(x, y), e.lineTo(x, t), e.moveTo(x, t + R * .25), e.lineTo(x - w * .4, t + R * .02), e.moveTo(x, t + R * .25), e.lineTo(x + w * .42, t), e.stroke();
-			J(e, c1, x, t + R * .1, w, R * .42);
-			for (let i = 0; i < 5; i++) J(e, c2, x + w * (-.72 + .36 * i), t - R * (.1 + .08 * (i % 2)), R * .55, R * .3);
-			J(e, c3, x - w * .3, t - R * .28, R * .4, R * .14), J(e, c3, x + w * .35, t - R * .22, R * .34, R * .12);
+			mmJCrown2(e, x, t, w * .62, D("#3a6a3a"), D("#5f9450"), D("#a8cc7a"), k, 1, 1);
 			continue;
 		}
 		if (L === 2 && k > .9) {
 			let t = n * (1 - .34 - .08 * f(j + 5)), u = x + R * .25;
 			e.strokeStyle = D("#5a4a34"), e.lineWidth = Math.max(1, R * .12), e.beginPath(), e.moveTo(x, H), e.quadraticCurveTo(x + R * .3, (t + H) / 2, u, t), e.stroke(), e.strokeStyle = D("#2e7a3c"), e.lineWidth = Math.max(1, R * .09);
 			for (let i = 0; i < 9; i++) {
-				let a = -2.9 + i * .36, b = R * (.95 + .2 * (i % 2));
-				e.beginPath(), e.moveTo(u, t), e.quadraticCurveTo(u + Math.cos(a) * b * .55, t + Math.sin(a) * b * .55 - R * .3, u + Math.cos(a) * b, t + Math.sin(a) * b * .6 + R * .35), e.stroke();
+				let a = -2.9 + i * .36, b = R * (.95 + .2 * (i % 2)), mx = u + Math.cos(a) * b * .55, my = t + Math.sin(a) * b * .55 - R * .3, ex = u + Math.cos(a) * b, ey = t + Math.sin(a) * b * .6 + R * .35;
+				e.strokeStyle = D(i % 2 ? "#2e7a3c" : "#3f8f48"), e.lineWidth = Math.max(1, R * .07), e.beginPath(), e.moveTo(u, t), e.quadraticCurveTo(mx, my, ex, ey), e.stroke();
+				// folíolos caindo de cada lado da folha
+				e.lineWidth = Math.max(.6, R * .035);
+				for (let j = 1; j < 6; j++) {
+					let z = j / 6, px = (1 - z) ** 2 * u + 2 * (1 - z) * z * mx + z * z * ex, py = (1 - z) ** 2 * t + 2 * (1 - z) * z * my + z * z * ey, l = R * .28 * (1 - z * .5);
+					e.beginPath(), e.moveTo(px, py), e.lineTo(px - l * .35, py + l), e.moveTo(px, py), e.lineTo(px + l * .35, py + l), e.stroke();
+				}
 			}
 			J(e, D("#3a2a1a"), u, t + R * .08, R * .16, R * .16);
 			continue;
 		}
-		let a = c1, b = c2, c = c3;
+		let a = c1, b = c2, c = c3, v = f(j + 55);
+		// variedade de espécies: copas mais azuladas ou mais verde-limão
+		v < .3 ? (a = Md(a, D("#1f4a4a"), .35), b = Md(b, D("#2f6a62"), .35), c = Md(c, D("#5a9a8a"), .35)) : v > .76 && (a = Md(a, D("#4a6a1a"), .3), b = Md(b, D("#7a9a2a"), .3), c = Md(c, D("#b8d060"), .35));
 		L === 1 && k > .82 && k < .87 && (j % 2 ? (a = D("#b45f8e"), b = D("#d07ca8"), c = D("#efb2d2")) : (a = D("#c9a22e"), b = D("#e2bf45"), c = D("#f6dc82")));
-		mmJCrown(e, x, y, R, a, b, c, k);
+		mmJCrown2(e, x, y, R, a, b, c, k, 0, L > 0);
 	}
-	return mmJFC[L] = { cv, g, N, key };
+	return mmJFC[L] = { cv, g, N, key, dq, w: N * g };
 }
 function mmJSky(e, t) {
 	let { H: n, w: r, h: i, dist: a, t: o, jungle: s, weather: c, budget: B } = t;
 	if (!s) return;
-	e.save(), e.globalAlpha = s;
-	let l = c.light, u = c.dusk * (1 - c.storm), k = Math.min(r / 1300, i / 820);
-	X(e, qd(e, 0, n, [0, Md("#3f8fcf", "#06142e", l)], [.6, Md(Md("#a9dcd6", "#f6b48e", u), "#173a52", l)], [1, Md("#e6f1cf", "#4f6f78", l)]), 0, 0, r, n + 1);
-	let d = r * .71, f = n * (.5 - .26 * Math.abs(c.skyHeight || 0));
-	if (e.save(), e.globalAlpha *= 1 - .9 * c.storm, Zd(e, d, f, n * .5, [[0, "#fff4c8a8"], [1, "#fff0c000"]]), J(e, Md("#fffbe0", "#eef6ff", c.night), d, f, n * .08, n * .08), e.restore(), l > .35) {
-		e.globalAlpha = s * W((l - .35) * 2) * (1 - c.storm);
-		for (let t = 0; t < 45; t++) Rp(e, r * q(37.12 * t, 1), n * q(t * 13.13, .5), 1 + jp(o + t), "#f4fff0");
-		e.globalAlpha = s;
-	}
-	e.globalAlpha = s * (.55 + .4 * c.storm);
-	for (let t = 0; t < 5; t++) {
-		let i = r * (q(t * .29 + o * .0016 - a * .02, 1.4) - .2), c = n * (.16 + .1 * (t % 3)), u = k * (1.1 + .5 * (t % 2));
-		for (let t = 0; t < 5; t++) J(e, Md("#f4f8f0", "#3a4a55", Math.max(l * .8, .7 * (1 - e.globalAlpha))), i + (t - 2) * 46 * u, c - (t % 2) * 16 * u - (t === 2) * 14 * u, 40 * u, 26 * u);
-	}
+	mmJBudget = B ? 1 : 0, e.save(), e.globalAlpha = s;
+	let l = c.light, k = Math.min(r / 1300, i / 820);
+	mmKSky(e, t);
 	e.globalAlpha = s;
+	let can = { v: 1 };
 	for (let t = 0; t < 3; t++) {
-		let T = mmJTile(t, n, Math.round(l * 16)), _ = a * [.25, .6, 1.4][t] * 1.6, x = -q(_, T.N) * T.g;
-		for (; x < r; x += T.cv.width) e.drawImage(T.cv, x, 0);
+		let T = mmJTile(t, n, Math.round(l * 16), can), _ = a * [.25, .6, 1.4][t] * 1.6, x = -q(_, T.N) * T.g;
+		for (; x < r; x += T.w) e.drawImage(T.cv, x, 0, T.w, T.cv.height / T.dq);
 		t || (e.globalAlpha = s * .4, X(e, qd(e, n * .45, n, [0, "#dfeee400"], [1, Md("#dfeee4", "#22364a", l)]), 0, n * .45, r, n * .55), e.globalAlpha = s);
 	}
 	X(e, Md("#4a3a22", "#0a1214", l * .6), 0, n - 2.2 * k, r, 2.2 * k + 1);
 	let x = mmJMist(c);
-	x > .01 && (e.globalAlpha = s * Math.min(1, x) * (1 - .55 * l) * .85, X(e, qd(e, n * .62, n + 1, [0, "#eef4ea00"], [.55, "#eef4eaa8"], [1, "#f2f7eee8"]), 0, n * .62, r, n * .38 + 1)), e.globalAlpha = s * l * .78, X(e, qd(e, 0, n, [0, "#04101c40"], [.6, "#04101c80"], [1, "#04101cd0"]), 0, 0, r, n + 2), c.storm > .02 && (e.globalAlpha = s * c.storm * .85, X(e, qd(e, 0, n, [0, "#1e2a30c0"], [.6, "#4a5a5aa0"], [1, "#7a8a84a0"]), 0, 0, r, n + 2)), e.restore();
+	x > .01 && (e.globalAlpha = s * Math.min(1, x) * (1 - .55 * l) * .85, X(e, qd(e, n * .62, n + 1, [0, "#eef4ea00"], [.55, "#eef4eaa8"], [1, "#f2f7eee8"]), 0, n * .62, r, n * .38 + 1)), e.globalAlpha = s * l * .7, X(e, qd(e, n * .35, n, [0, "#04101c00"], [.5, "#04101c70"], [1, "#04101cc0"]), 0, n * .35, r, n * .65 + 2), c.storm > .02 && (e.globalAlpha = s * c.storm * .5, X(e, qd(e, n * .3, n, [0, "#1e2a3000"], [.5, "#4a5a5a70"], [1, "#7a8a84a0"]), 0, n * .3, r, n * .7 + 2)), e.restore();
 }
 function mmJWater(e, t) {
 	let { w: n, h: r, H: i, Y: a, dist: o, t: s, jungle: c, weather: l, u: k, sun: B } = t;
