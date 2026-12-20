@@ -47,7 +47,7 @@ Pacu-manteiga|.5|3|round|ouro
 Matrinxã|.8|5|tuna|prata
 Tambaqui|5|32|round|tamba
 Surubim|5|40|whisker zebra|bagre
-Pirarara|15|60|whisker crest|ferrugem
+Pirarara|15|60|whisker|ferrugem
 Filhote|20|120|whisker|bagre
 Peixe-das-duas-águas|2|14|round rainbow light|duas
 Acará|.08|.6|round dots|oliva
@@ -63,13 +63,13 @@ Aruanã-celeste|4|12|ribbon gold light|celeste
 Acará-bandeira|.02|.15|angel|prata
 Tamoatá|.1|.6|box whisker|lama
 Sardinha-papuda|.03|.2|stripe|prata
-Tucunaré-paca|1|7|dots crest|tucu
+Tucunaré-paca|1|7|dots|tucu
 Pacu-galo|.5|4|round|ferrugem
-Tucunaré-açu|3|12|bars crest|tucu
+Tucunaré-açu|3|12|bars|tucu
 Apaiari|.5|2|round dots|ferrugem
 Peixe-borboleta|.01|.06|fly|prata
 Tucunaré-pinima|4|14|bars gold|tucu
-Pirarucu|60|220|tuna crest|pirarucu
+Pirarucu|60|220|tuna|pirarucu
 Bicuda|.3|2|bill|prata
 Mandi|.05|.5|whisker|bagre
 Jeju|.1|.6|lines|lama
@@ -115,7 +115,7 @@ Cardinal|.001|.006|lines|neon
 Rodóstomo|.001|.005|stripe|prata
 Peixe-machadinha|.005|.03|fly|prata
 Bacu-pedra|1|6|spines box|lama
-Tucunaré-azul|2|9|bars crest|azul
+Tucunaré-azul|2|9|bars|azul
 Piau-de-corredeira|.2|1.5|bars|oliva
 Peixe-faca|.1|1|ribbon|negra
 Jaú|40|120|whisker round|lama
@@ -212,7 +212,7 @@ bass 36 fan comb bars
 reef 52 fan comb flame
 hatchet 38 fan wings sand
 bass 35 fan comb amber
-salmon 28 paddle rear ruby
+salmon 26 paddle rear slate
 needle 18 fork low silver
 cat 26 fork peak freckles
 log 28 paddle low charcoal
@@ -404,3 +404,185 @@ once('(t ? r ? "Travessia para o Mar Aberto" : "Travessia para o Ártico" : ', '
 once('!!$.north === ub.polar ? n?.crossing !== ub.crossing && (By(), ny === "map" && Vy()) : ($.north = ub.polar,',
      'mmBW($) === ub.world ? n?.crossing !== ub.crossing && (By(), ny === "map" && Vy()) : (mmSetBW($, ub.world),')
 once('Hv($.north ? "Chegamos ao Ártico!" : "De volta ao Mar Aberto!"));', 'Hv(["De volta ao Mar Aberto!", "Chegamos ao Ártico!", "Chegamos à Amazônia!"][ub.world]));')
+
+# ---------------------------------------------------------------- imagens (folhas montadas por amazonia/montar_folhas.py)
+import base64 as _b64
+def _webp(n):
+    return 'data:image/webp;base64,' + _b64.b64encode((here / 'amazonia' / n).read_bytes()).decode()
+once('globalThis.mmBiomes = {', 'globalThis.mmBiomes = {"amz": "' + _webp('folha-lugares.webp') + '", ')
+once('globalThis.mmPages = {', 'globalThis.mmPages = {"amz-a": "' + _webp('folha-lendas-a.webp') + '", "amz-b": "' + _webp('folha-lendas-b.webp') + '", ')
+# fundo do cartão do peixe: lugares da Amazônia (regiões 24 a 35)
+once('globalThis.mmBiomes[t >= 12 ? "ice" : "open"]', 'globalThis.mmBiomes[t >= 24 ? "amz" : t >= 12 ? "ice" : "open"]')
+
+# ---------------------------------------------------------------- mapa da Amazônia (desenho em amazonia/mapa.js)
+once('function rh(e, t = !1) {', (here / 'amazonia' / 'mapa.js').read_text(encoding='utf-8') + '\nfunction rh(e, t = !1) {')
+once('a = (e) => (t ? Mh : nh)[(r + e + 24) % 24];', 'a = (e) => (t === 2 ? mmAh : t ? Mh : nh)[(r + e + 24) % 24];')
+once('rh(e.start + (e.end - e.start) * n / 48, e.polar)', 'rh(e.start + (e.end - e.start) * n / 48, mmRW(e.id))')
+once('let [t, n] = rh(e.mid, e.polar), r = e.id === 8;', 'let [t, n] = rh(e.mid, mmRW(e.id)), r = e.id === 8;')
+# janela do mapa: "north" agora é o número do mundo (0, 1, 2)
+once('n.innerHTML = ym("atlas") + (s ? "Carta do Ártico" : "Carta náutica");', 'n.innerHTML = ym("atlas") + ["Carta náutica", "Carta do Ártico", "Carta da Amazônia"][s];')
+once('''let l = t.filter((e) => !!e.polar === s), u = s ? Array.from({ length: 240 }, (e, t) => ({
+		g: r(t / 10, !0),
+		xy: rh(t / 10, !0)
+	})) : Dh''', '''let l = t.filter((e) => mmRW(e.id) === s), u = s ? Array.from({ length: 240 }, (e, t) => ({
+		g: r(t / 10, s),
+		xy: rh(t / 10, s)
+	})) : Dh''')
+once('<div class="seaName" aria-hidden="true"><span>${s ? "Ártico" : "Mar Aberto"}</span>', '<div class="seaName" aria-hidden="true"><span>${mmWN(s)}</span>')
+once('<polyline id="abyss" points="${Eh(t[s ? 20 : 8])}"/>', '<polyline id="abyss" points="${Eh(t[[8, 20, 32][s]])}"/>')
+once('<button id="findTrench">${s ? "❄ Fenda" : Th + "Monstro"}</button>', '<button id="findTrench">${["", "❄ Fenda", "💧 Cachoeira"][s] || Th + "Monstro"}</button>')
+once('<button class="back" id="sailPolar"></button></div></section>', '<button class="back" id="sailPolar"></button><button class="back" id="sailAmz"></button></div></section>')
+_a = h.find('		let t = x(o), n = t >= 50, r = c || a.voyage.crossing;')
+_b = h.find('	f.onclick = () => a.go(s ? -1 : -2), m();')
+assert 0 < _a < _b and _b - _a < 1500, (_a, _b)
+h = h[:_a] + '''		let t = x(o), n = t >= 50, r = c || a.voyage.crossing, A = mmAmzOk(o), N = mmArcN(o), M = Math.min(o.total || 0, 1e3), F = (e) => e.toLocaleString("pt-BR"), K = "Amazônia: 1.000 peixes pescados e 40 espécies do Ártico.";
+		Sh("passTitle").textContent = r ? a.voyage.crossing ? "Travessia em curso" : "Embarque após a pesca" : ["Passagem do Norte", "Rota do degelo", "Rota do rio"][s], Sh("passInfo").textContent = r ? "A pesca recomeça ao chegar." : s === 0 ? n ? A ? "Ártico: 4 a 11 min · Amazônia: 11 a 17 min" : K : "Descubra 50 espécies ou variantes diferentes. Repetições não contam." : s === 1 ? A ? "Viagem de 4 a 11 min · Troca automática de roupa" : K : "Ártico: 4 a 11 min · Mar Aberto: 11 a 17 min";
+		let [U, V] = s === 0 ? [1, 2] : s === 1 ? [0, 2] : [1, 0], L = (e, t) => {
+			let i = mmCanGo(o, t);
+			e.dataset.to = t, e.disabled = !i || r, e.textContent = r ? a.voyage.crossing ? "Navegando…" : "Aguardando…" : i ? ["Voltar ao Mar Aberto", "❄  Viajar ao Ártico", "🌿  Viajar à Amazônia"][t] : t === 1 ? "Ártico · " + x(o) + " / 50" : M < 1e3 ? "Amazônia · " + F(M) + " / 1.000" : "Amazônia · " + N + " / 40 ❄";
+		};
+		L(f, U), L(Sh("sailAmz"), V), Sh("sailAmz").hidden = r;
+	}
+	f.onclick = Sh("sailAmz").onclick = (e) => a.go([-1, -2, -3][+e.currentTarget.dataset.to]), m();''' + h[_b + len('	f.onclick = () => a.go(s ? -1 : -2), m();'):]
+once('let h = Sh("mapPaper"), g = s ? Nh() : bh();', 'let h = Sh("mapPaper"), g = s === 2 ? mmAmzMap() : s ? Nh() : bh();')
+once('h.dataset.polar = String(s), c &&', 'h.dataset.polar = String(s === 1), h.dataset.world = s, c &&')
+once('g.setAttribute("aria-label", s ? "Ártico, doze rotas entre as geleiras"', 'g.setAttribute("aria-label", s === 2 ? "Amazônia, doze lugares ao longo do rio" : s ? "Ártico, doze rotas entre as geleiras"')
+once('Sh("findTrench").onclick = () => v.choose(t[s ? 20 : 8]);', 'Sh("findTrench").onclick = () => v.choose(t[[8, 20, 32][s]]);')
+# barquinho no mapa
+once('function jh({ dist: e, weather: t, phase: n, crossing: i, progress: a, polar: o }, s) {', 'function jh({ dist: e, weather: t, phase: n, crossing: i, progress: a, polar: o, world: mmW }, s) {')
+once('''let l = Sh("mapPaper").dataset.polar === "true", [u, d] = rh(e, l);
+	if (c.hidden = l !== o && !i, i) {
+		Sh("passInfo").textContent = (o ? "Mar Aberto" : "Ártico") + " · "''', '''let l = +Sh("mapPaper").dataset.world || 0, [u, d] = rh(e, l);
+	if (c.hidden = l !== (mmW ?? +o) && !i, i) {
+		Sh("passInfo").textContent = mmWN(mmCW(_y.course)) + " · "''')
+once('let m = i ? "Travessia" : r(e, o).name', 'let m = i ? "Travessia" : r(e, mmW ?? o).name')
+# planejador de rota
+once('let y = g ? -2 : -1, b = a.crossing ? y : a.course, x = Hm.filter((e) => !!e.polar === g), S = t.filter((e) => !!e.polar === g)',
+     'let y = [-1, -2, -3][+g], b = a.crossing ? y : a.course, x = Hm.filter((e) => mmFW(e) === +g), S = t.filter((e) => mmRW(e.id) === +g)')
+once('.passage button{margin-left:auto;white-space:nowrap;min-height:40px}', '.passage button{margin-left:auto;white-space:nowrap;min-height:40px}\n.passage button+button{margin-left:0}\n.passage>div:first-child{flex:1;min-width:0}\n.mapPaper[data-world="2"] .seaName{top:60%;left:55%;color:#f4ffd8;text-shadow:0 .2cqw .1cqw #0b2a14,0 0 1.1cqw #0b2a14}\n.mapPaper[data-world="2"] .seaName span{font-size:4.6cqw}')
+
+# ---------------------------------------------------------------- coleção em 3 mundos
+# silhueta do peixe ainda não pescado: a folha só tem os 257 peixes antigos, então cada peixe
+# da Amazônia usa a silhueta do peixe antigo de formato mais parecido (mesmo tipo de corpo).
+_base = []
+for _r in _pdtxt.split('\\n'):
+    if _r.strip():
+        _a = _r.split(' | ')[0].split()
+        _base.append((_a[0], int(_a[1]), _a[2], _a[3]))
+assert len(_base) == 257
+_sil = []
+for _m in _mod:
+    _k, _hh, _tl, _rd = _m.split()[:4]
+    _sil.append(min(range(257), key=lambda i: (_base[i][0] != _k, abs(_base[i][1] - int(_hh)) + (_base[i][2] != _tl) * 6 + (_base[i][3] != _rd) * 4)))
+once('function My(e) {\n\tlet t = e.id % 16 * 100 / 15, n = Math.floor(e.id / 16) * 100 / 16;',
+     'var mmAmzSil = ' + _json.dumps(_sil) + ';\nfunction My(e) {\n\tlet mmS = e.amazon ? mmAmzSil[e.id - 257] : e.id, t = mmS % 16 * 100 / 15, n = Math.floor(mmS / 16) * 100 / 16;')
+once('ky = [...p].sort((e, t) => Number(!!e.polar) - Number(!!t.polar) ||', 'ky = [...p].sort((e, t) => mmFW(e) - mmFW(t) ||')
+once('var Py = !!$.north;', '''var Py = mmBW($), mmCatOk = (e) => e === 0 || (e === 1 ? S($) : mmAmzOk($) || !!$.amazon), mmCatNext = () => Py === 1 && mmCatOk(2) ? 2 : Py === 0 ? 1 : 0;''')
+once('let e = p.filter((e) => !!e.polar === Py), t = e.filter(', 'let e = p.filter((e) => mmFW(e) === Py), t = e.filter(')
+once('''<button class="waterTab" id="swapCatalog" ${S($) ? "" : "disabled"}>${Py ? "← Mar Aberto" : "❄ Ártico"}${S($) ? "" : " · " + x($) + "/50"}</button><b class="count">${Py ? "Ártico" : "Mar Aberto"} ·''',
+     '''<button class="waterTab" id="swapCatalog" ${mmCatOk(mmCatNext()) ? "" : "disabled"}>${["← Mar Aberto", "❄ Ártico", "🌿 Amazônia"][mmCatNext()]}${mmCatOk(mmCatNext()) ? "" : " · " + x($) + "/50"}</button><b class="count">${mmWN(Py)} ·''')
+once('Q("#swapCatalog").onclick = () => {\n\t\tPy = !Py, cy = 0', 'Q("#swapCatalog").onclick = () => {\n\t\tPy = mmCatNext(), cy = 0')
+once('e === "collection" && (Py = !!$.north),', 'e === "collection" && (Py = mmBW($)),')
+
+# ---------------------------------------------------------------- lendas: cada mundo só dá pistas das suas lendas
+once('''	let k = ru[r(t.target, !!t.polar).id];
+	su(e, k, t.end, n, i, a), t.polar || su(e, "stars", t.end, n, i, a), mmLeg(e, k, t, g), t.polar || mmLeg(e, "stars", t, g), mmLeg(e, "tusk", t, g);''',
+     '''	let mmWd = t.polar === !0 ? 1 : +t.polar || 0, k = ru[r(t.target, mmWd).id];
+	su(e, k, t.end, n, i, a), mmWd || su(e, "stars", t.end, n, i, a), mmLeg(e, k, t, g), mmWd || mmLeg(e, "stars", t, g), mmLeg(e, "tusk", t, g);''')
+once('let { dist: s, polar: c, crossing: l, weather: u, t: d } = t, f = e.diary, p = l ? "tusk" : ru[r(s, c).id];',
+     'let { dist: s, polar: mmP, crossing: l, weather: u, t: d, world: mmWd } = t, c = mmWd ?? +!!mmP, f = e.diary, p = l ? "tusk" : ru[r(s, c).id];')
+once('return i == null ? t.north ? -1 : null : s(r.course)?.id === i ? null : o(i);', 'return i == null ? mmBW(t) ? -1 : null : s(r.course)?.id === i ? null : o(i);')
+once('if (l === null ? o.polar : r(o.dist, o.polar).id !== l) return', 'if (l === null ? (o.world ?? +!!o.polar) !== 0 : r(o.dist, o.world ?? o.polar).id !== l) return')
+# cartão do peixe
+once('<p class="sub">${e.polar ? "Ártico" : "Mar Aberto"} · ${i(e.id).name}', '<p class="sub">${mmWN(mmFW(e))} · ${i(e.id).name}')
+once('${!!e.polar == !!$.north ? "Localizar no mapa · " + i(e.id).name : "Ver travessia no mapa"}', '${mmFW(e) === mmBW($) ? "Localizar no mapa · " + i(e.id).name : "Ver travessia no mapa"}')
+
+# ---------------------------------------------------------------- aquário da Amazônia
+once('''	}, e.iceLayout ??= {};
+	let o = !!e.north, s = 1, c = () => o ? e.iceTank : e.tank, l = () => o ? e.iceLayout : e.layout,''',
+     '''	}, e.iceLayout ??= {}, e.amzTank ??= {
+		coral: 0,
+		kelp: 0,
+		rock: 0,
+		relic: 0,
+		pennant: 0
+	}, e.amzLayout ??= {};
+	let o = mmBW(e), s = 1, c = () => [e.tank, e.iceTank, e.amzTank][o], l = () => [e.layout, e.iceLayout, e.amzLayout][o],''')
+once('u = Sg(e.known).filter((e) => !!p[e.id].polar === o);', 'u = Sg(e.known).filter((e) => mmFW(p[e.id]) === o);')
+once('			if (Qh(e), o) {\n\t\t\t\tUp(e, {', '			if (Qh(e), o === 2 && mmAmzTank(e), o === 1) {\n\t\t\t\tUp(e, {')
+once('o !== !!e.north && (o = !!e.north, h = null, k())', 'o !== mmBW(e) && (o = mmBW(e), h = null, k())')
+once('e[o ? "iceLayout" : "layout"] = {};', 'e[["layout", "iceLayout", "amzLayout"][o]] = {};')
+once('pg("heading").innerHTML = xg + (o ? "Aquário ártico" : "Aquário · Mar Aberto");', 'pg("heading").innerHTML = xg + ["Aquário · Mar Aberto", "Aquário ártico", "Aquário · Amazônia"][o];')
+once('''		let n = document.createElement("button");
+		n.className = "waterTab", n.id = "otherTank", n.textContent = o ? "Mar Aberto" : "❄ Ártico", n.disabled = !S(e), n.onclick = () => {
+			T = !1, _ = v = x = void 0, o = !o,''', '''		let n = document.createElement("button"), mmN = o === 1 && (mmAmzOk(e) || e.amazon) ? 2 : o === 0 ? 1 : 0;
+		n.className = "waterTab", n.id = "otherTank", n.textContent = ["Mar Aberto", "❄ Ártico", "🌿 Amazônia"][mmN], n.disabled = mmN === 1 && !S(e), n.onclick = () => {
+			T = !1, _ = v = x = void 0, o = mmN,''')
+once('pg("tankCount") || (o = !!e.north, h = g = null, k());', 'pg("tankCount") || (o = mmBW(e), h = g = null, k());')
+once('function Og({ book: e, save: t, counts: n, quality: r, dialog: i, content: a }) {', '''function mmAmzTank(e) {
+	let t = e.createLinearGradient(0, 0, 0, 600);
+	t.addColorStop(0, "#7d9a3a70"), t.addColorStop(.5, "#3c5a2280"), t.addColorStop(1, "#4a3418b0"), e.fillStyle = t, e.fillRect(0, 0, 1200, 600), e.save(), e.globalCompositeOperation = "lighter";
+	for (let t = 0; t < 6; t++) {
+		let n = 120 + t * 190 + 40 * Math.sin(t * 2.3), r = e.createLinearGradient(0, 0, 0, 520);
+		r.addColorStop(0, "#fff3a028"), r.addColorStop(1, "#fff3a000"), e.fillStyle = r, e.beginPath(), e.moveTo(n - 26, 0), e.lineTo(n + 26, 0), e.lineTo(n + 90, 520), e.lineTo(n - 10, 520), e.fill();
+	}
+	e.restore(), e.lineCap = "round";
+	for (let [t, n] of [[-1, 0], [1, 1200]]) for (let r = 0; r < 7; r++) {
+		let i = n - t * (20 + r * 26), a = 120 + r * 38 + 30 * Math.sin(r * 1.7);
+		e.strokeStyle = r % 2 ? "#3a2614d0" : "#24180cd8", e.lineWidth = 14 - r * 1.4, e.beginPath(), e.moveTo(n + t * 10, -10), e.bezierCurveTo(i + t * 40, a * .35, i - t * 30, a * .7, i + t * 20 * Math.sin(r), a + 60), e.stroke();
+	}
+	for (let t = 0; t < 36; t++) {
+		let n = (t * 337 + 61) % 1200, r = 560 + (t * 53 % 34), i = 6 + t % 4 * 2;
+		e.fillStyle = ["#6b4a1c", "#8a6224", "#4f6b22", "#a0702a"][t % 4], e.beginPath(), e.ellipse(n, r, i * 1.6, i * .55, t * .7 % 3 - 1.5, 0, 6.283), e.fill();
+	}
+}
+function Og({ book: e, save: t, counts: n, quality: r, dialog: i, content: a }) {''')
+
+# ---------------------------------------------------------------- conquistas
+once('''		] : [
+			"Coleção completa",
+			"Descubra todas as espécies",
+			t.length,
+			p.length
+		],''', '''		] : [
+			"Coleção completa",
+			"Descubra todas as espécies do Mar Aberto e do Ártico",
+			Object.keys(e.known).filter((e) => p[e] && !p[e].amazon).length,
+			257
+		],''')
+once('''		[
+			"Sob a aurora",
+			"Confirme as sete lendas do Ártico",
+			r(Vl),
+			7
+		]
+	].map(([t, n, r, i], a) => ({''', '''		[
+			"Sob a aurora",
+			"Confirme as sete lendas do Ártico",
+			r(Vl),
+			7
+		],
+		[
+			"Rio adentro",
+			"Chegue à Amazônia",
+			e.amazon || Object.keys(e.known).some((e) => p[e]?.amazon) ? 1 : 0,
+			1
+		],
+		[
+			"Explorador da Amazônia",
+			"Encontre as 120 espécies da Amazônia",
+			Object.keys(e.known).filter((e) => p[e]?.amazon).length,
+			120
+		]
+	].map(([t, n, r, i], a) => ({''')
+once('group: a >= 6 && a <= 8 || a === 11 ? "Exploração" : "Pesca"', 'group: a >= 6 && a <= 8 || a >= 11 ? "Exploração" : "Pesca"')
+
+# ---------------------------------------------------------------- guia da Benedita
+once('mmCanGo = (e, t) => t === 2 ? mmAmzOk(e) : t === 1 ? S(e) : !0;', 'mmCanGo = (e, t) => t === 2 ? mmAmzOk(e) : t === 1 ? S(e) : !0;\nglobalThis.mmAmzReq = () => {\n\tlet e = globalThis.mmGame?.book;\n\treturn e ? [Math.min(e.total || 0, 1e3), Math.min(mmArcN(e), 40), mmAmzOk(e)] : [0, 0, !1];\n};')
+once('chapter("Rotas e Ártico", "atlas",', 'chapter("Rotas e viagens", "atlas",')
+once('''"Passagem liberada! Selecione a travessia no mapa. ") + "A viagem leva de 4 a 11 minutos. A pesca recomeça na chegada.";
+		}, "mapBtn")),''', '''"Passagem liberada! Selecione a travessia no mapa. ") + "A viagem leva de 4 a 11 minutos. A pesca recomeça na chegada.";
+		}, "mapBtn"), step("Viagem à Amazônia", () => {
+			const [n, a, ok] = globalThis.mmAmzReq?.() || [0, 0, false];
+			return ok ? "Rota liberada! No mapa, escolha Viajar à Amazônia. Do Mar Aberto a viagem passa pelo Ártico e leva de 11 a 17 minutos. Do Ártico, leva de 4 a 11 minutos. Os peixes do rio rendem mais." : "Para liberar a Amazônia: pesque 1.000 peixes (" + n.toLocaleString("pt-BR") + "/1.000) e descubra 40 espécies do Ártico (" + a + "/40). Peixes repetidos também contam nos 1.000.";
+		}, "mapBtn")),''')
