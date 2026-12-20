@@ -351,3 +351,9 @@ once("""	let m = !sf.gpu && n === 1 ? .625 : n;
 		}
 	}
 	return mmOut;""")
+
+# --- Farol 1,3 vez mais rápido que o Barquinho clássico (antes 1,1) ---
+# Vale para as viagens entre pontos de pesca e para as travessias entre mapas.
+once('_e = (e, t) => (e ? 1.1 : 1) * (t & 4 ? 1.25 : 1);', '_e = (e, t) => (e ? 1.3 : 1) * (t & 4 ? 1.25 : 1);')
+once('leva dois pets, navega 10% mais rápido e recebe', 'leva dois pets, navega 30% mais rápido e recebe')
+once('${i ? "+10% de velocidade" : "Velocidade padrão"}', '${i ? "Velocidade ×1,3" : "Velocidade ×1"}')

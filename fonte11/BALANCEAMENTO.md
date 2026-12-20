@@ -19,6 +19,7 @@ As mudanças ficam em `fonte11/balanceamento.py`. O simulador está em `fonte11/
 | Valor da visita | `(1 + 10% × Petisco) × barco × mar × coleção` |
 | Coleção | +0,3% de renda por espécie descoberta (257 espécies = +77%); mares novos com espécies novas aumentam sozinhos |
 | Barco | Clássico ×1 · Farol ×1,5 · *próximo barco ×2,25 (sugestão: ×1,5 por barco)* |
+| Velocidade do barco | Clássico ×1 · Farol ×1,3 (20/12/2026; antes ×1,1) · Vento favorável ×1,25 por cima |
 | Mar | Mar Aberto ×1 · Ártico ×1,25 · *próximo mar ×1,5* |
 | Visitas | `base × (1 + 12,5% × Amigo)` — Amigo vai até 8 (dobro) |
 | Caixinha | `visitas da caixinha × (Farol ×4) × valor da visita` — 60, 100, 160, 250, 400, 650, 1.000 visitas (19/12/2026; antes 120 a 1.000) |
