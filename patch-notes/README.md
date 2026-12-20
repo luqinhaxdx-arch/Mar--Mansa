@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 20/12/2026 | [Mapinguari em camadas](2026-12-20-mapinguari-camadas.md) | Mapinguari com o desenho do kit, animado por partes (braços, respiração, olho, boca) |
 | 20/12/2026 | [Iara em camadas](2026-12-20-iara-camadas.md) | Iara com o desenho do kit, animada por partes (cauda, cabelo, respiração, olhos) |
 | 20/12/2026 | [Correção: nomes no mapa do Ártico](2026-12-20-mapa-artico.md) | A Carta do Ártico mostrava os nomes da Amazônia; agora mostra os do Ártico |
 | 20/12/2026 | [Papagaio vira macaco na Amazônia](2026-12-20-macaco-pet.md) | Na Amazônia o papagaio de estimação voa embora e o macaco-prego toma o lugar dele (e traz as moedas) |

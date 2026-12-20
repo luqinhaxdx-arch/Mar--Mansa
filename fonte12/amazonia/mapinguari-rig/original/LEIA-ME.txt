@@ -1,0 +1,4 @@
+MAPINGUARI — KIT RIG EM CAMADAS (Maré Mansa)
+Camadas alinhadas no mesmo canvas. Ordem: sombra, pernas, corpo/cabeça, braço esquerdo, braço direito, olho fechado, boca fechada.
+Prompt para o Claude:
+"Integre o Mapinguari usando o kit em camadas anexado, sem redesenhar e sem balançar a imagem inteira. Faça backup/branch, teste só ele na Amazônia no tamanho real e mostre antes/depois + GIF. Monte as camadas alinhadas na ordem do rig.json, use os pivôs, anime braços com rotação pequena alternada nos ombros, respiração leve no corpo com pernas/sombra fixas, piscar com o overlay de olho fechado e boca fechada de verdade com o overlay próprio. Respeite as sobreposições das emendas e não deixe resto de camada aparecendo."

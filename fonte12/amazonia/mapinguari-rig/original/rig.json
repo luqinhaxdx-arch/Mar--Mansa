@@ -1,0 +1,44 @@
+{
+  "canvas": [
+    1291,
+    1536
+  ],
+  "layers_back_to_front": [
+    "01-sombra-chao.png",
+    "02-pernas-pes.png",
+    "03-corpo-cabeca.png",
+    "04-braco-esquerdo.png",
+    "05-braco-direito.png",
+    "06-olho-fechado.png",
+    "07-boca-fechada.png"
+  ],
+  "pivots_px": {
+    "braco_esquerdo": [
+      330,
+      430
+    ],
+    "braco_direito": [
+      961,
+      430
+    ],
+    "corpo_respiracao": [
+      645,
+      1120
+    ],
+    "olho": [
+      641,
+      253
+    ],
+    "boca": [
+      641,
+      873
+    ]
+  },
+  "animation": {
+    "bracos": "rotacao alternada pequena 1.5deg nos ombros",
+    "respiracao": "corpo escala Y 1.000-1.010 a partir da base, pernas e sombra fixas",
+    "olho": "overlay olho fechado por 130ms",
+    "boca": "overlay boca fechada de verdade alternando com boca aberta do corpo"
+  },
+  "notes": "Camadas alinhadas, sobreposicao nas emendas, overlays justinhos sem esfumado."
+}

@@ -655,12 +655,46 @@ function mmArtIaraRig(e, t, B) {
 	}
 	return !0;
 }
+// Mapinguari em camadas (kit mapinguari-rig): sombra e pernas fixas; corpo respira;
+// braços giram no ombro, abrindo e fechando juntos; olho pisca e boca fecha pelos overlays do kit.
+var mmMapImg = null;
+function mmArtMapRig(e, t, B) {
+	let R = globalThis.mmMapRig;
+	if (!R) return !1;
+	if (!mmMapImg) {
+		mmMapImg = {};
+		for (let l of R.camadas) {
+			let i = new Image();
+			i.src = R.src[l.id], mmMapImg[l.id] = i;
+		}
+	}
+	for (let l of R.camadas) if (!mmMapImg[l.id].complete || !mmMapImg[l.id].naturalWidth) return !1;
+	let L = {}, P = R.pivos, D = Math.PI / 180, w = 2 * Math.PI / 2.52, S = .36;
+	for (let l of R.camadas) L[l.id] = l;
+	let img = (id) => e.drawImage(mmMapImg[id], L[id].x, L[id].y, L[id].w, L[id].h);
+	let rot = (p, a) => (e.translate(p[0], p[1]), e.rotate(a), e.translate(-p[0], -p[1]));
+	// respiração: o corpo cresce um pouco a partir da base; pernas e sombra não mexem
+	let C = P.corpo_respiracao, sy = 1 + .01 * (.5 + .5 * Math.sin(t * w * .62));
+	let breathe = () => (e.translate(C[0], C[1]), e.scale(1, sy), e.translate(-C[0], -C[1]));
+	// braços: 1,5° no ombro, os dois abrindo e fechando juntos (como no preview)
+	let ab = Math.sin(t * w) * 1.5 * D;
+	// boca: fecha 0,35 s três vezes a cada 2,5 s (ritmo do preview); olho: pisca 130 ms
+	let m = t % 2.52, shut = m > .49 && m < .84 || m > 1.33 && m < 1.68 || m > 2.17, blink = (t + .7) % 3.3 < .13;
+	e.save(), e.translate(8 - 322.5 * S, 6 - 752 * S), e.scale(S, S);
+	img("sombra"), img("pernas");
+	e.save(), breathe(), img("corpo");
+	e.save(), rot(P.braco_esquerdo, ab), img("bracoE"), e.restore();
+	e.save(), rot(P.braco_direito, -ab), img("bracoD"), e.restore();
+	blink && img("olho"), shut && img("boca");
+	e.restore();
+	return e.restore(), !0;
+}
 function mmArtLegCfg(id) {
 	return {
 		onca: { f: mmArtOnca, glow: "#ffcf40", sp: ["#fff6c0", "#ffd040"], refl: .45, water: 0, gy: -96, s: .74 },
 		mula: { f: mmArtMula, glow: "#ff7a2a", sp: ["#fff0b0", "#ff9a3a"], refl: .4, water: 0, gy: -90, s: .78 },
 		boitata: { f: mmArtBoitata, glow: "#ff8a2a", sp: ["#fff0b0", "#5aa8ff"], refl: 1, water: 1, gy: -40, fx: 60, fw: 200, s: .85 },
-		mapinguari: { f: mmArtMapinguari, glow: "#ff5a3a", sp: ["#ffd0b0", "#9adf6a"], refl: .35, water: 0, gy: -120, s: .72 },
+		mapinguari: { f: (c, u, B) => mmArtMapRig(c, u, B) || mmArtMapinguari(c, u, B), glow: "#ff5a3a", sp: ["#ffd0b0", "#9adf6a"], refl: .35, water: 0, gy: -120, s: .72 },
 		iara: { f: (c, u, B) => mmArtIaraRig(c, u, B) || mmArtIara(c, u, B), glow: "#5ae0d0", sp: ["#fff6c0", "#8af0e0"], refl: 1, water: 1, gy: -110, fx: 10, fw: 110, s: .95 },
 		naia: { f: mmArtNaia, glow: "#bfd8ff", sp: ["#ffffff", "#ffc0dc"], refl: 1, water: 1, gy: -100, fx: 0, fw: 190, s: 1 },
 		boto: { f: mmArtBoto, glow: "#ff8fb0", sp: ["#fff0f4", "#ffb0c8"], refl: 1, water: 1, gy: -70, fx: 0, fw: 120, s: .9 }

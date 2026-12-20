@@ -723,6 +723,10 @@ once('\tif (jf(r, t, n)) return;\n', '\tif (jf(r, t, n)) return;\n\tif (mmAmzIs(
 _rig = _json.loads((here / 'amazonia' / 'iara-rig' / 'iara-rig.json').read_text(encoding='utf-8'))
 _rig['src'] = {l['id']: _webp('iara-rig/' + l['id'] + '.webp') for l in _rig['camadas']}
 once('function Gf(', 'globalThis.mmIaraRig = ' + _json.dumps(_rig) + ';\nfunction Gf(')
+# Mapinguari em camadas (mapinguari-rig/preparar.py)
+_mrig = _json.loads((here / 'amazonia' / 'mapinguari-rig' / 'mapinguari-rig.json').read_text(encoding='utf-8'))
+_mrig['src'] = {l['id']: _webp('mapinguari-rig/' + l['id'] + '.webp') for l in _mrig['camadas']}
+once('function Gf(', 'globalThis.mmMapRig = ' + _json.dumps(_mrig) + ';\nfunction Gf(')
 once('function Gf(', (here / 'amazonia' / 'arte.js').read_text(encoding='utf-8') + '\n' + (here / 'amazonia' / 'arte-lendas.js').read_text(encoding='utf-8') + '\nfunction Gf(')
 # ---------------------------------------------------------------- eventos do rio (amazonia/eventos.js)
 once('function Gf(', (here / 'amazonia' / 'eventos.js').read_text(encoding='utf-8') + '\nfunction Gf(')
