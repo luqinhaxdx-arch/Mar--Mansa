@@ -644,3 +644,75 @@ once('ht((event.kind === "orca" ? "Orca" : "Tubarão") + (event.gold ? event.kin
 once('ht(event.kind === "orca" ? "Orca!" : "Tubarão!", "Pesca interrompida por "', 'ht(event.kind === "orca" ? "Orca!" : ' + _AW + ' ? "Jacaré!" : "Tubarão!", "Pesca interrompida por "')
 once('game.book.predator.kind === "orca" ? "Orca Dourada" : "Tubarão Dourado")', 'game.book.predator.kind === "orca" ? "Orca Dourada" : ' + _AW + ' ? "Jacaré Dourado" : "Tubarão Dourado")')
 once('<div><small>Papagaio do pirata</small>', '<div><small>" + (' + _AW + ' ? "Macaco-prego" : "Papagaio do pirata") + "</small>')
+
+# ---------------------------------------------------------------- 7 lendas da Amazônia (dados e desenho em amazonia/lendas.js)
+once('function Gf(', (here / 'amazonia' / 'lendas.js').read_text(encoding='utf-8') + '\nfunction Gf(')
+once('})), Hl = Object.fromEntries([...Bl, ...Vl].map((e) => [e.id, e]));', '})), mmAL = mmAmzLegDefs(), Hl = Object.fromEntries([...Bl, ...Vl, ...mmAL].map((e) => [e.id, e]));')
+once('\t"suns"\n], ru = Object.fromEntries([...Bl, ...Vl].filter(', '\t"suns",\n\t...mmAmzIds()\n], ru = Object.fromEntries([...Bl, ...Vl, ...mmAL].filter(')
+once('var tu = {\n', 'var tu = {\n\t...mmAmzTu(),\n')
+once('var Sf = {\n', 'var Sf = {\n\t...mmAmzSf(),\n')
+once('var Ef = {\n', 'var Ef = {\n\t...mmAmzEf(),\n')
+once('\tif (i) return o === 12 && n.night', '\tif (i === 2) return mmAmzJl(o, s, n);\n\tif (i) return o === 12 && n.night')
+once('function uu(e, t, n) {\n\treturn e === "ship"', 'function uu(e, t, n) {\n\tif (mmAmzIs(e)) return mmAmzUu(e, n);\n\treturn e === "ship"')
+once('\tfox: "rare"\n})[k] || "night"', '\tfox: "rare",\n\tboto: "rare",\n\tiara: "rare",\n\tonca: "rare",\n\tnaia: "rare"\n})[k] || "night"')
+once('function mm(e, t, n) {\n\tlet { X: r, Y: i, H: a, w: o, h: s }', 'function mm(e, t, n) {\n\tif (mmAmzIs(n.id)) return mmAmzClue(e, t, n);\n\tlet { X: r, Y: i, H: a, w: o, h: s }')
+once('\tif (!n || n.id === "whale") return;\n\tif (n.step < 4) return mm(e, t, n);', '\tif (!n || n.id === "whale") return;\n\tif (mmAmzIs(n.id)) return mmAmzLeg(e, t, n);\n\tif (n.step < 4) return mm(e, t, n);')
+# replay: duração de cada aparição
+once('\t\t\tsuns: 64\n\t\t}, le =', '\t\t\tsuns: 64,\n\t\t\tboto: 55,\n\t\t\tiara: 58,\n\t\t\tmula: 40,\n\t\t\tboitata: 39,\n\t\t\tonca: 60,\n\t\t\tmapinguari: 55,\n\t\t\tnaia: 62\n\t\t}, le =')
+# garrafas: 7 cartas novas, e cada mundo só dá as suas (Amazônia só as da Amazônia)
+once('\t\t], j = e.getElementById("bottles")', '\t\t\t, ...mmAmzBottles()\n\t\t], j = e.getElementById("bottles")')
+once('let i = o.bottles.length;\n\t\t\tif (i >= A.length || A[i].north && !r()?.book?.north) return;',
+     'let mmW = mmBW(r()?.book), i = A.findIndex((e, t) => !o.bottles.includes(t) && (mmW === 2 ? e.amazon : !e.amazon && (!e.north || mmW === 1)));\n\t\t\tif (i < 0) return;')
+once('Algumas só aparecem nas águas do Ártico.', 'Algumas só aparecem no Ártico ou na Amazônia.')
+once('n = t[e.bottles.length], r = [...e.bottles]', 'mmW = mmBW(globalThis.mmGame?.book), n = t.find((t, n) => !e.bottles.includes(n) && (mmW === 2 ? t.amazon : !t.amazon && (!t.north || mmW === 1))) || t.find((t, n) => !e.bottles.includes(n) && !t.amazon), r = [...e.bottles]')
+once('${n.north ? "Pesque no Ártico" : "Continue pescando"}', '${n.amazon ? "Pesque na Amazônia" : n.north ? "Pesque no Ártico" : "Continue pescando"}')
+# Diário de Bordo: volume III (Amazônia) na aba 4, mostrada entre Ártico e Garrafas
+once('var Am = [Bl, Vl], jm = [...Bl, ...Vl], Mm', 'var Am = [Bl, Vl, null, null, mmAL], jm = [...Bl, ...Vl, ...mmAL], mmLV = (e) => e.amazon ? 4 : +!!e.polar, Mm')
+once('\t"70°26′ N · 18°04′ E"\n], Fm', '\t"70°26′ N · 18°04′ E",\n\t"3°06′ S · 60°02′ O",\n\t"1°56′ S · 55°31′ O",\n\t"2°27′ S · 54°42′ O",\n\t"3°22′ S · 64°43′ O",\n\t"1°43′ S · 61°55′ O",\n\t"2°51′ S · 59°58′ O",\n\t"3°08′ S · 58°26′ O"\n], Fm')
+once('m = (e) => e.filter((e) => f(e.id) === 4).length, h = () => !S(e);', 'm = (e) => e.filter((e) => f(e.id) === 4).length, h = () => !S(e), mmHA = () => !mmAmzOk(e);')
+once('l = Number(n ? !!Hl[n].polar : !!e.north), u = n || Am[l][0].id;', 'l = n ? mmLV(Hl[n]) : [0, 1, 4][mmBW(e)], u = n || Am[l][0].id;')
+once('Volume ${l ? "II" : "I"}', 'Volume ${["I", "II", "", "", "III"][l]}')
+once('let e = jm.filter((e) => (!e.polar || !h()) && e.id !== s.focus && f(e.id) < 4)', 'let e = jm.filter((e) => (e.amazon ? !mmHA() : !e.polar || !h()) && e.id !== s.focus && f(e.id) < 4)')
+once('Expedições · ${m(jm)} / 14', 'Expedições · ${m(jm)} / ${jm.length}')
+once('l < 2 && !(l === 1 && h()) && s.notes[u]?.unread', '(l < 2 || l === 4) && !(l === 1 && h()) && !(l === 4 && mmHA()) && s.notes[u]?.unread')
+once('''			!h() && p(Vl),
+			c.x.bottles.some((e) => !c.x.read.includes(e)),
+			!1
+		];''', '''			!h() && p(Vl),
+			c.x.bottles.some((e) => !c.x.read.includes(e)),
+			!1,
+			!mmHA() && p(mmAL)
+		];''')
+once('''		n.innerHTML = `<nav class="logTabs">${[
+			"Mar Aberto",
+			"Ártico",
+			"Garrafas",
+			"Expedições"
+		].map((e, t) => `<button''', '''		n.innerHTML = `<nav class="logTabs">${[
+			[0, "Mar Aberto"],
+			[1, "Ártico"],
+			[4, "Amazônia"],
+			[2, "Garrafas"],
+			[3, "Expedições"]
+		].map(([t, e]) => `<button''')
+once(': l === 1 && h() ? "<section class=\\"paperLog\\"><h3>Passagem do Norte</h3>', ': l === 4 && mmHA() ? "<section class=\\"paperLog\\"><h3>Rio adentro</h3><p>Pesque 1.000 peixes e descubra 40 espécies do Ártico para abrir o volume da Amazônia.</p><button data-locate=\\"\\">Ver mapa</button></section>" : l === 1 && h() ? "<section class=\\"paperLog\\"><h3>Passagem do Norte</h3>')
+once('l = +e.dataset.volume, l < 2 && (u =', 'l = +e.dataset.volume, (l < 2 || l === 4 && !mmHA()) && (u =')
+once('u = e.dataset.tale || e.dataset.openlog, l = Number(!!Hl[u].polar), C()', 'u = e.dataset.tale || e.dataset.openlog, l = mmLV(Hl[u]), C()')
+# conquista
+once('''			"Encontre as 120 espécies da Amazônia",
+			Object.keys(e.known).filter((e) => p[e]?.amazon).length,
+			120
+		]''', '''			"Encontre as 120 espécies da Amazônia",
+			Object.keys(e.known).filter((e) => p[e]?.amazon).length,
+			120
+		],
+		[
+			"Coração da floresta",
+			"Confirme as sete lendas da Amazônia",
+			r(mmAL),
+			7
+		]''')
+# círculo dourado da pista na altura certa (margem ou água)
+once('}, g = .76 * t, _ = f ? u * .59 : u + (d - u) * (a === "vortex" ? .6 : .26);', '}, g = .76 * t, _ = f ? u * .59 : u + (d - u) * (mmAmzIs(a) ? mmAmzDy(a) : a === "vortex" ? .6 : .26);')
+# miniatura enquanto a pintura carrega (a pintura entra sozinha quando termina de carregar)
+once('\tif (jf(r, t, n)) return;\n', '\tif (jf(r, t, n)) return;\n\tif (mmAmzIs(t)) return X(r, qd(r, 0, 252, [0, "#0e2a22"], [1, "#2f6a4a"]), 0, 0, 480, 252);\n')
