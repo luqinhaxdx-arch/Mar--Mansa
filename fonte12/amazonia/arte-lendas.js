@@ -647,7 +647,13 @@ function mmArtIaraRig(e, t, B) {
 	rot(P.cauda_2, Math.sin(t * w - .6) * 2.2 * D), img("cauda2");
 	rot(P.cauda_3, Math.sin(t * w - 1.2) * 3.5 * D), img("cauda3"), e.restore();
 	e.save(), breathe(), img("corpo"), open && img("olhos"), e.restore();
-	return e.restore(), !0;
+	e.restore();
+	// notas douradas da canção, saindo da boca (as mesmas da Iara anterior)
+	for (let k = 0; k < (B ? 3 : 5); k++) {
+		let z = q(t * .22 + k / 5, 1), x = -22 - 85 * z + 8 * Math.sin(t * 2 + k * 2), y = -186 - 30 * z - 8 * Math.sin(z * 6);
+		e.globalAlpha = Math.sin(Math.PI * z) * .9, gp(e, x + 4, y - 6, 16, "#ffd040"), mmArtNote(e, x, y, .8 + .3 * z, -.2 + .2 * Math.sin(t + k), k % 2), e.globalAlpha = 1;
+	}
+	return !0;
 }
 function mmArtLegCfg(id) {
 	return {

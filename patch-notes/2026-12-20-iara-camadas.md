@@ -1,9 +1,10 @@
-# Iara em camadas (teste) — 20/12/2026
+# Iara em camadas — 20/12/2026
 
 ## Resumo
 
 - A Iara da Amazônia agora usa o desenho do kit em camadas, no lugar do desenho feito em código.
 - Ela se mexe por partes: a cauda ondula em 3 partes, o cabelo balança de leve, o peito respira e os olhos piscam e fecham enquanto ela canta. A pedra e o musgo ficam parados.
+- As notas douradas da canção continuam saindo da boca dela.
 - Só a Iara mudou. As outras lendas continuam como estavam.
 
 ## Detalhes
@@ -16,4 +17,6 @@
 - Limpeza do kit (sem redesenhar): tirados o contorno da pedra e restos que estavam no corpo e no cabelo; o contorno de cima da cauda passou do corpo para a cauda; respingos soltos da cauda 1 tirados; a borda de corte das partes 2 e 3 da cauda foi esfumada sobre a parte de baixo (some a emenda); a camada dos olhos usa só a área dos olhos (a borda redonda dela passava por cima da flor).
 - Imagens reduzidas pela metade e guardadas em webp (cerca de 95 KB no total). O script está em fonte12/amazonia/iara-rig/preparar.py e o kit original em iara-rig/original/.
 - Tamanho e posição no rio iguais aos da Iara anterior.
+- Notas: as mesmas da Iara anterior (5, ou 3 no modo leve), agora saindo da boca e indo para a esquerda, abaixo dos botões do topo.
+- O canto reto no lado direito da pedra vem do kit e ficou como está.
 - Saves: nada muda.
