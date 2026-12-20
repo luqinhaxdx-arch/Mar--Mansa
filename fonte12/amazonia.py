@@ -154,7 +154,7 @@ AMZ_PAL = {
     "prata": "4b5a63 b9c6c9 7e8f94 f2f5f0", "oliva": "3f4a22 8a8f46 6b5a2a e9e2b4",
     "ouro": "7a5a12 e2b33c c9861b fff0b8", "ferrugem": "5a2a14 b8653a 8e3a1c f3d3a8",
     "piranha": "4c5560 a8b1b5 b8402c ef5a3c", "negra": "141414 3a3a3a 1f1f1f 8d8d8d",
-    "tucu": "4d5a1f c9b43a 2a2a1a f2e08a", "pirarucu": "2d3a2b 6f7a52 b5302a e7d3a0",
+    "tucu": "4d5a1f c9b43a 2a2a1a f2e08a", "pirarucu": "1c261e 485238 b5302a c4a46e",
     "neon": "1b2a6b 2fd6ff e2333f e8f6ff", "tamba": "2b2b24 6b6a3a 3a3a2a e6d58c",
     "bagre": "4a4e52 9aa0a2 6b6f72 ecebe4", "arraia": "3b2a1a 8a6a3c d07a2a f0dcc0",
     "lama": "4a3a24 8a7550 5e4a2c dccca4", "folha": "5a3a12 b8862e 7a5a1e e8d08a",
@@ -337,6 +337,19 @@ function b(e) {
 	let t = [];
 	for (let [n, r] of Object.entries(e.known)) {
 		if (!p[n] || p[n].polar || p[n].amazon) continue;''')
+# Pirarucu: frente cinza-oliva, escamas da traseira ficam vermelhas até a cauda
+_pir = 257 + [r[0] for r in _rows].index("Pirarucu")
+once("""(i = 16735779);
+		}
+		return i;
+	}""", """(i = 16735779);
+		}
+		if (e === %d && t > .46) {
+			let k = (t - .46) / .54;
+			Math.abs(H(t * 96 + r * 9) * H(r * 23 - t * 11)) < .12 + .75 * k && (i = k > .55 ? 13781038 : k > .25 ? 11874346 : 9315352);
+		}
+		return i;
+	}""" % _pir)
 once('ee = f.map((e, t) => p.filter((e) => !e.polar && e.rank === t))', 'ee = f.map((e, t) => p.filter((e) => !e.polar && !e.amazon && e.rank === t))')
 # Pesca na Amazônia usa a mesma regra do Ártico (peixes do lugar por raridade), com o lugar da Amazônia.
 once('function me(e, t, n, i, a) {\n\tlet o = r(n, !0), s = c(a)', 'function me(e, t, n, i, a) {\n\tlet o = r(n, Math.max(1, mmCW(a))), s = c(a)')
