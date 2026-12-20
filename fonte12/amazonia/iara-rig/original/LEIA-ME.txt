@@ -1,0 +1,8 @@
+IARA — KIT RIG EM CAMADAS (Maré Mansa)
+
+Arquivos alinhados no mesmo canvas 1263x1333. Monte todos na mesma posição/escala.
+Ordem: pedra, cabelo, cauda 1, cauda 2, cauda 3, corpo, rosto.
+Pivôs e tempos estão em rig.json.
+
+Prompt para o Claude:
+"Integre a Iara usando o kit em camadas, sem redesenhar a personagem e sem balançar a imagem inteira. Monte as camadas alinhadas no canvas original, respeite a ordem pedra > cabelo > cauda 1/2/3 > corpo > rosto e use os pivôs do rig.json. Anime a cauda com rotações pequenas encadeadas e atraso entre segmentos, o cabelo atrás do corpo com balanço sutil, respiração leve no corpo e troca de overlay para olhos/boca. A pedra fica fixa. Faça backup/branch, teste só no mapa da Amazônia no tamanho real, mostre antes/depois e um GIF curto da animação. Não mexa nas outras lendas ainda."

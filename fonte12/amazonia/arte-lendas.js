@@ -617,13 +617,45 @@ function mmArtNaia(e, t, B) {
 // ---------------------------------------------------------------- vitrine das lendas (igual à das lendas do Ártico)
 // desenha numa tela à parte a 30 quadros/s, depois põe brilho atrás, reflexo ondulado na água e faíscas
 var mmArtLC = {};
+// Iara em camadas (kit iara-rig): pedra fixa; cabelo, cauda em 3 partes, corpo e olhos animados
+// por camada, nos pivôs do rig.json. Desenho original do kit; o código só move as peças.
+var mmIaraImg = null;
+function mmArtIaraRig(e, t, B) {
+	let R = globalThis.mmIaraRig;
+	if (!R) return !1;
+	if (!mmIaraImg) {
+		mmIaraImg = {};
+		for (let l of R.camadas) {
+			let i = new Image();
+			i.src = R.src[l.id], mmIaraImg[l.id] = i;
+		}
+	}
+	for (let l of R.camadas) if (!mmIaraImg[l.id].complete || !mmIaraImg[l.id].naturalWidth) return !1;
+	let L = {}, P = R.pivos, D = Math.PI / 180, w = 2.49, S = .42;
+	for (let l of R.camadas) L[l.id] = l;
+	let img = (id) => e.drawImage(mmIaraImg[id], L[id].x, L[id].y, L[id].w, L[id].h);
+	let rot = (p, a) => (e.translate(p[0], p[1]), e.rotate(a), e.translate(-p[0], -p[1]));
+	// respiração: o peito sobe e desce escalando a partir da cintura (a cintura não sai do lugar)
+	let br = .5 + .5 * Math.sin(t * 1.95), sy = 1 + .008 * br, C = P.corpo_respiracao;
+	let breathe = () => (e.translate(C[0], C[1]), e.scale(1, sy), e.translate(-C[0], -C[1]));
+	// olhos: abertos, piscando 120 ms de vez em quando e fechados por um tempo enquanto canta
+	let bt = (t + 1.3) % 3.7, ct = t % 9.5, open = !(bt < .12 || ct > 7.9 && ct < 9.3);
+	e.save(), e.translate(22 - 322 * S, 20 - 624 * S), e.scale(S, S);
+	img("pedra");
+	e.save(), breathe(), rot(P.cabelo, Math.sin(t * w - .4 * w / 2.49) * .8 * D), img("cabelo"), e.restore();
+	e.save(), rot(P.cauda_1, Math.sin(t * w) * 1.2 * D), img("cauda1");
+	rot(P.cauda_2, Math.sin(t * w - .6) * 2.2 * D), img("cauda2");
+	rot(P.cauda_3, Math.sin(t * w - 1.2) * 3.5 * D), img("cauda3"), e.restore();
+	e.save(), breathe(), img("corpo"), open && img("olhos"), e.restore();
+	return e.restore(), !0;
+}
 function mmArtLegCfg(id) {
 	return {
 		onca: { f: mmArtOnca, glow: "#ffcf40", sp: ["#fff6c0", "#ffd040"], refl: .45, water: 0, gy: -96, s: .74 },
 		mula: { f: mmArtMula, glow: "#ff7a2a", sp: ["#fff0b0", "#ff9a3a"], refl: .4, water: 0, gy: -90, s: .78 },
 		boitata: { f: mmArtBoitata, glow: "#ff8a2a", sp: ["#fff0b0", "#5aa8ff"], refl: 1, water: 1, gy: -40, fx: 60, fw: 200, s: .85 },
 		mapinguari: { f: mmArtMapinguari, glow: "#ff5a3a", sp: ["#ffd0b0", "#9adf6a"], refl: .35, water: 0, gy: -120, s: .72 },
-		iara: { f: mmArtIara, glow: "#5ae0d0", sp: ["#fff6c0", "#8af0e0"], refl: 1, water: 1, gy: -110, fx: 10, fw: 110, s: .95 },
+		iara: { f: (c, u, B) => mmArtIaraRig(c, u, B) || mmArtIara(c, u, B), glow: "#5ae0d0", sp: ["#fff6c0", "#8af0e0"], refl: 1, water: 1, gy: -110, fx: 10, fw: 110, s: .95 },
 		naia: { f: mmArtNaia, glow: "#bfd8ff", sp: ["#ffffff", "#ffc0dc"], refl: 1, water: 1, gy: -100, fx: 0, fw: 190, s: 1 },
 		boto: { f: mmArtBoto, glow: "#ff8fb0", sp: ["#fff0f4", "#ffb0c8"], refl: 1, water: 1, gy: -70, fx: 0, fw: 120, s: .9 }
 	}[id];

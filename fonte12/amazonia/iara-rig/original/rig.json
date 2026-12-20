@@ -1,0 +1,45 @@
+{
+  "canvas": [
+    1263,
+    1333
+  ],
+  "layers_back_to_front": [
+    "01-pedra-musgo.png",
+    "02-cabelo-atras.png",
+    "03-cauda-1.png",
+    "03-cauda-2.png",
+    "03-cauda-3.png",
+    "04-corpo-bracos-cabeca.png",
+    "05-rosto-olhos-abertos.png / 05-rosto-boca-fechada.png"
+  ],
+  "pivots_px": {
+    "cabelo": [
+      565,
+      150
+    ],
+    "cauda_1": [
+      540,
+      690
+    ],
+    "cauda_2": [
+      700,
+      745
+    ],
+    "cauda_3": [
+      900,
+      830
+    ],
+    "corpo_respiracao": [
+      540,
+      680
+    ]
+  },
+  "animation": {
+    "cauda": "rotacoes pequenas encadeadas: seg1 sin(t)*1.2deg, seg2 sin(t-0.6)*2.2deg, seg3 sin(t-1.2)*3.5deg",
+    "cabelo": "rotacao sin(t-0.4)*0.8deg no pivo da cabeca, sempre atras do corpo",
+    "respiracao": "corpo sobe/desce 3px e escala Y 1.000-1.008, sem mover pedra",
+    "rosto": "alternar overlay de olhos abertos/boca e boca fechada; piscar trocando overlay por 120ms",
+    "ordem": "pedra fixa; cabelo atras; cauda; corpo; rosto por cima"
+  },
+  "note": "Kit de teste recortado do sprite aprovado. As sobreposicoes entre segmentos da cauda escondem as emendas durante rotacoes pequenas."
+}

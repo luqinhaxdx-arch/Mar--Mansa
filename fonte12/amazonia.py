@@ -719,6 +719,10 @@ once('}, g = .76 * t, _ = f ? u * .59 : u + (d - u) * (a === "vortex" ? .6 : .26
 once('\tif (jf(r, t, n)) return;\n', '\tif (jf(r, t, n)) return;\n\tif (mmAmzIs(t)) return X(r, qd(r, 0, 252, [0, "#0e2a22"], [1, "#2f6a4a"]), 0, 0, 480, 252);\n')
 
 # ---------------------------------------------------------------- arte detalhada (amazonia/arte.js)
+# Iara em camadas: as imagens do kit (já limpas pelo iara-rig/preparar.py) entram no arquivo como dados
+_rig = _json.loads((here / 'amazonia' / 'iara-rig' / 'iara-rig.json').read_text(encoding='utf-8'))
+_rig['src'] = {l['id']: _webp('iara-rig/' + l['id'] + '.webp') for l in _rig['camadas']}
+once('function Gf(', 'globalThis.mmIaraRig = ' + _json.dumps(_rig) + ';\nfunction Gf(')
 once('function Gf(', (here / 'amazonia' / 'arte.js').read_text(encoding='utf-8') + '\n' + (here / 'amazonia' / 'arte-lendas.js').read_text(encoding='utf-8') + '\nfunction Gf(')
 # ---------------------------------------------------------------- eventos do rio (amazonia/eventos.js)
 once('function Gf(', (here / 'amazonia' / 'eventos.js').read_text(encoding='utf-8') + '\nfunction Gf(')
