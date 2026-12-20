@@ -29,6 +29,10 @@ once('<meta name="theme-color" content="#177b87">',
 p = here / 'patches.py'
 if p.exists():
     exec(p.read_text(encoding='utf-8'))
+# 3b) Amazônia (3º mapa): fica em amazonia.py.
+p = here / 'amazonia.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
 
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.

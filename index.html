@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="1e226f1b7ec1">
+<html lang="pt-BR" data-release="a99b54668c7b">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -2260,9 +2260,24 @@ var e = [
 	mid: n * 2 + 1,
 	ids: Array.from({ length: 10 }, (e, t) => 137 + n * 10 + t)
 }));
-var n = (e) => e === -2 || !!s(e)?.polar, r = (e, n = !1) => n ? t[12 + Math.floor((e % 24 + 24) % 24 / 2)] : t.find((t) => !t.polar && (e % 24 + 24) % 24 < t.end) ?? t[0], i = (e) => t.find((t) => t.ids.includes(e)), a = 2048, o = (e, t = -1) => e < 0 ? e : e >= 12 && t === -1 ? 4096 + e : t >= 127 ? i(t)?.id === e ? a + t : NaN : e * 128 + t + 1, s = (e) => e >= 4096 ? t[e - 4096] : e >= a ? i(e - a) : e != null && e >= 0 ? t[Math.floor(e / 128)] : null, c = (e) => e >= 4096 ? -1 : e >= a ? e - a : e != null && e >= 0 ? e % 128 - 1 : -1;
+["Boca do Rio-Mar", "Encontro das Águas", "Igapó das Raízes", "Lago das Vitórias-régias", "Furo do Curupira", "Paraná dos Jacarés", "Remanso do Boto", "Praia das Tartarugas", "Cachoeira do Uirapuru", "Várzea da Piracema", "Igarapé dos Vaga-lumes", "Porto da Samaúma"].forEach((e, n) => t.push({
+	name: e,
+	amazon: !0,
+	id: n + 24,
+	start: n * 2,
+	end: n * 2 + 2,
+	mid: n * 2 + 1,
+	ids: Array.from({ length: 10 }, (e, t) => 257 + n * 10 + t)
+}));
+function mmCW(e) {
+	return e === -3 || !!s(e)?.amazon ? 2 : e === -2 || !!s(e)?.polar ? 1 : 0;
+}
+var mmBW = (e) => e?.amazon ? 2 : e?.north ? 1 : 0, mmSetBW = (e, t) => {
+	e.north = t === 1, t === 2 ? e.amazon = !0 : delete e.amazon;
+}, mmRW = (e) => e >= 24 ? 2 : e >= 12 ? 1 : 0, mmFW = (e) => e?.amazon ? 2 : e?.polar ? 1 : 0, mmWN = (e) => ["Mar Aberto", "Ártico", "Amazônia"][e] || "Mar Aberto", mmWNa = (e) => ["o Mar Aberto", "o Ártico", "a Amazônia"][e] || "o Mar Aberto";
+var n = mmCW, r = (e, n = !1) => n === 2 ? t[24 + Math.floor((e % 24 + 24) % 24 / 2)] : n ? t[12 + Math.floor((e % 24 + 24) % 24 / 2)] : t.find((t) => !t.polar && !t.amazon && (e % 24 + 24) % 24 < t.end) ?? t[0], i = (e) => t.find((t) => t.ids.includes(e)), a = 2048, o = (e, t = -1) => e < 0 ? e : e >= 12 && t === -1 ? 4096 + e : t >= 127 ? i(t)?.id === e ? a + t : NaN : e * 128 + t + 1, s = (e) => e >= 4096 ? t[e - 4096] : e >= a ? i(e - a) : e != null && e >= 0 ? t[Math.floor(e / 128)] : null, c = (e) => e >= 4096 ? -1 : e >= a ? e - a : e != null && e >= 0 ? e % 128 - 1 : -1;
 function l(e) {
-	if (e === -1 || e === -2) return !0;
+	if (e === -1 || e === -2 || e === -3) return !0;
 	let t = s(e), n = c(e);
 	return Number.isInteger(e) && !!t && o(t.id, n) === e && (n === -1 || t.ids.includes(n));
 }
@@ -3814,17 +3829,43 @@ for (let [e, t] of v.split("\n").entries()) {
 		polar: !0
 	});
 }
+var mmAmzPal = {"prata": "4b5a63 b9c6c9 7e8f94 f2f5f0", "oliva": "3f4a22 8a8f46 6b5a2a e9e2b4", "ouro": "7a5a12 e2b33c c9861b fff0b8", "ferrugem": "5a2a14 b8653a 8e3a1c f3d3a8", "piranha": "4c5560 a8b1b5 b8402c ef5a3c", "negra": "141414 3a3a3a 1f1f1f 8d8d8d", "tucu": "4d5a1f c9b43a 2a2a1a f2e08a", "pirarucu": "2d3a2b 6f7a52 b5302a e7d3a0", "neon": "1b2a6b 2fd6ff e2333f e8f6ff", "tamba": "2b2b24 6b6a3a 3a3a2a e6d58c", "bagre": "4a4e52 9aa0a2 6b6f72 ecebe4", "arraia": "3b2a1a 8a6a3c d07a2a f0dcc0", "lama": "4a3a24 8a7550 5e4a2c dccca4", "folha": "5a3a12 b8862e 7a5a1e e8d08a", "zebra": "111111 eeeeee 333333 f5f5f5", "azul": "17325a 3d7fc8 223d6a cfe6ff", "duas": "1a1208 d6b98a 3a2a14 f6ead2", "celeste": "1c3a6a 6fd0ff f0c04a f3fbff", "fantasma": "6a7a8a dfe8f0 a9c3d6 ffffff", "trovao": "1e2a3a 4a6a8a ffe14a e7f7ff", "lua": "2a3550 c9d2e6 8fa0c8 fbfcff", "fogo": "3a120a d8481e ffb02e ffe3a6", "cachoeira": "0f3b4a 2fa8b8 dff6ff f0ffff", "vagalume": "10241a 2a5a3a d8ff5a f6ffd0", "imperador": "2a1d10 b8862e 111111 f6e2b0"}, mmAmzFish = [["Sardinhão", ".05", ".35", "stripe", "prata"], ["Mapará", ".3", "2.5", "whisker", "prata"], ["Pescada-branca", ".3", "3", "stripe", "prata"], ["Uritinga", "1", "8", "whisker dots", "lama"], ["Camurim", "1.5", "18", "stripe", "oliva"], ["Gurijuba", "4", "30", "whisker", "ouro"], ["Pescada-amarela", "3", "28", "tuna gold", "ouro"], ["Mero-do-estuário", "40", "300", "round dots", "lama"], ["Dourada", "10", "45", "whisker gold", "ouro"], ["Piraíba-ancestral", "120", "320", "shark whisker light", "negra"], ["Jaraqui", ".2", "1.5", "stripe", "prata"], ["Aracu", ".2", "2", "bars", "oliva"], ["Branquinha", ".1", ".8", "round", "prata"], ["Pacu-manteiga", ".5", "3", "round", "ouro"], ["Matrinxã", ".8", "5", "tuna", "prata"], ["Tambaqui", "5", "32", "round", "tamba"], ["Surubim", "5", "40", "whisker zebra", "bagre"], ["Pirarara", "15", "60", "whisker crest", "ferrugem"], ["Filhote", "20", "120", "whisker", "bagre"], ["Peixe-das-duas-águas", "2", "14", "round rainbow light", "duas"], ["Acará", ".08", ".6", "round dots", "oliva"], ["Piau", ".15", "1.2", "bars", "oliva"], ["Peixe-lápis", ".005", ".03", "lines", "neon"], ["Aruanã", "1", "5", "ribbon", "prata"], ["Jatuarana", ".6", "4", "tuna", "prata"], ["Acará-disco", ".08", ".4", "angel lines", "ferrugem"], ["Pirapitinga", "2", "20", "round", "ferrugem"], ["Aruanã-preta", "1", "6", "ribbon dots", "negra"], ["Trairão", "5", "25", "teeth bars", "lama"], ["Aruanã-celeste", "4", "12", "ribbon gold light", "celeste"], ["Acará-bandeira", ".02", ".15", "angel", "prata"], ["Tamoatá", ".1", ".6", "box whisker", "lama"], ["Sardinha-papuda", ".03", ".2", "stripe", "prata"], ["Tucunaré-paca", "1", "7", "dots crest", "tucu"], ["Pacu-galo", ".5", "4", "round", "ferrugem"], ["Tucunaré-açu", "3", "12", "bars crest", "tucu"], ["Apaiari", ".5", "2", "round dots", "ferrugem"], ["Peixe-borboleta", ".01", ".06", "fly", "prata"], ["Tucunaré-pinima", "4", "14", "bars gold", "tucu"], ["Pirarucu", "60", "220", "tuna crest", "pirarucu"], ["Bicuda", ".3", "2", "bill", "prata"], ["Mandi", ".05", ".5", "whisker", "bagre"], ["Jeju", ".1", ".6", "lines", "lama"], ["Traíra", ".5", "4", "teeth", "lama"], ["Piranha-preta", ".5", "3", "teeth round", "negra"], ["Cuiú-cuiú", ".5", "4", "spines whisker", "lama"], ["Peixe-folha", ".01", ".08", "flat", "folha"], ["Pirandirá", "3", "15", "teeth fly", "prata"], ["Cachorra-facão", "4", "18", "teeth bill", "prata"], ["Acará-fantasma", ".1", ".6", "angel light", "fantasma"], ["Bodó", ".2", "1.5", "box dots", "lama"], ["Mandubé", ".3", "2", "whisker", "bagre"], ["Curimatã", ".4", "3", "stripe", "prata"], ["Acari-zebra", ".01", ".05", "zebra box", "zebra"], ["Piranha-vermelha", ".3", "2", "teeth round", "piranha"], ["Caparari", "4", "20", "whisker zebra", "bagre"], ["Barba-chata", "5", "30", "whisker flat", "bagre"], ["Piramutaba", "2", "10", "whisker", "bagre"], ["Piraíba", "50", "200", "shark whisker", "bagre"], ["Poraquê-trovão", "5", "20", "eel light", "trovao"], ["Pacu", ".4", "3", "round", "prata"], ["Charuto", ".05", ".4", "lines", "prata"], ["Sardinha-comprida", ".05", ".3", "stripe", "prata"], ["Pescada-do-rio", ".8", "5", "stripe", "prata"], ["Apapá", ".5", "4", "tuna", "ouro"], ["Pacu-vermelho", "1", "5", "round", "piranha"], ["Corvina-de-rio", ".5", "4", "lines", "prata"], ["Peixe-agulha", ".05", ".5", "bill", "oliva"], ["Pintado", "5", "35", "whisker dots", "bagre"], ["Tambaqui-lua", "18", "45", "moon light", "lua"], ["Piaba", ".005", ".04", "stripe", "prata"], ["Lambari", ".01", ".08", "lines", "ouro"], ["Corredora", ".005", ".03", "box dots", "lama"], ["Cascudo", ".2", "1.5", "box spines", "lama"], ["Arraia-motoro", "2", "15", "ray dots", "arraia"], ["Tucunaré-borboleta", ".5", "3", "bars", "tucu"], ["Pacu-borracha", "1", "5", "round", "lama"], ["Arraia-tigre", "5", "25", "ray zebra", "negra"], ["Sorubim-lima", "3", "12", "whisker bill", "bagre"], ["Arraia-de-fogo", "8", "30", "ray light", "fogo"], ["Tetra-neon", ".001", ".005", "lines", "neon"], ["Cardinal", ".001", ".006", "lines", "neon"], ["Rodóstomo", ".001", ".005", "stripe", "prata"], ["Peixe-machadinha", ".005", ".03", "fly", "prata"], ["Bacu-pedra", "1", "6", "spines box", "lama"], ["Tucunaré-azul", "2", "9", "bars crest", "azul"], ["Piau-de-corredeira", ".2", "1.5", "bars", "oliva"], ["Peixe-faca", ".1", "1", "ribbon", "negra"], ["Jaú", "40", "120", "whisker round", "lama"], ["Guardião da Cachoeira", "150", "600", "whisker crest horn light", "cachoeira"], ["Jandiá", ".3", "2", "whisker", "bagre"], ["Pirambeba", ".1", ".5", "teeth round", "prata"], ["Sardinha-da-várzea", ".03", ".2", "stripe", "prata"], ["Piranha-caju", ".3", "2", "teeth round", "piranha"], ["Pacu-prata", ".5", "3", "round", "prata"], ["Matrinxã-dourado", "1", "6", "tuna gold", "ouro"], ["Jaraqui-escama-grossa", ".3", "2", "stripe bars", "prata"], ["Tucunaré-tigre", "3", "10", "bars zebra", "tucu"], ["Surubim-chicote", "10", "40", "whisker ribbon", "bagre"], ["Rei da Piracema", "20", "90", "gold crest light", "ouro"], ["Tetra-lanterna", ".001", ".004", "lines light", "neon"], ["Cangati", ".1", ".5", "whisker", "lama"], ["Tuvira", ".05", ".4", "ribbon", "lama"], ["Jacundá", ".2", "1", "bars", "oliva"], ["Sarapó", ".05", ".5", "ribbon", "lama"], ["Mandi-chorão", ".1", ".8", "whisker", "bagre"], ["Acará-boari", ".1", ".6", "round", "oliva"], ["Ituí-cavalo", ".2", "1.5", "ribbon", "negra"], ["Arraia-cururu", "3", "12", "ray dots", "lama"], ["Peixe-vaga-lume", ".02", ".12", "bigeye light", "vagalume"], ["Bagrinho", ".05", ".4", "whisker", "bagre"], ["Piau-flamengo", ".2", "1", "bars", "ferrugem"], ["Aracu-cabeça-gorda", ".3", "2", "bars", "oliva"], ["Acará-açu", ".5", "2", "round dots", "ferrugem"], ["Mandi-pintado", ".1", ".8", "whisker dots", "bagre"], ["Tucunaré-amarelo", "2", "8", "bars gold", "tucu"], ["Arraia-pintada", "2", "12", "ray dots", "arraia"], ["Barbado", "5", "20", "whisker", "bagre"], ["Dourada-zebra", "5", "20", "whisker zebra", "ouro"], ["Surubim-imperador", "40", "160", "zebra whisker light", "imperador"]];
+for (let [e, [n, r, i, a, l]] of mmAmzFish.entries()) {
+	let o = e % 10, s = Math.floor(e / 10), c = [0, 0, 0, 1, 1, 2, 2, 3, 4, [5, 6, 5, 5, 6, 6, 5, 6, 7, 5, 6, 5][s]][o], [u, d, f, h] = mmAmzPal[l].split(" ").map((e) => parseInt(e, 16)), m = /eel|ribbon/.test(a) ? .24 : /moon|puff/.test(a) ? .64 : /flat|angel|ray/.test(a) ? .55 : .3 + e * 19 % 14 / 100;
+	p.push({
+		id: p.length,
+		name: n,
+		rank: c,
+		lo: +r,
+		hi: +i,
+		h: m,
+		style: a,
+		back: u,
+		body: d,
+		fin: f,
+		belly: h,
+		condition: o === 7 ? ["night", "dusk", "storm", "surge"][s % 4] : "",
+		effect: c === 6 ? {"1": "rainbow", "4": "ghost", "5": "comet", "7": "aurora", "10": "comet"}[s] || "rainbow" : void 0,
+		amazon: !0
+	});
+}
 function b(e) {
 	let t = [];
 	for (let [n, r] of Object.entries(e.known)) {
-		if (!p[n] || p[n].polar) continue;
+		if (!p[n] || p[n].polar || p[n].amazon) continue;
 		let e = Object.entries(r.forms ?? {}).filter(([e, t]) => g[e] && t?.count > 0);
 		if (e.length) for (let [r] of e) t.push(n * 5 + +r);
 		else r.count > 0 && t.push(n * 5 + (r.firstVariant || 0));
 	}
 	return t;
 }
-var x = (e) => b(e).length, S = (e) => x(e) >= 50;
+var x = (e) => b(e).length, S = (e) => x(e) >= 50, mmAmzNeed = { total: 1e3, arctic: 40 }, mmArcN = (e) => Object.keys(e.known).filter((e) => p[e]?.polar).length, mmAmzOk = (e) => (e.total || 0) >= mmAmzNeed.total && mmArcN(e) >= mmAmzNeed.arctic, mmCanGo = (e, t) => t === 2 ? mmAmzOk(e) : t === 1 ? S(e) : !0;
+function mmFlow(e, t, n) {
+	let r = e.polar === !0 ? 1 : +e.polar || 0;
+	if (!t) return [+(r === 1), +(r === 2), r];
+	let i = e.fromW ?? (r === 1 ? 0 : 1), a = Math.abs(i - r) === 2 ? [i, 1, r] : [i, r], o = n * (a.length - 1), s = Math.min(a.length - 2, Math.floor(o)), c = W(o - s), l = (e, t) => +(a[e] === t);
+	return [l(s, 1) + (l(s + 1, 1) - l(s, 1)) * c, l(s, 2) + (l(s + 1, 2) - l(s, 2)) * c, i];
+}
 function C(e, t) {
 	let n = p[e], r = Math.min(n.hi, Math.max(n.lo, t || n.lo)), i = /eel|ribbon/.test(n.style) ? 1.96 : /shark|bill/.test(n.style) ? 1.24 : /ray/.test(n.style) ? 1.38 : /puff|moon/.test(n.style) ? .79 : 1, a = .43 * Math.cbrt(r) * i * (.4 / n.h) ** .38, o = Math.min(3.32, .34 + 1.04 * Math.log1p(a * 1.9));
 	return {
@@ -3871,7 +3912,7 @@ function P(e, t, n = Date.now()) {
 		icon: d > .38 ? "squall" : p > .33 ? "wave" : o > .59 ? "moon" : "sun"
 	};
 }
-var F = (e) => P(e / 1e3, 7429869, e), ee = f.map((e, t) => p.filter((e) => !e.polar && e.rank === t)), te = ee.map((e) => e.filter((e) => e.id < 124)), ne = f.map((e, t) => Math.round(f.slice(0, t + 1).reduce((e, t) => e + t.chance * 100, 0)));
+var F = (e) => P(e / 1e3, 7429869, e), ee = f.map((e, t) => p.filter((e) => !e.polar && !e.amazon && e.rank === t)), te = ee.map((e) => e.filter((e) => e.id < 124)), ne = f.map((e, t) => Math.round(f.slice(0, t + 1).reduce((e, t) => e + t.chance * 100, 0)));
 function re(e, t = !1, n = !0, r = !1) {
 	if (n && !t && e < f[8].chance / 100 * (r ? 2 : 1)) return 8;
 	let i = e * 1e4;
@@ -3947,7 +3988,7 @@ function pe(e, t, n, i, a, o, s, l, u) {
 	return m.find((e) => (g -= h(e)) < 0) ?? m.at(-1);
 }
 function me(e, t, n, i, a) {
-	let o = r(n, !0), s = c(a), l = o.ids.map((e) => p[e]), u = l.filter((r) => r.rank === e && oe(r.condition, t, n));
+	let o = r(n, Math.max(1, mmCW(a))), s = c(a), l = o.ids.map((e) => p[e]), u = l.filter((r) => r.rank === e && oe(r.condition, t, n));
 	u.length || u.push(...l.filter((e) => e.rank === 0));
 	let d = (e) => e.id === s ? 3 : 1, f = i * u.reduce((e, t) => e + d(t), 0);
 	return u.find((e) => (f -= d(e)) < 0) ?? u.at(-1);
@@ -17068,7 +17109,7 @@ function Ou(e, t, n, r) {
 	return !t.includes(n) || !i || au(e.book, i) ? !1 : (ou(e.book, i, e.t, r, e.seed, e.sightings), !0);
 }
 function ku(e, t, r) {
-	if (t.diary.notes[e]?.clue || r.crossing || n(r.course) !== !!t.north) return null;
+	if (t.diary.notes[e]?.clue || r.crossing || n(r.course) !== mmBW(t)) return null;
 	if (e === "tusk") return t.north ? -1 : -2;
 	let i = Hl[e].area;
 	return i == null ? t.north ? -1 : null : s(r.course)?.id === i ? null : o(i);
@@ -17079,7 +17120,7 @@ function Au(e, i, a, o) {
 	if (!o) return c.when;
 	if (a.paused) return "Retome o jogo para continuar.";
 	if (s?.clue) return globalThis.mmTouch ? "Toque agora no círculo dourado!" : "Clique agora no círculo dourado!";
-	let u = o.crossing || n(a.course) !== !!i.north;
+	let u = o.crossing || n(a.course) !== mmBW(i);
 	if (e !== "tusk") {
 		let n = t[l]?.name || "Mar Aberto";
 		if (u) return "Travessia em andamento";
@@ -19286,7 +19327,7 @@ var mmVisV = 2, nd = 3500, rd = [
 	400,
 	650,
 	1e3
-], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmBase = 45;
+], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmAmazonia = 1.7, mmWorldMult = () => globalThis.mmGame?.book?.amazon ? mmAmazonia : globalThis.mmGame?.book?.north ? mmArtico : 1, mmBase = 45;
 var mmCollT = -1e9, mmCollN = 0;
 function mmColl() {
 	let t = performance.now(), b = globalThis.mmGame?.book?.known;
@@ -19300,7 +19341,7 @@ function mmVal(e, o = {}) {
 	return (1 + .1 * (o.petisco ?? e.upg?.petisco ?? 0)) * (o.active ?? e.active ? mmFarol : 1) * mmColl();
 }
 function mmGain(e) {
-	return mmVal(e) * (globalThis.mmGame?.book?.north ? mmArtico : 1);
+	return mmVal(e) * mmWorldMult();
 }
 function mmVis(e, o = {}) {
 	return 1 + .125 * (o.amigo ?? e.upg?.amigo ?? 0);
@@ -19319,7 +19360,7 @@ function mmTideK() {
 	return (globalThis.mmCoins?.S?.tide || 0) > Date.now() ? 2 : 1;
 }
 function mmRate(e, o = {}) {
-	return Math.round((mmBase * mmVisV * mmVis(e, o) + mmFishH(e, o) * 2.48 * mmIce(e, o)) * mmVal(e, o) * (globalThis.mmGame?.book?.north ? mmArtico : 1));
+	return Math.round((mmBase * mmVisV * mmVis(e, o) + mmFishH(e, o) * 2.48 * mmIce(e, o)) * mmVal(e, o) * mmWorldMult());
 }
 function mmDisc(e, t) {
 	return [
@@ -20756,7 +20797,7 @@ function fd() {
 		}
 	}
 }
-var pd = "\ndart 23 fork peak silver | Sardinha\nreef 54 fan veil clown | Peixe-palhaço\nrunner 30 crescent twin ripple | Cavalinha\nlog 33 cleft twin slate | Tainha\nneedle 17 fork low silver | Manjuba\nrunner 34 sickle twin rail | Carapau\nbream 45 notch comb honey | Salema\ndrum 41 spade arch freckles | Corvina\nsnap 47 cleft comb ruby | Pargo\nglobe 76 paddle tuft bead | Baiacu\ndisc 74 fan veil saddle | Peixe-borboleta\nbass 33 notch twin charcoal | Robalo\nrunner 39 crescent tuna inkrows | Bonito\ngoat 32 cleft twin rail | Trilha\nbream 58 notch comb zebra | Sargo\ndisc 68 lyre pennon halo | Peixe-anjo\nreef 52 fan lion lion | Peixe-leão\nneedle 21 fork twin chevron | Barracuda\nbull 39 crescent mane confetti | Dourado-do-mar\ngrouper 51 paddle arch rosette | Garoupa\ndisc 57 crescent pennon tang | Cirurgião-azul\nrunner 44 sickle tuna honey | Atum-amarelo\nrunner 29 crescent sail silver | Peixe-espada\nshark 32 shark peak mist | Tubarão-martelo\nmoon 85 stump moon marble | Peixe-lua\nrunner 27 sickle sail chevron | Agulhão-vela\ngoby 45 fan veil maze | Peixe-mandarim\nrunner 36 sickle mane rail | Marlim-azul\nwhale 44 shark twin galaxy | Tubarão-baleia\ngrouper 39 ancient twin frost | Celacanto\nrunner 33 fork tuna slate | Anchova\ngrouper 43 spade comb cloud | Badejo\nsnap 40 notch arch honey | Biquara\ndart 26 cleft low amber | Boga\nneedle 14 fork rear rail | Peixe-agulha\nbox 54 spade twin mask | Peixe-porco\ndrum 28 cleft arch sand | Betara\ndisc 70 sickle plume silver | Galo\njack 61 fork sickle amber | Pampo\njack 42 fork twin honey | Xerelete\nbream 55 cleft sickle horizon | Pirajica\nbream 42 fork peak thumb | Savelha\nbelt 24 whip mane silver | Espadarte-prata\ndart 31 fork low honey | Sardinha-laje\nsnap 38 cleft arch ruby | Olho-de-cão\nsnap 43 cleft twin slate | Cocoroca\nglobe 61 fan rear stars | Baiacu-mirim\ndart 19 cleft rear silver | Peixe-rei\ndrum 38 fork comb honey | Corcoroca-listrada\nreef 49 fan comb azure | Donzela-azul\ndisc 61 fork arch zebra | Sargento\nlog 42 paddle veil mask | Budião-verde\nlog 28 notch twin horizon | Parati\nflat 52 paddle edge sand | Linguado\ndart 24 swallow rear silver | Peixe-voador\njack 35 sickle sickle charcoal | Guaivira\ndrum 45 cleft sickle bars | Roncador\nbream 37 fork low amber | Carapicu\ngoat 35 fork peak honey | Trilha-amarela\ngoby 34 fan twin bars | Maria-da-toca\nbox 63 lyre twin saddle | Cangulo\nneedle 19 spade low rail | Peixe-lápis-do-mar\nsnap 49 fork comb lattice | Peixe-soldado\nsnap 42 fork arch rail | Cioba\nbream 49 notch tuft ruby | Vermelho-bico-doce\njack 55 crescent sickle mist | Xaréu\nbox 66 fan rear bead | Peixe-cofre\nbull 49 spade mane maze | Peixe-papagaio\nneedle 16 paddle rear lattice | Peixe-trombeta\ngoat 30 fork twin horizon | Peixe-cabra\ncat 35 fork peak marble | Bagre-marinho\ngrouper 62 fan lion cloud | Peixe-pedra\ndart 32 lyre plume ember | Peixe-fogo\ngoby 47 spade comb chevron | Peixe-falcão\ndisc 77 lyre pennon zebra | Peixe-bandeira\nreef 44 swallow veil tang | Donzela-de-cauda-amarela\ndisc 66 notch pennon sun | Peixe-cirurgião-amarelo\nmoon 81 fan moon zebra | Peixe-morcego\nneedle 18 sickle twin slate | Agulha-preta\nhatchet 64 fork low lantern | Peixe-machadinha\neel 29 whip mane rosette | Moréia-pintada\ndart 31 fork peak lantern | Peixe-lanterna\nglobe 65 fan tuft cloud | Peixe-sapo\ndisc 68 paddle veil lion | Peixe-borboleta-de-cobre\nrunner 41 sickle tuna silver | Atum-branco\nneedle 24 sickle tuna chevron | Cavala-wahoo\nrunner 47 crescent tuna inkrows | Atum-patudo\nshark 23 shark peak cobalt | Tubarão-azul\nwhale 32 sweep rear sand | Tubarão-lixa\nray 16 whip wings bead | Raia-pintada\ngrouper 49 fan lion rosette | Peixe-escorpião\nreef 39 fan low inkrows | Peixe-sabão\ndisc 59 lyre comb mist | Peixe-unicórnio\ndisc 63 fan veil halo | Peixe-anjo-imperador\ngrouper 62 paddle arch marble | Mero\nfang 26 fork plume lantern | Peixe-víbora\nbass 31 notch comb bars | Namorado\nshark 29 shark peak icecap | Tubarão-galha-branca\nbelt 25 whip plume ruby | Peixe-remo\nrunner 38 crescent sail charcoal | Marlim-negro\nshark 37 shark peak chevron | Tubarão-tigre\nray 19 whip wings mantle | Arraia-jamanta\nfang 24 whip rear lantern | Peixe-dragão\nrunner 50 sickle tuna cobalt | Atum-azul\nfang 73 fan tuft lantern | Peixe-pescador\neel 20 streamer mane honey | Moréia-fita\nshark 30 thresher peak midnight | Tubarão-raposa\nbox 51 fan comb lattice | Peixe-pinha\nshark 43 shark peak mist | Tubarão-branco\nshark 34 sweep rear ember | Tubarão-duende\neel 31 whip low abyss | Tubarão-cobra\nwhale 39 sweep peak slate | Tubarão-peregrino\nshark 27 shark twin sand | Peixe-serra\nwhale 35 sweep rear marble | Tubarão-da-Groenlândia\nwhale 46 shark low lantern | Tubarão-boca-grande\neel 33 streamer plume galaxy | Dragão das marés\nmoon 92 lyre moon halo | Oráculo da lua\nray 17 whip wings stars | Raia do trovão\nshark 47 thorn lion abyss | Sentinela das sombras\neel 45 thorn lion abyss | Leviatã abissal\nreef 48 streamer veil frost | Peixe-fantasma\nreef 59 lyre plume rainbow | Peixe arco-íris\nray 14 whip wings galaxy | Raia boreal\ndart 28 streamer plume comet | Peixe-cometa\ndart 29 cleft peak slate | Arenque\nrunner 33 crescent peak zebra | Peixe-piloto\ngoat 30 cleft twin ember | Salmonete\nbelt 18 whip comb charcoal | Peixe-sabre\ndisc 73 fork plume zebra | Ídolo-mourisco\nray 21 whip wings rosette | Raia-de-veludo\nbull 55 cleft arch confetti | Peixe-papagaio-azul\nshark 26 sweep twin lantern | Tubarão-lanterna\nfang 45 whip low midnight | Enguia-pelicano\nlog 39 fan comb rainbow | Bodião-arco-íris\nbass 32 thorn twin lattice | Judiá\nreef 41 lyre plume ember | Donzela-de-fogo\ncat 37 fork pang pearl | Panga (Panguasius)\ndart 20 fork rear silver | Capelim\ncod 31 notch triple marble | Bacalhau-polar\ngoby 44 paddle twin icecap | Góbio-do-gelo\ndart 27 fork peak horizon | Arenque-do-norte\ncod 28 cleft triple charcoal | Escamudo\nflat 43 spade edge cobalt | Linguado-azul\nwolf 46 paddle comb bars | Lobo-do-fiorde\njack 56 lyre sail honey | Peixe-lira\nshark 41 sweep plume frost | Guardião de neve\nbass 42 streamer plume halo | Cervo do fiorde\ndart 22 cleft low amber | Biqueirão de prata\nrat 42 whip rear cloud | Peixe-caracol\ndart 28 fork thorn slate | Espinhela\nsalmon 37 notch peak freckles | Truta-do-mar\nsalmon 52 cleft hump ruby | Salmão-rosa\nsalmon 42 spade peak inkrows | Salmão-real\nsalmon 33 cleft sickle silver | Salmão-prateado\nsalmon 36 fork plume stars | Truta da coroa\nsalmon 35 crescent twin chevron | Lobo-salmão\nreef 55 streamer plume rainbow | Chama polar\nneedle 15 swallow rear frost | Agulha-das-neves\ndart 22 swallow rear charcoal | Espratilha\nbass 34 cleft arch ripple | Pescadinha-azul\ndisc 59 paddle comb pearl | Peixe-manteiga\nrunner 28 sickle tuna bars | Cavala-do-norte\ncod 43 spade triple sand | Bacalhau-da-Groenlândia\nflat 50 notch edge marble | Alabote-da-Groenlândia\nrunner 29 lyre sail frost | Agulhão-de-cristal\nray 19 whip wings icecap | Raia da geleira\nmoon 80 lyre plume lantern | Relógio de gelo\ngoby 36 paddle twin sand | Caboz-de-areia\nneedle 17 notch mane mist | Lançon\nshark 34 crescent peak silver | Esmeril-mirim\ncod 35 cleft triple thumb | Arinca\ncod 28 fork triple slate | Juliana\ngrouper 53 spade lion lion | Escorpião-de-mar\njack 66 sickle plume bars | Galo de rocha\neel 41 paddle comb charcoal | Enguia-lobo\nshark 46 sweep peak icecap | Tubarão-salmão\nshark 31 thorn sickle honey | Vigia do estreito\nneedle 17 spade twin slate | Peixe-lápis-de-gelo\nflat 38 spade edge pearl | Pelte\ndrum 43 fork tuft horizon | Ronca-da-baía\nsalmon 35 fork low ember | Salvelino-ártico\nsalmon 37 fork rear frost | Truta-lacustre\nsalmon 31 fork rear silver | Inconnu\ndart 34 cleft peak icecap | Coregono-branco\nneedle 27 fork rear chevron | Pique-do-norte\ncat 32 sweep thorn lattice | Esturjão-de-gelo\nreef 44 lyre pennon flame | Raposa da baía\nbelt 21 streamer mane icecap | Peixe-fita-boreal\ngoby 42 fan comb sand | Góbio-de-lama\nflat 59 stump edge cloud | Linguado-das-pedras\nrat 53 whip spine midnight | Peixe-rato\nbass 41 cleft peak frost | Robalo-de-neve\nsnap 54 notch thorn ruby | Cantarilho\nfang 71 stump rear slate | Tamboril-do-norte\nbelt 37 streamer rear lantern | Lula-falsa\nrat 48 whip plume silver | Quimera-do-gelo\nfang 49 fan plume amber | Lanterna de âmbar\ndart 36 swallow low pearl | Peixe-vidro\ndart 24 notch peak frost | Sardinha-de-geada\ngoby 34 spade plume ripple | Blênio-polar\nglobe 70 fan tuft cloud | Peixe-lebre\nflat 53 lyre edge silver | Solha-argêntea\nwolf 47 fan comb rosette | Lobo-malhado\nray 23 whip wings stars | Raia-estrela\nflat 47 lyre edge honey | Linguado-imperial\nflat 37 cleft edge bead | Alabote-do-Atlântico\nmoon 89 thorn moon halo | Monarca da banquisa\nneedle 10 lyre tuft pearl | Agulhinha-de-neblina\nbox 55 notch peak saddle | Peixe-bússola\ncod 43 paddle triple thumb | Bacalhau-anão\nreef 61 swallow thorn halo | Peixe-coelho\ndart 26 lyre plume flame | Peixe-pavio\nsalmon 34 notch arch cobalt | Truta-azul\nsalmon 46 cleft hump zebra | Salmão-cão\njack 39 swallow twin icecap | Peixe-falcão-das-neves\nray 17 whip wings midnight | Raia-do-eclipse\nbelt 27 streamer plume rainbow | Véu da aurora\nrat 46 whip mane frost | Peixe-lesma\nhatchet 47 cleft twin lantern | Boca-de-luz\nshark 26 shark rear slate | Cação-agulha\nrat 40 whip twin charcoal | Granadeiro\neel 31 thorn mane midnight | Peixe-dragão-negro\nshark 32 sweep twin abyss | Tubarão-negro\nhatchet 71 notch low frost | Peixe-machado-de-gelo\nrat 44 whip spine galaxy | Quimera-fantasma\nwhale 42 sweep rear cloud | Tubarão-dorminhoco\neel 48 streamer lion galaxy | Jörmungandr\ngoby 46 fan twin freckles | Góbio-da-tundra\njack 38 fork sickle horizon | Carapau-polar\ndisc 68 streamer tuft frost | Peixe-neve\nbass 39 spade thorn chevron | Perca-de-geada\nglobe 82 stump thorn marble | Ciclóptero\nwolf 34 paddle mane cobalt | Peixe-lobo-azul\ncod 41 cleft triple cloud | Bacalhau-do-Atlântico\nshark 29 sweep twin mist | Tubarão-arenque\nrunner 32 sickle sail icecap | Espadarte-do-inverno\nrunner 39 thorn sail lantern | Cavaleiro de granizo\nglobe 71 stump low pearl | Peixe-gota-de-gelo\ngoat 27 cleft tuft amber | Boquinha-de-ouro\nbream 58 notch plume zebra | Sargo-da-neve\ncod 38 notch triple lattice | Bacalhau-de-escamas\ncod 33 fork triple cobalt | Gadus-azul\nray 16 thorn wings abyss | Raia-de-espinhos\ncat 32 paddle arch sand | Lota\nsalmon 45 streamer mane flame | Salmão-de-fogo\nshark 36 shark twin ripple | Tubarão-da-tempestade\ndart 34 streamer sail honey | Fagulha boreal\ndart 25 fork low mist | Arenque-de-bruma\nbox 39 thorn comb lattice | Cascudo-de-gelo\ndisc 71 fan pennon icecap | Donzela-da-neve\nflat 46 cleft edge slate | Linguado-da-baía\nbass 27 fork twin charcoal | Pescada-do-norte\nbelt 18 whip sail pearl | Peixe-remo-prateado\nshark 28 sweep thorn mist | Cação-espinho\nray 22 whip wings cloud | Raia-da-bruma\nshark 38 shark sickle midnight | Tubarão-da-noite\neel 42 lyre plume flame | Dragão do solstício\n", md = {
+var pd = "\ndart 23 fork peak silver | Sardinha\nreef 54 fan veil clown | Peixe-palhaço\nrunner 30 crescent twin ripple | Cavalinha\nlog 33 cleft twin slate | Tainha\nneedle 17 fork low silver | Manjuba\nrunner 34 sickle twin rail | Carapau\nbream 45 notch comb honey | Salema\ndrum 41 spade arch freckles | Corvina\nsnap 47 cleft comb ruby | Pargo\nglobe 76 paddle tuft bead | Baiacu\ndisc 74 fan veil saddle | Peixe-borboleta\nbass 33 notch twin charcoal | Robalo\nrunner 39 crescent tuna inkrows | Bonito\ngoat 32 cleft twin rail | Trilha\nbream 58 notch comb zebra | Sargo\ndisc 68 lyre pennon halo | Peixe-anjo\nreef 52 fan lion lion | Peixe-leão\nneedle 21 fork twin chevron | Barracuda\nbull 39 crescent mane confetti | Dourado-do-mar\ngrouper 51 paddle arch rosette | Garoupa\ndisc 57 crescent pennon tang | Cirurgião-azul\nrunner 44 sickle tuna honey | Atum-amarelo\nrunner 29 crescent sail silver | Peixe-espada\nshark 32 shark peak mist | Tubarão-martelo\nmoon 85 stump moon marble | Peixe-lua\nrunner 27 sickle sail chevron | Agulhão-vela\ngoby 45 fan veil maze | Peixe-mandarim\nrunner 36 sickle mane rail | Marlim-azul\nwhale 44 shark twin galaxy | Tubarão-baleia\ngrouper 39 ancient twin frost | Celacanto\nrunner 33 fork tuna slate | Anchova\ngrouper 43 spade comb cloud | Badejo\nsnap 40 notch arch honey | Biquara\ndart 26 cleft low amber | Boga\nneedle 14 fork rear rail | Peixe-agulha\nbox 54 spade twin mask | Peixe-porco\ndrum 28 cleft arch sand | Betara\ndisc 70 sickle plume silver | Galo\njack 61 fork sickle amber | Pampo\njack 42 fork twin honey | Xerelete\nbream 55 cleft sickle horizon | Pirajica\nbream 42 fork peak thumb | Savelha\nbelt 24 whip mane silver | Espadarte-prata\ndart 31 fork low honey | Sardinha-laje\nsnap 38 cleft arch ruby | Olho-de-cão\nsnap 43 cleft twin slate | Cocoroca\nglobe 61 fan rear stars | Baiacu-mirim\ndart 19 cleft rear silver | Peixe-rei\ndrum 38 fork comb honey | Corcoroca-listrada\nreef 49 fan comb azure | Donzela-azul\ndisc 61 fork arch zebra | Sargento\nlog 42 paddle veil mask | Budião-verde\nlog 28 notch twin horizon | Parati\nflat 52 paddle edge sand | Linguado\ndart 24 swallow rear silver | Peixe-voador\njack 35 sickle sickle charcoal | Guaivira\ndrum 45 cleft sickle bars | Roncador\nbream 37 fork low amber | Carapicu\ngoat 35 fork peak honey | Trilha-amarela\ngoby 34 fan twin bars | Maria-da-toca\nbox 63 lyre twin saddle | Cangulo\nneedle 19 spade low rail | Peixe-lápis-do-mar\nsnap 49 fork comb lattice | Peixe-soldado\nsnap 42 fork arch rail | Cioba\nbream 49 notch tuft ruby | Vermelho-bico-doce\njack 55 crescent sickle mist | Xaréu\nbox 66 fan rear bead | Peixe-cofre\nbull 49 spade mane maze | Peixe-papagaio\nneedle 16 paddle rear lattice | Peixe-trombeta\ngoat 30 fork twin horizon | Peixe-cabra\ncat 35 fork peak marble | Bagre-marinho\ngrouper 62 fan lion cloud | Peixe-pedra\ndart 32 lyre plume ember | Peixe-fogo\ngoby 47 spade comb chevron | Peixe-falcão\ndisc 77 lyre pennon zebra | Peixe-bandeira\nreef 44 swallow veil tang | Donzela-de-cauda-amarela\ndisc 66 notch pennon sun | Peixe-cirurgião-amarelo\nmoon 81 fan moon zebra | Peixe-morcego\nneedle 18 sickle twin slate | Agulha-preta\nhatchet 64 fork low lantern | Peixe-machadinha\neel 29 whip mane rosette | Moréia-pintada\ndart 31 fork peak lantern | Peixe-lanterna\nglobe 65 fan tuft cloud | Peixe-sapo\ndisc 68 paddle veil lion | Peixe-borboleta-de-cobre\nrunner 41 sickle tuna silver | Atum-branco\nneedle 24 sickle tuna chevron | Cavala-wahoo\nrunner 47 crescent tuna inkrows | Atum-patudo\nshark 23 shark peak cobalt | Tubarão-azul\nwhale 32 sweep rear sand | Tubarão-lixa\nray 16 whip wings bead | Raia-pintada\ngrouper 49 fan lion rosette | Peixe-escorpião\nreef 39 fan low inkrows | Peixe-sabão\ndisc 59 lyre comb mist | Peixe-unicórnio\ndisc 63 fan veil halo | Peixe-anjo-imperador\ngrouper 62 paddle arch marble | Mero\nfang 26 fork plume lantern | Peixe-víbora\nbass 31 notch comb bars | Namorado\nshark 29 shark peak icecap | Tubarão-galha-branca\nbelt 25 whip plume ruby | Peixe-remo\nrunner 38 crescent sail charcoal | Marlim-negro\nshark 37 shark peak chevron | Tubarão-tigre\nray 19 whip wings mantle | Arraia-jamanta\nfang 24 whip rear lantern | Peixe-dragão\nrunner 50 sickle tuna cobalt | Atum-azul\nfang 73 fan tuft lantern | Peixe-pescador\neel 20 streamer mane honey | Moréia-fita\nshark 30 thresher peak midnight | Tubarão-raposa\nbox 51 fan comb lattice | Peixe-pinha\nshark 43 shark peak mist | Tubarão-branco\nshark 34 sweep rear ember | Tubarão-duende\neel 31 whip low abyss | Tubarão-cobra\nwhale 39 sweep peak slate | Tubarão-peregrino\nshark 27 shark twin sand | Peixe-serra\nwhale 35 sweep rear marble | Tubarão-da-Groenlândia\nwhale 46 shark low lantern | Tubarão-boca-grande\neel 33 streamer plume galaxy | Dragão das marés\nmoon 92 lyre moon halo | Oráculo da lua\nray 17 whip wings stars | Raia do trovão\nshark 47 thorn lion abyss | Sentinela das sombras\neel 45 thorn lion abyss | Leviatã abissal\nreef 48 streamer veil frost | Peixe-fantasma\nreef 59 lyre plume rainbow | Peixe arco-íris\nray 14 whip wings galaxy | Raia boreal\ndart 28 streamer plume comet | Peixe-cometa\ndart 29 cleft peak slate | Arenque\nrunner 33 crescent peak zebra | Peixe-piloto\ngoat 30 cleft twin ember | Salmonete\nbelt 18 whip comb charcoal | Peixe-sabre\ndisc 73 fork plume zebra | Ídolo-mourisco\nray 21 whip wings rosette | Raia-de-veludo\nbull 55 cleft arch confetti | Peixe-papagaio-azul\nshark 26 sweep twin lantern | Tubarão-lanterna\nfang 45 whip low midnight | Enguia-pelicano\nlog 39 fan comb rainbow | Bodião-arco-íris\nbass 32 thorn twin lattice | Judiá\nreef 41 lyre plume ember | Donzela-de-fogo\ncat 37 fork pang pearl | Panga (Panguasius)\ndart 20 fork rear silver | Capelim\ncod 31 notch triple marble | Bacalhau-polar\ngoby 44 paddle twin icecap | Góbio-do-gelo\ndart 27 fork peak horizon | Arenque-do-norte\ncod 28 cleft triple charcoal | Escamudo\nflat 43 spade edge cobalt | Linguado-azul\nwolf 46 paddle comb bars | Lobo-do-fiorde\njack 56 lyre sail honey | Peixe-lira\nshark 41 sweep plume frost | Guardião de neve\nbass 42 streamer plume halo | Cervo do fiorde\ndart 22 cleft low amber | Biqueirão de prata\nrat 42 whip rear cloud | Peixe-caracol\ndart 28 fork thorn slate | Espinhela\nsalmon 37 notch peak freckles | Truta-do-mar\nsalmon 52 cleft hump ruby | Salmão-rosa\nsalmon 42 spade peak inkrows | Salmão-real\nsalmon 33 cleft sickle silver | Salmão-prateado\nsalmon 36 fork plume stars | Truta da coroa\nsalmon 35 crescent twin chevron | Lobo-salmão\nreef 55 streamer plume rainbow | Chama polar\nneedle 15 swallow rear frost | Agulha-das-neves\ndart 22 swallow rear charcoal | Espratilha\nbass 34 cleft arch ripple | Pescadinha-azul\ndisc 59 paddle comb pearl | Peixe-manteiga\nrunner 28 sickle tuna bars | Cavala-do-norte\ncod 43 spade triple sand | Bacalhau-da-Groenlândia\nflat 50 notch edge marble | Alabote-da-Groenlândia\nrunner 29 lyre sail frost | Agulhão-de-cristal\nray 19 whip wings icecap | Raia da geleira\nmoon 80 lyre plume lantern | Relógio de gelo\ngoby 36 paddle twin sand | Caboz-de-areia\nneedle 17 notch mane mist | Lançon\nshark 34 crescent peak silver | Esmeril-mirim\ncod 35 cleft triple thumb | Arinca\ncod 28 fork triple slate | Juliana\ngrouper 53 spade lion lion | Escorpião-de-mar\njack 66 sickle plume bars | Galo de rocha\neel 41 paddle comb charcoal | Enguia-lobo\nshark 46 sweep peak icecap | Tubarão-salmão\nshark 31 thorn sickle honey | Vigia do estreito\nneedle 17 spade twin slate | Peixe-lápis-de-gelo\nflat 38 spade edge pearl | Pelte\ndrum 43 fork tuft horizon | Ronca-da-baía\nsalmon 35 fork low ember | Salvelino-ártico\nsalmon 37 fork rear frost | Truta-lacustre\nsalmon 31 fork rear silver | Inconnu\ndart 34 cleft peak icecap | Coregono-branco\nneedle 27 fork rear chevron | Pique-do-norte\ncat 32 sweep thorn lattice | Esturjão-de-gelo\nreef 44 lyre pennon flame | Raposa da baía\nbelt 21 streamer mane icecap | Peixe-fita-boreal\ngoby 42 fan comb sand | Góbio-de-lama\nflat 59 stump edge cloud | Linguado-das-pedras\nrat 53 whip spine midnight | Peixe-rato\nbass 41 cleft peak frost | Robalo-de-neve\nsnap 54 notch thorn ruby | Cantarilho\nfang 71 stump rear slate | Tamboril-do-norte\nbelt 37 streamer rear lantern | Lula-falsa\nrat 48 whip plume silver | Quimera-do-gelo\nfang 49 fan plume amber | Lanterna de âmbar\ndart 36 swallow low pearl | Peixe-vidro\ndart 24 notch peak frost | Sardinha-de-geada\ngoby 34 spade plume ripple | Blênio-polar\nglobe 70 fan tuft cloud | Peixe-lebre\nflat 53 lyre edge silver | Solha-argêntea\nwolf 47 fan comb rosette | Lobo-malhado\nray 23 whip wings stars | Raia-estrela\nflat 47 lyre edge honey | Linguado-imperial\nflat 37 cleft edge bead | Alabote-do-Atlântico\nmoon 89 thorn moon halo | Monarca da banquisa\nneedle 10 lyre tuft pearl | Agulhinha-de-neblina\nbox 55 notch peak saddle | Peixe-bússola\ncod 43 paddle triple thumb | Bacalhau-anão\nreef 61 swallow thorn halo | Peixe-coelho\ndart 26 lyre plume flame | Peixe-pavio\nsalmon 34 notch arch cobalt | Truta-azul\nsalmon 46 cleft hump zebra | Salmão-cão\njack 39 swallow twin icecap | Peixe-falcão-das-neves\nray 17 whip wings midnight | Raia-do-eclipse\nbelt 27 streamer plume rainbow | Véu da aurora\nrat 46 whip mane frost | Peixe-lesma\nhatchet 47 cleft twin lantern | Boca-de-luz\nshark 26 shark rear slate | Cação-agulha\nrat 40 whip twin charcoal | Granadeiro\neel 31 thorn mane midnight | Peixe-dragão-negro\nshark 32 sweep twin abyss | Tubarão-negro\nhatchet 71 notch low frost | Peixe-machado-de-gelo\nrat 44 whip spine galaxy | Quimera-fantasma\nwhale 42 sweep rear cloud | Tubarão-dorminhoco\neel 48 streamer lion galaxy | Jörmungandr\ngoby 46 fan twin freckles | Góbio-da-tundra\njack 38 fork sickle horizon | Carapau-polar\ndisc 68 streamer tuft frost | Peixe-neve\nbass 39 spade thorn chevron | Perca-de-geada\nglobe 82 stump thorn marble | Ciclóptero\nwolf 34 paddle mane cobalt | Peixe-lobo-azul\ncod 41 cleft triple cloud | Bacalhau-do-Atlântico\nshark 29 sweep twin mist | Tubarão-arenque\nrunner 32 sickle sail icecap | Espadarte-do-inverno\nrunner 39 thorn sail lantern | Cavaleiro de granizo\nglobe 71 stump low pearl | Peixe-gota-de-gelo\ngoat 27 cleft tuft amber | Boquinha-de-ouro\nbream 58 notch plume zebra | Sargo-da-neve\ncod 38 notch triple lattice | Bacalhau-de-escamas\ncod 33 fork triple cobalt | Gadus-azul\nray 16 thorn wings abyss | Raia-de-espinhos\ncat 32 paddle arch sand | Lota\nsalmon 45 streamer mane flame | Salmão-de-fogo\nshark 36 shark twin ripple | Tubarão-da-tempestade\ndart 34 streamer sail honey | Fagulha boreal\ndart 25 fork low mist | Arenque-de-bruma\nbox 39 thorn comb lattice | Cascudo-de-gelo\ndisc 71 fan pennon icecap | Donzela-da-neve\nflat 46 cleft edge slate | Linguado-da-baía\nbass 27 fork twin charcoal | Pescada-do-norte\nbelt 18 whip sail pearl | Peixe-remo-prateado\nshark 28 sweep thorn mist | Cação-espinho\nray 22 whip wings cloud | Raia-da-bruma\nshark 38 shark sickle midnight | Tubarão-da-noite\neel 42 lyre plume flame | Dragão do solstício\ndart 22 fork low silver | Sardinhão\ncat 26 fork low pearl | Mapará\ndrum 30 spade arch silver | Pescada-branca\ncat 32 fork peak freckles | Uritinga\nbass 31 notch twin charcoal | Camurim\ncat 34 fork peak honey | Gurijuba\ndrum 33 spade arch honey | Pescada-amarela\ngrouper 50 paddle arch freckles | Mero-do-estuário\ncat 33 fork peak amber | Dourada\ncat 36 fork peak midnight | Piraíba-ancestral\ndart 30 fork twin bars | Jaraqui\ndart 28 fork low bars | Aracu\nbream 50 fork low silver | Branquinha\ndisc 62 fork low honey | Pacu-manteiga\nrunner 32 fork twin silver | Matrinxã\ndisc 60 notch low charcoal | Tambaqui\ncat 22 fork peak zebra | Surubim\ncat 34 fork comb flame | Pirarara\ncat 30 fork peak slate | Filhote\ndisc 58 lyre sail rainbow | Peixe-das-duas-águas\nbream 52 fan comb freckles | Acará\ndart 30 fork low bars | Piau\nneedle 14 fork low rail | Peixe-lápis\nbelt 24 fan rear silver | Aruanã\nrunner 34 fork twin silver | Jatuarana\ndisc 80 fan veil maze | Acará-disco\ndisc 58 fork low ruby | Pirapitinga\nbelt 24 fan rear charcoal | Aruanã-preta\nlog 30 paddle rear slate | Trairão\nbelt 26 fan plume azure | Aruanã-celeste\ndisc 90 lyre pennon zebra | Acará-bandeira\ncat 32 paddle low charcoal | Tamoatá\nhatchet 48 fork low silver | Sardinha-papuda\nbass 34 fan comb rosette | Tucunaré-paca\ndisc 60 fork low ember | Pacu-galo\nbass 36 fan comb bars | Tucunaré-açu\nreef 52 fan comb flame | Apaiari\nhatchet 38 fan wings sand | Peixe-borboleta\nbass 35 fan comb amber | Tucunaré-pinima\nsalmon 28 paddle rear ruby | Pirarucu\nneedle 18 fork low silver | Bicuda\ncat 26 fork peak freckles | Mandi\nlog 28 paddle low charcoal | Jeju\nlog 30 paddle rear slate | Traíra\nbream 60 notch low charcoal | Piranha-preta\ncat 34 fork thorn slate | Cuiú-cuiú\nbream 56 fan veil honey | Peixe-folha\nfang 30 fork low silver | Pirandirá\nfang 26 sickle low pearl | Cachorra-facão\ndisc 70 lyre veil mist | Acará-fantasma\ncat 34 fork sail marble | Bodó\ncat 28 fork peak silver | Mandubé\nbream 44 fork low silver | Curimatã\ncat 28 fork sail zebra | Acari-zebra\nbream 60 notch low ruby | Piranha-vermelha\ncat 24 fork peak zebra | Caparari\ncat 28 fork peak slate | Barba-chata\ncat 28 fork peak pearl | Piramutaba\ncat 34 fork peak charcoal | Piraíba\neel 26 whip low cobalt | Poraquê-trovão\ndisc 58 fork low silver | Pacu\ndart 24 fork low rail | Charuto\ndart 22 fork low silver | Sardinha-comprida\ndrum 30 spade arch silver | Pescada-do-rio\njack 44 fork low honey | Apapá\ndisc 58 fork low ruby | Pacu-vermelho\ndrum 36 spade arch pearl | Corvina-de-rio\nneedle 14 fork low rail | Peixe-agulha\ncat 26 fork peak freckles | Pintado\ndisc 64 lyre moon halo | Tambaqui-lua\ndart 24 fork low honey | Piaba\ndart 28 fork low amber | Lambari\ncat 44 fork peak freckles | Corredora\ncat 32 fork sail charcoal | Cascudo\nray 18 whip wings rosette | Arraia-motoro\nbass 34 fan comb rosette | Tucunaré-borboleta\ndisc 56 fork low slate | Pacu-borracha\nray 18 whip wings zebra | Arraia-tigre\ncat 22 fork peak mist | Sorubim-lima\nray 20 whip wings flame | Arraia-de-fogo\ndart 26 fork low azure | Tetra-neon\ndart 28 fork low ruby | Cardinal\ndart 26 fork low rail | Rodóstomo\nhatchet 66 fork low silver | Peixe-machadinha\ncat 36 fork thorn charcoal | Bacu-pedra\nbass 34 fan comb cobalt | Tucunaré-azul\ndart 30 fork low bars | Piau-de-corredeira\nbelt 22 whip low charcoal | Peixe-faca\ncat 40 fork peak sand | Jaú\ncat 40 lyre mane azure | Guardião da Cachoeira\ncat 28 fork peak slate | Jandiá\nbream 56 notch low silver | Pirambeba\ndart 24 fork low silver | Sardinha-da-várzea\nbream 60 notch low ember | Piranha-caju\ndisc 58 fork low silver | Pacu-prata\nrunner 34 fork twin amber | Matrinxã-dourado\ndart 30 fork low bars | Jaraqui-escama-grossa\nbass 35 fan comb zebra | Tucunaré-tigre\ncat 20 fork peak zebra | Surubim-chicote\nsalmon 38 lyre mane sun | Rei da Piracema\ndart 26 fork low lantern | Tetra-lanterna\ncat 30 fork peak sand | Cangati\nbelt 18 whip low sand | Tuvira\nlog 28 fan rear bars | Jacundá\nbelt 18 whip low charcoal | Sarapó\ncat 26 fork peak pearl | Mandi-chorão\nbream 50 fan comb honey | Acará-boari\nbelt 22 whip low midnight | Ituí-cavalo\nray 18 whip wings sand | Arraia-cururu\ngoby 40 fan veil lantern | Peixe-vaga-lume\ncat 26 fork peak slate | Bagrinho\ndart 30 fork low ruby | Piau-flamengo\ndart 32 fork low bars | Aracu-cabeça-gorda\nreef 52 fan comb ember | Acará-açu\ncat 26 fork peak freckles | Mandi-pintado\nbass 35 fan comb honey | Tucunaré-amarelo\nray 18 whip wings bead | Arraia-pintada\ncat 30 fork peak slate | Barbado\ncat 30 fork peak zebra | Dourada-zebra\ncat 30 lyre mane zebra | Surubim-imperador\n", md = {
 	dart: [
 		.38,
 		.57,
@@ -29212,6 +29253,7 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 			spent: 0,
 			initial: 0,
 			cross: !0,
+			fromW: n(i),
 			extra: 0
 		});
 		let f = e.leg;
@@ -29250,7 +29292,7 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 		}
 		if (f?.turn === e.turns) {
 			let { from: t, at: n, initial: i = 0, spent: s = 0 } = f, u = c && r(t, l) === c && (o.dist - t + 24) % 24 > c.end - c.start ? 0 : (o.dist - t + 24) % 24;
-			f.cross && u < 16 && (u += 24);
+			f.cross && u < 16 && (u += 24), f.cross && Math.abs((f.fromW ?? (l === 1 ? 0 : 1)) - l) === 2 && (u += 24);
 			let d = sv(u, i, _e(f.fast ?? e.castAction?.[5], f.wind ?? e.castAction?.[6])), p = d.duration, m = 1.6;
 			f.spent = s, f.extra = f.fixedExtra ?? Math.max(0, n + p + m + Math.min(45, o.phases.wait) - o.atBite - s), o = a(s + f.extra), o.origin = t + 24, o.target = o.origin + u, o.start = n - (f.hold || 0), o.path = d, o.lift = f.lift || 0, Object.assign(o.phases, {
 				hold: n - o.start,
@@ -29259,7 +29301,7 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 				wait: o.atBite - n - p - m
 			});
 		}
-		return e.gear.cabin && o.phases.travel > 0 && o.phases.wait > 4 && (o.exit = 2.85, o.phases.wait -= o.exit, o.phases.cast += o.exit), o.polar = l, o.cross = !!f?.cross, o;
+		return e.gear.cabin && o.phases.travel > 0 && o.phases.wait > 4 && (o.exit = 2.85, o.phases.wait -= o.exit, o.phases.cast += o.exit), o.polar = l, o.cross = !!f?.cross, o.cross && (o.fromW = f.fromW ?? (l === 1 ? 0 : 1)), o;
 	}
 	get crossing() {
 		return !!this.p.cross && this.t < this.p.start + this.p.phases.hold + this.p.phases.travel;
@@ -29267,7 +29309,8 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 	steer(e) {
 		if (!l(e)) throw Error("Rota inválida");
 		let t = this.book, r = u(t.paths, t.turns);
-		if (n(e) && !S(t)) throw Error("Descubra 50 espécies ou variantes primeiro.");
+		if (n(e) === 1 && !S(t)) throw Error("Descubra 50 espécies ou variantes primeiro.");
+		if (n(e) === 2 && !mmAmzOk(t)) throw Error("Pesque " + mmAmzNeed.total.toLocaleString("pt-BR") + " peixes e descubra " + mmAmzNeed.arctic + " espécies do Ártico primeiro.");
 		if (this.crossing) throw Error("Travessia em andamento.");
 		let i = fv(this.p, this.t, F(this.origin + this.t * 1e3), this.miss), a = this.p.atBite - this.t < 21 && e !== r, o = t.turns + Number(a);
 		if (t.paths = t.paths.filter(([e]) => e < o), t.paths.at(-1)?.[1] !== e && t.paths.push([o, e]), !a && r !== e) {
@@ -29278,6 +29321,7 @@ var uv = (e) => e.played - (e.sailing || 0) - lv(e), dv = class {
 					wind: this.equipment?.(this.t)?.[6] || 0,
 					fast: !!t.gear.cabin,
 					cross: n(e) !== n(r),
+					fromW: n(r),
 					from: i.dist,
 					at: this.t + a,
 					hold: a,
@@ -29411,19 +29455,21 @@ function fv(e, t, n, r = !1) {
 			h = (e.lift || 0) * (1 - (e.exit ? W(p / .255) : W((p - .2) / .78))), y = o;
 			break;
 	}
-	let b = f === "wait" ? u : f === "bite" ? i.wait : 0, x = c < 2.7 ? Math.max(0, b - 34 - c * 12) : 0, S = !!e.cross && (f === "travel" || f === "hold"), w = S ? f === "hold" ? 0 : p : 1, T = S ? W(e.polar ? w : 1 - w) : Number(!!e.polar), E = S ? !e.polar : !!e.polar, D = f === "bite" || f === "reel" ? C(l.id, l.kg).effort : 0, O = T > .01 || S ? {
+	let b = f === "wait" ? u : f === "bite" ? i.wait : 0, x = c < 2.7 ? Math.max(0, b - 34 - c * 12) : 0, S = !!e.cross && (f === "travel" || f === "hold"), w = S ? f === "hold" ? 0 : p : 1, mmF = mmFlow(e, S, w), T = mmF[0], mmJ = mmF[1], E = mmF[2], D = f === "bite" || f === "reel" ? C(l.id, l.kg).effort : 0, O = T > .01 || mmJ > .01 || S ? {
 		...n,
 		apparition: 0,
 		wonder: 0,
 		shock: 0,
-		phase: T > .55 && n.storm > .38 ? "Nevasca" : T > .55 ? "Mar de gelo" : n.phase
+		phase: T > .55 && n.storm > .38 ? "Nevasca" : T > .55 ? "Mar de gelo" : mmJ > .55 && n.storm > .38 ? "Temporal na floresta" : mmJ > .55 ? "Rio da floresta" : n.phase
 	} : d(n, y), k = Hg(f, t, u, i.wait, c);
 	return {
 		landing: m,
 		depart: i.travel > 0,
 		coffeeAge: k,
 		weather: O,
-		polar: E,
+		polar: E === 1,
+		world: E,
+		jungle: mmJ,
 		crossing: S,
 		progress: w,
 		cold: T,
@@ -29970,13 +30016,13 @@ Lv.addEventListener("click", (e) => {
 function By() {
 	let e = s(_y.course), t = p[c(_y.course)], r = Q("#map"), i = r.querySelector(".region");
 	i.classList.toggle("directed", !!e);
-	let a = $.north ? "Ártico" : "Mar Aberto", o = _y.crossing || n(_y.course) !== !!$.north;
-	i.textContent = o ? $.north ? "→ Mar Aberto" : "→ Ártico" : e?.name ?? a, r.title = o ? "Travessia para o " + ($.north ? "Mar Aberto" : "Ártico") : e ? "Destino · " + e.name + (t ? " · " + t.name : "") : a + " · Rota automática", xv.setAttribute("aria-label", o ? r.title : "Barco de pesca automática no " + a + ".");
+	let a = mmWN(mmBW($)), o = _y.crossing || n(_y.course) !== mmBW($);
+	i.textContent = o ? "→ " + mmWN(n(_y.course)) : e?.name ?? a, r.title = o ? "Travessia para " + mmWNa(n(_y.course)) : e ? "Destino · " + e.name + (t ? " · " + t.name : "") : a + " · Rota automática", xv.setAttribute("aria-label", o ? r.title : "Barco de pesca automática no " + a + ".");
 }
 By();
 function Vy(e, t) {
-	let r = !!$.north;
-	e != null && !!p[e].polar !== r && (e = void 0), t != null && t >= 12 !== r && (t = void 0);
+	let r = mmBW($);
+	e != null && mmFW(p[e]) !== r && (e = void 0), t != null && mmRW(t) !== r && (t = void 0);
 	let i = _y.crossing || n(_y.course) !== r;
 	Ah(Iv, Q("#heading"), Lv, {
 		book: $,
@@ -29988,8 +30034,8 @@ function Vy(e, t) {
 		now: Vv,
 		dist: ub.dist,
 		go(e) {
-			if (bb(), _y.crossing || n(_y.course) !== !!$.north || n(e) && !S($)) return;
-			let t = n(e) !== !!$.north;
+			if (bb(), _y.crossing || n(_y.course) !== mmBW($) || !mmCanGo($, n(e))) return;
+			let t = n(e) !== mmBW($);
 			if (_y.gold.animating) {
 				Hv("Aguarde o fim da fisgada dourada.");
 				return;
@@ -29997,7 +30043,7 @@ function Vy(e, t) {
 			let i = _y.steer(e);
 			ub = _y.tick(0, Vv()), By(), Kv(), Iv.close();
 			let a = s(e), o = p[c(e)];
-			Hv((i ? "Após esta pesca · " : "") + (t ? r ? "Travessia para o Mar Aberto" : "Travessia para o Ártico" : a ? a.name + (o ? " · Alvo: " + o.name : " · Pesca regional") : "Rota automática")), Tb(!0);
+			Hv((i ? "Após esta pesca · " : "") + (t ? "Travessia para " + mmWNa(n(e)) : a ? a.name + (o ? " · Alvo: " + o.name : " · Pesca regional") : "Rota automática")), Tb(!0);
 		}
 	}), jh(ub, _y.paused);
 }
@@ -30207,7 +30253,7 @@ function bb() {
 	let n = ub;
 	ub = _y.tick(t, Vv()), _y.portTick(ub);
 	let r = _y.gold.banner;
-	ub = _y.gold.update(ub), r && !_y.gold.banner && (db = -1), Cy.tick(_y), globalThis.mmAtAnchor?.(ub), ub = globalThis.mmLegend?.(ub) ?? ub, !!$.north === ub.polar ? n?.crossing !== ub.crossing && (By(), ny === "map" && Vy()) : ($.north = ub.polar, globalThis.mmArriveSteer?.(), By(), gy.arrive(), Kv(), ny === "map" && Vy(), Hv($.north ? "Chegamos ao Ártico!" : "De volta ao Mar Aberto!"));
+	ub = _y.gold.update(ub), r && !_y.gold.banner && (db = -1), Cy.tick(_y), globalThis.mmAtAnchor?.(ub), ub = globalThis.mmLegend?.(ub) ?? ub, mmBW($) === ub.world ? n?.crossing !== ub.crossing && (By(), ny === "map" && Vy()) : (mmSetBW($, ub.world), globalThis.mmArriveSteer?.(), By(), gy.arrive(), Kv(), ny === "map" && Vy(), Hv(["De volta ao Mar Aberto!", "Chegamos ao Ártico!", "Chegamos à Amazônia!"][ub.world]));
 	let i = gu($);
 	wy.tick(i, i ? Hl[i.id].name : "", Vv()), $.diary.expiryChanged && (delete $.diary.expiryChanged, Ty = null, db = -1, xy = "", Kv(), ny === "diary" && !document.hidden && vy.render()), _y.sightings.length && (hy.encounter(_y.sightings.splice(0)), globalThis.mmPay?.(), globalThis.mmExtras.refresh(), ny === "achievements" && zy(), ny === "diary" && !document.hidden && vy.render()), yb(ub.weather), $.sound && Om(ub.weather);
 }
