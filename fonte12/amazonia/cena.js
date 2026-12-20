@@ -88,8 +88,9 @@ function mmJWater(e, t) {
 	let g = (1 - m) * (1 - l.storm);
 	if (g > .02 && (e.globalAlpha = c * g * .55, e.save(), e.translate(B, i + h * .08), e.scale(n * .16, h * .5), Zd(e, 0, 0, 1, [[0, "#fff6d0"], [.4, "#ffe9a060"], [1, "#ffe9a000"]]), e.restore()), z === 1 && f < .9) {
 		e.globalAlpha = c * .55 * Math.min(1, f * 6, (.9 - f) * 8), e.fillStyle = Md("#16120c", "#020304", m), e.beginPath(), e.moveTo(0, i);
-		for (let t = 0; t <= 12; t++) e.lineTo(n * (.46 + .05 * jp(s * .4 + t * 1.7) + .02 * t), i + h * t / 12);
-		e.lineTo(0, a + 60), e.fill();
+		let mmEK = .2 * mmEnc(s, o), bx = (f) => n * (.46 + mmEK + .05 * jp(s * .4 + f * 20.4) + .24 * f);
+		for (let t = 0; t <= 12; t++) e.lineTo(bx(t / 12), i + h * t / 12);
+		e.lineTo(0, a + 60), e.fill(), mmJEncontro(e, t, bx);
 	}
 	if (z === 8 || z === 7 && f > .8) {
 		e.globalAlpha = c * .5 * (1 - m * .6), e.strokeStyle = "#f2fbf6", e.lineCap = "round";
@@ -108,7 +109,7 @@ function mmJWater(e, t) {
 		let r = q(t * .381 + .2, 1), l = i + h * (.08 + .85 * r ** 1.4), u = k * (.35 + 1.25 * r) * (t % 3 ? 1 : .75), p = n * (q(t * .577 - o * (.22 + r * .9), 1.4) - .2), f = u * (.22 + .2 * r);
 		e.globalAlpha = c * v, J(e, Md("#24502a", "#04080a", m * .7), p + u * .05, l + f * .25, u, f), J(e, Md("#4f9a3e", "#08120c", m * .7), p, l, u, f), J(e, Md("#79c255", "#0c1a10", m * .7), p - u * .08, l - f * .12, u * .72, f * .6), Y(e, Md("#24502a", "#04080a", m * .7), p, l, p + u, l - f * .25, p + u, l + f * .25), t % 4 == 1 && (J(e, Md("#ffd2e6", "#3a3040", m * .6), p - u * .2, l - f * .4, u * .16, u * .1), J(e, Md("#ff8fbf", "#30283a", m * .6), p - u * .2, l - f * .55, u * .1, u * .08));
 	}
-	e.restore();
+	e.restore(), mmJPororoca(e, t), mmJPiracema(e, t);
 }
 function mmJNear(e, t, n) {
 	if (!t.jungle) return;

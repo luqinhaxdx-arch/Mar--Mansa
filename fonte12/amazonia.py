@@ -716,3 +716,13 @@ once('''			"Encontre as 120 espécies da Amazônia",
 once('}, g = .76 * t, _ = f ? u * .59 : u + (d - u) * (a === "vortex" ? .6 : .26);', '}, g = .76 * t, _ = f ? u * .59 : u + (d - u) * (mmAmzIs(a) ? mmAmzDy(a) : a === "vortex" ? .6 : .26);')
 # miniatura enquanto a pintura carrega (a pintura entra sozinha quando termina de carregar)
 once('\tif (jf(r, t, n)) return;\n', '\tif (jf(r, t, n)) return;\n\tif (mmAmzIs(t)) return X(r, qd(r, 0, 252, [0, "#0e2a22"], [1, "#2f6a4a"]), 0, 0, 480, 252);\n')
+
+# ---------------------------------------------------------------- eventos do rio (amazonia/eventos.js)
+once('function Gf(', (here / 'amazonia' / 'eventos.js').read_text(encoding='utf-8') + '\nfunction Gf(')
+# pororoca balança o barco quando a onda passa
+once('this.sea = (a?.sea || 0) * (1 - .55 * mmJg),', 'this.sea = (a?.sea || 0) * (1 - .55 * mmJg) + mmJg * mmPoroSea(e, t),')
+# Piracema = Fishing Rush da Amazônia
+once('\t\tif (left !== last) {\n\t\t\tlast = left;', '\t\tglobalThis.mmRushOn = left > 0 && globalThis.mmWorldNow === 2;\n\t\tif (left !== last) {\n\t\t\tlast = left, timer.title = (globalThis.mmWorldNow === 2 ? "Piracema" : "Fishing Rush") + " · até 75% menos espera e peixe valendo ×2";')
+once('q = "Fishing Rush ×" + mmFr + " · " + q);', 'q = (' + _AW + ' ? "Piracema ×" : "Fishing Rush ×") + mmFr + " · " + q);')
+once('(event.gold ? "para ativar Fishing Rush!" : "para espantar!")', '(event.gold ? ' + _AW + ' ? "para ativar a Piracema!" : "para ativar Fishing Rush!" : "para espantar!")')
+once('globalThis.mmLegToast?.("Fishing Rush!", "Até 75% menos espera', 'globalThis.mmLegToast?.(' + _AW + ' ? "Piracema!" : "Fishing Rush!", (' + _AW + ' ? "Os cardumes sobem o rio. " : "") + "Até 75% menos espera')
