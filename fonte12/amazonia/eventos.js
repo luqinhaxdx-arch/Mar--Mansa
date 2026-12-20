@@ -28,22 +28,28 @@ function mmEvToast(k, s, a, b) {
 	if (mmEvSeen[k] === s || document.hidden) return;
 	mmEvSeen[k] = s, globalThis.mmLegToast?.(a, b, "Rio");
 }
-// piracema: peixes saltando rio acima
+// piracema: cardumes saltando rio acima (peixes detalhados de arte.js)
 function mmJPiracema(e, t) {
 	let { w: n, H: i, Y: a, t: s, jungle: c, weather: l, u: k, budget: B } = t;
 	if (!c || !globalThis.mmRushOn) return;
-	let h = a - i, m = l.light;
-	e.save();
-	for (let j = 0; j < (B ? 7 : 16); j++) {
-		let r = mmEvHash(j, 1), z = (s * (.36 + .16 * r) + r) % 1, x = n * (((mmEvHash(j, 2) - s * (.025 + .02 * r)) % 1.25 + 1.25) % 1.25 - .12), y = i + h * (.5 + .45 * mmEvHash(j, 4)), sz = k * (.6 + .35 * r) * (.6 + .6 * (y - i) / h);
+	let h = a - i, m = l.light, L = [];
+	for (let j = 0; j < (B ? 8 : 18); j++) {
+		let r = mmEvHash(j, 1), z = (s * (.3 + .14 * r) + r) % 1, x = n * (((mmEvHash(j, 2) - s * (.025 + .02 * r)) % 1.25 + 1.25) % 1.25 - .12), y = i + h * (.42 + .55 * mmEvHash(j, 4)), d = (y - i) / h, sz = k * (.5 + .3 * r) * (.55 + .65 * d);
+		L.push([y, j, r, z, x, sz]);
+	}
+	L.sort((e, t) => e[0] - t[0]), e.save();
+	for (let [y, j, r, z, x, sz] of L) {
+		let Lx = sz * 4.2, Hh = sz * (2.4 + 1.2 * r);
 		if (z < .5) {
-			let q = z / .5, hy = Math.sin(Math.PI * q) * sz * 2.6, dx = -sz * 4.5 * q;
-			e.save(), e.globalAlpha = c, e.translate(x + dx, y - hy), e.rotate(-Math.cos(Math.PI * q) * .8), J(e, Md(r > .5 ? "#dcd6bc" : "#b8844e", "#05080a", m * .6), 0, 0, sz, sz * .32), Y(e, Md("#7a5a32", "#05080a", m * .7), sz * .8, 0, sz * 1.45, -sz * .38, sz * 1.45, sz * .38), J(e, Md("#fff6e0", "#20242a", m * .7), -sz * .3, -sz * .08, sz * .42, sz * .1), e.restore();
-			q < .25 && (e.globalAlpha = c * (1 - q / .25) * .7, J(e, "#e8f4ea", x, y, sz * (1 + 2 * q), sz * .25));
-		} else if (z < .72) {
-			let q = (z - .5) / .22;
-			e.globalAlpha = c * (1 - q) * .75, e.beginPath(), e.ellipse(x - sz * 4.5, y, sz * (.8 + 2.4 * q), sz * (.25 + .6 * q), 0, 0, 6.3), e.strokeStyle = "#e8f4ea", e.lineWidth = Math.max(1, sz * .12), e.stroke();
-		}
+			let q = z / .5, px = x - Lx * q, py = y - Hh * Math.sin(Math.PI * q), vx = -Lx, vy = -Hh * Math.PI * Math.cos(Math.PI * q), g = 2.3 * sz / 120;
+			e.globalAlpha = c, e.save(), e.translate(px, py), e.rotate(Math.atan2(-vy, -vx)), e.scale(-g, g), mmArtFish(e, j % 3, .28 * Math.sin(s * 16 + j * 2.1), m), e.restore();
+			// gotas que escorrem do peixe no ar
+			if (!B) for (let o = 0; o < 3; o++) {
+				let u = nl(q - .06 * (o + 1));
+				e.globalAlpha = c * .7 * (1 - o / 3), J(e, Md("#eef2e6", "#2c343a", m * .7), x - Lx * u + sz * .3, y - Hh * Math.sin(Math.PI * u) + sz * .15 * o, sz * .06, sz * .08);
+			}
+			q < .35 && (e.globalAlpha = c, mmArtSplash(e, x, y, sz * .9, q / .35, m, B ? 5 : 9));
+		} else if (z < .78) e.globalAlpha = c, mmArtSplash(e, x - Lx, y, sz * 1.05, (z - .5) / .28, m, B ? 5 : 10);
 	}
 	e.restore();
 }
