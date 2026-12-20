@@ -20,7 +20,7 @@ Regra: **não mexer no código da Amazônia sem avisar o jogador/dono antes**. C
 - Sons ficam para depois (ElevenLabs).
 
 ## Lendas (7)
-Boto cor-de-rosa · Iara · Mula sem cabeça (aparece entre a floresta) · Boitatá · Onça-pintada lendária (Jaguaretê, no lugar do Curupira) · Mapinguari · Vitória-régia (Naiá).
+Boto cor-de-rosa · Iara · Mula sem cabeça (aparece entre a floresta) · Boitatá · Onça Lendária (onça-pintada, no lugar do Curupira) · Mapinguari · Vitória-régia (Naiá).
 
 **Ao adicionar as lendas, cada uma precisa de:**
 1. Etapas completas, igual às lendas atuais (pista → expedição → tarefa → aparição), com quests/tarefas próprias.
