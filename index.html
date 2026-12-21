@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="5884918489bf">
+<html lang="pt-BR" data-release="b4d95c18be4a">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -1564,6 +1564,7 @@ function encounter(g, state, visit, p, dog, busy, rng = Math.random) {
 		gold,
 		delay: 12 + Math.floor(14 * rng())
 	};
+	dog && globalThis.mmAudio?.sfx("cachorro");
 	return 0;
 }
 function repel(g, p, dog) {
@@ -20057,7 +20058,7 @@ function dd() {
 		}
 		let xe = (e = 1) => {
 			let t = p.pile;
-			return p.pile = Math.max(t, Math.min(y(), p.pile + e)), p.pile > t && (p.earned += p.pile - t, g(), bt()), p.pile > t;
+			return p.pile = Math.max(t, Math.min(y(), p.pile + e)), p.pile > t && (globalThis.mmAudio?.sfx("moeda"), p.earned += p.pile - t, g(), bt()), p.pile > t;
 		}, Se = null, Ce = () => x().includes("dog");
 		globalThis.mmVisit = (e) => {
 			const threat = a().book.predator;
@@ -20106,7 +20107,7 @@ function dd() {
 						g();
 					}
 					if (!state.seconds) {
-						p.rush.got && !e.hidden && ht("+" + u(p.rush.got) + " moedas", "Animal Rush · direto na carteira");
+						p.rush.got && !e.hidden && (globalThis.mmAudio?.sfx("caixinha"), ht("+" + u(p.rush.got) + " moedas", "Animal Rush · direto na carteira"));
 						delete p.rush;
 						rushTimer(0);
 						g();
@@ -20248,7 +20249,7 @@ function dd() {
 					let e = s(2.2, 4.4, n);
 					m = -1, l = c[0] - r * .8 - (c[0] - o[0]) * e, u = c[1] - r * 1.1 - r * 3.4 * e + Math.sin(n * 9) * r * .05 * (1 - e);
 				}
-				n > 2 && !Ne.said && (Ne.said = 1, ht(globalThis.mmWorldNow === 2 ? "Xô, macaco!" : "Xô, papagaio!", "O gato protegeu suas moedas"));
+				n > 2 && !Ne.said && (Ne.said = 1, (globalThis.mmAudio?.sfx("gato"), ht(globalThis.mmWorldNow === 2 ? "Xô, macaco!" : "Xô, papagaio!", "O gato protegeu suas moedas")));
 			} else if (n < 2.2) {
 				let e = s(0, 2.2, n);
 				l = o[0] + (c[0] - o[0]) * e, u = o[1] + (c[1] - o[1]) * e - Math.sin(e * Math.PI) * r * .6;
@@ -20464,7 +20465,7 @@ function dd() {
 				return q >= 1 ? off : jump([r * Ne.fled.x, r * Ne.fled.y], O, q, -1, r * 1.5);
 			}
 			let L = c, back = Ne.cat ? 2.2 : 3.6;
-			if (Ne.cat && n > 2 && !Ne.said) Ne.said = 1, ht("Xô, macaco!", "O gato protegeu suas moedas");
+			if (Ne.cat && n > 2 && !Ne.said) Ne.said = 1, (globalThis.mmAudio?.sfx("gato"), ht("Xô, macaco!", "O gato protegeu suas moedas"));
 			if (n < .3) return off;
 			if (n < 1.25) return jump(S, L, (n - .3) / .95, 1, r * 1.3);
 			if (n < back) return sit(L, Math.max(0, 1 - (n - 1.25) / .25) + (n > back - .22 ? (n - back + .22) / .22 : 0), n > back - .22 ? -1 : 1, Ne.cat ? 1 : 0);
@@ -20612,6 +20613,7 @@ function dd() {
 		rt.addEventListener("pointerdown", (e) => {
 			e.stopPropagation(), e.preventDefault();
 			if (Ne && !Ne.cat && !Ne.resolved) {
+				globalThis.mmAudio?.once("raid:" + Ne.at, () => globalThis.mmAudio.sfx(globalThis.mmWorldNow === 2 ? "macaco" : "pirata"));
 				if (!pirateHit.hidden && !e.button) { const q = pirateHit.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) { repel$1(!0); return; } }
 				const now = a().t;
 				p.pile && now - (globalThis.mmPirLock || -9) > 1.5 && (globalThis.mmPirLock = now, globalThis.mmHaptic?.(1), ht("Caixinha trancada!", "Espante o " + (globalThis.mmWorldNow === 2 ? Ne.gold ? "Macaco Dourado" : "macaco-prego" : Ne.gold ? "Pirata Dourado" : "papagaio do pirata") + " primeiro"));
@@ -20620,7 +20622,7 @@ function dd() {
 			let t = p.pile;
 			if (!t) return;
 			let n = rt.getBoundingClientRect();
-			p.pile = 0, p.coins += t, m(), ut(), globalThis.mmHaptic?.(2), mt([n.left + n.width / 2, n.top], "+" + t + (t > 1 ? " moedas" : " moeda"), null), dt([n.left + n.width / 2, n.top + n.height / 2], t);
+			p.pile = 0, p.coins += t, globalThis.mmAudio?.sfx("caixinha"), m(), ut(), globalThis.mmHaptic?.(2), mt([n.left + n.width / 2, n.top], "+" + t + (t > 1 ? " moedas" : " moeda"), null), dt([n.left + n.width / 2, n.top + n.height / 2], t);
 		}), rt.addEventListener("click", (e) => e.stopPropagation());
 		let ft = {
 			kraken: 1,
@@ -25480,6 +25482,7 @@ function rp(e, t, n) {
 function ip(e, t, n, r, i) {
 	let a = t.visit;
 	if (a?.kind !== "gull" || a.alpha < .01) return;
+	globalThis.mmAudio?.once("gull:" + a.slot, () => globalThis.mmAudio.sfx(t.world === 2 ? "arara" : "gaivota"));
 	let mmP = mmGullPal(t, a) || {};
 	let { age: o, landing: s, depart: c, alpha: l } = a, u = 1 - s, d = c, { w: f, t: p, u: m } = t, h = H(o * 10.5 + .48 * U(o * 3.19)), g = 1 - Uu(o, 3.74, 8.08, .62, .38), _ = n - (n + m * 2) * u + (f - n + m * 3) * d, v = r - m * (2.54 * u + 1.02 * H(u * V) + 6 * d + 1.55 * H(V * d) + .12 * g * h), y = Uu(o, 4.8, 5.7, .37, .4) + Uu(o, 6.43, 7.16, .32, .31), b = Uu(o, 3.74, 4.4, .16, .45) + Uu(o, 7.57, 8.12, .38, .16);
 	e.save(), e.globalAlpha = l * (1 - .3 * t.weather.light), e.translate(_, v), e.rotate(-i * (1 - g)), e.scale(m * .016, m * .016), J(e, "#0a2b4860", 0, 0, 16 * (1 - g), 2);
@@ -26796,23 +26799,460 @@ var vm = {
 	wave: "<path d=\"M2 10q3 3 5 0t5 0 5 0 5 0M2 16q3 3 5 0t5 0 5 0 5 0\"/>",
 	check: "<path d=\"m5 13 4 4L19 7\"/>"
 }, ym = (e) => "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\">" + vm[e] + "</svg>", bm, xm;
+// Maré Mansa · Trilha sonora híbrida (MP3 CC0 por mapa + ambiente vivo + efeitos em código e samples)
+// Carrega as trilhas sob demanda (não pesa o index.html) e funciona no iPhone Safari e no PC.
+(function () {
+	const TRACKS = ["audio/mar-aberto.mp3", "audio/artico.mp3", "audio/amazonia.mp3"];
+	const SFX_FILES = {
+		gaivota: "audio/gaivota.mp3",
+		pirata: "audio/pirata.mp3",
+		gato: "audio/gato.mp3",
+		cachorro: "audio/cachorro.mp3"
+	};
+	const PREF_KEY = "mm-audio-vol";
+
+	let ctx = null, master = null, busMusic = null, busAmb = null, busSfx = null;
+	let enabled = false, masterVol = 0.45;
+	let vol = { music: 0.45, amb: 0.55, sfx: 0.78 };
+	try {
+		const saved = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
+		if (saved && typeof saved === "object") {
+			for (const k of ["music", "amb", "sfx"]) {
+				if (typeof saved[k] === "number" && saved[k] >= 0 && saved[k] <= 1) vol[k] = saved[k];
+			}
+		}
+	} catch {}
+
+	let world = -1, night = false, rain = 0;
+	let musicNodes = {}, buffers = {}, seenKeys = new Set();
+	let ambNodes = null, ambTimer = null;
+	let coinIdx = 0, boxIdx = 0, lastCoinAt = 0;
+	const COIN_POOL = ["c_stardew", "c_classic", "c_aqua"];
+	const BOX_POOL = ["stardew", "classic", "metal", "aqua"];
+
+	function savePrefs() {
+		try { localStorage.setItem(PREF_KEY, JSON.stringify(vol)); } catch {}
+	}
+
+	function ensure() {
+		if (!ctx) {
+			const AC = window.AudioContext || window.webkitAudioContext;
+			if (!AC) return null;
+			ctx = new AC();
+			master = ctx.createGain();
+			busMusic = ctx.createGain();
+			busAmb = ctx.createGain();
+			busSfx = ctx.createGain();
+			busMusic.connect(master);
+			busAmb.connect(master);
+			busSfx.connect(master);
+			master.connect(ctx.destination);
+			applyVolumes();
+			startAmbientEngine();
+		}
+		if (enabled && ctx.state !== "running") ctx.resume().catch(() => {});
+		return ctx;
+	}
+
+	function applyVolumes() {
+		if (!ctx) return;
+		const t = ctx.currentTime;
+		const m = enabled ? Math.max(0.05, Math.min(1, masterVol * 1.45)) : 0;
+		master.gain.setTargetAtTime(m, t, 0.06);
+		busMusic.gain.setTargetAtTime(vol.music, t, 0.08);
+		busAmb.gain.setTargetAtTime(vol.amb, t, 0.08);
+		busSfx.gain.setTargetAtTime(vol.sfx, t, 0.05);
+	}
+
+	async function loadBuf(key, url) {
+		if (buffers[key]) return buffers[key];
+		try {
+			const res = await fetch(url);
+			if (!res.ok) return null;
+			const arr = await res.arrayBuffer();
+			buffers[key] = await ctx.decodeAudioData(arr);
+			return buffers[key];
+		} catch {
+			return null;
+		}
+	}
+
+	function setWorld(w) {
+		w = w === 1 ? 1 : w === 2 ? 2 : 0;
+		if (w === world && musicNodes[w] && !musicNodes[w].el.paused) return;
+		world = w;
+		if (!enabled) return;
+		if (!ensure()) return;
+		if (!musicNodes[w]) {
+			const el = new Audio(TRACKS[w]);
+			el.loop = true;
+			el.preload = "auto";
+			let g;
+			try {
+				const src = ctx.createMediaElementSource(el);
+				g = ctx.createGain();
+				g.gain.value = 0;
+				src.connect(g).connect(busMusic);
+			} catch {
+				g = null;
+			}
+			musicNodes[w] = { el, g };
+		}
+		const t = ctx.currentTime;
+		for (const [k, n] of Object.entries(musicNodes)) {
+			const isCur = +k === w;
+			if (isCur) {
+				n.el.play().catch(() => {});
+				if (n.g) {
+					n.g.gain.cancelScheduledValues(t);
+					n.g.gain.setValueAtTime(n.g.gain.value, t);
+					n.g.gain.linearRampToValueAtTime(1, t + 1.8);
+				} else {
+					n.el.volume = vol.music * masterVol;
+				}
+			} else {
+				if (n.g) {
+					n.g.gain.cancelScheduledValues(t);
+					n.g.gain.setValueAtTime(n.g.gain.value, t);
+					n.g.gain.linearRampToValueAtTime(0, t + 1.4);
+				}
+				setTimeout(() => { if (world !== +k) n.el.pause(); }, 1600);
+			}
+		}
+		updateAmbientFilter();
+	}
+
+	function startAmbientEngine() {
+		const len = ctx.sampleRate * 6;
+		const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+		const d = buf.getChannelData(0);
+		let b0 = 0, b1 = 0, b2 = 0;
+		for (let i = 0; i < len; i++) {
+			const white = Math.random() * 2 - 1;
+			b0 = 0.997 * b0 + white * 0.029;
+			b1 = 0.985 * b1 + white * 0.032;
+			b2 = 0.950 * b2 + white * 0.048;
+			d[i] = (b0 + b1 + b2 + white * 0.015) * 1.4;
+		}
+		const src = ctx.createBufferSource();
+		src.buffer = buf; src.loop = true;
+		const flt = ctx.createBiquadFilter();
+		flt.type = "lowpass"; flt.frequency.value = 620;
+		const g = ctx.createGain();
+		g.gain.value = 0.16;
+		const lfo = ctx.createOscillator(), lg = ctx.createGain();
+		lfo.frequency.value = 0.13; lg.gain.value = 0.055;
+		lfo.connect(lg).connect(g.gain);
+		src.connect(flt).connect(g).connect(busAmb);
+		src.start(); lfo.start();
+
+		const rSrc = ctx.createBufferSource();
+		rSrc.buffer = buf; rSrc.loop = true;
+		const rFlt = ctx.createBiquadFilter();
+		rFlt.type = "bandpass"; rFlt.frequency.value = 2600; rFlt.Q.value = 0.7;
+		const rG = ctx.createGain(); rG.gain.value = 0;
+		rSrc.connect(rFlt).connect(rG).connect(busAmb);
+		rSrc.start();
+
+		ambNodes = { flt, g, lfo, lg, rG };
+		updateAmbientFilter();
+
+		ambTimer = setInterval(() => {
+			if (!enabled || !ctx || ctx.state !== "running" || document.hidden || vol.amb < 0.05) return;
+			if (world === 2) {
+				if (night) synthCricket(0.075);
+				else synthForestBird(0.1);
+			} else if (world === 1 && Math.random() < 0.45) {
+				synthIceChime(0.065);
+			}
+		}, 4800);
+	}
+
+	function updateAmbientFilter() {
+		if (!ambNodes || !ctx) return;
+		const t = ctx.currentTime;
+		if (world === 0) {
+			ambNodes.flt.type = "lowpass";
+			ambNodes.flt.frequency.setTargetAtTime(620, t, 0.4);
+			ambNodes.lfo.frequency.setTargetAtTime(0.14, t, 0.4);
+			ambNodes.g.gain.setTargetAtTime(0.17, t, 0.4);
+		} else if (world === 1) {
+			ambNodes.flt.type = "bandpass";
+			ambNodes.flt.frequency.setTargetAtTime(920, t, 0.4);
+			ambNodes.lfo.frequency.setTargetAtTime(0.08, t, 0.4);
+			ambNodes.g.gain.setTargetAtTime(0.15, t, 0.4);
+		} else {
+			ambNodes.flt.type = "lowpass";
+			ambNodes.flt.frequency.setTargetAtTime(1150, t, 0.4);
+			ambNodes.lfo.frequency.setTargetAtTime(0.22, t, 0.4);
+			ambNodes.g.gain.setTargetAtTime(0.12, t, 0.4);
+		}
+		ambNodes.rG.gain.setTargetAtTime(rain * 0.22, t, 0.3);
+	}
+
+	function playSample(key, rate = 1, gainVal = 0.72) {
+		if (!enabled || !ensure() || vol.sfx < 0.02) return;
+		loadBuf(key, SFX_FILES[key]).then((buf) => {
+			if (!buf || !enabled || ctx.state !== "running") return;
+			const s = ctx.createBufferSource();
+			s.buffer = buf;
+			s.playbackRate.value = rate;
+			const g = ctx.createGain();
+			g.gain.value = gainVal;
+			s.connect(g).connect(busSfx);
+			s.start();
+		});
+	}
+
+	function synthForestBird(v = 0.1) {
+		const t = ctx.currentTime, base = 1850 + Math.random() * 900;
+		for (let i = 0; i < 2; i++) {
+			const o = ctx.createOscillator(), g = ctx.createGain(), st = t + i * 0.13;
+			o.type = "sine";
+			o.frequency.setValueAtTime(base, st);
+			o.frequency.exponentialRampToValueAtTime(base * (1.28 + Math.random() * 0.15), st + 0.06);
+			o.frequency.exponentialRampToValueAtTime(base * 0.92, st + 0.11);
+			g.gain.setValueAtTime(0.001, st);
+			g.gain.linearRampToValueAtTime(v, st + 0.02);
+			g.gain.exponentialRampToValueAtTime(0.001, st + 0.12);
+			o.connect(g).connect(busAmb);
+			o.start(st); o.stop(st + 0.13);
+		}
+	}
+
+	function synthCricket(v = 0.075) {
+		const t = ctx.currentTime;
+		for (let i = 0; i < 4; i++) {
+			const o = ctx.createOscillator(), g = ctx.createGain(), st = t + i * 0.07;
+			o.type = "triangle"; o.frequency.value = 4150 + (i % 2) * 140;
+			g.gain.setValueAtTime(0.001, st);
+			g.gain.linearRampToValueAtTime(v, st + 0.012);
+			g.gain.exponentialRampToValueAtTime(0.001, st + 0.05);
+			o.connect(g).connect(busAmb);
+			o.start(st); o.stop(st + 0.055);
+		}
+	}
+
+	function synthIceChime(v = 0.065) {
+		const t = ctx.currentTime, notes = [1046, 1318, 1568, 2093];
+		const o = ctx.createOscillator(), g = ctx.createGain();
+		o.type = "sine"; o.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+		g.gain.setValueAtTime(0.001, t);
+		g.gain.linearRampToValueAtTime(v, t + 0.02);
+		g.gain.exponentialRampToValueAtTime(0.0008, t + 1.4);
+		o.connect(g).connect(busAmb);
+		o.start(t); o.stop(t + 1.45);
+	}
+
+	function coinTone(freq, delay, dur, amp, type = "sine", lp = 3000, fmAmt = 0) {
+		const t = ctx.currentTime + delay;
+		const flt = ctx.createBiquadFilter();
+		flt.type = "lowpass"; flt.frequency.value = lp;
+		flt.connect(busSfx);
+		const o = ctx.createOscillator(), g = ctx.createGain();
+		o.type = type; o.frequency.setValueAtTime(freq, t);
+		if (fmAmt > 0) {
+			const mod = ctx.createOscillator(), mg = ctx.createGain();
+			mod.frequency.value = freq * 2.41;
+			mg.gain.setValueAtTime(fmAmt, t);
+			mg.gain.exponentialRampToValueAtTime(0.01, t + 0.035);
+			mod.connect(mg).connect(o.frequency);
+			mod.start(t); mod.stop(t + 0.05);
+		}
+		g.gain.setValueAtTime(0.0008, t);
+		g.gain.linearRampToValueAtTime(amp, t + 0.006);
+		g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+		o.connect(g).connect(flt);
+		o.start(t); o.stop(t + dur + 0.02);
+	}
+
+	function sfxCoinStardew(s = 1) {
+		coinTone(784 * s, 0, 0.11, 0.24, "triangle", 2600, 120);
+		coinTone(1175 * s, 0.052, 0.22, 0.26, "sine", 3000, 90);
+		coinTone(2350 * s, 0.052, 0.09, 0.06, "sine", 3200, 0);
+	}
+	function sfxCoinClassic(s = 1) {
+		coinTone(987.77 * s, 0, 0.1, 0.22, "sine", 2800, 260);
+		coinTone(1318.5 * s, 0.068, 0.28, 0.26, "sine", 3000, 200);
+		coinTone(659.25 * s, 0.068, 0.18, 0.1, "triangle", 1800, 0);
+	}
+	function sfxCoinMetal(s = 1) {
+		const modos = [[1046, 0.18, 0.18], [1590, 0.12, 0.14], [2420, 0.07, 0.09], [3180, 0.035, 0.06]];
+		for (const [f, d, a] of modos) coinTone(f * s, 0, d, a, "sine", 3600, 0);
+		for (const [f, d, a] of modos) coinTone(f * s * 1.03, 0.062, d * 1.15, a * 0.72, "sine", 3400, 0);
+	}
+	function sfxCoinAqua(s = 1) {
+		const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+		o.type = "sine";
+		o.frequency.setValueAtTime(620 * s, t);
+		o.frequency.exponentialRampToValueAtTime(980 * s, t + 0.032);
+		o.frequency.exponentialRampToValueAtTime(1180 * s, t + 0.12);
+		g.gain.setValueAtTime(0.001, t);
+		g.gain.linearRampToValueAtTime(0.26, t + 0.008);
+		g.gain.exponentialRampToValueAtTime(0.0008, t + 0.22);
+		o.connect(g).connect(busSfx);
+		o.start(t); o.stop(t + 0.24);
+		coinTone(1480 * s, 0.038, 0.18, 0.11, "sine", 2800, 0);
+	}
+	function sfxCaixinha(estilo) {
+		const t = ctx.currentTime, pop = ctx.createOscillator(), pg = ctx.createGain();
+		pop.type = "triangle";
+		pop.frequency.setValueAtTime(240, t);
+		pop.frequency.exponentialRampToValueAtTime(105, t + 0.065);
+		pg.gain.setValueAtTime(0.001, t);
+		pg.gain.linearRampToValueAtTime(0.24, t + 0.007);
+		pg.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+		pop.connect(pg).connect(busSfx);
+		pop.start(t); pop.stop(t + 0.08);
+		[0.85, 0.94, 1.0, 1.08, 1.16, 1.26].forEach((sc, i) => {
+			setTimeout(() => {
+				if (!enabled || !ctx || ctx.state !== "running") return;
+				if (estilo === "metal") sfxCoinMetal(sc);
+				else if (estilo === "classic") sfxCoinClassic(sc);
+				else if (estilo === "aqua") sfxCoinAqua(sc);
+				else sfxCoinStardew(sc);
+			}, 45 + i * 58);
+		});
+	}
+	function sfxMacaco() {
+		const t = ctx.currentTime;
+		for (let i = 0; i < 3; i++) {
+			const st = t + i * 0.11, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+			o.type = "sawtooth"; f.type = "bandpass"; f.frequency.value = 1400 + i * 180; f.Q.value = 3.2;
+			o.frequency.setValueAtTime(620 + i * 70, st);
+			o.frequency.exponentialRampToValueAtTime(1280 + i * 110, st + 0.055);
+			o.frequency.exponentialRampToValueAtTime(760, st + 0.095);
+			g.gain.setValueAtTime(0.001, st);
+			g.gain.linearRampToValueAtTime(0.24, st + 0.015);
+			g.gain.exponentialRampToValueAtTime(0.001, st + 0.1);
+			o.connect(f).connect(g).connect(busSfx);
+			o.start(st); o.stop(st + 0.11);
+		}
+	}
+	function sfxArara() {
+		const t = ctx.currentTime;
+		for (let i = 0; i < 2; i++) {
+			const st = t + i * 0.19, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+			o.type = "sawtooth"; f.type = "bandpass"; f.frequency.value = 1700; f.Q.value = 2.4;
+			o.frequency.setValueAtTime(980, st);
+			o.frequency.exponentialRampToValueAtTime(1420, st + 0.06);
+			o.frequency.exponentialRampToValueAtTime(680, st + 0.16);
+			g.gain.setValueAtTime(0.001, st);
+			g.gain.linearRampToValueAtTime(0.2, st + 0.02);
+			g.gain.exponentialRampToValueAtTime(0.001, st + 0.17);
+			o.connect(f).connect(g).connect(busSfx);
+			o.start(st); o.stop(st + 0.18);
+		}
+	}
+	function sfxSplash() {
+		const t = ctx.currentTime, len = Math.floor(ctx.sampleRate * 0.32);
+		const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+		for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.085));
+		const src = ctx.createBufferSource(); src.buffer = buf;
+		const flt = ctx.createBiquadFilter();
+		flt.type = "bandpass"; flt.frequency.setValueAtTime(950, t); flt.frequency.exponentialRampToValueAtTime(320, t + 0.28);
+		const g = ctx.createGain(); g.gain.value = 0.36;
+		src.connect(flt).connect(g).connect(busSfx);
+		src.start(t);
+	}
+	function sfxLenda() {
+		const t = ctx.currentTime;
+		const notes = world === 1 ? [392, 493.88, 587.33, 783.99, 1174.66]
+			: world === 2 ? [293.66, 349.23, 440, 523.25, 659.25]
+			: [261.63, 329.63, 392, 493.88, 659.25];
+		notes.forEach((n, idx) => {
+			const st = t + idx * 0.14, o = ctx.createOscillator(), g = ctx.createGain();
+			o.type = "triangle"; o.frequency.value = n;
+			g.gain.setValueAtTime(0.001, st);
+			g.gain.linearRampToValueAtTime(0.15, st + 0.04);
+			g.gain.exponentialRampToValueAtTime(0.0008, st + 1.8);
+			o.connect(g).connect(busSfx);
+			o.start(st); o.stop(st + 1.85);
+		});
+	}
+
+	globalThis.mmAudio = {
+		setEnabled(on, v) {
+			enabled = !!on;
+			if (typeof v === "number") masterVol = v;
+			if (!enabled) {
+				for (const n of Object.values(musicNodes)) n.el.pause();
+				if (ctx && ctx.state === "running") ctx.suspend().catch(() => {});
+				return;
+			}
+			if (!ensure()) return;
+			applyVolumes();
+			setWorld(globalThis.mmWorldNow || 0);
+		},
+		sync(w, weather) {
+			if (!enabled) return;
+			setWorld(w);
+			if (weather) {
+				const isN = (weather.night || 0) > 0.5;
+				const rL = weather.shower || 0;
+				if (isN !== night || Math.abs(rL - rain) > 0.04) {
+					night = isN; rain = rL;
+					updateAmbientFilter();
+				}
+			}
+		},
+		setVol(k, v) {
+			vol[k] = Math.max(0, Math.min(1, +v));
+			savePrefs();
+			applyVolumes();
+		},
+		getVol() { return { ...vol }; },
+		once(key, fn) {
+			if (!enabled || seenKeys.has(key)) return;
+			seenKeys.add(key);
+			if (seenKeys.size > 120) seenKeys.clear();
+			fn();
+		},
+		sfx(name) {
+			if (!enabled || document.hidden || vol.sfx < 0.02 || !ensure()) return;
+			if (ctx.state !== "running") return;
+			if (name === "moeda") {
+				const now = performance.now();
+				if (now - lastCoinAt < 90) return;
+				lastCoinAt = now;
+				const pick = COIN_POOL[coinIdx++ % COIN_POOL.length];
+				const sc = 0.97 + Math.random() * 0.06;
+				if (pick === "c_stardew") sfxCoinStardew(sc);
+				else if (pick === "c_classic") sfxCoinClassic(sc);
+				else sfxCoinAqua(sc);
+			} else if (name === "caixinha") {
+				sfxCaixinha(BOX_POOL[boxIdx++ % BOX_POOL.length]);
+			} else if (name === "gaivota") playSample("gaivota", 0.95 + Math.random() * 0.12, 0.6);
+			else if (name === "arara") sfxArara();
+			else if (name === "pirata") playSample("pirata", 1.05 + Math.random() * 0.1, 0.65);
+			else if (name === "macaco") sfxMacaco();
+			else if (name === "gato") playSample("gato", 0.98 + Math.random() * 0.08, 0.68);
+			else if (name === "cachorro") playSample("cachorro", 0.96 + Math.random() * 0.08, 0.74);
+			else if (name === "splash") sfxSplash();
+			else if (name === "lenda") sfxLenda();
+		}
+	};
+
+	// Controles de Música / Ambiente / Efeitos nas Configurações
+	const prevSettings = globalThis.mmSettings;
+	globalThis.mmSettings = () => (prevSettings ? prevSettings() : "") +
+		`<div class="mmPrefs mmAudioPrefs"><b>Trilha sonora</b>` +
+		`<div class="option"><label for="mmVolMus">Música</label><input id="mmVolMus" type="range" min="0" max="1" step="0.05" value="${vol.music}" oninput="globalThis.mmAudio?.setVol('music',this.value)"></div>` +
+		`<div class="option"><label for="mmVolAmb">Ambiente</label><input id="mmVolAmb" type="range" min="0" max="1" step="0.05" value="${vol.amb}" oninput="globalThis.mmAudio?.setVol('amb',this.value)"></div>` +
+		`<div class="option"><label for="mmVolSfx">Efeitos</label><input id="mmVolSfx" type="range" min="0" max="1" step="0.05" value="${vol.sfx}" oninput="globalThis.mmAudio?.setVol('sfx',this.value)"></div></div>`;
+})();
+
 async function Sm(e, t) {
+	globalThis.mmAudio?.setEnabled(e, t);
 	if (!e) {
 		bm && await bm.suspend();
 		return;
 	}
-	if (!bm) {
-		bm = new AudioContext(), xm = bm.createGain(), xm.connect(bm.destination);
-		let e = bm.createBuffer(1, bm.sampleRate * 7, bm.sampleRate), t = e.getChannelData(0);
-		for (let e = 0; e < t.length; e++) t[e] = Math.random() * 2 - 1;
-		let n = bm.createBufferSource(), r = bm.createBiquadFilter(), i = bm.createGain();
-		n.buffer = e, n.loop = !0, r.type = "lowpass", r.frequency.value = 900, i.gain.value = .16;
-		let a = bm.createOscillator(), o = bm.createGain();
-		a.frequency.value = .143, o.gain.value = .094, a.connect(o).connect(i.gain), a.start(), n.connect(r).connect(i).connect(xm), n.start();
-	}
+	if (!bm) bm = new AudioContext(), xm = bm.createGain(), xm.connect(bm.destination);
 	xm.gain.setTargetAtTime(t, bm.currentTime, .06), bm.state !== "running" && await bm.resume();
 }
 function Cm(e) {
+	globalThis.mmAudio?.sfx("splash");
 	if (bm?.state === "running") for (let [t, n] of (e ? [
 		523,
 		659,
@@ -26825,6 +27265,7 @@ function Cm(e) {
 }
 var wm, Tm = -1, Em = !1, Dm = -1;
 function Om(e) {
+	globalThis.mmAudio?.sync(globalThis.mmWorldNow || 0, e);
 	if (bm?.state !== "running") return;
 	if (!wm) {
 		let e = bm.sampleRate * 3, t = bm.createBuffer(1, e, bm.sampleRate), n = t.getChannelData(0);
@@ -26842,7 +27283,7 @@ function Om(e) {
 		Tm = e.bolt;
 		for (let e = 0; e < 7; e++) n(60 + e * 6.81, 2.7 + e * .21, .061);
 	}
-	e.wonder > .36 && !Em && (n(112, 6, .13), n(84, 7, .23), Em = !0), e.wonder || (Em = !1);
+	e.wonder > .36 && !Em && (n(112, 6, .13), n(84, 7, .23), globalThis.mmAudio?.sfx("lenda"), Em = !0), e.wonder || (Em = !1);
 }
 function km(e) {
 	if (bm?.state !== "running") return;

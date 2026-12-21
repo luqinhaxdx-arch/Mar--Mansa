@@ -41,6 +41,10 @@ if p.exists():
 p = here / 'animacoes.py'
 if p.exists():
     exec(p.read_text(encoding='utf-8'))
+# 3e) Trilha sonora híbrida e efeitos dos bichos/moedas: audio.py (+ audio.js).
+p = here / 'audio.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
 
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
