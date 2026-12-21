@@ -1,7 +1,7 @@
 # Macaco pousa no lugar certo
 - Data: 21/12/2026
 - Branch: `amazonia` → `main`
-- Publicado no ar? Sim (`version.txt`: )
+- Publicado no ar? Sim (`version.txt`: 4246efb370ff)
 - O que o dono pediu: "tem hora que ele não tá pousando no lugar certo no barco, ele pousa muito pra trás e fica flutuando."
 
 ## O que foi feito
