@@ -42,6 +42,11 @@ p = here / 'animacoes.py'
 if p.exists():
     exec(p.read_text(encoding='utf-8'))
 
+# 3e) Chalana (barco 3): chalana.py (+ chalana/chalana.js).
+p = here / 'chalana.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
+
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
     dbg = ('\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, '
