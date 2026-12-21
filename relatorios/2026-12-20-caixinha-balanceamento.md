@@ -1,7 +1,7 @@
 # Balanceamento da Caixinha maior
 - Data: 20/12/2026
-- Branch e commits: `caixinha-balanceamento` (criado a partir de `amazonia` em `497320a`)
-- Publicado no ar? Não (aguardando "pode colocar no jogo" do dono)
+- Branch e commits: `caixinha-balanceamento` → `amazonia` → `main` (`474e970` "Balanceamento da Caixinha maior: 20 a 650 visitas, Farol x2 e preços menores")
+- Publicado no ar? Sim (`version.txt`: `4d98d3e47f67`)
 - O que o dono pediu: balancear melhor a melhoria Caixinha maior do jeito que ela já funciona, porque ela parecia inútil para quem não fica muito tempo AFK. O dono aprovou a proposta de capacidades (`20 / 40 / 75 / 130 / 220 / 380 / 650` visitas), Farol `×2` e preços (`60 / 180 / 400 / 800 / 1.500 / 2.600`).
 
 ## O que foi feito
@@ -17,7 +17,7 @@
   - Zero erros de página ou de console (`ERROS []`).
 
 ## Problemas e pendências
-- Aguardando o "pode colocar no jogo" do dono para levar `caixinha-balanceamento` para `amazonia` e `main`.
+- Publicado na `main` após aprovação do dono ("Pode colocar no jogo").
 
 ## Save
 - Confirmado: nenhuma chave (`mare-mansa-*`), formato de save ou `build12.py` mudou. Moedas já acumuladas acima do novo limite continuam na pilha até serem recolhidas.
