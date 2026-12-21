@@ -11,7 +11,7 @@
 - Nada a testar (só documento).
 
 ## Problemas e pendências
-- Decidir com o dono: espécies exigidas, velocidade ×1,5, bônus de moedas e caixinha, preço dos porta-varas, o que as varas extras contam, onde fica a escada.
+- Todas as decisões aprovadas em 21/12; falta só escolher as animações extras (seção 10 do plano).
 
 ## Save
 - Nenhuma chave ou formato de save mudou.
