@@ -774,3 +774,90 @@ once('\t\tfunction nt(e, t, n, r, i) {',
 \t\tfunction nt(e, t, n, r, i) {''')
 # mapa do Ártico: os nomes desenhados são só os 12 lugares do Ártico (antes "slice(12)" pegava também os da Amazônia)
 once('\tfor (let e of t.slice(12)) {\n\t\tlet [t, r] = rh(e.mid, !0);', '\tfor (let e of t.slice(12, 24)) {\n\t\tlet [t, r] = rh(e.mid, !0);')
+# ---------- Macaco pula em vez de voar (21/12/2026) ----------
+# O macaco usava o caminho e a pose de voo do papagaio (braços abertos batendo como asas).
+# Agora ele dá pulos de verdade: agacha, salta num arco alto (braços para a frente, rabo para trás)
+# e cai amortecendo. Ladrão: pula de fora da tela para cima das moedas, rouba e pula de volta.
+# Estimação: pula alto para fora da tela, volta pulando nas moedas, deixa a moeda e pula de volta no barco.
+once('\t\tfunction nt(e, t, n, r, i) {', '''\t\tfunction mmArc(A, B, k, h) {
+\t\t\treturn [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k - h * 4 * k * (1 - k)];
+\t\t}
+\t\tfunction mmMkDraw(e, M, x, y, dir, t, j, carry, c) {
+\t\t\tif (x < -c * 1.5 || x > e.canvas.width + c * 1.5) return;
+\t\t\tlet k = j.k || 0, q = j.sq || 0;
+\t\t\tM.pose(M, t, 0, carry);
+\t\t\tM.root.rotation.set(j.air ? .15 + .7 * Math.sin(k * Math.PI) + .2 * k : .3 * q, dir * (j.air ? 1.3 : .95), 0, "YXZ");
+\t\t\tif (j.air) {
+\t\t\t\tlet a = -2.5 + 1.1 * k;
+\t\t\t\tM.wL.rotation.set(a, 0, -.25), M.wR.rotation.set(a + .15, 0, .25);
+\t\t\t\tM.head.rotation.set(-.3 + .6 * k, 0, 0), M.tail.rotation.set(.7 - .5 * k, 0, 0), M.jaw.rotation.x = .25;
+\t\t\t\tlet s = k < .5 ? 1 + .1 * (1 - k * 2) : 1;
+\t\t\t\tM.root.scale.set(2 - s, s, 2 - s);
+\t\t\t} else {
+\t\t\t\tM.wL.rotation.x += -.5 * q, M.wR.rotation.x += -.5 * q, M.head.rotation.x += .2 * q;
+\t\t\t\tM.root.scale.set(1 + .1 * q, 1 - .18 * q, 1 + .1 * q);
+\t\t\t}
+\t\t\tlet l = ze.render(M.root, 176, 176, 1.1, .3), u = c * 1.1;
+\t\t\tM.root.scale.set(1, 1, 1);
+\t\t\te.drawImage(l, x - u / 2, y - u * .77, u, u);
+\t\t}
+\t\tfunction mmMkRaid(n, r, c, now) {
+\t\t\tlet S = [-r * 1.4, c[1] - r * 2.4], O = [-r * 1.6, c[1] - r * 3.4], off = { l: -1e4, u: 0, d: 1, m: 1, j: { air: 1 } };
+\t\t\tlet jump = (A, B, k, m, h) => { let [l, u] = mmArc(A, B, k, h); return { l, u, d: 1, m, j: { air: 1, k } }; };
+\t\t\tlet sit = (P, sq, m, d) => ({ l: P[0], u: P[1], d, m, j: { air: 0, sq } });
+\t\t\tif (Ne.fled) {
+\t\t\t\tlet q = (now - Ne.fled.at) / .85;
+\t\t\t\treturn q >= 1 ? off : jump([r * Ne.fled.x, r * Ne.fled.y], O, q, -1, r * 1.5);
+\t\t\t}
+\t\t\tlet L = Ne.cat ? [c[0] - r * .9, c[1]] : c, back = Ne.cat ? 2.2 : 3.6;
+\t\t\tif (Ne.cat && n > 2 && !Ne.said) Ne.said = 1, ht("Xô, macaco!", "O gato protegeu suas moedas");
+\t\t\tif (n < .3) return off;
+\t\t\tif (n < 1.25) return jump(S, L, (n - .3) / .95, 1, r * 1.3);
+\t\t\tif (n < back) return sit(L, Math.max(0, 1 - (n - 1.25) / .25) + (n > back - .22 ? (n - back + .22) / .22 : 0), n > back - .22 ? -1 : 1, Ne.cat ? 1 : 0);
+\t\t\tif (n < back + .95) return jump(L, O, (n - back) / .95, -1, r * 1.4);
+\t\t\treturn off;
+\t\t}
+\t\tfunction mmMkTrip(e, n, r, c) {
+\t\t\tlet a = Be.age, o = ue, R = [e.canvas.width + o * 2, r[1] - o * 2.6], P = ye(p.pile), M = Ze("tripMk", () => ze.monkey({})), sz = o * qe.parrot * 1.12, J = (j, x, y, d, carry) => mmMkDraw(e, M, x, y, d, n / 1e3, j, carry, sz);
+\t\t\tif (a < .25) return J({ air: 0, sq: a / .25 }, r[0], r[1], 1, !1);
+\t\t\tif (a < 1.25) { let k = (a - .25), [x, y] = mmArc(r, R, k, o * 1.6); return J({ air: 1, k }, x, y, 1, !1); }
+\t\t\tif (a < 5.2) return;
+\t\t\tif (a < 6.15) { let k = (a - 5.2) / .95, [x, y] = mmArc(R, P, k, o * 1.3); return J({ air: 1, k }, x, y, -1, !0); }
+\t\t\tif (a > 7.2 && !Be.drop) Be.drop = 1, be([P[0], P[1] - o * .3], { dur: 320, h: o * .1 });
+\t\t\tif (a < 7.75) return J({ air: 0, sq: Math.max(0, 1 - (a - 6.15) / .25) + (a > 7.5 ? (a - 7.5) / .25 : 0) }, P[0], P[1], -1, !Be.drop);
+\t\t\tif (a < 8.7) { let k = (a - 7.75) / .95, [x, y] = mmArc(P, r, k, o * 1.1); return J({ air: 1, k }, x, y, 1, !1); }
+\t\t\tJ({ air: 0, sq: Math.max(0, 1 - (a - 8.7) / .3) }, r[0], r[1], 1, !1);
+\t\t}
+\t\tfunction nt(e, t, n, r, i) {''')
+# ladrão: o caminho vira pulos na Amazônia
+once('let i = ye(Math.max(0, p.pile - 1)), o = [-r * 1.5, i[1] - r * 4.2], c = [i[0], i[1] - r * .02], l, u, d = 1, f = Ne.took, m = 1;\n\t\t\tif (Ne.fled) {',
+     'let i = ye(Math.max(0, p.pile - 1)), o = [-r * 1.5, i[1] - r * 4.2], c = [i[0], i[1] - r * .02], l, u, d = 1, f = Ne.took, m = 1, mmJ = null;\n\t\t\tif (' + _AW + ' && ze) ({ l, u, d, m, j: mmJ } = mmMkRaid(n, r, c, a().t));\n\t\t\telse if (Ne.fled) {')
+once('tt(e, ' + _AW + ' ? Ze(Ne.gold ? "goldMonkey" : "monkey", () => ze.monkey(color)) : Ze(Ne.gold ? "goldThief" : "thief", () => ze.thief(color)), l, u, m, t / 1e3, d, f, r * 1.55);',
+     'mmJ ? mmMkDraw(e, Ze(Ne.gold ? "goldMonkey" : "monkey", () => ze.monkey(color)), l, u, m, t / 1e3, mmJ, f, r * 1.55) : tt(e, Ze(Ne.gold ? "goldThief" : "thief", () => ze.thief(color)), l, u, m, t / 1e3, d, f, r * 1.55);')
+# estimação: a viagem das moedas vira pulos
+once('\t\t\tif (i === "parrot" && Be) {\n\t\t\t\tnt(e, a, r, le(c[0], c[1] + .3, c[2]), u);',
+     '\t\t\tif (i === "parrot" && Be && ze && ' + _MK + ') {\n\t\t\t\tmmMkTrip(e, r, le(c[0], c[1] + .3, c[2]));\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (i === "parrot" && Be) {\n\t\t\t\tnt(e, a, r, le(c[0], c[1] + .3, c[2]), u);')
+# troca papagaio/macaco: o macaco sai e chega pulando (o papagaio continua voando)
+once('''\t\t\tif (a < 1.3) {
+\t\t\t\tlet k = Math.min(1, a / 1.3), [x, y] = go(k, r, c, mkOut ? .9 : .5);
+\t\t\t\ttt(e, P(mkOut), x, y, 1, n / 1e3, 1, !1, S(mkOut));
+\t\t\t}
+\t\t\tif (a > 1) {
+\t\t\t\tlet k = Math.min(1, (a - 1) / 1.5), [x, y] = go(k, c, r, mkOut ? .4 : .9);
+\t\t\t\ttt(e, P(!mkOut), x, y, -1, n / 1e3, k < .97 ? 1 : 0, !1, S(!mkOut));
+\t\t\t}''', '''\t\t\tlet MJ = (j, x, y, d) => mmMkDraw(e, P(1), x, y, d, n / 1e3, j, !1, S(1));
+\t\t\tif (mkOut) {
+\t\t\t\tif (a < .25) MJ({ air: 0, sq: a / .25 }, r[0], r[1], 1);
+\t\t\t\telse if (a < 1.25) { let k = a - .25, [x, y] = mmArc(r, c, k, o * 1.6); MJ({ air: 1, k }, x, y, 1); }
+\t\t\t\tif (a > 1) {
+\t\t\t\t\tlet k = Math.min(1, (a - 1) / 1.5), [x, y] = go(k, c, r, .4);
+\t\t\t\t\ttt(e, P(0), x, y, -1, n / 1e3, k < .97 ? 1 : 0, !1, S(0));
+\t\t\t\t}
+\t\t\t} else {
+\t\t\t\tif (a < 1.3) {
+\t\t\t\t\tlet k = Math.min(1, a / 1.3), [x, y] = go(k, r, c, .5);
+\t\t\t\t\ttt(e, P(0), x, y, 1, n / 1e3, 1, !1, S(0));
+\t\t\t\t}
+\t\t\t\tif (a > 1.4 && a < 2.35) { let k = (a - 1.4) / .95, [x, y] = mmArc(c, r, k, o * 1.4); MJ({ air: 1, k }, x, y, -1); }
+\t\t\t\telse if (a >= 2.35) MJ({ air: 0, sq: Math.max(0, 1 - (a - 2.35) / .25) }, r[0], r[1], -1);
+\t\t\t}''')

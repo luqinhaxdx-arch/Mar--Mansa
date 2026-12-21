@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 21/12/2026 | [Macaco pula em vez de voar](2026-12-21-macaco-pulos.md) | O macaco da Amazônia (ladrão e de estimação) agora pula em vez de voar |
 | 20/12/2026 | [Caixinha maior balanceada](2026-12-20-caixinha-balanceamento.md) | Caixinha começa em 20 visitas, Farol dobra a capacidade (×2) e preços da Caixinha maior caíram cerca da metade |
 | 20/12/2026 | [Lendas da Amazônia no estilo do Ártico](2026-12-20-lendas-amazonia-artico.md) | Boitatá, Boto, Mula sem cabeça, Onça Lendária e Naiá refeitos no estilo das lendas do Ártico |
 | 20/12/2026 | [Mapinguari em camadas](2026-12-20-mapinguari-camadas.md) | Mapinguari com o desenho do kit, animado por partes (braços, respiração, olho, boca) |
