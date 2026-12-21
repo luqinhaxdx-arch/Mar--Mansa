@@ -1,7 +1,7 @@
 # Chalana com vida: rotina da viagem, lanches e 8 animações
 - Data: 21/12/2026
 - Branch e commits: `chalana` (commits "Chalana com vida: rotina da viagem, lanches e 8 animações" e "Chalana: escada com pés e mãos nos degraus")
-- Publicado no ar? Não. Está só na branch `chalana`, esperando o OK do dono para ir para o `main`.
+- Publicado no ar? Sim, com o OK do dono: `main` (GitHub Pages) e página do jogo no claude.ai atualizada (versão 1797888441-c3fa).
 - O que o dono pediu: "Inicie a próxima etapa". Depois, pediu para garantir que a subida da escada estivesse bem polida. É a etapa 4 do plano da Chalana: a rotina do pescador na viagem (cabine ou luneta), os lanches e as 8 animações extras. Cada animação tinha que passar no teste "não muda o tempo de pesca".
 
 ## O que foi feito
@@ -53,7 +53,6 @@
 - **Lampião:** quando ele acende, ele fica de costas e cobre parte do lampião. Dá para ver o braço esticado e a luz acendendo.
 - **Celular real:** não medi o desempenho num celular de verdade (o teste usa placa de vídeo simulada). As peças novas são poucas e simples.
 - **Escada:** a mão que segura os degraus é a mesma que segura a xícara; a outra fica esticada à frente, fixa. Visto de costas, quase não aparece.
-- **Publicação:** falta o dono ver e liberar para publicar.
 
 ## Save
 - Nada muda no save: nenhuma chave nova, nenhum campo novo, nenhuma moeda ou nível mexido.
