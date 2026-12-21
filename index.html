@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="9376944788bb">
+<html lang="pt-BR" data-release="4246efb370ff">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -20380,11 +20380,11 @@ function dd() {
 			if (!le) return;
 			let a = D(i), o = r / 1e3, s = ue, c = Ke(i), l = le(c[0], c[1], c[2]), u = s * .0128, d = ve(c[0], c[1], c[2]) * .5;
 			if (i === "parrot" && mmSw && ze) {
-				mmSwap(e, a, r, le(c[0], c[1] + .3, c[2]));
+				mmSwap(e, a, r, le(c[0], c[1] + .3, c[2]), le(c[0], c[1], c[2]));
 				return;
 			}
 			if (i === "parrot" && Be && ze && (globalThis.mmWorldNow === 2)) {
-				mmMkTrip(e, r, le(c[0], c[1] + .3, c[2]));
+				mmMkTrip(e, r, le(c[0], c[1], c[2]));
 				return;
 			}
 			if (i === "parrot" && Be) {
@@ -20409,17 +20409,17 @@ function dd() {
 			let l = ze.render(t.root, 176, 176, 1.1, .3), u = c * 1.1;
 			e.drawImage(l, n - u / 2, r - u * (o ? .55 : .77), u, u);
 		}
-		function mmSwap(e, t, n, r) {
+		function mmSwap(e, t, n, r, R0 = r) {
 			let a = (n - mmSw.at) / 1e3, o = ue, c = [e.canvas.width + o * 2, r[1] - o * 3.2];
 			let go = (k, from, to, w, d) => {
 				let q = k * k * (3 - 2 * k), x = from[0] + (to[0] - from[0]) * q, y = from[1] + (to[1] - from[1]) * q - Math.sin(q * Math.PI) * o * w;
 				return [x, y, d];
 			};
-			let mkOut = !mmSw.mk, P = (mk) => mk ? Ze("tripMk", () => ze.monkey({})) : Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), S = (mk) => o * qe.parrot * (mk ? 1.12 : 1);
+			let mkOut = !mmSw.mk, P = (mk) => mk ? Ze("tripMk", () => ze.monkey({})) : Ze("trip:" + (p.pets.parrot?.skin || 0), () => ze.build("parrot", t)), S = (mk) => o * qe.parrot * (mk ? 1.12 : 1) * (p.active ? .84 : 1);
 			let MJ = (j, x, y, d) => mmMkDraw(e, P(1), x, y, d, n / 1e3, j, !1, S(1));
 			if (mkOut) {
-				if (a < .25) MJ({ air: 0, sq: a / .25 }, r[0], r[1], 1);
-				else if (a < 1.25) { let k = a - .25, [x, y] = mmArc(r, c, k, o * 1.6); MJ({ air: 1, k }, x, y, 1); }
+				if (a < .25) MJ({ air: 0, sq: a / .25 }, R0[0], R0[1], 1);
+				else if (a < 1.25) { let k = a - .25, [x, y] = mmArc(R0, c, k, o * 1.6); MJ({ air: 1, k }, x, y, 1); }
 				if (a > 1) {
 					let k = Math.min(1, (a - 1) / 1.5), [x, y] = go(k, c, r, .4);
 					tt(e, P(0), x, y, -1, n / 1e3, k < .97 ? 1 : 0, !1, S(0));
@@ -20429,8 +20429,8 @@ function dd() {
 					let k = Math.min(1, a / 1.3), [x, y] = go(k, r, c, .5);
 					tt(e, P(0), x, y, 1, n / 1e3, 1, !1, S(0));
 				}
-				if (a > 1.4 && a < 2.35) { let k = (a - 1.4) / .95, [x, y] = mmArc(c, r, k, o * 1.4); MJ({ air: 1, k }, x, y, -1); }
-				else if (a >= 2.35) MJ({ air: 0, sq: Math.max(0, 1 - (a - 2.35) / .25) }, r[0], r[1], -1);
+				if (a > 1.4 && a < 2.35) { let k = (a - 1.4) / .95, [x, y] = mmArc(c, R0, k, o * 1.4); MJ({ air: 1, k }, x, y, -1); }
+				else if (a >= 2.35) MJ({ air: 0, sq: Math.max(0, 1 - (a - 2.35) / .25) }, R0[0], R0[1], -1);
 			}
 		}
 		function mmArc(A, B, k, h) {
@@ -20463,7 +20463,7 @@ function dd() {
 				let q = (now - Ne.fled.at) / .85;
 				return q >= 1 ? off : jump([r * Ne.fled.x, r * Ne.fled.y], O, q, -1, r * 1.5);
 			}
-			let L = Ne.cat ? [c[0] - r * .9, c[1]] : c, back = Ne.cat ? 2.2 : 3.6;
+			let L = c, back = Ne.cat ? 2.2 : 3.6;
 			if (Ne.cat && n > 2 && !Ne.said) Ne.said = 1, ht("Xô, macaco!", "O gato protegeu suas moedas");
 			if (n < .3) return off;
 			if (n < 1.25) return jump(S, L, (n - .3) / .95, 1, r * 1.3);
@@ -20472,7 +20472,7 @@ function dd() {
 			return off;
 		}
 		function mmMkTrip(e, n, r, c) {
-			let a = Be.age, o = ue, R = [e.canvas.width + o * 2, r[1] - o * 2.6], P = ye(p.pile), M = Ze("tripMk", () => ze.monkey({})), sz = o * qe.parrot * 1.12, J = (j, x, y, d, carry) => mmMkDraw(e, M, x, y, d, n / 1e3, j, carry, sz);
+			let a = Be.age, o = ue, R = [e.canvas.width + o * 2, r[1] - o * 2.6], P = ye(p.pile), M = Ze("tripMk", () => ze.monkey({})), sz = o * qe.parrot * 1.12 * (p.active ? .84 : 1), J = (j, x, y, d, carry) => mmMkDraw(e, M, x, y, d, n / 1e3, j, carry, sz);
 			if (a < .25) return J({ air: 0, sq: a / .25 }, r[0], r[1], 1, !1);
 			if (a < 1.25) { let k = (a - .25), [x, y] = mmArc(r, R, k, o * 1.6); return J({ air: 1, k }, x, y, 1, !1); }
 			if (a < 5.2) return;

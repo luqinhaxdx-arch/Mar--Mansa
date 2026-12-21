@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 21/12/2026 | [Macaco pousa no lugar certo](2026-12-21-macaco-pouso.md) | O macaco não pousa mais atrás das moedas nem flutua sobre o barco |
 | 21/12/2026 | [Baús continuam vindo](2026-12-21-baus.md) | Com todas as peças, o baú dá uma cor de bicho que falta ou 10 min de renda na hora |
 | 21/12/2026 | [Macaco pula em vez de voar](2026-12-21-macaco-pulos.md) | O macaco da Amazônia (ladrão e de estimação) agora pula em vez de voar |
 | 20/12/2026 | [Caixinha maior balanceada](2026-12-20-caixinha-balanceamento.md) | Caixinha começa em 20 visitas, Farol dobra a capacidade (×2) e preços da Caixinha maior caíram cerca da metade |
