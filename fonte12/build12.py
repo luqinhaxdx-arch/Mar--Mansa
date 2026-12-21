@@ -37,7 +37,11 @@ if p.exists():
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
     dbg = ('\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, '
-           'mmRate, mmCapFor, mmVal, mmFishH, mmDisc, mmColl, mmIce, mmLeg, cu, uf, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n')
+           'V_: typeof V_ !== "undefined" ? V_ : null, Sl: typeof Sl !== "undefined" ? Sl : null, mmRate, mmCapFor, mmVal, mmFishH, mmDisc, mmColl, mmIce, mmLeg, cu, uf, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n')
+    # conceitos do personagem (só no build de teste, até o dono aprovar)
+    p = here / 'personagem.py'
+    if p.exists():
+        exec(p.read_text(encoding='utf-8'))
     i = h.rindex('</script>')
     h = h[:i] + dbg + h[i:]
     out = pathlib.Path(os.environ['MM_DEBUG'])
