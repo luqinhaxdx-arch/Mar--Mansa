@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="86e552e21e2c">
+<html lang="pt-BR" data-release="4d98d3e47f67">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -19482,14 +19482,14 @@ function td(e, t) {
 	}
 }
 var mmVisV = 2, nd = 3500, rd = [
-	60,
-	100,
-	160,
-	250,
-	400,
-	650,
-	1e3
-], mmFarol = 1.5, mmFarolCap = 4, mmArtico = 1.25, mmAmazonia = 1.7, mmWorldMult = () => globalThis.mmGame?.book?.amazon ? mmAmazonia : globalThis.mmGame?.book?.north ? mmArtico : 1, mmBase = 45;
+	20,
+	40,
+	75,
+	130,
+	220,
+	380,
+	650
+], mmFarol = 1.5, mmFarolCap = 2, mmArtico = 1.25, mmAmazonia = 1.7, mmWorldMult = () => globalThis.mmGame?.book?.amazon ? mmAmazonia : globalThis.mmGame?.book?.north ? mmArtico : 1, mmBase = 45;
 var mmCollT = -1e9, mmCollN = 0;
 function mmColl() {
 	let t = performance.now(), b = globalThis.mmGame?.book?.known;
@@ -19538,7 +19538,7 @@ function mmDisc(e, t) {
 	][globalThis.mmSpecies?.[e]?.rank ?? 0] * (t ? 2 : 1);
 }
 function mmCapFor(e, L = e.upg?.caixa || 0, active = e.active) {
-	return Math.round((rd[L] || 120) * mmVisV * (active ? mmFarolCap : 1) * mmVal(e, { active }));
+	return Math.round((rd[L] || 20) * mmVisV * (active ? mmFarolCap : 1) * mmVal(e, { active }));
 }
 function mmGold(g, e) {
 	let k = mmGain(e) * mmVis(e);
@@ -19784,14 +19784,14 @@ function dd() {
 				id: "caixa",
 				name: "Caixinha maior",
 				levels: [
-					[0, 120],
-					[30, 400],
-					[60, 800],
-					[100, 1500],
-					[150, 2600],
-					[220, 4500]
+					[0, 60],
+					[30, 180],
+					[60, 400],
+					[100, 800],
+					[150, 1500],
+					[220, 2600]
 				],
-				now: (e) => "Cabem " + u(mmCapFor(p, e)) + " moedas na caixinha (" + v[e] + " visitas" + (p.active ? " ×4 no Farol" : "") + "). A torre para de crescer, o número continua.",
+				now: (e) => "Cabem " + u(mmCapFor(p, e)) + " moedas na caixinha (" + v[e] + " visitas" + (p.active ? " ×2 no Farol" : "") + "). A torre para de crescer, o número continua.",
 				next: (e) => "Cabem " + u(mmCapFor(p, e + 1)) + " moedas (hoje " + u(mmCapFor(p, e)) + ")."
 			}
 		], v = rd, y = () => id(p), b = {

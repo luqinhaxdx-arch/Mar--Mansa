@@ -23,9 +23,31 @@ once('"Até 75% menos espera por 90 s. Não acumula com a Isca Especial."',
      '"Até 75% menos espera por 90 s de linha na água (pausa enquanto o barco navega). Não acumula com a Isca Especial."')
 once('A espera pela mordida cai até 75% por 90 segundos.',
      'A espera pela mordida cai até 75% por 90 segundos de linha na água: o tempo pausa enquanto o barco navega.')
-# ---------- Caixinha inicial menor: 60 visitas (19/12/2026) ----------
+# ---------- Caixinha maior balanceada: 20 a 650 visitas, Farol x2, preços menores (20/12/2026) ----------
 once('rd = [\n\t120,\n\t180,\n\t250,\n\t350,\n\t500,\n\t700,\n\t1e3\n]',
-     'rd = [\n\t60,\n\t100,\n\t160,\n\t250,\n\t400,\n\t650,\n\t1e3\n]')
+     'rd = [\n\t20,\n\t40,\n\t75,\n\t130,\n\t220,\n\t380,\n\t650\n]')
+once('mmFarol = 1.5, mmFarolCap = 4,', 'mmFarol = 1.5, mmFarolCap = 2,')
+once('(rd[L] || 120) * mmVisV', '(rd[L] || 20) * mmVisV')
+once('(p.active ? " ×4 no Farol" : "")', '(p.active ? " ×2 no Farol" : "")')
+once('''				id: "caixa",
+				name: "Caixinha maior",
+				levels: [
+					[0, 120],
+					[30, 400],
+					[60, 800],
+					[100, 1500],
+					[150, 2600],
+					[220, 4500]
+				],''', '''				id: "caixa",
+				name: "Caixinha maior",
+				levels: [
+					[0, 60],
+					[30, 180],
+					[60, 400],
+					[100, 800],
+					[150, 1500],
+					[220, 2600]
+				],''')
 # ---------- Bônus dourados (19/12/2026) ----------
 # 1) Bônus diferentes podem se encontrar; cada um só espera 5 min para repetir ele mesmo.
 once("""function freeGold(p, t) {
