@@ -4,6 +4,7 @@ Um relatório por tarefa terminada, o mais novo em cima. O modelo está em `ANTI
 
 | Data | Relatório | Resumo |
 |---|---|---|
+| 21/12/2026 | [Macaco pousa no lugar certo](2026-12-21-macaco-pouso.md) | Pouso do ladrão (com gato) e do macaco de estimação corrigidos; publicado |
 | 21/12/2026 | [Baús voltam depois de ter todas as peças](2026-12-21-baus.md) | Baú não parava mais de vir; tesouro dá cor de bicho ou 10 min de renda; publicado |
 | 21/12/2026 | [Macaco pula em vez de voar](2026-12-21-macaco-pulos.md) | Ladrão e macaco de estimação agora pulam; publicado |
 | 20/12/2026 | [Balanceamento da Caixinha maior](2026-12-20-caixinha-balanceamento.md) | Caixinha menor no início (20 visitas), Farol ×2 e preços reduzidos |
