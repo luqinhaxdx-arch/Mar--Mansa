@@ -861,3 +861,16 @@ once('''\t\t\tif (a < 1.3) {
 \t\t\t\tif (a > 1.4 && a < 2.35) { let k = (a - 1.4) / .95, [x, y] = mmArc(c, r, k, o * 1.4); MJ({ air: 1, k }, x, y, -1); }
 \t\t\t\telse if (a >= 2.35) MJ({ air: 0, sq: Math.max(0, 1 - (a - 2.35) / .25) }, r[0], r[1], -1);
 \t\t\t}''')
+# ---------- Pouso do macaco no lugar certo (21/12/2026) ----------
+# Com o gato no barco, o ladrão pousava ao lado das moedas, para trás e no ar: agora pousa nas moedas.
+once('let L = Ne.cat ? [c[0] - r * .9, c[1]] : c, back', 'let L = c, back')
+# Na volta da viagem e na troca papagaio/macaco, o macaco pousa no convés (o papagaio fica um pouco acima).
+once('mmMkTrip(e, r, le(c[0], c[1] + .3, c[2]));', 'mmMkTrip(e, r, le(c[0], c[1], c[2]));')
+once('sz = o * qe.parrot * 1.12, J =', 'sz = o * qe.parrot * 1.12 * (p.active ? .84 : 1), J =')
+once('mmSwap(e, a, r, le(c[0], c[1] + .3, c[2]));', 'mmSwap(e, a, r, le(c[0], c[1] + .3, c[2]), le(c[0], c[1], c[2]));')
+once('function mmSwap(e, t, n, r) {', 'function mmSwap(e, t, n, r, R0 = r) {')
+once('S = (mk) => o * qe.parrot * (mk ? 1.12 : 1);', 'S = (mk) => o * qe.parrot * (mk ? 1.12 : 1) * (p.active ? .84 : 1);')
+once('MJ({ air: 0, sq: a / .25 }, r[0], r[1], 1);', 'MJ({ air: 0, sq: a / .25 }, R0[0], R0[1], 1);')
+once('mmArc(r, c, k, o * 1.6); MJ(', 'mmArc(R0, c, k, o * 1.6); MJ(')
+once('mmArc(c, r, k, o * 1.4); MJ(', 'mmArc(c, R0, k, o * 1.4); MJ(')
+once('MJ({ air: 0, sq: Math.max(0, 1 - (a - 2.35) / .25) }, r[0], r[1], -1);', 'MJ({ air: 0, sq: Math.max(0, 1 - (a - 2.35) / .25) }, R0[0], R0[1], -1);')
