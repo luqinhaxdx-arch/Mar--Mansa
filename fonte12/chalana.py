@@ -155,7 +155,7 @@ once('\t\tn.mmCup = te ? (w ? h : m) : null, n.mmCupW = w;\n\t};\n}',
      '\t\tn.mmCup = te ? (w ? h : m) : null, n.mmCupW = w;\n\t\tt?.chalana && mmChMan(t, n, a, x, mmR);\n\t};\n}')
 # antes: na ida às varas extras ele guarda a vara principal no suporte (como no café) — mmChPre devolve um "E" pequeno
 once('\t\tlet S = t?.coffeeAge ?? -1, C = a === "wait" && S >= 0 && S < 10 && !t.sharkLine,',
-     '\t\tlet mmQ = t?.chalana ? mmChPre(t, a, mmR || (mmR = { boat: e, man: o, head: s, eyes: c, ex: u, joint: d, door: f, legs: i, arms: r, apple: h })) : void 0, S = t?.coffeeAge ?? -1, C = a === "wait" && S >= 0 && S < 10 && !t.sharkLine,')
+     '\t\tlet mmQ = t?.chalana ? mmChPre(t, a, mmR = mmChRig(mmR, { boat: e, man: o, head: s, eyes: c, ex: u, joint: d, door: f, legs: i, arms: r, apple: h })) : void 0, S = t?.coffeeAge ?? -1, C = a === "wait" && S >= 0 && S < 10 && !t.sharkLine,')
 once('E = C ? Math.min(1, S / 2.86, Math.max(0, (6.1 - S) / 2.86)) : T,', 'E = mmQ ?? (C ? Math.min(1, S / 2.86, Math.max(0, (6.1 - S) / 2.86)) : T),')
 
 # peças vivas da Chalana: fumaça da chaminé com ele na cabine, luz do lampião só quando aceso, sino na captura, bichos na viagem

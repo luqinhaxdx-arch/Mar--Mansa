@@ -1,8 +1,8 @@
 # Chalana com vida: rotina da viagem, lanches e 8 animações
 - Data: 21/12/2026
-- Branch e commits: `chalana` (commit "Chalana com vida: rotina da viagem, lanches e 8 animações")
+- Branch e commits: `chalana` (commits "Chalana com vida: rotina da viagem, lanches e 8 animações" e "Chalana: escada com pés e mãos nos degraus")
 - Publicado no ar? Não. Está só na branch `chalana`, esperando o OK do dono para ir para o `main`.
-- O que o dono pediu: "Inicie a próxima etapa". É a etapa 4 do plano da Chalana: a rotina do pescador na viagem (cabine ou luneta), os lanches e as 8 animações extras. Cada animação tinha que passar no teste "não muda o tempo de pesca".
+- O que o dono pediu: "Inicie a próxima etapa". Depois, pediu para garantir que a subida da escada estivesse bem polida. É a etapa 4 do plano da Chalana: a rotina do pescador na viagem (cabine ou luneta), os lanches e as 8 animações extras. Cada animação tinha que passar no teste "não muda o tempo de pesca".
 
 ## O que foi feito
 - `fonte12/chalana/chalana.js`:
@@ -15,6 +15,8 @@
   - **Persianas** descem na chuva forte.
   - **Sino:** balança e toca com peixe Raro ou melhor.
   - **Bichos na viagem:** o cachorro vai à proa com as orelhas ao vento; o gato se espreguiça e boceja.
+  - **Escada (polimento):** os pés agora pisam nos degraus (a perna dobra para alcançar o degrau certo, um pé de cada vez) e as mãos passam de degrau em degrau. Ele sobe só até o último degrau e dá um passo para o terraço; antes subia direto até a altura do terraço, em pé no ar. Perto da escada a altura do corpo segue os pés, sem a suavização que fazia os pés saírem do chão.
+  - O código da rotina pega sempre as peças atuais do boneco (se a roupa ou o barco forem trocados, ele não mexe em peças antigas).
 - `fonte12/chalana.py`:
   - liga o pescador à rotina e mostra a fumaça da chaminé enquanto ele usa o fogão;
   - a luz da porta só aparece com o lampião aceso;
@@ -25,6 +27,10 @@
 ## Como foi testado
 - Tudo em 127.0.0.1, na versão de teste, no PC (1366×768) e no celular deitado (852×393). Fotos de perto, com o jogo em câmera lenta.
 - **Luneta:** porta, escada, terraço e luneta. Ele volta 1 s antes de o barco chegar.
+- **Escada:** medida dentro do jogo, quadro a quadro, a distância entre o tornozelo e o degrau planejado, subindo e descendo (100 quadros):
+  - pé apoiado: no máximo 1,2 cm; pé no ar: no máximo 3 cm do caminho planejado;
+  - antes e depois da escada os pés ficam no chão (convés e terraço), sem pulo;
+  - fotos de perto a cada 0,25 s, no PC e no celular. Na primeira foto antes do conserto dava para ver os pés deslizando e ele em pé no ar no topo.
 - **Cabine:** ele aparece nas 3 janelas, sem nada atravessando a parede.
 - **Lanches:** maçã, banana e sanduíche vistos em esperas diferentes.
 - **Varas extras:** ele foi até a vara 2, ajeitou e voltou a sentar antes da mordida.
@@ -46,6 +52,7 @@
 - **Peças pequenas:** sino, orelhas do cachorro e vasinhos são pequenos na tela do jogo. O movimento existe, mas aparece pouco no celular.
 - **Lampião:** quando ele acende, ele fica de costas e cobre parte do lampião. Dá para ver o braço esticado e a luz acendendo.
 - **Celular real:** não medi o desempenho num celular de verdade (o teste usa placa de vídeo simulada). As peças novas são poucas e simples.
+- **Escada:** a mão que segura os degraus é a mesma que segura a xícara; a outra fica esticada à frente, fixa. Visto de costas, quase não aparece.
 - **Publicação:** falta o dono ver e liberar para publicar.
 
 ## Save

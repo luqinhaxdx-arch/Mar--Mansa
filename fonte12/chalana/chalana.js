@@ -631,9 +631,32 @@ function mmChPose(K, t) {
 		let d = q.s.t1 - q.s.t0, n = Math.max(1, Math.round(d / 7)), e = W(q.f * d / .8) * W((1 - q.f) * d / .8);
 		th += q.s.sweep * Math.sin(2 * Math.PI * n * q.f), lean = q.s.lean * e, look = e;
 	}
-	return { x: x / W0, y: y / W0, z: z / W0, ww: ww / W0, cw: cw / W0, spy: sw / W0, odo: q.odo, hy: q.hy, th, lean, look, care: q.s?.care ? look : 0, lamp: q.s?.lamp ? look : 0, hold: q.s?.kind === "hold" ? q.s : null };
+	// perto da escada a altura não é suavizada: quem dá o ritmo do corpo são os pés (mmChClimbAt)
+	// na escada: u = quanto já subiu (na descida, o mesmo movimento ao contrário)
+	let cs = q.s?.kind === "climb" ? q.s : null, cl = cs && { u: cs.b[1] > cs.a[1] ? q.hy - cs.hy : cs.len - (q.hy - cs.hy), H: cs.len, base: Math.min(cs.a[1], cs.b[1]) };
+	return { x: x / W0, y: cw ? q.p[1] : y / W0, z: z / W0, ww: ww / W0, cw: cw / W0, spy: sw / W0, odo: q.odo, hy: q.hy, cl, th, lean, look, care: q.s?.care ? look : 0, lamp: q.s?.lamp ? look : 0, hold: q.s?.kind === "hold" ? q.s : null };
 }
-// pernas: o mesmo passo do Farol (andar) e um passo de escada (subir)
+// escada da popa: degraus em 1,3 .. 3,4 (de 0,3 em 0,3). Corpo do pescador 0,557 acima do tornozelo.
+// u = quanto o corpo subiu desde o convés (0 .. 2,39). Os pés pisam nos degraus, um de cada vez:
+// cada pé sobe dois degraus enquanto o outro segura; o corpo espera o primeiro pé antes de subir.
+var mmChRungTop = 1.687 + 2.39;
+// partes do pescador: o boneco pode ser remontado (roupa, barco); usa sempre as peças atuais
+function mmChRig(R, P) {
+	if (!R || R.man !== P.man || R.head !== P.head || R.boat !== P.boat) return P;
+	return Object.assign(R, P);
+}
+function mmChClimbAt(u, H) {
+	let s = -.3 + u * (H + .3) / H, b = (s + Math.sqrt(s * s + .0064)) / 2 - .0052 * (1 - u / H),
+		lv = (k) => k < 0 ? 0 : .29 + .3 * k, seq = [[-1, 0, 2, 4, 6, 7], [-1, 1, 3, 5, 7]],
+		feet = seq.map((L, f) => {
+			for (let i = 0; i < L.length - 1; i++) {
+				let s0 = -.3 + .3 * (2 * i + f), g = W((s - s0) / .28);
+				if (s < s0 + .28 || i === L.length - 2) return { y: lv(L[i]) + (lv(L[i + 1]) - lv(L[i])) * g, back: .09 * Math.sin(Math.PI * nl((s - s0) / .28)), on: L[g > .5 ? i + 1 : i] };
+			}
+		});
+	return { b, feet };
+}
+// pernas: o mesmo passo do Farol (andar); na escada os pés vão aos degraus (mmChClimbAt, em mmChMan)
 function mmChLegs(odo, env, hy, cw) {
 	let amp = .41, ph = odo / 1.3, leg = (sd) => {
 		let u = ((ph + (sd > 0 ? 0 : .5)) % 1 + 1) % 1;
@@ -644,8 +667,8 @@ function mmChLegs(odo, env, hy, cw) {
 		let a = -1.47 + da, c = a + 1.395 + db;
 		return .17 + .488 * Math.sin(a) + .083 * Math.sin(c) - .367 * Math.cos(c) + .08 * Math.sin(c0) - .069 * Math.cos(c0) - .045;
 	}, e = env * (1 - cw), legs = [-1, 1].map((sd) => {
-		let [o, l] = leg(sd), k = .5 - .5 * Math.cos(2 * Math.PI * (hy / .6 + (sd > 0 ? 0 : .5)));
-		return { sd, da: (Math.asin(e * o) + .25 * e * l) + cw * (.35 + .95 * k), db: -1.1 * e * l - cw * 1.55 * k };
+		let [o, l] = leg(sd);
+		return { sd, da: Math.asin(e * o) + .25 * e * l, db: -1.1 * e * l };
 	});
 	return { legs, j: e * leg(1)[0] / amp, g: (1 - cw) * .813 * (foot(0, 0) - Math.min(...legs.map((q) => foot(q.da, q.db)))) };
 }
@@ -660,9 +683,9 @@ function mmChCabin(A) {
 }
 // luneta: sai pela porta, sobe a escada da popa, olha a paisagem no terraço e volta antes de chegar
 function mmChSpy(A, sx, sz) {
-	let y = 1.687, Y = 4.29, P = Math.PI / 2, go = [{ hold: .4, look: P }, { to: [-.25, y, .25] }, { to: [-.25, y, 1.12] }, { to: [-4.46, y, 1.2] }, { hold: .35, look: P }, { to: [-4.46, Y, 1.2], climb: 1 }, { to: [-4.46, Y, .5] }],
+	let y = 1.687, Y = 4.29, Yc = mmChRungTop, P = Math.PI / 2, go = [{ hold: .4, look: P }, { to: [-.25, y, .25] }, { to: [-.25, y, 1.12] }, { to: [-4.46, y, 1.2] }, { hold: .35, look: P }, { to: [-4.46, Yc, 1.2], climb: 1 }, { to: [-4.46, Y, .5] }],
 		top = sx < -3 ? [] : [{ to: [-4.0, Y, .05] }, { to: [-2.35, Y, .0] }], back = [...top].reverse(),
-		trip = (look) => mmChTrack([...go, ...top, { to: [sx, Y, sz] }, { hold: look, look: .08, sweep: .32, spy: 1 }, ...back, { to: [-4.46, Y, .5] }, { hold: .45, look: P }, { to: [-4.46, Y, 1.2], face: P, back: 1 }, { to: [-4.46, y, 1.2], climb: 1 }, { to: [-.25, y, 1.12] }, { to: [-.25, y, .25] }, { to: mmChP0 }, { hold: .4, look: P }]),
+		trip = (look) => mmChTrack([...go, ...top, { to: [sx, Y, sz] }, { hold: look, look: .08, sweep: .32, spy: 1 }, ...back, { to: [-4.46, Y, .5] }, { hold: .45, look: P }, { to: [-4.46, Yc, 1.2], face: P, back: 1 }, { to: [-4.46, y, 1.2], climb: 1 }, { to: [-.25, y, 1.12] }, { to: [-.25, y, .25] }, { to: mmChP0 }, { hold: .4, look: P }]),
 		look = Math.min(18, A - trip(0).T);
 	return look >= 4 ? Object.assign(trip(look), { door: 1 }) : null;
 }
@@ -736,6 +759,20 @@ function mmChMan(t, n, a, x, R) {
 	R.gv || (R.gv = new V3(), R.tv = new V3(), R.scope = mmChScope(s));
 	o.visible = !0, R.ex.inside = !1;
 	o.position.set(q.x, q.y + L.g * D, q.z), o.rotation.y = q.th, o.rotation.z = o.rotation.z * (1 - D) + D * (-.079 + .048 * L.j - .12 * q.cw + q.lean);
+	// escada: o corpo sobe no ritmo dos pés; cada pé vai até o degrau (cinemática inversa da perna)
+	let CL = q.cl && mmChClimbAt(q.cl.u, q.cl.H);
+	if (CL) {
+		o.position.y += q.cl.base + CL.b - (q.cl.base + q.cl.u);
+		o.updateMatrixWorld(!0);
+		let P = o.parent, l1 = .488, l2 = .3763, zf = o.position.z - .084;
+		L.legs.forEach((g) => {
+			let f = CL.feet[g.sd > 0 ? 0 : 1], z = (f.y < .29 ? rl(zf, 1.04, f.y / .29) : 1.04) + f.back,
+				v = o.worldToLocal(P.localToWorld(R.tv.set(o.position.x, q.cl.base - .557 + f.y, z))), x = v.x, y = v.y - .17,
+				d = nl(Math.hypot(x, y), .2, l1 + l2 - 1e-4), A = Math.atan2(y, x) + Math.acos(nl((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)),
+				C = Math.atan2(y - l1 * Math.sin(A), x - l1 * Math.cos(A)) + 1.3484;
+			g.da = A + 1.47, g.db = C - A - 1.395;
+		});
+	}
 	R.legs(D, L.j, L);
 	sit ? s.rotation.y = rl(s.rotation.y, 1.51, D) : s.rotation.x -= .25;
 	q.hold && !q.spy && !q.care && (s.rotation.y += .3 * q.look * Math.sin(2 * Math.PI * (tt - q.hold.t0) / 3.1));
@@ -745,7 +782,12 @@ function mmChMan(t, n, a, x, R) {
 	// alvos da mão em coordenadas do corpo (ou da cabeça/da vara), passados para o espaço do braço
 	s.updateWorldMatrix(!0, !1), R.arms.updateWorldMatrix(!0, !1);
 	let arm = (from, x, y, z) => (from.updateWorldMatrix(!0, !1), R.arms.worldToLocal(from.localToWorld(R.tv.set(x, y, z))));
-	q.cw > .01 && gv.lerp(arm(o, .32, 1.3 + .15 * Math.sin(2 * Math.PI * q.hy / .6), .2), q.cw); // degraus
+	if (CL) {
+		// mãos nos degraus: seguram um degrau enquanto o corpo sobe e passam para o de cima
+		let yb = q.cl.base + CL.b, v = (yb + 1.16 - 1.3) / .3, m = Math.floor(v), hy = Math.min(4.1, 1.33 + .3 * (m + W((v - m - .75) / .25))),
+			w = o.parent.worldToLocal(o.localToWorld(R.tv.set(.32, 1.3, .2)));
+		w.y = hy, gv.lerp(R.arms.worldToLocal(o.parent.localToWorld(w)), q.cw);
+	} else q.cw > .01 && gv.lerp(arm(o, .32, 1.3, .2), q.cw); // pé da escada
 	!K.door && !sit && q.look > .01 && gv.lerp(arm(o, .3, .55, .3), q.look); // mão por dentro, abaixo do parapeito
 	q.care > .01 && gv.lerp(arm(K.rod, 0, .42 + .07 * Math.sin(2 * Math.PI * (tt - q.hold.t0) / 1.4), 0), q.care); // ajeitando a vara extra
 	if (q.lamp > .01) {
