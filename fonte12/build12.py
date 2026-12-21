@@ -37,11 +37,20 @@ if p.exists():
 p = here / 'fantasias.py'
 if p.exists():
     exec(p.read_text(encoding='utf-8'))
+# 3d) Animações do pescador (suavidade e pontos de ligação): animacoes.py.
+p = here / 'animacoes.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
 
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
     dbg = ('\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, '
            'cg: typeof cg !== "undefined" ? cg : null, dg: typeof dg !== "undefined" ? dg : null, V_: typeof V_ !== "undefined" ? V_ : null, Sl: typeof Sl !== "undefined" ? Sl : null, mmRate, mmCapFor, mmVal, mmFishH, mmDisc, mmColl, mmIce, mmLeg, cu, uf, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null };\n')
+    assert h.count('\t\tcoffeeAge: k,') == 1
+    h = h.replace('\t\tcoffeeAge: k,', '\t\tcoffeeAge: globalThis.__cofAt != null ? Math.max(-1, t - globalThis.__cofAt) : k,')
+    _u = '\t\tupdate(n, i, u, d, p, j, M = 0, N = 0, P = 0, F = null, ee = null, te = 0, ne = 0, re = null) {\n'
+    assert h.count(_u) == 1
+    h = h.replace(_u, _u + '\t\t\tglobalThis.__updArgs = [...arguments], globalThis.__fx = this;\n')
     i = h.rindex('</script>')
     h = h[:i] + dbg + h[i:]
     out = pathlib.Path(os.environ['MM_DEBUG'])

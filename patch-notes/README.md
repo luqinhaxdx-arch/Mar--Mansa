@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 21/12/2026 | [Seu Chico e Dona Rosa mais suaves](2026-12-21-animacoes.md) | Café certinho na mão, trocas de pose sem pulo e caminhada do Farol macia |
 | 21/12/2026 | [Fantasias completas e peças novas](2026-12-21-fantasias.md) | 5 fantasias, chapéu visível no Ártico, 4 cores de casaco e 5 peças avulsas, tudo nos baús |
 | 21/12/2026 | [Macaco pousa no lugar certo](2026-12-21-macaco-pouso.md) | O macaco não pousa mais atrás das moedas nem flutua sobre o barco |
 | 21/12/2026 | [Baús continuam vindo](2026-12-21-baus.md) | Com todas as peças, o baú dá uma cor de bicho que falta ou 10 min de renda na hora |
