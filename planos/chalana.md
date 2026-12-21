@@ -1,6 +1,6 @@
 # Plano: barco novo "Chalana" (rascunho de 21/12/2026)
 
-Status: **planejado, não implementado. Todas as decisões foram aprovadas pelo dono em 21/12/2026** (só falta escolher as animações extras da seção 10).
+Status: **planejado, não implementado. Tudo aprovado pelo dono em 21/12/2026, inclusive as 8 animações extras da seção 10.** Amanhã é só executar.
 Referência visual mandada pelo dono: casa-barco de dois andares (cabine com janelas, deck de cima, casco comprido).
 Adaptar para o nosso estilo 3D (low-poly, cores por vértice, mesmo traço do Clássico e do Farol).
 
@@ -102,10 +102,11 @@ Adaptar para o nosso estilo 3D (low-poly, cores por vértice, mesmo traço do Cl
 3. Modelar o barco e o interior no estilo atual.
 4. Porta-varas: lógica de pesca, toque, visual e loja.
 5. Rotina de viagem (cabine / luneta).
-6. Testes (celular e PC), patch note, relatório e publicação.
+6. As 8 animações extras (seção 10), uma por vez, cada uma com teste de tempo de pesca.
+7. Testes (celular e PC), patch note, relatório e publicação.
 
-## 10. Animações extras (sugestões, aguardando escolha do dono)
-Nenhuma mexe no tempo de pesca.
+## 10. Animações extras (todas aprovadas)
+Regra do dono: ao acrescentar cada uma, **testar que não muda o tempo de pesca** (mordida, fisgada, puxada, viagem e moedas iguais com e sem a animação).
 1. Âncora ao chegar: no fim da viagem ele joga a âncora da popa (corrente + respingo); ao sair, puxa de volta.
 2. Cuidar das varas extras: de vez em quando, na espera, ele vai até um porta-vara, ajeita a vara e volta.
 3. Lampião ao anoitecer: quando escurece, ele acende o lampião da porta; de manhã apaga.

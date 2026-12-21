@@ -11,7 +11,7 @@
 - Nada a testar (só documento).
 
 ## Problemas e pendências
-- Todas as decisões aprovadas em 21/12; falta só escolher as animações extras (seção 10 do plano).
+- Tudo aprovado em 21/12, inclusive as 8 animações extras. Nada pendente de decisão; próximo passo é executar (começa pelo conceito visual).
 
 ## Save
 - Nenhuma chave ou formato de save mudou.
