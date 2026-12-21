@@ -4,6 +4,7 @@ Um relatório por tarefa terminada, o mais novo em cima. O modelo está em `ANTI
 
 | Data | Relatório | Resumo |
 |---|---|---|
+| 21/12/2026 | [Chalana com vida](2026-12-21-chalana-vida.md) | Rotina da viagem, lanches e 8 animações; pesca igual com e sem elas; não publicado |
 | 21/12/2026 | [Chalana no jogo](2026-12-21-chalana-integracao.md) | Barco maior que o Farol, varas extras com "!", 3 pets e loja testados; não publicado |
 | 21/12/2026 | [Plano do barco novo (Chalana)](2026-12-21-plano-chalana.md) | Plano completo do barco, porta-varas e rotina; não publicado |
 | 21/12/2026 | [Animações mais suaves e café na mão](2026-12-21-animacoes.md) | Café na mão, emenda suave entre poses e passada do Farol; publicado |

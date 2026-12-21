@@ -147,3 +147,24 @@ once('let d = !!ty && !$y();', 'let d = !!ty && !$y();\n\t\td && mmCardShift(Cv,
 # ---------------------------------------------------------------- dica da aba Barcos: agora com a Chalana
 once('fleet: "O Clássico leva um pet. No Farol, combine dois. Repetições contam para as 100 capturas necessárias à compra."',
      'fleet: "O Clássico leva um pet, o Farol dois e a Chalana três. Repetições contam nas capturas pedidas para comprar um barco."')
+
+# ---------------------------------------------------------------- Chalana: rotina da viagem (cabine/luneta) e lanches (só desenho)
+once('b = l.quaternion.clone().setFromAxisAngle(il(0, 0, 1), 1.29), mmOff = il();',
+     'b = l.quaternion.clone().setFromAxisAngle(il(0, 0, 1), 1.29), mmOff = il(), mmR = null;')
+once('\t\tn.mmCup = te ? (w ? h : m) : null, n.mmCupW = w;\n\t};\n}',
+     '\t\tn.mmCup = te ? (w ? h : m) : null, n.mmCupW = w;\n\t\tt?.chalana && mmChMan(t, n, a, x, mmR);\n\t};\n}')
+# antes: na ida às varas extras ele guarda a vara principal no suporte (como no café) — mmChPre devolve um "E" pequeno
+once('\t\tlet S = t?.coffeeAge ?? -1, C = a === "wait" && S >= 0 && S < 10 && !t.sharkLine,',
+     '\t\tlet mmQ = t?.chalana ? mmChPre(t, a, mmR || (mmR = { boat: e, man: o, head: s, eyes: c, ex: u, joint: d, door: f, legs: i, arms: r, apple: h })) : void 0, S = t?.coffeeAge ?? -1, C = a === "wait" && S >= 0 && S < 10 && !t.sharkLine,')
+once('E = C ? Math.min(1, S / 2.86, Math.max(0, (6.1 - S) / 2.86)) : T,', 'E = mmQ ?? (C ? Math.min(1, S / 2.86, Math.max(0, (6.1 - S) / 2.86)) : T),')
+
+# peças vivas da Chalana: fumaça da chaminé com ele na cabine, luz do lampião só quando aceso, sino na captura, bichos na viagem
+once('if (o || Y_(r, I, v, m, ge), me && ie > .01) {',
+     'let mmSk = I.chalana ? Math.max(ie, globalThis.mmChSmoke || 0) : ie;\n\t\tif (o || Y_(r, I, v, m, ge), me && mmSk > .01) {')
+once('.34 * ie * (1 - t) * W(t * 14), J(r, "#fffbea", -t * (1.3 * ie + I.wind.power) * 2',
+     '(ie < .3 && I.chalana ? .5 : .34) * mmSk * (1 - t) * W(t * 14), J(r, I.chalana && ie < .3 ? "#a9a49e" : "#fffbea", -t * (1.3 * ie + I.wind.power) * 2')
+once('Ud(r, I, m, ue + T.x * le, ve - Z_(T) * le)',
+     '(!I.chalana || (globalThis.mmChLampK || 0) > .01) && Ud(r, I.chalana ? { ...I, weather: { ...I.weather, light: I.weather.light * globalThis.mmChLampK } } : I, m, ue + T.x * le, ve - Z_(T) * le)')
+once('if (globalThis.mmOnCatch?.(e, t), ', 'if (globalThis.mmOnCatch?.(e, t), globalThis.mmChOnCatch?.(e, t), ')
+once('ze.pose(n, a === "dog" ? t.t : r / 1e3, o, He), n.root.rotation.y = Je[a] + (a === "dog" ? .43 * o : 0);',
+     'ze.pose(n, a === "dog" ? t.t : r / 1e3, o, He), n.root.rotation.y = Je[a] + (a === "dog" ? .43 * o : 0);\n\t\t\t\tp.ch && globalThis.mmChPetPose?.(a, n, t, o);')

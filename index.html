@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="0e87a2437bf7">
+<html lang="pt-BR" data-release="aedb7cf65b3c">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -20364,6 +20364,7 @@ function dd() {
 				n || (n = a === "parrot" && mmK ? Object.assign(ze.monkey({}), { mk: 1 }) : ze.build(a, D(a)), n.skin = p.pets[a].skin, Ye.set(a, n), e.add(n.root)), n.root.position.set(...Ke(a)), n.root.scale.setScalar(qe[a] * (n.mk ? 1.12 : 1) * (p.active ? .84 : 1)), n.root.visible = !(a === "parrot" && (Be || mmSw));
 				let o = Qe(a, t, r, i);
 				ze.pose(n, a === "dog" ? t.t : r / 1e3, o, He), n.root.rotation.y = Je[a] + (a === "dog" ? .43 * o : 0);
+				p.ch && globalThis.mmChPetPose?.(a, n, t, o);
 			}
 		};
 		function $e(t, n) {
@@ -30031,7 +30032,7 @@ function v_(e, t, n, r, i, a) {
 		.25,
 		0
 	], .023), G(h, 8239139, .073, .237, 0, .114, .048, .042).rotation.z = .54, G(h, s_, .09, .091, .117, .037), yl(h), u.coffee = il();
-	let g = il(), _ = il(), v = il(1.99, 1.73, -.48), y = il(.69, .608, .38), b = l.quaternion.clone().setFromAxisAngle(il(0, 0, 1), 1.29), mmOff = il();
+	let g = il(), _ = il(), v = il(1.99, 1.73, -.48), y = il(.69, .608, .38), b = l.quaternion.clone().setFromAxisAngle(il(0, 0, 1), 1.29), mmOff = il(), mmR = null;
 	n.cupFix = (x) => {
 		let e = n.mmCup;
 		if (!e || !x.hand || !(x.coffee > .001)) return;
@@ -30040,7 +30041,7 @@ function v_(e, t, n, r, i, a) {
 		e.updateWorldMatrix(!0, !1), e.localToWorld(u.coffee.set(0, .15, 0));
 	};
 	return o.scale.setScalar(.813), (t, n, a, x) => {
-		let S = t?.coffeeAge ?? -1, C = a === "wait" && S >= 0 && S < 10 && !t.sharkLine, w = C && t.dropPhase > 2.6, T = a === "hold" && t?.depart ? Math.max(0, (x - .21) / .79) : a === "travel" ? 1 : a === "cast" && t?.landing < 0 ? Math.min(1, -t.landing / 2.85) : 0, E = C ? Math.min(1, S / 2.86, Math.max(0, (6.1 - S) / 2.86)) : T, D = W((E - .07) / .22), O = W((E - .24) / .49), k = W((E - .69) / .26), A = a === "cast" || C && S > 3, j = (A ? -1 : 1) * H(4 * V * O + 2 * V * k) * H(V * W((E - .17) / .76)), M = W((E - .14) / .24), N = W((E - .125) / .245) * (1 - W((E - .916) / .084)), mmW = mmWalk(E, A, D);
+		let mmQ = t?.chalana ? mmChPre(t, a, mmR || (mmR = { boat: e, man: o, head: s, eyes: c, ex: u, joint: d, door: f, legs: i, arms: r, apple: h })) : void 0, S = t?.coffeeAge ?? -1, C = a === "wait" && S >= 0 && S < 10 && !t.sharkLine, w = C && t.dropPhase > 2.6, T = a === "hold" && t?.depart ? Math.max(0, (x - .21) / .79) : a === "travel" ? 1 : a === "cast" && t?.landing < 0 ? Math.min(1, -t.landing / 2.85) : 0, E = mmQ ?? (C ? Math.min(1, S / 2.86, Math.max(0, (6.1 - S) / 2.86)) : T), D = W((E - .07) / .22), O = W((E - .24) / .49), k = W((E - .69) / .26), A = a === "cast" || C && S > 3, j = (A ? -1 : 1) * H(4 * V * O + 2 * V * k) * H(V * W((E - .17) / .76)), M = W((E - .14) / .24), N = W((E - .125) / .245) * (1 - W((E - .916) / .084)), mmW = mmWalk(E, A, D);
 		j = mmW.j;
 		f.mmHinge ? f.mmHinge(N) : f.position.x = -.25 - 1.433 * N;
 		let P = a === "reel" && !t?.miss ? W((x - .32) * 4.8) * (1 - W((x - .938) * 16)) : 0;
@@ -30055,6 +30056,7 @@ function v_(e, t, n, r, i, a) {
 			s.rotation.y = rl(s.rotation.y, .785, ne), s.rotation.x -= .26 * ne, c.scale.y *= 1 - .87 * ne, r.worldToLocal(s.localToWorld(_.set(0, -.237, .886))), e.position.set(.52, .656, .744).lerp(_, ne), e.position.y -= .35 * (1 - re), e.scale.setScalar(re * (w ? 1 - .38 * W(S - 7) : 1)), e.rotation.z = .43 * ne, g.copy(e.position), g.x += w ? .076 : .242, g.z += w ? .1 : 0, g.lerp(y, 1 - re), n.coffee = re, n.turn = 0, n.grip = g, u.steam = w ? 0 : re, e.localToWorld(u.coffee.set(0, .15, 0));
 		}
 		n.mmCup = te ? (w ? h : m) : null, n.mmCupW = w;
+		t?.chalana && mmChMan(t, n, a, x, mmR);
 	};
 }
 function y_(e, t, n, r, i, a) {
@@ -31460,13 +31462,31 @@ function mmChalanaLive(t, e) {
 	}
 	// lampião ao lado da porta
 	L.lamp = g("chalana-lamp", ...mmChPts.lamp);
-	fl(L.lamp, i_, 0, .14, 0, .05, .1, .06, 8), G(L.lamp, 16773017, 0, 0, 0, .09, .13, .09, 10), fl(L.lamp, i_, 0, -.13, 0, .08, .06, .04, 8), yl(L.lamp);
+	{
+		// armação escura + vidro apagado + vidro aceso (o jogo troca um pelo outro)
+		let fr = al(L.lamp), off = al(L.lamp), on = al(L.lamp);
+		fl(fr, i_, 0, .14, 0, .05, .1, .06, 8), fl(fr, i_, 0, -.13, 0, .08, .06, .04, 8), pl(fr, i_, [0, .17, 0], [0, .17, -.12], .015), yl(fr);
+		G(off, 12436385, 0, 0, 0, .09, .13, .09, 10), G(off, 7300660, 0, -.03, .02, .025, .04, .025, 6), yl(off);
+		G(on, 16775351, 0, 0, 0, .095, .135, .095, 10), G(on, 16777215, 0, -.02, .03, .04, .06, .04, 8), yl(on);
+		on.visible = !1, L.lampOff = off, L.lampOn = on;
+	}
 	// sino
 	L.bell = g("chalana-bell", ...mmChPts.bell);
 	pl(L.bell, i_, [0, .15, 0], [0, .08, 0], .012), fl(L.bell, u_, 0, -.04, 0, .05, .12, .18, 12), G(L.bell, u_, 0, .05, 0, .06, .05, .06, 10), G(L.bell, i_, 0, -.15, 0, .03, .03, .03, 6), yl(L.bell);
 	// âncora no costado da popa (desce ao chegar no ponto)
 	L.anchor = g("chalana-anchor", -5.35, .64, 1.62);
 	pl(L.anchor, 9677748, [0, .3, 0], [0, -.3, 0], .035), pl(L.anchor, 9677748, [-.16, .18, 0], [.16, .18, 0], .03), hl(L.anchor, 9677748, [[-.24, -.1, 0], [-.18, -.3, 0], [0, -.38, 0], [.18, -.3, 0], [.24, -.1, 0]], .035, 8), ml(L.anchor, 9677748, 0, .36, 0, .06, .02), yl(L.anchor);
+	// corrente (do convés até a âncora: estica quando ela desce) e respingos na água
+	L.chain = g("chalana-chain", -5.35, 1.0, 1.62);
+	fl(L.chain, 3816772, 0, -.5, 0, .026, .026, 1, 6);
+	for (let j = 0; j < 9; j++) K(L.chain, 10133674, 0, -.055 - j * .11, 0, j % 2 ? .03 : .085, .085, j % 2 ? .085 : .03, .01);
+	yl(L.chain), L.chain.scale.y = .001, L.chain.visible = !1;
+	L.splash = g("chalana-splash", -5.35, .3, 1.62), L.drops = [];
+	for (let j = 0; j < 7; j++) {
+		let q = al(L.splash);
+		G(q, j % 3 ? 15201279 : 16777215, 0, 0, 0, .05, .07, .05, 6), yl(q), L.drops.push(q);
+	}
+	L.ring = al(L.splash), ml(L.ring, 15201279, 0, 0, 0, .2, .025).rotation.x = Math.PI / 2, yl(L.ring), L.splash.visible = !1;
 	// roupinhas no varal
 	L.clothes = [];
 	[[-3.3, 16092341, "shirt"], [-2.85, 1540003, "sock"], [-2.5, 16766011, "shirt"], [-2.12, 15417121, "sock"]].forEach(([x, col, k]) => {
@@ -31654,6 +31674,7 @@ const mmRodTipL = il(0, 1.75, 0), mmRodBasketL = il(-5.42, 1.55, -.88);
 globalThis.mmRodsPose = (a, I) => {
 	let L = a.mmCL, t = I.t;
 	if (!L?.rods) return;
+	mmChLive(a, I);
 	for (let r of L.rods) {
 		let k = L.rods.indexOf(r), s = mmRods.list[k], el = s ? t - s.at : 0, b = 0;
 		s?.ph === "bite" ? b = .1 + .16 * Math.abs(H(el * V * 3 / 1.9)) : s?.ph === "reel" ? b = .3 * (1 - W((el / s.dur - .25) * 1.5)) : s?.ph === "wait" || s?.ph === "cast" ? b = .015 * H(t * 1.3 + k * 2) : 0;
@@ -31765,6 +31786,296 @@ function mmCardShift(cv, game) {
 	let s = m ? m.toFixed(1) + "px" : "";
 	cv.style.marginLeft !== s && (cv.style.marginLeft = s);
 }
+
+// ===== Chalana: rotina do pescador na viagem (janelas da cabine ou luneta no terraço) e lanches =====
+// Só desenho: lê o tempo da viagem e mexe no boneco. Nada aqui muda tempo de pesca, mordida, viagem ou moedas.
+const mmChP0 = [-.25, 1.64, -.436], mmChWalkV = 1.15, mmChClimbV = .85, mmChTurn = .55;
+function mmChHash(a, b = 0) {
+	let x = (Math.floor((a || 0) * 997) ^ Math.imul(b + 1, 668265261)) | 0;
+	x = Math.imul(x ^ x >>> 15, 739982445), x = Math.imul(x ^ x >>> 12, 695872825), x ^= x >>> 15;
+	return (x >>> 0) / 4294967296;
+}
+// monta a linha do tempo: passos {to, climb, back, face} (andar/subir) ou {hold, look, sweep, spy, lean} (parado)
+function mmChTrack(steps, p0 = mmChP0, h0 = Math.PI / 2) {
+	let S = [], t = 0, p = p0, odo = 0, hy = 0, wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), H = h0;
+	for (let s of steps) {
+		let g = { t0: t, a: p, b: p, odo, hy, kind: "hold", look: s.look, sweep: s.sweep || 0, spy: s.spy || 0, lean: s.lean || 0, care: s.care || 0, lamp: s.lamp || 0 }, h;
+		if (s.hold != null) g.t1 = t + s.hold, h = s.look;
+		else {
+			let dx = s.to[0] - p[0], dz = s.to[2] - p[2], len = s.climb ? Math.abs(s.to[1] - p[1]) : Math.hypot(dx, dz);
+			Object.assign(g, { b: s.to, len, kind: s.climb ? "climb" : "walk", back: !!s.back, t1: t + (s.dur ?? len / (s.climb ? mmChClimbV : mmChWalkV)) });
+			h = s.climb ? Math.PI / 2 : s.face ?? Math.atan2(-dz, dx);
+			s.climb ? hy += len : odo += (s.back ? -1 : 1) * len, p = s.to;
+		}
+		g.H = H = H + wrap(h - H), S.push(g), t = g.t1;
+	}
+	return { S, T: t, p0, h0 };
+}
+function mmChRaw(K, t) {
+	let S = K.S, s = t <= 0 ? null : S.find((e) => t < e.t1);
+	if (!s) return { p: K.p0, kind: "hold", odo: t <= 0 ? 0 : S.at(-1).odo, hy: t <= 0 ? 0 : S.at(-1).hy, s: null };
+	let f = nl((t - s.t0) / Math.max(1e-6, s.t1 - s.t0)), p = [0, 1, 2].map((i) => s.a[i] + (s.b[i] - s.a[i]) * f);
+	return { p, kind: s.kind, f, s, odo: s.odo + (s.kind === "walk" ? (s.back ? -1 : 1) * s.len * f : 0), hy: s.hy + (s.kind === "climb" ? s.len * f : 0) };
+}
+// pose suavizada (média numa janela curta: cantos arredondados, partidas e paradas macias)
+function mmChPose(K, t) {
+	let x = 0, y = 0, z = 0, ww = 0, cw = 0, sw = 0, W0 = 0;
+	for (let k = -3; k <= 3; k++) {
+		let w = 4 - Math.abs(k), q = mmChRaw(K, t + k * .1);
+		x += w * q.p[0], y += w * q.p[1], z += w * q.p[2], ww += w * (q.kind === "walk"), cw += w * (q.kind === "climb"), W0 += w;
+		q.s?.spy && (sw += w * W(q.f * (q.s.t1 - q.s.t0) / .9) * W((1 - q.f) * (q.s.t1 - q.s.t0) / .9));
+	}
+	let q = mmChRaw(K, t), th = K.h0, lean = 0, look = 0;
+	K.S.forEach((s, i) => {
+		let d = s.H - (i ? K.S[i - 1].H : K.h0);
+		d && (th += d * W(i ? (t - s.t0) / mmChTurn + .5 : t / mmChTurn));
+	});
+	if (q.s?.kind === "hold") {
+		let d = q.s.t1 - q.s.t0, n = Math.max(1, Math.round(d / 7)), e = W(q.f * d / .8) * W((1 - q.f) * d / .8);
+		th += q.s.sweep * Math.sin(2 * Math.PI * n * q.f), lean = q.s.lean * e, look = e;
+	}
+	return { x: x / W0, y: y / W0, z: z / W0, ww: ww / W0, cw: cw / W0, spy: sw / W0, odo: q.odo, hy: q.hy, th, lean, look, care: q.s?.care ? look : 0, lamp: q.s?.lamp ? look : 0, hold: q.s?.kind === "hold" ? q.s : null };
+}
+// pernas: o mesmo passo do Farol (andar) e um passo de escada (subir)
+function mmChLegs(odo, env, hy, cw) {
+	let amp = .41, ph = odo / 1.3, leg = (sd) => {
+		let u = ((ph + (sd > 0 ? 0 : .5)) % 1 + 1) % 1;
+		if (u < .5) return [amp * (1 - 4 * u), 0];
+		u = (u - .5) * 2;
+		return [amp * (((-8 * u + 12) * u - 2) * u - 1), Math.sin(Math.PI * u) ** 2];
+	}, c0 = -.075, foot = (da, db) => {
+		let a = -1.47 + da, c = a + 1.395 + db;
+		return .17 + .488 * Math.sin(a) + .083 * Math.sin(c) - .367 * Math.cos(c) + .08 * Math.sin(c0) - .069 * Math.cos(c0) - .045;
+	}, e = env * (1 - cw), legs = [-1, 1].map((sd) => {
+		let [o, l] = leg(sd), k = .5 - .5 * Math.cos(2 * Math.PI * (hy / .6 + (sd > 0 ? 0 : .5)));
+		return { sd, da: (Math.asin(e * o) + .25 * e * l) + cw * (.35 + .95 * k), db: -1.1 * e * l - cw * 1.55 * k };
+	});
+	return { legs, j: e * leg(1)[0] / amp, g: (1 - cw) * .813 * (foot(0, 0) - Math.min(...legs.map((q) => foot(q.da, q.db)))) };
+}
+// janelas da cabine: passa pelas três, para e olha para fora
+function mmChCabin(A) {
+	let y = 1.687, pts = [[-.55, y, .02], [-1.3, y, -.08], [-2.25, y, -.08], [-3.2, y, -.08], [-.55, y, .02], mmChP0], len = 0, p = mmChP0;
+	for (let q of pts) len += Math.hypot(q[0] - p[0], q[2] - p[2]), p = q;
+	let free = A - len / mmChWalkV - .8;
+	if (free < 2.4) return null;
+	let [a, b, c] = [.28, .24, .48].map((k, i) => Math.min([3.5, 3, 6][i], free * k)), L = -Math.PI / 2;
+	return mmChTrack([{ hold: .4, look: Math.PI / 2 }, { to: pts[0] }, { to: pts[1] }, { hold: a, look: L, lean: -.06 }, { to: pts[2] }, { hold: b, look: L, sweep: .25 }, { to: pts[3] }, { hold: c, look: L, lean: -.08, sweep: .2 }, { to: pts[4] }, { to: pts[5] }, { hold: .4, look: Math.PI / 2 }]);
+}
+// luneta: sai pela porta, sobe a escada da popa, olha a paisagem no terraço e volta antes de chegar
+function mmChSpy(A, sx, sz) {
+	let y = 1.687, Y = 4.29, P = Math.PI / 2, go = [{ hold: .4, look: P }, { to: [-.25, y, .25] }, { to: [-.25, y, 1.12] }, { to: [-4.46, y, 1.2] }, { hold: .35, look: P }, { to: [-4.46, Y, 1.2], climb: 1 }, { to: [-4.46, Y, .5] }],
+		top = sx < -3 ? [] : [{ to: [-4.0, Y, .05] }, { to: [-2.35, Y, .0] }], back = [...top].reverse(),
+		trip = (look) => mmChTrack([...go, ...top, { to: [sx, Y, sz] }, { hold: look, look: .08, sweep: .32, spy: 1 }, ...back, { to: [-4.46, Y, .5] }, { hold: .45, look: P }, { to: [-4.46, Y, 1.2], face: P, back: 1 }, { to: [-4.46, y, 1.2], climb: 1 }, { to: [-.25, y, 1.12] }, { to: [-.25, y, .25] }, { to: mmChP0 }, { hold: .4, look: P }]),
+		look = Math.min(18, A - trip(0).T);
+	return look >= 4 ? Object.assign(trip(look), { door: 1 }) : null;
+}
+// escolhe a rotina desta viagem (a mesma do começo ao fim): viagens longas, metade luneta e metade cabine
+function mmChTrip(P, dur) {
+	let key = P.start + ":" + dur;
+	if (mmChTrip.k === key) return mmChTrip.v;
+	let A = dur - 1.7, r = mmChHash(P.start, 3), K = dur >= 26 && r < .5 ? mmChSpy(A, -1.9, .32) || mmChSpy(A, -3.55, .22) : null;
+	K || !(dur >= 26 || r < .7) || (K = mmChCabin(A));
+	return mmChTrip.k = key, mmChTrip.v = K;
+}
+// lanche (Chalana): quando ele busca comida em vez de café, pode ser maçã, banana ou sanduíche
+function mmChSnack(n, R, P) {
+	let h = R.apple, k = n.mmCup === h && P ? Math.floor(mmChHash(P.start, 7) * 3) : 0;
+	if (!k && !R.sn) return;
+	if (!R.sn) {
+		let b = al(h), w = al(h);
+		hl(b, 16769357, [[-.19, .1, 0], [-.08, -.02, 0], [.07, -.04, 0], [.2, .05, 0]], .05, 8), G(b, 7029798, -.2, .11, 0, .025), G(b, 7029798, .21, .06, 0, .02), yl(b);
+		K(w, 14723168, 0, -.05, 0, .28, .05, .22, .015), K(w, 6735416, 0, -.015, 0, .31, .025, .25), K(w, 16766011, .01, .01, 0, .29, .02, .23), K(w, 15893368, -.01, .03, 0, .28, .025, .21), K(w, 14723168, 0, .065, 0, .28, .05, .22, .015), yl(w);
+		R.sn = [b, w];
+	}
+	h.children[0].visible = !k, R.sn[0].visible = k === 1, R.sn[1].visible = k === 2;
+}
+function mmChScope(s) {
+	let q = al(s, -.239, .03, .6), g = al(q);
+	g.rotation.x = Math.PI / 2;
+	fl(g, u_, 0, .06, 0, .06, .06, .12, 8), fl(g, 5913122, 0, .29, 0, .08, .072, .36, 8), fl(g, u_, 0, .48, 0, .088, .088, .05, 8), fl(g, u_, 0, .65, 0, .1, .088, .3, 8), fl(g, i_, 0, .805, 0, .105, .105, .025, 8);
+	return yl(q), q.visible = !1, q;
+}
+// cuidar das varas extras: de vez em quando, na espera, ele levanta do banco, vai até um porta-vara,
+// ajeita a vara e volta a sentar (longe do café, do cochilo e da mordida)
+const mmChBench = [1.38, 1.502, .014];
+function mmChRodTrack(k) {
+	let y = 1.687, at = k ? [-4.8, y, 1.15] : [-5.15, y, 1.08], rod = k ? mmChPts.rod2 : mmChPts.rod1, look = Math.atan2(-(rod[2] - at[2]), rod[0] - at[0]);
+	return mmChTrack([{ hold: .5, look: 0 }, { to: [1.38, y, .36], dur: 1.2, face: -.7 }, { to: [1.05, y, 1.1] }, { to: [at[0] + .6, y, 1.12] }, { to: at }, { hold: 3.8, look, care: 1, sweep: .12 },
+		{ to: [at[0] + .6, y, 1.12] }, { to: [1.05, y, 1.1] }, { to: [1.38, y, .36] }, { to: mmChBench, dur: 1.2, face: 0 }, { hold: .5, look: 0 }], mmChBench, 0);
+}
+function mmChCare(t, R) {
+	let P = globalThis.mmGame?.p, w = P?.phases?.wait;
+	if (!w) return null;
+	let key = P.start + ":" + w;
+	if (R.careK === key) return R.careV;
+	R.careK = key, R.careV = null;
+	R.rodObjs ??= R.boat.children.filter((q) => q.name === "chalana-rod");
+	let rods = R.rodObjs.filter((q) => q.visible).length;
+	if (!rods || mmChHash(P.start, 13) >= .45) return null;
+	let k = rods > 1 && mmChHash(P.start, 19) < .5 ? 1 : 0, K = mmChRodTrack(k), T = K.T,
+		w0 = t.t - t.elapsed, a = 4 + (18 - (w0 + 4) % 40 + 40) % 40, dp = P.dropPhase, nap = dp < 2.7 ? 34 + dp * 12 : Infinity, cof = dp <= 5.16 && a + 11 <= Math.min(w - 2, nap), s0 = 6 + 8 * mmChHash(P.start, 17);
+	cof && s0 + T > a - 1.5 && s0 < a + 11.5 && (s0 = a + 11.5);
+	return s0 + T > Math.min(w - 5, nap - 2) ? null : R.careV = Object.assign(K, { s0, rod: R.rodObjs[k] });
+}
+// antes do controle do pescador: na ida às varas, ele "guarda" a vara principal no suporte como faz para o café
+function mmChPre(t, a, R) {
+	let el = t.elapsed || 0, J = null;
+	if (a === "wait" && !t.sharkLine && !globalThis.mmChStill) for (let K of [mmChCare(t, R), mmChLampJob(t, R)]) K && el > K.s0 && el < K.s0 + K.T && (J = K);
+	if (!(R.care = J)) return;
+	let tt = el - J.s0;
+	return R.careE = .145 * Math.min(W(tt / .8), W((J.T - tt) / .8));
+}
+function mmChMan(t, n, a, x, R) {
+	let P = globalThis.mmGame?.p;
+	mmChSnack(n, R, P);
+	R.scope && (R.scope.visible = !1);
+	if (!P || globalThis.mmChStill) return;
+	let K = null, tt = 0;
+	if (a === "travel") K = mmChTrip(P, P.phases?.travel || 0), tt = (t.elapsed || 0) - .7;
+	else if (a === "wait" && R.care) K = R.care, tt = (t.elapsed || 0) - K.s0;
+	if (!K || tt <= 0 || tt >= K.T) return;
+	let q = mmChPose(K, tt), o = R.man, s = R.head, L = mmChLegs(q.odo, q.ww, q.hy, q.cw), V3 = R.arms.position.constructor,
+		sit = K === R.care, D = sit ? nl((q.y - 1.502) / .185) : 1, ee = sit ? W(R.careE / .145) : 1;
+	R.gv || (R.gv = new V3(), R.tv = new V3(), R.scope = mmChScope(s));
+	o.visible = !0, R.ex.inside = !1;
+	o.position.set(q.x, q.y + L.g * D, q.z), o.rotation.y = q.th, o.rotation.z = o.rotation.z * (1 - D) + D * (-.079 + .048 * L.j - .12 * q.cw + q.lean);
+	R.legs(D, L.j, L);
+	sit ? s.rotation.y = rl(s.rotation.y, 1.51, D) : s.rotation.x -= .25;
+	q.hold && !q.spy && !q.care && (s.rotation.y += .3 * q.look * Math.sin(2 * Math.PI * (tt - q.hold.t0) / 3.1));
+	let gv = R.gv.set(.21 - .24 * L.j, .108, .493);
+	// braços: soltos ao andar; os dois à frente na escada; o outro braço meio baixo com a luneta ou na vara
+	R.joint.rotation.z = rl(R.joint.rotation.z, rl(rl(rl(rl(rl(-.54 - .24 * L.j, .9, q.cw), -.3, q.spy), -.8, K.door || sit ? 0 : q.look), -.25, q.care), .12, q.lamp), ee);
+	// alvos da mão em coordenadas do corpo (ou da cabeça/da vara), passados para o espaço do braço
+	s.updateWorldMatrix(!0, !1), R.arms.updateWorldMatrix(!0, !1);
+	let arm = (from, x, y, z) => (from.updateWorldMatrix(!0, !1), R.arms.worldToLocal(from.localToWorld(R.tv.set(x, y, z))));
+	q.cw > .01 && gv.lerp(arm(o, .32, 1.3 + .15 * Math.sin(2 * Math.PI * q.hy / .6), .2), q.cw); // degraus
+	!K.door && !sit && q.look > .01 && gv.lerp(arm(o, .3, .55, .3), q.look); // mão por dentro, abaixo do parapeito
+	q.care > .01 && gv.lerp(arm(K.rod, 0, .42 + .07 * Math.sin(2 * Math.PI * (tt - q.hold.t0) / 1.4), 0), q.care); // ajeitando a vara extra
+	if (q.lamp > .01) {
+		// acendendo o lampião: a mão vai até o vidro; na metade da parada ele acende
+		R.lampObj ??= R.boat.getObjectByName("chalana-lamp");
+		let hf = (tt - q.hold.t0) / (q.hold.t1 - q.hold.t0);
+		R.lampObj && gv.lerp(arm(R.lampObj, .06, -.08 + .04 * Math.sin(2 * Math.PI * hf * 2), .16), q.lamp);
+		hf > .5 && (mmChLamp.lit = !0, mmChLamp.dark = 0);
+	}
+	if (q.spy > .01) R.scope.visible = !0, R.scope.scale.setScalar(Math.max(.01, q.spy)), gv.lerp(arm(s, -.239, -.08, 1.06), q.spy);
+	n.coffee = ee, n.turn = 0, n.grip = gv;
+	K.door ? R.door.mmHinge?.(W((1.05 - Math.hypot(q.x + .25, q.z - .63)) / .45)) : R.door.mmHinge?.(0);
+}
+
+// ===== Chalana: peças vivas (lampião, âncora, fumaça, sino, varal, vasinhos, persianas) e bichos na viagem =====
+// Tudo aqui é só visual: não muda mordida, fisgada, puxada, viagem nem moedas.
+const mmChLamp = { lit: !1, init: !1, dark: 0, k: 0 }, mmChBellS = { at: -1e9, n: 0 };
+// ida até o lampião (sai do banco, acende e volta a sentar)
+function mmChLampTrack() {
+	let y = 1.687, at = [.8, y, 1.1], lp = mmChPts.lamp, look = Math.atan2(-(lp[2] - at[2]), lp[0] - at[0]);
+	return mmChTrack([{ hold: .5, look: 0 }, { to: [1.38, y, .36], dur: 1.2, face: -.7 }, { to: [1.05, y, 1.1] }, { to: at }, { hold: 2.6, look, lamp: 1 },
+		{ to: [1.05, y, 1.1] }, { to: [1.38, y, .36] }, { to: mmChBench, dur: 1.2, face: 0 }, { hold: .5, look: 0 }], mmChBench, 0);
+}
+// quando escurece e o lampião está apagado, ele vai acender no primeiro tempo livre da espera (longe do café, das varas, do cochilo e da mordida)
+function mmChLampJob(t, R) {
+	let P = globalThis.mmGame?.p, w = P?.phases?.wait;
+	if (!w) return null;
+	let key = P.start + ":" + w, need = mmChLamp.init && !mmChLamp.lit && (t.weather?.light || 0) > .15;
+	// já marcado: só vai se ainda precisar (ou se já saiu do banco)
+	if (R.lampK === key) return R.lampV && (need || (t.elapsed || 0) > R.lampV.s0) ? R.lampV : null;
+	if (!need || (t.weather?.light || 0) <= .2) return null;
+	R.lampK = key, R.lampV = null;
+	let K = mmChLampTrack(), T = K.T, el = t.elapsed || 0, w0 = t.t - el, a = 4 + (18 - (w0 + 4) % 40 + 40) % 40, dp = P.dropPhase,
+		nap = dp < 2.7 ? 34 + dp * 12 : Infinity, cof = dp <= 5.16 && a + 11 <= Math.min(w - 2, nap), C = mmChCare(t, R), s0 = Math.max(el + .4, 1.2);
+	for (let k = 0; k < 3; k++) cof && s0 + T > a - 1.5 && s0 < a + 11.5 && (s0 = a + 11.5), C && s0 + T > C.s0 - .5 && s0 < C.s0 + C.T + .5 && (s0 = C.s0 + C.T + .5);
+	return s0 + T > Math.min(w - 4, nap - 2) ? null : R.lampV = Object.assign(K, { s0 });
+}
+// âncora: 0 = guardada no costado, 1 = no fundo. Desce ao chegar no ponto (depois da viagem) e sobe antes de partir.
+function mmChAnchorDown(I) {
+	let P = globalThis.mmGame?.p, ph = I.phase, el = I.elapsed || 0, tr = P?.phases?.travel || 0;
+	if (ph === "travel") return 0;
+	if (ph === "cast") return tr > 0 ? W(el / 1.1) : 1;
+	if (ph === "hold") return tr > 0 ? 1 - W((el - (P.phases.hold - 2.3)) / 2) : 1;
+	return 1;
+}
+// som curto de sino (usa o mesmo áudio do jogo: fica mudo se o som estiver desligado)
+function mmChBellSfx(n) {
+	if (bm?.state !== "running") return;
+	let t0 = bm.currentTime;
+	for (let k = 0; k < n; k++) for (let [f, g, d] of [[1046, .07, 1.4], [2093, .028, .8], [2865, .02, .5], [5600, .008, .25]]) {
+		let o = bm.createOscillator(), a = bm.createGain(), t = t0 + k * .36;
+		o.frequency.value = f * (k % 2 ? .994 : 1), a.gain.setValueAtTime(1e-4, t), a.gain.exponentialRampToValueAtTime(g, t + .008), a.gain.exponentialRampToValueAtTime(1e-4, t + d), o.connect(a).connect(xm), o.start(t), o.stop(t + d + .05);
+	}
+}
+// peixe raro ou melhor pescado agora (não conta peixe que escapou nem pesca acumulada fora do jogo)
+globalThis.mmChOnCatch = (e, t) => {
+	if (!e || e.escaped || !(t < 4.8) || document.hidden || globalThis.mmChStill || performance.now() - (globalThis.mmChOn || -1e9) > 1500) return;
+	let r = globalThis.mmSpecies?.[e.id]?.rank ?? 0;
+	r >= 2 && (mmChBellS.at = performance.now(), mmChBellS.n = r >= 4 ? 3 : 2, mmChBellSfx(mmChBellS.n));
+};
+function mmChLive(a, I) {
+	if (globalThis.mmChStill) return;
+	let L = a.mmCL, t = I.t || 0, dt = nl(t - (L.lt ?? t)), now = performance.now(), w = I.wind || { gust: 0, power: 0 }, We = I.weather || {}, M = mmChLamp, dk = We.light || 0;
+	L.lt = t, globalThis.mmChOn = now;
+	// lampião: acende quando escurece (ele vai acender; se ficar muito tempo sem poder, acende assim mesmo) e apaga sozinho de manhã
+	M.init || (M.init = !0, M.lit = dk > .2, M.k = +M.lit);
+	dk < .1 && (M.lit = !1);
+	!M.lit && dk > .2 ? (M.dark += dt) > 90 && (M.lit = !0) : M.dark = 0;
+	let k0 = M.k;
+	M.k += ((M.lit ? 1 : 0) - M.k) * Math.min(1, dt * 2.2);
+	let fk = M.k > .02 && M.k < .97 && M.lit && k0 < M.k ? .55 + .45 * Math.abs(Math.sin(now * .031) * Math.sin(now * .017)) : 1;
+	L.lampOn.visible = M.k * fk > .45, L.lampOff.visible = !L.lampOn.visible, globalThis.mmChLampK = M.k * fk * (.93 + .07 * Math.sin(t * 13.1) * Math.sin(t * 7.7));
+	// âncora e corrente
+	let d = mmChAnchorDown(I), A = L.anchor, ay = .64 - 1.95 * d, wl = .3;
+	A.position.y = ay, A.rotation.z = d > .02 && d < .98 ? .12 * Math.sin(t * 5.3) * d : .04 * Math.sin(t * 1.2) * (d > .5);
+	A.visible = ay + .36 > wl - .02;
+	let top = Math.max(ay + .36, wl - .05), len = 1 - top;
+	L.chain.visible = len > .03, L.chain.scale.y = Math.max(.001, len);
+	// respingo quando a âncora entra (ou sai) da água
+	let under = ay < wl - .1;
+	L.wasUnder != null && under !== L.wasUnder && dt > 0 && dt < .5 && (L.splAt = t), L.wasUnder = under;
+	let sa = t - (L.splAt ?? -9), on = sa >= 0 && sa < .9;
+	if (L.splash.visible = on) {
+		L.splash.position.y = wl, L.ring.scale.setScalar(.4 + 2.2 * sa), L.ring.visible = sa < .8;
+		L.drops.forEach((q, j) => {
+			let an = j / L.drops.length * 2 * Math.PI + .4, v = .9 + .35 * (j % 3), r = .12 + v * sa * .55;
+			q.position.set(Math.cos(an) * r, (1.9 + .5 * (j % 2)) * sa - 4.2 * sa * sa, Math.sin(an) * r * .6), q.scale.setScalar(Math.max(.01, 1 - sa / .9));
+		});
+	}
+	// roupinhas no varal e vasinhos balançam com o vento
+	L.clothes.forEach((q, j) => q.rotation.x = .18 * w.power + .1 * w.gust + (.08 + .22 * w.power) * Math.sin(t * (2.1 + .37 * j) + j * 1.7));
+	L.pots.forEach((q, j) => q.rotation.z = (.012 + .03 * w.power) * Math.sin(t * (1.6 + .21 * j) + j * 2.3));
+	// chuva forte: as persianas descem; as cortinas balançam
+	let rain = Math.max(We.storm || 0, We.shower || 0), bt = W((rain - .3) / .25);
+	L.bl = (L.bl ?? bt) + (bt - (L.bl ?? bt)) * Math.min(1, dt * .9);
+	L.blinds.forEach((q) => q.scale.y = .08 + .92 * L.bl);
+	L.curtains.forEach((q, j) => q.rotation.z = (.03 + .16 * rain) * Math.sin(t * (2.4 + .3 * (j % 3)) + j));
+	// sino: balança quando sai peixe raro (o som toca na hora da captura)
+	let ba = (now - mmChBellS.at) / 1e3;
+	L.bell.rotation.z = ba >= 0 && ba < 4.5 ? .5 * Math.exp(-1.1 * ba) * Math.sin(ba * 8.6) : .02 * Math.sin(t * 1.3) * w.power;
+	// fumaça na chaminé enquanto ele usa o fogão da cabine (café ou comida); na viagem a chaminé já solta fumaça
+	let ca = I.coffeeAge ?? -1, sk = I.phase === "wait" && ca >= .8 && ca < 8.5 ? 1 : 0;
+	L.sk = (L.sk ?? 0) + (sk - (L.sk ?? 0)) * Math.min(1, dt * (sk ? .7 : .35)), globalThis.mmChSmoke = L.sk;
+}
+// bichos na viagem: o cachorro vai para a ponta da proa (orelhas ao vento) e o gato se espreguiça lá em cima
+globalThis.mmChPetPose = (kind, n, I, o) => {
+	let P = globalThis.mmGame?.p, D = P?.phases?.travel || 0, el = I.elapsed || 0, t = I.t || 0, go = I.phase === "travel" && D >= 6 && !globalThis.mmChStill;
+	if (!n?.root) return;
+	if (kind === "dog") {
+		let f = go ? W((el - .6) / 1.8) * W((D - el - 1.4) / 1.8) * (1 - o) : 0, h = mmChPts.dog, x = rl(h[0], 3.72, f), mv = f > .03 && f < .97, e = f * (1 - mv * .6);
+		f > 0 && (n.root.position.set(x, mmChDeckY(x) + (mv ? .05 * Math.abs(Math.sin(t * 11)) : 0), rl(h[2], .02, f)), n.root.rotation.y = rl(n.root.rotation.y, 1.4, f));
+		n.earL && (n.earL.rotation.x = e * (1.05 + .22 * Math.sin(t * 17)), n.earL.rotation.z -= .25 * e);
+		n.earR && (n.earR.rotation.x = e * (1.05 + .22 * Math.sin(t * 17 + 1.3)), n.earR.rotation.z += .25 * e);
+		n.head && (n.head.rotation.x -= .12 * e);
+	} else if (kind === "cat") {
+		let st = (a) => {
+			let u = (el - a) / 3.2;
+			return u > 0 && u < 1 ? W(u / .3) * W((1 - u) / .3) : 0;
+		}, s = go ? Math.max(st(1.2), D > 20 ? st(D / 2) : 0) : 0, y = W((s - .5) * 3);
+		n.mmBz ??= n.body?.scale.z ?? 1;
+		n.root.rotation.x = .12 * s, n.body && (n.body.scale.z = n.mmBz * (1 + .14 * s));
+		if (s < .001) return;
+		// espreguiçada com bocejo: estica para cima, levanta o focinho e o rabo
+		n.root.scale.y *= 1 + .16 * s, n.head && (n.head.rotation.x -= .5 * s), n.tail && (n.tail.rotation.x = -.7 * s);
+		n.jaw && (n.jaw.rotation.x = Math.max(n.jaw.rotation.x, .6 * y)), n.mouth && (n.mouth.scale.y = Math.max(n.mouth.scale.y, y), n.mouth.visible = n.mouth.visible || y > .05);
+	}
+};
 function mmSmoother(root, sh, fo) {
 	const V3 = sh.position.constructor, Q = sh.quaternion.constructor, W0 = 14, skip = new Set(), L = [], tv = new V3(), tw = new V3(), tq = new Q(), tq2 = new Q();
 	const logq = (q, v) => {
@@ -32240,11 +32551,12 @@ function tv(e, t = {}, n = !1) {
 			(v.width !== e.width || v.height !== e.height) && (v.width = e.width, v.height = e.height), y.clearRect(0, 0, e.width, e.height), y.drawImage(e, 0, 0), pe.light > .01 && (y.save(), y.globalCompositeOperation = "source-atop", y.globalAlpha = pe.light * .44, y.fillStyle = "#132449", y.fillRect(0, 0, e.width, e.height), y.restore()), F = p;
 		}
 		let ve = de + le * (.342 - m.Y);
-		if (o || Y_(r, I, v, m, ge), me && ie > .01) {
+		let mmSk = I.chalana ? Math.max(ie, globalThis.mmChSmoke || 0) : ie;
+		if (o || Y_(r, I, v, m, ge), me && mmSk > .01) {
 			r.save(), r.translate(ue + le * O.x, ve - le * Z_(O)), r.scale(le, le);
 			for (let e = 0; e < 7; e += o ? 2 : 1) {
 				let t = (p * .69 + e / 7) % 1, n = .104 + .27 * t;
-				r.globalAlpha = .34 * ie * (1 - t) * W(t * 14), J(r, "#fffbea", -t * (1.3 * ie + I.wind.power) * 2, -1.66 * t - .083 * H(t * 12 + p * 2.1), n * 1.18, n);
+				r.globalAlpha = (ie < .3 && I.chalana ? .5 : .34) * mmSk * (1 - t) * W(t * 14), J(r, I.chalana && ie < .3 ? "#a9a49e" : "#fffbea", -t * (1.3 * ie + I.wind.power) * 2, -1.66 * t - .083 * H(t * 12 + p * 2.1), n * 1.18, n);
 			}
 			r.restore();
 		}
@@ -32264,7 +32576,7 @@ function tv(e, t = {}, n = !1) {
 		be && Wg(r, I, ue + le * ye.x, ve - le * Z_(ye), be), globalThis.mmDeck?.(r, I, (e, t, n) => {
 			let r = a.boat.localToWorld(il(e, t, n));
 			return [ue + le * r.x, ve - le * Z_(r)];
-		}, le, me ? I.chalana ? 3.62 : 1.44 : c.cooler === 1 ? 1.975 : c.cooler ? 1.774 : 1.649), ip(r, I, ue + le * D.x, ve - le * Z_(D), a.boat.rotation.z), Ud(r, I, m, ue + T.x * le, ve - Z_(T) * le);
+		}, le, me ? I.chalana ? 3.62 : 1.44 : c.cooler === 1 ? 1.975 : c.cooler ? 1.774 : 1.649), ip(r, I, ue + le * D.x, ve - le * Z_(D), a.boat.rotation.z), (!I.chalana || (globalThis.mmChLampK || 0) > .01) && Ud(r, I.chalana ? { ...I, weather: { ...I.weather, light: I.weather.light * globalThis.mmChLampK } } : I, m, ue + T.x * le, ve - Z_(T) * le);
 		let xe = u === "low" || !i.gpu && u !== "high", Se = o ? .124 : xe ? ie > .1 ? .042 : .051 : u === "high" ? 0 : .015;
 		if (he || p - S >= Se || p < S || S < 0) {
 			C = Math.floor(de - .167 * se);
@@ -32952,7 +33264,7 @@ var hy = Bm($, Kv, Vv), gy = Og({
 });
 fy();
 var _y = new dv($, (e, t) => {
-	if (globalThis.mmOnCatch?.(e, t), globalThis.mmExtras?.refresh(), hy.check(e), globalThis.mmPay?.(e), Kv(), fy(), clearTimeout(uy), uy = setTimeout(ey.push, 1800), (t < 4.8 && (!document.hidden || $y()) && !Iv.open || e.fresh || e.newForm || !e.escaped && p[e.id].effect) && sy.push(e), e.item && sy.push({ loot: !0 }), !document.hidden && [
+	if (globalThis.mmOnCatch?.(e, t), globalThis.mmChOnCatch?.(e, t), globalThis.mmExtras?.refresh(), hy.check(e), globalThis.mmPay?.(e), Kv(), fy(), clearTimeout(uy), uy = setTimeout(ey.push, 1800), (t < 4.8 && (!document.hidden || $y()) && !Iv.open || e.fresh || e.newForm || !e.escaped && p[e.id].effect) && sy.push(e), e.item && sy.push({ loot: !0 }), !document.hidden && [
 		"collection",
 		"achievements",
 		"detail",

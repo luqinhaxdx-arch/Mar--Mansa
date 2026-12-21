@@ -50,7 +50,7 @@ if p.exists():
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.
     dbg = ('\nglobalThis.__mm = { get save() { return $; }, game: _y, get ub() { return ub; }, get Ty() { return Ty; }, canvas: xv, F, area: r, Jl, uu, Au, tu, Hl, nu, vy, Tb, bb, Kv, yy, lu, gu, pu, Yu, Qu, Gu, '
-           'cg: typeof cg !== "undefined" ? cg : null, dg: typeof dg !== "undefined" ? dg : null, V_: typeof V_ !== "undefined" ? V_ : null, Sl: typeof Sl !== "undefined" ? Sl : null, mmRate, mmCapFor, mmVal, mmFishH, mmDisc, mmColl, mmIce, mmLeg, cu, uf, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null, mmRodPick: typeof mmRodPick !== "undefined" ? mmRodPick : null };\n')
+           'cg: typeof cg !== "undefined" ? cg : null, dg: typeof dg !== "undefined" ? dg : null, V_: typeof V_ !== "undefined" ? V_ : null, Sl: typeof Sl !== "undefined" ? Sl : null, mmRate, mmCapFor, mmVal, mmFishH, mmDisc, mmColl, mmIce, mmLeg, cu, uf, Cl: typeof Cl !== "undefined" ? Cl : null, wl: typeof wl !== "undefined" ? wl : null, mmRodPick: typeof mmRodPick !== "undefined" ? mmRodPick : null, mmChTrip: typeof mmChTrip !== "undefined" ? mmChTrip : null, mmChSpy: typeof mmChSpy !== "undefined" ? mmChSpy : null, mmChCabin: typeof mmChCabin !== "undefined" ? mmChCabin : null };\n')
     assert h.count('\t\tcoffeeAge: k,') == 1
     h = h.replace('\t\tcoffeeAge: k,', '\t\tcoffeeAge: globalThis.__cofAt != null ? Math.max(-1, t - globalThis.__cofAt) : k,')
     _u = '\t\tupdate(n, i, u, d, p, j, M = 0, N = 0, P = 0, F = null, ee = null, te = 0, ne = 0, re = null) {\n'

@@ -6,6 +6,7 @@ balanceamento, para conferir e ajustar depois).
 
 | Data | Versão | O que mudou |
 |---|---|---|
+| 21/12/2026 | [Chalana com vida](2026-12-21-chalana-vida.md) | Luneta e cabine na viagem, lanches, âncora, lampião, fumaça, sino, varal, bichos ao vento e persianas na chuva |
 | 21/12/2026 | [Barco novo: Chalana](2026-12-21-chalana.md) | Casa flutuante maior que o Farol, 3 pets, porta-varas com varas que pescam sozinhas |
 | 21/12/2026 | [Seu Chico e Dona Rosa mais suaves](2026-12-21-animacoes.md) | Café certinho na mão, trocas de pose sem pulo e caminhada do Farol macia |
 | 21/12/2026 | [Fantasias completas e peças novas](2026-12-21-fantasias.md) | 5 fantasias, chapéu visível no Ártico, 4 cores de casaco e 5 peças avulsas, tudo nos baús |
