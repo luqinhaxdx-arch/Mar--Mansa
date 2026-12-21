@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-release="789e60b81a76">
+<html lang="pt-BR" data-release="9376944788bb">
 <head>
 <meta charset="utf-8">
 <script>globalThis.mmTouch = matchMedia("(pointer: coarse)").matches; globalThis.mmServer = false;</script>
@@ -20720,6 +20720,18 @@ function dd() {
 			};
 			setTimeout(check, 5e3), setInterval(check, 6e4);
 		}
+		globalThis.mmChestFull = () => {
+			p.chests++;
+			let own = Object.keys(p.pets).filter((k) => p.pets[k].skins.length < b[k].skins.length), txt;
+			if (own.length) {
+				let k = own[Math.floor(Math.random() * own.length)], have = p.pets[k].skins, free = b[k].skins.map((x, i) => i).filter((i) => !have.includes(i)), o = free[Math.floor(Math.random() * free.length)];
+				have.push(o), txt = "Nova cor para o " + b[k].name.toLowerCase() + ": " + b[k].skins[o].name;
+			} else {
+				let v = Math.max(5, Math.round(mmRate(p) * 10 / 60));
+				p.coins += v, p.earned += v, txt = "+" + u(v) + " moedas (10 min de renda)";
+			}
+			return g(), E(), ut(), { txt };
+		};
 		globalThis.mmChest = (t) => {
 			p.chests++;
 			let n = c(p.chests * 31 + 7), r = [], i = !1, a = Object.keys(p.pets).filter((e) => p.pets[e].skins.length < b[e].skins.length);
@@ -28742,15 +28754,14 @@ function ug(e) {
 	}
 }
 function dg(e, t, n = !1) {
-	let r = e.unlocked.length + e.crates.length;
-	if (r >= cg.length) return;
+	let r = e.unlocked.length + e.crates.length, mmFull = cg.every((t) => e.unlocked.includes(t) || e.crates.some((e) => e.id === t));
 	let i = t ^ Math.imul(e.turns, 1374496523);
 	function a() {
 		return i = Math.imul(i ^ i >>> 16, 2146121005), i = Math.imul(i ^ i >>> 15, 2221713035), ((i ^ i >>> 16) >>> 0) / 4294967296;
 	}
 	let o = r ? 24 : 10;
 	if (e.dry++, a() >= .065 * (n ? 1.5 : 1) && e.dry < o) return;
-	let s = cg.filter((t) => !e.unlocked.includes(t) && !e.crates.some((e) => e.id === t)), c = s[Math.floor(a() * s.length)];
+	let s = cg.filter((t) => !e.unlocked.includes(t) && !e.crates.some((e) => e.id === t)), c = mmFull ? "bonus" : s[Math.floor(a() * s.length)];
 	return e.crates.push({
 		id: c,
 		taps: 0
@@ -28758,7 +28769,7 @@ function dg(e, t, n = !1) {
 }
 function fg(e) {
 	let t = e.crates[0];
-	if (!(!t || ++t.taps < 4)) return e.crates.shift(), e.unlocked.push(t.id), e.unread.push(t.id), t.id;
+	if (!(!t || ++t.taps < 4)) return e.crates.shift(), t.id !== "bonus" && (e.unlocked.push(t.id), e.unread.push(t.id)), t.id;
 }
 var pg = (e) => document.getElementById(e), { sin: mg, cos: hg, tanh: gg, PI: _g } = Math, vg = (e, t, n) => Math.max(t, Math.min(n, e)), yg = Object.keys(zh), bg = (e) => p[e.id].name + (e.variant ? " · " + g[e.variant].name : ""), xg = "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\">\n <path d=\"M10 10q-16 22 4 31h21q18-11 3-31\" fill=\"#55dfd5\" stroke=\"#ffe29b\" stroke-width=\"3\"/>\n <path d=\"M7 19q10 3 17 0t17 0q6 17-9 20H16Q5 36 7 19Z\" fill=\"#077fa0\"/>\n <path d=\"M34 21v12l-7-4q-8 8-15-2 6-10 15-2\" fill=\"#ffb64b\"/><circle fill=\"#122941\" cx=\"18\" cy=\"26\" r=\"1.7\"/>\n <path stroke=\"#ffda89\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M8 8h32M14 42h20\"/>\n <g fill=\"#fff6c5\"><circle cx=\"17\" cy=\"19\" r=\"1.5\"/><circle cx=\"21\" cy=\"15\" r=\"2.1\"/></g></svg>";
 function Sg(e) {
@@ -29130,7 +29141,7 @@ function jg({ book: e, world: t, counts: n, apply: r, save: i, dialog: a }) {
 		s(l.taps), u.onclick = () => {
 			if (u.disabled || l !== e.crates[0]) return;
 			let d = fg(e);
-			s(l.taps), i(), n(), e.sound && km(l.taps);
+			s(l.taps), d === "bonus" && (kg("hint").textContent = "Tesouro encontrado!"), i(), n(), e.sound && km(l.taps);
 			let f = u.querySelector("svg");
 			f.getAnimations().forEach((e) => e.cancel()), f.animate([
 				{ transform: "scale(1)" },
@@ -29166,6 +29177,14 @@ function jg({ book: e, world: t, counts: n, apply: r, save: i, dialog: a }) {
 			}
 			d && (u.disabled = !0, e.sound && Cm(!0), setTimeout(() => {
 				if (!u.isConnected || !a.open) return;
+				if (d === "bonus") {
+					let R = globalThis.mmChestFull?.() || { txt: "Tesouro do mar" };
+					o.innerHTML = `<div class="reward"><div class="count">✦ &nbsp; Tesouro do mar &nbsp; ✦</div><p class="mmLead">Você já tem todas as peças. Este baú trouxe:</p><h3>${R.txt}</h3><div class="seg"><button class="active" id="store">${e.crates.length ? "Próximo baú" : "Voltar ao mar"}</button></div></div>`;
+					kg("store").onclick = () => {
+						c(), kg("strike")?.focus();
+					}, kg("store").focus();
+					return;
+				}
 				let [s, l] = d.split("-");
 				o.innerHTML = `<div class="reward"><div class="count">✦ &nbsp; Nova peça · ${rg[s]} &nbsp; ✦</div>
         <div class="postcard"><canvas id="prizeLook" width="640" height="400" aria-label="Prévia da peça"></canvas></div>

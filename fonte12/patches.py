@@ -379,3 +379,39 @@ once("""	let m = !sf.gpu && n === 1 ? .625 : n;
 once('_e = (e, t) => (e ? 1.1 : 1) * (t & 4 ? 1.25 : 1);', '_e = (e, t) => (e ? 1.3 : 1) * (t & 4 ? 1.25 : 1);')
 once('leva dois pets, navega 10% mais rápido e recebe', 'leva dois pets, navega 30% mais rápido e recebe')
 once('${i ? "+10% de velocidade" : "Velocidade padrão"}', '${i ? "Velocidade ×1,3" : "Velocidade ×1"}')
+# ---------- Baús continuam vindo depois de ter todas as peças (21/12/2026) ----------
+# Antes: com todas as peças liberadas, o jogo parava de dar baú. Agora o baú cai no mesmo ritmo e,
+# sem peça nova, vira "Tesouro do mar": uma cor de bicho que falta ou, se não faltar nenhuma, 10 min de renda na hora.
+once('\tlet r = e.unlocked.length + e.crates.length;\n\tif (r >= cg.length) return;',
+     '\tlet r = e.unlocked.length + e.crates.length, mmFull = cg.every((t) => e.unlocked.includes(t) || e.crates.some((e) => e.id === t));')
+once('\tlet s = cg.filter((t) => !e.unlocked.includes(t) && !e.crates.some((e) => e.id === t)), c = s[Math.floor(a() * s.length)];',
+     '\tlet s = cg.filter((t) => !e.unlocked.includes(t) && !e.crates.some((e) => e.id === t)), c = mmFull ? "bonus" : s[Math.floor(a() * s.length)];')
+once('if (!(!t || ++t.taps < 4)) return e.crates.shift(), e.unlocked.push(t.id), e.unread.push(t.id), t.id;',
+     'if (!(!t || ++t.taps < 4)) return e.crates.shift(), t.id !== "bonus" && (e.unlocked.push(t.id), e.unread.push(t.id)), t.id;')
+once('\t\t\ts(l.taps), i(), n(), e.sound && km(l.taps);',
+     '\t\t\ts(l.taps), d === "bonus" && (kg("hint").textContent = "Tesouro encontrado!"), i(), n(), e.sound && km(l.taps);')
+once('\t\t\t\tif (!u.isConnected || !a.open) return;\n\t\t\t\tlet [s, l] = d.split("-");',
+     '''\t\t\t\tif (!u.isConnected || !a.open) return;
+\t\t\t\tif (d === "bonus") {
+\t\t\t\t\tlet R = globalThis.mmChestFull?.() || { txt: "Tesouro do mar" };
+\t\t\t\t\to.innerHTML = `<div class="reward"><div class="count">✦ &nbsp; Tesouro do mar &nbsp; ✦</div><p class="mmLead">Você já tem todas as peças. Este baú trouxe:</p><h3>${R.txt}</h3><div class="seg"><button class="active" id="store">${e.crates.length ? "Próximo baú" : "Voltar ao mar"}</button></div></div>`;
+\t\t\t\t\tkg("store").onclick = () => {
+\t\t\t\t\t\tc(), kg("strike")?.focus();
+\t\t\t\t\t}, kg("store").focus();
+\t\t\t\t\treturn;
+\t\t\t\t}
+\t\t\t\tlet [s, l] = d.split("-");''')
+once('\t\tglobalThis.mmChest = (t) => {\n\t\t\tp.chests++;', '''\t\tglobalThis.mmChestFull = () => {
+\t\t\tp.chests++;
+\t\t\tlet own = Object.keys(p.pets).filter((k) => p.pets[k].skins.length < b[k].skins.length), txt;
+\t\t\tif (own.length) {
+\t\t\t\tlet k = own[Math.floor(Math.random() * own.length)], have = p.pets[k].skins, free = b[k].skins.map((x, i) => i).filter((i) => !have.includes(i)), o = free[Math.floor(Math.random() * free.length)];
+\t\t\t\thave.push(o), txt = "Nova cor para o " + b[k].name.toLowerCase() + ": " + b[k].skins[o].name;
+\t\t\t} else {
+\t\t\t\tlet v = Math.max(5, Math.round(mmRate(p) * 10 / 60));
+\t\t\t\tp.coins += v, p.earned += v, txt = "+" + u(v) + " moedas (10 min de renda)";
+\t\t\t}
+\t\t\treturn g(), E(), ut(), { txt };
+\t\t};
+\t\tglobalThis.mmChest = (t) => {
+\t\t\tp.chests++;''')
