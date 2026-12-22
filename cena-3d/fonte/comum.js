@@ -1,6 +1,6 @@
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
-// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → capricho → enseada → regioes → barco → vida → particulas → ape → filtro → cena
+// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → capricho → deperto → enseada → regioes → barco → vida → particulas → ape → filtro → cena
 // Nada aqui lê nem grava no navegador: o save do jogo não é tocado.
 const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
 const pedido = new URLSearchParams(location.search);

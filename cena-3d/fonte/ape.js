@@ -8,11 +8,11 @@ const aPe = { ligado: false, regiao: null, mapa: null, gente: null, x: 0, y: 0, 
 // ---------- mapa de onde dá para pisar, tirado do próprio desenho da ilha: serve para qualquer ilha que preencha R.chaoAPe
 const CELULA = .1;
 function mapaDeAndar(R) {
-	const { terra, pisos, P, I, troncos, volumes, caixa: [x0, x1, z0, z1] } = R.chaoAPe, nx = Math.ceil((x1 - x0) / CELULA), nz = Math.ceil((z1 - z0) / CELULA), chao = new Float32Array(nx * nz), tipo = new Uint8Array(nx * nz); // tipo: 1 = parede, 2 = piso feito à mão (tem degrau)
+	const { terra, pisos, troncos, volumes, caixa: [x0, x1, z0, z1] } = R.chaoAPe, nx = Math.ceil((x1 - x0) / CELULA), nz = Math.ceil((z1 - z0) / CELULA), chao = new Float32Array(nx * nz), tipo = new Uint8Array(nx * nz); // tipo: 1 = parede, 2 = piso feito à mão (tem degrau)
 	const alto = k(JEITO.alto + .05), pe = k(.5), altoDoPiso = (x, z) => { let y = -9; for (const p of pisos) { const u = x - p.x, v = z - p.z, c = cos(p.giro), s = sin(p.giro), h = p.y(c * u - s * v, s * u + c * v); if (h > y) y = h; } return y; };
 	for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = x0 + (i + .5) * CELULA, z = z0 + (j + .5) * CELULA, q = i * nz + j, h = terra.chaoEm(x, z), p = altoDoPiso(x, z); chao[q] = max(h, p); if (p > h) tipo[q] = 2; else if (terra.aguaEm(x, z) < -.45) tipo[q] = 1; }
 	const tapa = (x, y, z) => { const i = floor((x - x0) / CELULA), j = floor((z - z0) / CELULA); if (i < 0 || j < 0 || i >= nx || j >= nz) return; const q = i * nz + j, h = y - chao[q]; if (h > pe && h < alto) tipo[q] |= 1; };
-	for (let t = 0; t < I.length; t += 3) { // risca cada peça do desenho no mapa
+	for (const [P, I] of R.chaoAPe.pecas) for (let t = 0; t < I.length; t += 3) { // risca cada peça do desenho no mapa
 		const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, ax = P[a], ay = P[a + 1], az = P[a + 2], ux = P[b] - ax, uy = P[b + 1] - ay, uz = P[b + 2] - az, vx = P[c] - ax, vy = P[c + 1] - ay, vz = P[c + 2] - az, n = Math.ceil(max(Math.hypot(ux, uy, uz), Math.hypot(vx, vy, vz), Math.hypot(ux - vx, uy - vy, uz - vz)) / (CELULA * .8)) || 1;
 		for (let i = 0; i <= n; i++) for (let j = 0; i + j <= n; j++) tapa(ax + (ux * i + vx * j) / n, ay + (uy * i + vy * j) / n, az + (uz * i + vz * j) / n);
 	}
@@ -104,12 +104,12 @@ function amarra(t) {
 const pescadorDoBarco = (v) => { const c = barco.boat.getObjectByName("fisher-head"); if (c) c.parent.visible = v; };
 const podeDescer = () => viagem.etapa === "pesca" && !!regiaoAgora.chaoAPe;
 function desce(x, z, giro) {
-	if (aPe.ligado || !podeDescer()) return; const R = aPe.regiao = regiaoAgora, C = R.chaoAPe; aPe.mapa = C.mapa ??= mapaDeAndar(R), C.P = C.I = null; aPe.gente ??= criaPescador(); R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true;
+	if (aPe.ligado || !podeDescer()) return; const R = aPe.regiao = regiaoAgora, C = R.chaoAPe; if (!R.deperto) montaDePerto(R), C.pecas.push([C.mais.P, C.mais.I]); aPe.mapa = C.mapa ??= mapaDeAndar(R), C.pecas = [], C.mais = null; mostraDePerto(R, true); aPe.gente ??= criaPescador(); R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true;
 	aPe.x = x ?? C.partida[0], aPe.z = z ?? C.partida[1], aPe.giro = giro ?? C.partida[2], aPe.y = aPe.mapa.alturaEm(aPe.x, aPe.z), aPe.vx = aPe.vz = aPe.ritmo = aPe.corre = 0, aPe.az = volteia(aPe.giro + PI), aPe.el = JEITO.cam.el, aPe.ligado = true;
 	desvia(aPe.mapa), pescadorDoBarco(false), U.uAPe.value = 1, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), mexeCorpo(0, 0), cameraAPe(1); document.body.classList.add("aterra"), avisa(); abre();
 }
 function embarca() {
-	if (!aPe.ligado) return; aPe.ligado = false, aPe.gente.raiz.visible = false, pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.y = 0, boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
+	if (!aPe.ligado) return; aPe.ligado = false, aPe.gente.raiz.visible = false, mostraDePerto(aPe.regiao, false), pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.y = 0, boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
 }
 let trocando = false;
 function trocaDeModo() { // escurece, troca e clareia

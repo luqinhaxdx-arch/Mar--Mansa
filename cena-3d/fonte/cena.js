@@ -88,7 +88,7 @@ function quadro(t, dt, seco) {
 	boiando.updateMatrixWorld(true), barco.boat.localToWorld(luzB.set(...B.luz)), U.uLamp.value.copy(luzB), halo.position.copy(luzB), halo.visible = U.uForcaLamp.value > .01;
 	const lc = barco.boat.getObjectByName("chalana-lamp"); if (lc) lc.children[1].visible = !(lc.children[2].visible = halo.visible);
 	chuva.visible = tempo.chuva > .02, respingo.visible = v > .02;
-	nada(t); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size) comandos(dt); aPe.ligado ? cameraAPe(seco ? 1 : dt) : posicionaCamera(dt);
+	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size) comandos(dt); aPe.ligado ? cameraAPe(seco ? 1 : dt) : posicionaCamera(dt);
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
 	linhaAr((k, p) => aPe.ligado ? p.set(0, -40, k) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
@@ -120,6 +120,7 @@ function aplica() { // passa as escolhas para os sombreadores
 	const sim = (k) => Q[k] === "sim" ? 1 : 0, T = Q.sombras === "suaves" ? 2048 : 1024;
 	U.uTexto.value = sim("texturas"), U.uRelevoOn.value = sim("relevo"), U.uOclusao.value = sim("oclusao"), U.uSuave.value = Q.sombras === "suaves" ? 1 : 0, U.uSombraOn.value = Q.sombras === "nao" ? 0 : 1, U.uTamSombra.value = T;
 	if (sombra.width !== T) sombra.dispose(), sombra = alvoTx(T, T), sombra.texture.type = 1015, sombra.texture.minFilter = sombra.texture.magFilter = 1003, U.uSombra.value = sombra.texture;
+	if (aPe.ligado) mostraDePerto(aPe.regiao, true);
 	refazObra(), refazTelas = apoio.sujo = true;
 	for (const b of document.querySelectorAll("[data-op]")) b.setAttribute("aria-pressed", Q[b.dataset.op] === b.dataset.v);
 	for (const b of document.querySelectorAll("[data-nivel]")) b.setAttribute("aria-pressed", b.dataset.nivel === Q.nivel && OPCOES.every(([k]) => Q[k] === NIVEIS[Q.nivel][k]));
@@ -143,7 +144,7 @@ if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)), navega(PARTIDA + .01); for (let i = 0; i < 200; i++) navega(num("indo", 5) / 200), flutua(1 / 60); camVel = viagem.vel; }
 }
-if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo }; } // ?ape=x,z,giro,câmera para testar num ponto certo
+if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;
 function anda(agora) {

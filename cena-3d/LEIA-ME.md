@@ -88,6 +88,9 @@ para liberar outra região, ela só precisa preencher `R.chaoAPe` (chão, pisos,
 Velocidade, tamanho e câmera ficam juntos em `JEITO`. O corpo é provisório: o personagem definitivo entra no lugar de `criaPescador()` e `mexeCorpo()`.
 `?ape` no endereço já abre a pé; `?ape=x,z,giro,câmera` abre num ponto certo.
 
+**De perto (`deperto.js`):** camada que só é montada quando ele desce e some quando volta ao barco: mato rasteiro que deita onde ele pisa, pedrinhas, conchas e os miúdos da casa.
+As roupas do varal (`varalVivo`) são tecido de verdade: malha de pontos presa nos pregadores, com peso, vento do clima e o corpo do pescador. Cada nova ilha explorável precisa da sua camada de perto.
+
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 
 Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`, Ilhas do Norte de perto em `fotos/ilhas-do-norte/`.

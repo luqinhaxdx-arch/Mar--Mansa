@@ -138,11 +138,13 @@ function passarela(m, alt, baixo) {
 function varal(m, C = 5.2) {
 	for (const s of [-1, 1]) m.em(s * C / 2, 0, 0, () => { m.vara([0, -.3, 0], [0, 2.1, 0], .06, TOM.ripa, 7), m.em(0, 1.98, 0, () => m.bloco(.09, .09, .74, TOM.madeiras[1], .025)), m.vara([s * .02, 1.4, 0], [s * .85, -.1, 0], .02, TOM.corda, 5), m.vara([0, 1.55, 0], [0, 1.95, .3], .025, TOM.ripa, 5); }, { rz: -s * .03 });
 	const y = (x, k = 0) => 2 - .24 * (1 - (x / (C / 2)) ** 2) - .02 * k; for (const z of [-.3, .3]) m.tubo(Array.from({ length: 13 }, (_, i) => { const x = (i / 12 - .5) * C; return [x, y(x, 0), z]; }), .014, TOM.cal2, 5);
+	m.finge(() => { // as roupas de verdade, com física, estão em deperto.js; aqui só o mesmo sorteio de antes
 	const prende_ = (x) => m.em(x, y(x) + .01, .3, () => m.bloco(.035, .1, .05, TOM.madeiras[0], .01));
 	m.com({ vento: .035 }, () => {
 		for (const [x, w, h, c] of [[-1.95, .8, 1.05, (u, v) => floor(v * 6 + .01) % 2 ? TOM.cal : TOM.porta], [.05, .95, 1.15, () => TOM.amarelo], [2, .72, .9, (u, v) => floor(v * 5 + .01) % 2 ? TOM.vermelho : TOM.cal]]) { m.pano((u, v) => [x + (u - .5) * w, y(x + (u - .5) * w) - v * h, .3 + .07 * sin(u * 8 + v * 3) * v + .05 * v], 10, 12, c), prende_(x - w * .42), prende_(x + w * .42); }
 		m.em(-1, y(-1) - .02, .3, () => m.recorte([[-.2, 0], [.2, 0], [.52, -.2], [.42, -.42], [.26, -.32], [.27, -.82], [-.27, -.82], [-.26, -.32], [-.42, -.42], [-.52, -.2]], .05, TOM.vermelho)), prende_(-1.15), prende_(-.85); m.em(1.08, y(1.08) - .02, .3, () => m.recorte([[-.26, 0], [.26, 0], [.32, -.82], [.05, -.84], [0, -.34], [-.05, -.84], [-.32, -.82]], .05, TOM.porta2)), prende_(.88), prende_(1.28);
-	});
+	}); });
+	varal.corda = y;
 	m.em(.4, 0, .95, () => { m.torno([[.24, 0], [.33, .3], [.36, .31], [.3, .3], [.22, .06], [.001, .06]], TOM.corda, 12); m.em(0, .26, 0, () => m.bola(.26, .12, .26, TOM.cal, { n: 7 })), m.em(.1, .33, .05, () => m.bola(.14, .09, .12, TOM.vermelho, { n: 6 })); });
 }
 function guardaSol(m) {
@@ -220,8 +222,9 @@ function enseada(R, o) {
 		for (let k = 0, n = 0; n < rx * .9 && k < 900; k++) { const u = x + vai(-rx, rx) * 1.2, v = z + vai(-rx, rx) * 1.2; if (t.D(u, v) > 5 && ruidoJS(u * .07, v * .07) > .42) longe[r() < .8 ? "pinho" : "redonda"].push([u, t.H(u, v) - .1, v, r() < .8 ? vai(9, 15) : vai(7, 10), tinta(cores.pinho[floor(r() * 4)]), r() * 6]), n++; }
 	}); R.verde.longe = [...semeia(molde("pinho", false), longe.pinho, G2), ...semeia(molde("redonda", false), longe.redonda, G2)];
 
+	varalVivo(R, G, doVaral[0], H(...doVaral), doVaral[1], .12, varal.corda); R.paraPerto = { terra: D_, casa, farol, G };
 	// para andar a pé: pisos feitos à mão (medidas da peça), troncos, paredes para a câmera, onde ele desce e onde o barco fica
-	{ const P = PASSARELA, tab = .045, fB = fy - .25, dir = [-cos(giraCais), sin(giraCais)], ini = noCais(6.6, -.2); R.chaoAPe = { terra: D_, P: m.P, I: m.I, caixa: [-6, 104, -134, -64], pisos: [
+	{ const P = PASSARELA, tab = .045, fB = fy - .25, dir = [-cos(giraCais), sin(giraCais)], ini = noCais(6.6, -.2); R.chaoAPe = { terra: D_, pecas: [[m.P, m.I]], caixa: [-6, 104, -134, -64], pisos: [
 		{ x: cais[0], z: cais[1], giro: giraCais, y: (u, v) => u > -.16 && u < 13.05 && abs(v) < 1.03 ? 1.05 + tab : abs(u - P.x) < P.larga / 2 && v < -1 && v > -P.fim - .15 ? entre(1.05, finalDaRampa, max(0, (-v - P.plano) / (P.fim - P.plano))) + tab : -9 },
 		{ x: casa[0], z: casa[1], giro: casa[2], y: (u, v) => abs(u) < 3.42 && v > 2.1 && v < 3.95 ? 1.83 : abs(u) < 1 && v >= 3.95 && v < 4.68 ? entre(1.83, 1.45, (v - 3.95) / .73) : -9 },
 		{ x: farol[0], z: farol[1], giro: -.22, y: (u, v) => abs(u) < .92 && v > 1.4 && v < 2.1 ? fB + .95 * .78 : abs(u) < .98 && v >= 2.1 && v < 2.85 ? entre(fB + .95 * .78, fB + .1, (v - 2.1) / .75) : -9 }],
