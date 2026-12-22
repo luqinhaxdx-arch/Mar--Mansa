@@ -32,7 +32,7 @@
 
 ## Pendências
 - Mato e flores continuam se deitando quando ele passa; não são obstáculo.
-- As roupas do varal não escurecem com a chuva como a dele.
+- As roupas do varal escurecem junto com o chão, de leve; não têm as manchas da roupa dele.
 - Sem som de chuva, passo ou água.
 - Não testado num PC fraco de verdade, no Edge, no celular nem com controle.
 

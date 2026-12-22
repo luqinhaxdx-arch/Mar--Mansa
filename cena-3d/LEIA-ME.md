@@ -43,7 +43,9 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `mar.js` | água, reflexo, rastro, chuva na água e silhuetas dos peixes |
 | `ilhas.js` | oficina: terra, árvores, casas, faróis, rochas, arcos, cais, veleiros |
 | `arvores.js` | árvores fractais (redonda, pinheiro, palmeira, seca), arbusto, junco e capim |
+| `chuva.js` | mapa de onde a chuva bate, pingos e chão molhado |
 | `capricho.js` | oficina das regiões modeladas à mão: peças de beirada arredondada, terreno macio, chão pintado, plantas em massa e sombra fina |
+| `molhado.js` | roupa e bota que molham e secam, pegadas e respingo do pé |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
