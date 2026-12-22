@@ -71,7 +71,7 @@ if os.environ.get('MM_DEBUG'):
 assert h.count('data-release="v4"') == 1
 ver = hashlib.sha256(h.encode()).hexdigest()[:12]
 h = h.replace('data-release="v4"', 'data-release="' + ver + '"')
-out.write_text(h, encoding='utf-8')
+out.write_text(h, encoding='utf-8', newline='\n')
 if not os.environ.get('MM_DEBUG'):
-    (here.parent / 'version.txt').write_text(ver + '\n')
+    (here.parent / 'version.txt').write_text(ver + '\n', newline='\n')
 print('ok', ver, len(h.encode()))
