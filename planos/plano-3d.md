@@ -7,6 +7,9 @@ Decidido com o dono em 22/12/2026.
 - Um **segundo jogo, clone do atual**, todo em 3D. O jogo de hoje não muda e continua no ar.
 - Câmera em **órbita**: gira 360 graus em volta do barco. A vista normal continua parecida com a de hoje.
 - Lugares apertados (Amazônia: muitas árvores e um rio estreito) terão câmera mais fechada.
+- **Manter a identidade visual do jogo de hoje**, inclusive já na cena de teste: mesmas cores, formas,
+  personagens, barco, clima e interface. A mudança é passar para 3D e refinar, não trocar de estilo.
+  Comparar lado a lado com o Mar Aberto atual (a referência que o dono mais gosta).
 - Visual cartunesco e pincelado, refinado e bonito. Nada de foto realista.
 - Pesca calma e relaxante, porém épica. Quem quiser mergulhar tem história e expedições
   (referência: Sea of Thieves, mas sem primeira pessoa). O pescador pesca sozinho e o jogador guia a jornada.
