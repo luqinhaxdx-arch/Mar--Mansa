@@ -87,8 +87,10 @@ function farolzinho(m) {
 		for (let i = 0; i < 26; i++) { const y = m.vai(.4, 9.8), a = m.r() * 6.283, v = floor(y / faixa) % 2; if (abs(y % faixa - faixa / 2) > .5) continue; m.em(0, y, 0, () => m.em(0, 0, R(y) - .015, () => m.bloco(.34, .13, .06, v ? "#efe1c3" : "#cb5746", .025)), { ry: a }); }
 		// janelas subindo em volta, com moldura e pingadeira
 		for (const [y, a] of [[5.3, .12], [7.5, -.35], [5.2, 1.9], [8.2, 2.7], [4.6, -2.2]]) m.em(0, y, 0, () => m.em(0, 0, R(y) - .02, () => { m.com({ luz: 1 }, () => m.bloco(.4, .62, .1, TOM.vidro, .02, { q: 0 })); for (const s of [-1, 1]) m.em(s * .25, 0, .03, () => m.bloco(.12, .78, .17, TOM.cal2, .03)); m.em(0, -.4, .06, () => m.bloco(.74, .11, .28, TOM.cal2, .03)); for (let k = 0; k < 5; k++) { const t = (k - 2) * .42; m.em(sin(t) * .27, .32 + cos(t) * .12, .04, () => m.bloco(.17, .15, .19, k % 2 ? TOM.cal : TOM.cal2, .03), { rz: -t }); } m.em(0, .02, .06, () => { m.bloco(.035, .6, .04, TOM.ferro, .01), m.bloco(.4, .035, .04, TOM.ferro, .01); }); }), { ry: a });
-		// porta em arco com degraus
+		// o farol não tem porta: ele serve para se achar no mar. O sorteio é gasto do mesmo jeito para o resto da ilha não mudar
+		m.finge(() => {
 		m.em(0, 1.45, R(0) - .62, () => m.bloco(2.3, 3.1, 1.3, TOM.cal2, .1)); m.em(0, 0, R(0) - .06, () => { for (let i = 0; i < 4; i++) m.em((i - 1.5) * .22, .82 + (i % 3 ? .1 : 0), .12, () => m.bloco(.21, 1.6 + (i % 3 ? .2 : 0), .1, i % 2 ? TOM.porta : "#63b0bd", .025)); for (const s of [-1, 1]) for (let y = 0; y < 5; y++) m.em(s * .54, .16 + y * .32, .1, () => m.bloco(y % 2 ? .26 : .2, .3, .34, um_de(m, TOM.pedras), .05)); for (let k = 0; k < 7; k++) { const t = (k - 3) * .46; m.em(sin(t) * .54, 1.62 + cos(t) * .45, .1, () => m.bloco(.27, .26, .36, um_de(m, TOM.pedras), .05), { rz: -t }); } for (const y of [.45, 1.3]) m.em(-.06, y, .18, () => m.bloco(.62, .06, .03, TOM.ferro, .01)); m.em(.3, .85, .2, () => m.bola(.05, .05, .05, TOM.latao, { n: 6 })); m.em(.84, 1.2, .2, () => lanterna(m, .7)); m.tubo([[.6, 1.42, .1], [.74, 1.52, .18], [.84, 1.42, .2]], .02, TOM.ferro, 5); }, { s: 1.85 }); for (let i = 0; i < 4; i++) m.em(0, -.12 - i * .24, R(0) + .45 + i * .3, () => m.bloco(2.3 + i * .2, .24, .8, um_de(m, TOM.pedras), .06));
+		});
 		// varanda: mãos-francesas, piso, guarda-corpo
 		m.em(0, 10.4, 0, () => {
 			m.torno([[1.12, -.35], [1.2, -.22], [1.22, -.05], [1.5, .12], [1.66, .16]], TOM.cal2, N); for (let i = 0; i < 14; i++) m.em(0, 0, 0, () => m.em(0, -.12, 1.32, () => { m.bloco(.12, .3, .4, TOM.ferro, .03), m.em(0, -.22, -.12, () => m.bloco(.1, .22, .16, TOM.ferro, .03)); }), { ry: i / 14 * 6.283 });
@@ -177,8 +179,9 @@ function enseada(R, o) {
 	const E_ = terreno({ semente: 5, escala: ESCALA, manchas: [[-33, -112, 16, 11, .25], [-55, -103, 25, 18, .35], [-81, -95, 22, 17, .42]], morros: [[-58, -107, 24, 8, 15], [-83, -97, 19, 6, 15], [-36, -113, 12, 2, 9]], areia: (x, z) => 2 + 5 * suave(-110, -101, z) * suave(-50, -36, x) });
 	const T = (x, z) => D_.D(x, z) > E_.D(x, z) ? D_ : E_, H = (x, z) => T(x, z).H(x, z), malhas = [];
 	const poeM = (g, pele, ordem = 2.5) => { const q = poe(g, pele, ordem, G); q.frustumCulled = true, q.layers.enable(2), q.layers.enable(3), q.layers.enable(5), malhas.push(q); return q; };
-	for (const t of [D_, E_]) poeM(t.chao, peleSolo), poe(t.praia, pelePraia, 2.4, G).frustumCulled = true;
+	for (const t of [D_, E_]) poeM(t.chao, peleSolo);
 
+	const molhados = [], naFaixa = (d) => d > -10; // pedras e estacas dentro da faixa da costa ganham espuma lá, não um anel solto
 	// construções
 	m.em(casa[0], 1.42, casa[1], () => casinha(m), { ry: casa[2] }); const fy = H(...farol); m.em(farol[0], fy - .25, farol[1], () => farolzinho(m), { ry: -.22, s: .78 });
 	const giraCais = -.98, estacas = (() => { let e; m.em(cais[0], 0, cais[1], () => { e = caisinho(m); }, { ry: giraCais }); return e; })(), noCais = (x, z) => [cais[0] + cos(giraCais) * x + sin(giraCais) * z, cais[1] - sin(giraCais) * x + cos(giraCais) * z];
@@ -191,14 +194,16 @@ function enseada(R, o) {
 	for (const [x, z, s, c] of [[37, -94.5, .22, "#e8876a"], [28, -95.4, .18, TOM.amarelo], [47, -95, .2, "#f2a08a"]]) m.em(x, H(x, z), z, () => estrela(m, s, c), { ry: x }); for (let i = 0; i < 40; i++) { const x = vai(6, 60), z = vai(-104, -86), d = D_.D(x, z); if (d > .3 && d < 5) m.em(x, H(x, z) + .01, z, () => m.bola(vai(.05, .12), .05, vai(.05, .1), um_de(m, ["#fff3dc", "#e9d3ae", "#c9cdbf", "#f3c9ae"]), { n: 5 })); }
 
 	// pedras em grupinhos, na beira e na água
-	const grupo = (x, z, s, n) => { for (let i = 0; i < n; i++) { const a = i * 2.1 + r() * 2, q = i ? s * vai(.8, 1.5) : 0, k = i ? s * vai(.3, .6) : s, px = x + cos(a) * q, pz = z + sin(a) * q * .8, d = T(px, pz).D(px, pz), y = max(-.25, H(px, pz)); m.em(px, y + k * .16, pz, () => m.pedra(k * vai(1, 1.35), k * vai(.62, .85), k, um_de(m, TOM.pedras), i ? 9 : 13), { ry: r() * 6 }); if (d < k * .8) { const [u, v] = paraRegiao(px, pz); o.beira(Array.from({ length: 26 }, (_, j) => [u + cos(j / 26 * 6.283) * k * 1.12 * ESCALA, v + sin(j / 26 * 6.283) * k * ESCALA]), 2.2, .8); } if (!i && s > 1.1 && d < 1.5) { const [u, v] = paraRegiao(px, pz); o.emite("espirro", u, 0, v, 3, k * 1.25 * ESCALA); } } };
+	const grupo = (x, z, s, n) => { for (let i = 0; i < n; i++) { const a = i * 2.1 + r() * 2, q = i ? s * vai(.8, 1.5) : 0, k = i ? s * vai(.3, .6) : s, px = x + cos(a) * q, pz = z + sin(a) * q * .8, d = T(px, pz).D(px, pz), y = max(-.25, H(px, pz)); m.em(px, y + k * .16, pz, () => m.pedra(k * vai(1, 1.35), k * vai(.62, .85), k, um_de(m, TOM.pedras), i ? 9 : 13), { ry: r() * 6 }); if (d < k * .8 && naFaixa(d)) molhados.push([px, pz, k * 1.02]); else if (d < k * .8) { const [u, v] = paraRegiao(px, pz); o.beira(Array.from({ length: 26 }, (_, j) => [u + cos(j / 26 * 6.283) * k * 1.12 * ESCALA, v + sin(j / 26 * 6.283) * k * ESCALA]), 2.2, .8); } if (!i && s > 1.1 && d < 1.5) { const [u, v] = paraRegiao(px, pz); o.emite("espirro", u, 0, v, 3, k * 1.25 * ESCALA); } } };
 	for (const [x, z, s, n] of [[-3.5, -110, 1.3, 5], [1, -105.4, .9, 4], [52, -86.8, 1.7, 6], [60, -81.5, 1.2, 5], [72, -76, 1.8, 6], [84, -66.5, 1.5, 5], [-17.5, -110.5, 1.2, 5], [-22, -104, .8, 4], [-37, -96.4, 1.7, 6], [-46, -88.5, 1.3, 5], [-61, -85.5, 1.8, 6], [-75, -78.5, 1.4, 5], [36, -113.5, .9, 4], [58, -104, 1.1, 4], [-48, -98, .9, 4], [-66, -92, 1.2, 4], [20, -124, 1.4, 5], [48, -128, 1.7, 5], [-50, -120, 1.6, 5], [-78, -106, 1.5, 5]]) grupo(x, z, s, n);
-	for (const e of estacas) { const [x, z] = noCais(e[0], e[1]); if (D_.D(x, z) < .4) o.beira(Array.from({ length: 20 }, (_, j) => { const [u, v] = paraRegiao(x, z); return [u + cos(j / 20 * 6.283) * .38, v + sin(j / 20 * 6.283) * .38]; }), .8, .7); }
+	for (const e of estacas) { const [x, z] = noCais(e[0], e[1]); if (D_.D(x, z) < .4) naFaixa(D_.D(x, z)) ? molhados.push([x, z, .16]) : o.beira(Array.from({ length: 20 }, (_, j) => { const [u, v] = paraRegiao(x, z); return [u + cos(j / 20 * 6.283) * .38, v + sin(j / 20 * 6.283) * .38]; }), .8, .7); }
 	if (pedido.has("regua")) { // o de sempre na praia e no cais; o maior, como uma skin grande, nas portas
 		const p = noCais(7, 0), f = [farol[0] + sin(-.22) * 2.1, farol[1] + cos(-.22) * 2.1]; m.em(casa[0] + sin(casa[2]) * 2.75, 1.84, casa[1] + cos(casa[2]) * 2.75, () => regua(m, 1.15, 2.1), { ry: casa[2] }); m.em(p[0], 1.1, p[1], () => regua(m)); m.em(35.5, H(35.5, -96), -96, () => regua(m)); m.em(f[0], fy - .25 + .95 * .78, f[1], () => regua(m, 1.15, 2.1), { ry: -.22 });
 	}
 	const finalDaRampa = H(...noCais(PASSARELA.x, -PASSARELA.fim)) + .02; m.em(cais[0], 0, cais[1], () => passarela(m, 1.05, finalDaRampa), { ry: giraCais });
-	for (const z of [3.4, 5.7]) for (const s of [-1, 1]) { const [x, y] = noCais(PASSARELA.x + s * 1.06, -z); if (D_.D(x, y) < .4) o.beira(Array.from({ length: 20 }, (_, j) => { const [u, v] = paraRegiao(x, y); return [u + cos(j / 20 * 6.283) * .34, v + sin(j / 20 * 6.283) * .34]; }), .8, .7); }
+	for (const z of [3.4, 5.7]) for (const s of [-1, 1]) { const [x, y] = noCais(PASSARELA.x + s * 1.06, -z); if (D_.D(x, y) < .4) naFaixa(D_.D(x, y)) ? molhados.push([x, y, .16]) : o.beira(Array.from({ length: 20 }, (_, j) => { const [u, v] = paraRegiao(x, y); return [u + cos(j / 20 * 6.283) * .34, v + sin(j / 20 * 6.283) * .34]; }), .8, .7); }
+	{ const a = noCais(1, 0), b = noCais(13, 0), bx = b[0] - a[0], bz = b[1] - a[1]; poeCosta(R, G, [D_, E_], { escala: ESCALA, obstaculos: molhados, abrigo: (x, z) => { const t = min(1, max(0, ((x - a[0]) * bx + (z - a[1]) * bz) / (bx * bx + bz * bz))); return entre(.38, 1, suave(3.5, 10, Math.hypot(x - a[0] - bx * t, z - a[1] - bz * t))); } }); R.costa.olho = [34, -66];
+		for (const [x, z, gx, gz] of R.costa.beirada) { const [u, v] = paraRegiao(x, z), q = gira2(gx, gz); o.emite("borrifo", u, 0, v, 7, roda(Math.atan2(q[1], q[0]), 2 * PI)); } for (const [x, z, k] of molhados) if (k < .2) { const [u, v] = paraRegiao(x, z); o.emite("espirro", u, 0, v, 2, .35); } }
 	poeM(m.geo(), peleCapricho); R.triangulosM = m.I.length / 3 + D_.triangulos + E_.triangulos;
 
 	// ---------- plantas: em grupos, com clareiras, para o morro não ficar com cara de escova
@@ -226,15 +231,14 @@ function enseada(R, o) {
 	// para andar a pé: pisos feitos à mão (medidas da peça), troncos, paredes para a câmera, onde ele desce e onde o barco fica
 	{ const P = PASSARELA, tab = .045, fB = fy - .25, dir = [-cos(giraCais), sin(giraCais)], ini = noCais(6.6, -.2); R.chaoAPe = { terra: D_, pecas: [[m.P, m.I]], caixa: [-6, 104, -134, -64], pisos: [
 		{ x: cais[0], z: cais[1], giro: giraCais, y: (u, v) => u > -.16 && u < 13.05 && abs(v) < 1.03 ? 1.05 + tab : abs(u - P.x) < P.larga / 2 && v < -1 && v > -P.fim - .15 ? entre(1.05, finalDaRampa, max(0, (-v - P.plano) / (P.fim - P.plano))) + tab : -9 },
-		{ x: casa[0], z: casa[1], giro: casa[2], y: (u, v) => abs(u) < 3.42 && v > 2.1 && v < 3.95 ? 1.83 : abs(u) < 1 && v >= 3.95 && v < 4.68 ? entre(1.83, 1.45, (v - 3.95) / .73) : -9 },
-		{ x: farol[0], z: farol[1], giro: -.22, y: (u, v) => abs(u) < .92 && v > 1.4 && v < 2.1 ? fB + .95 * .78 : abs(u) < .98 && v >= 2.1 && v < 2.85 ? entre(fB + .95 * .78, fB + .1, (v - 2.1) / .75) : -9 }],
+		{ x: casa[0], z: casa[1], giro: casa[2], y: (u, v) => abs(u) < 3.42 && v > 2.1 && v < 3.95 ? 1.83 : abs(u) < 1 && v >= 3.95 && v < 4.68 ? entre(1.83, 1.45, (v - 3.95) / .73) : -9 }],
 		troncos: [...L.pinho.map((p) => [p[0], p[2], p[3] * .15]), ...L.manso.map((p) => [p[0], p[2], p[3] * .055]), ...L.redonda.map((p) => [p[0], p[2], p[3] * .06]), ...L.arbusto.map((p) => [p[0], p[2], p[3] * .36])],
 		volumes: [{ x: casa[0], z: casa[1], giro: casa[2], w: 3.4, d: 2.2, y0: 0, y1: 5.2 }, { x: casa[0] + sin(casa[2]) * 3, z: casa[1] + cos(casa[2]) * 3, giro: casa[2], w: 3.4, d: .1, y0: 9, y1: 9 }, { x: farol[0], z: farol[1], r: 1.55, y0: 0, y1: fB + 13 }],
 		partida: [...ini, Math.atan2(dir[0], dir[1])], vaga: { giro: giraCais, lado: (w) => noCais(4.7, 1.3 + w) } }; }
 
 	// luzes acesas à noite, fumaça, folhas e vaga-lumes
 	const noCasa = (x, y, z) => [casa[0] + cos(casa[2]) * x + sin(casa[2]) * z, 1.42 + y, casa[1] - sin(casa[2]) * x + cos(casa[2]) * z], emite = (tipo, p, n, raio) => { const [u, v] = paraRegiao(p[0], p[2]); o.emite(tipo, u, p[1] * ESCALA, v, n, raio); }, lc = noCais(12.8, -.35);
-	R.luzes = [noCasa(1, 1.9, 2.9), noCasa(-1.6, 1.5, 3.1), [lc[0], 3, lc[1]], [farol[0], fy + 3, farol[1] + 3.2]]; emite("fumaca", noCasa(1.65, 5.5, -.75), 12, 100.3);
+	R.luzes = [noCasa(1, 1.9, 2.9), noCasa(-1.6, 1.5, 3.1), [lc[0], 3, lc[1]], [0, -80, 0]]; emite("fumaca", noCasa(1.65, 5.5, -.75), 12, 100.3);
 	for (const k of ["redonda", "manso"]) for (const p of L[k]) if (r() < .5) emite("folha", [p[0], p[1] + p[3] * .7, p[2]], 2, 100 + p[3] * .35 * ESCALA); for (const p of L.arbusto) if (r() < .4) emite("vagalume", p, 2, 102.5);
 	{ const [u, v] = paraRegiao(...farol); o.farois.push({ x: u, y: (fy - .25 + 12.97 * .78) * ESCALA, z: v, h: 12 * ESCALA, vidro: 2 }); }
 	perto.regiao = R, perto.caixa = [-100, 106, -134, -64]; R.triangulosM += [...R.verde.fino, ...R.verde.miudo].reduce((s, q) => s + q.triangulos, 0);

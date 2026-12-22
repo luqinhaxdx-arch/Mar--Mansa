@@ -74,7 +74,7 @@ function pesca(t) {
 }
 function quadro(t, dt, seco) {
 	trabalha(primeiro || seco || viagem.etapa === "recolhe" && viagem.t > PARTIDA - .1 && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false;
-	U.uT.value = t, mede(), navega(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), flutua(dt), mexeCeu(t);
+	U.uT.value = t, mede(), navega(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), mexeCosta(t, dt, seco), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), flutua(dt), mexeCeu(t);
 	const v = viagem.vel, [etapa, passo1, naAgua] = pesca(t); U.uVel.value = v;
 	boiando.position.set(0, fisica.y - .17 + .05 * v, 0);
 	const vento = { power: .25 + .55 * tempo.temporal + .35 * v };

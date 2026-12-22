@@ -1,6 +1,6 @@
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
-// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → capricho → deperto → enseada → regioes → barco → vida → particulas → ape → filtro → cena
+// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → capricho → costa → deperto → enseada → regioes → barco → vida → particulas → ape → filtro → cena
 // Nada aqui lê nem grava no navegador: o save do jogo não é tocado.
 const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
 const pedido = new URLSearchParams(location.search);
@@ -49,18 +49,26 @@ const U = {
 	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 },
 	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
 	uEspelho: { value: 1 }, uPasso: { value: 0 }, uTexto: { value: 0 }, uRelevoOn: { value: 0 }, uOclusao: { value: 0 }, uSuave: { value: 0 }, uSombraOn: { value: 0 }, uTamSombra: { value: 1024 }, uReflexoBom: { value: 0 },
+	// ondas da praia: [fase, -, -, segundos entre ondas]; uCostaOn: 0 sem costa modelada por perto, 1 visto do barco, 2 a pé
+	uOnda: { value: [0, 0, 0, 6.6] }, uCosta: { value: null }, uMCosta: { value: new J.Matrix4() }, uCostaOn: { value: 0 }, uCentro: { value: V3() },
 	uAPe: { value: 0 }, uDono: { value: V3() }, uAO: { value: null }, uProf: { value: null }, uSombraIlha: { value: null }, uMIlha: { value: new J.Matrix4() },
 	uTexMato: { value: null }, uTexPedra: { value: null }, uTexAreia: { value: null }, uTexReboco: { value: null }, uTexMadeira: { value: null }, uTexTelha: { value: null }, uRelevo: { value: null }, uFolhas: { value: null }, uCadente: { value: V3() }
 };
 const GLSL_BASE = `
 precision highp float;
 uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
-float altura(vec2 p){ float h=0., s;
+uniform vec4 uOnda; uniform sampler2D uCosta; uniform mat4 uMCosta; uniform float uCostaOn; uniform vec3 uCentro;
+vec2 costa(vec2 p){ vec2 u=(uMCosta*vec4(p.x,0.,p.y,1.)).xz; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return vec2(60.,0.); vec4 t=texture2D(uCosta,u); return vec2(t.x*60.,t.y); }
+float mareta(vec2 p){ float h=0., s; // as ondas do mar aberto
 ${ONDAS.map((o, i) => `s=sin(dot(p,vec2(${n(o.x)},${n(o.z)}))*${n(o.k)}+uFase[${i}]); h+=uAlt[${i}]*(s+.22*s*s-.11);`).join("\n")}
-return h*(1.-smoothstep(60.,220.,length(p))); }
+return h*(1.-smoothstep(60.,220.+uCentro.y,length(p-uCentro.xz))); }
+float altura(vec2 p){ return mareta(p)*(uCostaOn>1.5?smoothstep(14.,60.,costa(p).x):1.); } // que se acalmam perto da areia
 float sorte(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
  return mix(mix(sorte(i),sorte(i+vec2(1,0)),f.x),mix(sorte(i+vec2(0,1)),sorte(i+vec2(1,1)),f.x),f.y); }
+// ondas da praia: cada uma tem número, tamanho e pedaços mais altos ou baixos
+float fila(vec2 M){ return uOnda.x+(ruido(M*.022)-.5)*1.5+.15*sin(M.x*.09+M.y*.07); }
+float tamOnda(float n,vec2 M){ n=mod(n,64.); return mix(.5,1.,sorte(vec2(n*.37,3.)))*(.55+.75*ruido(M*.04+n*5.3)); }
 vec3 hex(float r,float g,float b){ return pow(vec3(r,g,b)/255.,vec3(2.2)); }
 // neblina: encorpa com a distância e fica deitada na água
 vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); return mix(c,uCorNevoa,clamp(f*1.04,0.,1.)); }

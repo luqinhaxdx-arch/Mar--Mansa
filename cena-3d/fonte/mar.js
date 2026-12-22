@@ -11,12 +11,12 @@
 	});
 	const g = new J.BufferGeometry();
 	g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), g.setIndex(id);
-	poe(g, material(`varying vec3 vP; void main(){ vP=position; vP.y=altura(vP.xz); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`, `
+	poe(g, material(`varying vec3 vP; void main(){ vP=position; vP.xz+=uCentro.xz; vP.y=altura(vP.xz); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`, `
 	${GLSL_SOMBRA} uniform sampler2D uReflexo; uniform float uReflexoBom; uniform vec3 uBarco,uCasco,uBoia,uAstro,uCorAstro,uCorAgua; uniform float uForcaAgua; varying vec3 vP;
 	// linhas claras das cristas, como as faixas desenhadas do jogo, mas presas na água (não giram com a câmera)
 	float relevo(vec2 p,float esc){
 		vec2 q=p/esc; q+=.55*vec2(ruido(q*.7+uT*.05),ruido(q*.7+7.3-uT*.04));
-		return ruido(q*.62+vec2(uT*.045,0.))*3.1+ruido(q*1.7-vec2(0.,uT*.06))*.8+altura(p-uVi.xz)*.9/esc;
+		return ruido(q*.62+vec2(uT*.045,0.))*3.1+ruido(q*1.7-vec2(0.,uT*.06))*.8+mareta(p-uVi.xz)*.9/esc;
 	}
 	vec3 faixas(vec2 p,vec2 dx,vec2 dy,float esc,float e){
 		float f=relevo(p,esc), w=abs(relevo(p+dx,esc)-f)+abs(relevo(p+dy,esc)-f)+1e-4, r=fract(f), d=min(r,1.-r)/w;
@@ -26,6 +26,7 @@
 		return vec3(linha,mix(r,.5,smoothstep(.2,.7,w)),sorte(vec2(floor(f),3.)));
 	}
 	void main(){
+		if(uCostaOn>.5){ vec2 k=costa(vP.xz); if(k.x<6.5&&k.y>.15) discard; } // aqui quem aparece é a água rasa de costa.js
 		vec3 V=uCam-vP; vec2 M=vP.xz+uVi.xz; float dist=length(V.xz), e=V.y/max(length(V),.01);
 		vec3 c=mix(${hex("#8fd6c9")},${hex("#61c8c3")},smoothstep(.002,.016,e));
 		c=mix(c,${hex("#2aa9a7")},smoothstep(.012,.04,e)); c=mix(c,${hex("#0b8a91")},smoothstep(.035,.085,e));

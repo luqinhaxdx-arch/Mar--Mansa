@@ -91,6 +91,10 @@ Velocidade, tamanho e câmera ficam juntos em `JEITO`. O corpo é provisório: o
 **De perto (`deperto.js`):** camada que só é montada quando ele desce e some quando volta ao barco: mato rasteiro que deita onde ele pisa, pedrinhas, conchas e os miúdos da casa.
 As roupas do varal (`varalVivo`) são tecido de verdade: malha de pontos presa nos pregadores, com peso, vento do clima e o corpo do pescador. Cada nova ilha explorável precisa da sua camada de perto.
 
+**Mar na praia (`costa.js`):** faixa de água própria em volta das ilhas feitas com `terreno`. O mar grande abre espaço perto da areia e a areia do fundo aparece através da água rasa.
+A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e ritmo vêm do clima. Para outra ilha, basta chamar `poeCosta` como em `enseada.js` e informar `R.costa.olho` (ponto do mar visto da praia).
+`?onda=0.35` congela a onda num momento, para comparar fotos.
+
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 
 Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`, Ilhas do Norte de perto em `fotos/ilhas-do-norte/`.

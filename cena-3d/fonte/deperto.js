@@ -111,8 +111,9 @@ function montaDePerto(R) { // chamado na primeira vez que ele desce
 			m.em(-2.15, 0, .2, () => { m.torno([[.16, 0], [.17, .3], [.12, .34], [.1, .33]], TOM.porta2, 11), m.tubo([[.15, .08, 0], [.33, .26, 0], [.42, .36, 0]], (t) => .035 - .012 * t, TOM.porta2, 6), m.tubo([[-.15, .28, 0], [-.3, .24, 0], [-.27, .08, 0], [-.16, .06, 0]], .016, TOM.porta2, 5); }, { ry: .6 }); // regador
 		});
 	}, { ry: casa[2] });
-	// farol: vasos ao lado da escada e manchas de reboco
-	m.em(farol[0], H(farol[0], farol[1] + 3), farol[1], () => { for (const s of [-1, 1]) m.em(s * 1.4, 0, 2.35, () => vaso(m, s > 0 ? "flor" : "folhas"), { s: 1.3 }); m.em(-2.05, 0, 1.2, () => rolo(m, .3)); }, { ry: -.22 });
+	// farol: um banquinho de mirante, virado para o mar
+	m.em(farol[0] + .9, H(farol[0] + .9, farol[1] + 2.75) - .02, farol[1] + 2.75, () => { for (let i = 0; i < 3; i++) m.em(0, .46, i * .14 - .14, () => m.bloco(1.5, .06, .125, TOM.madeiras[0], .02)); for (let i = 0; i < 2; i++) m.em(0, .7 + i * .18, -.28, () => m.bloco(1.5, .14, .05, TOM.madeiras[1], .02), { rx: -.12 }); for (const s of [-1, 1]) m.em(s * .62, .2, .08, () => m.bloco(.1, .52, .1, TOM.ripa, .02)), m.em(s * .62, .42, -.26, () => m.bloco(.1, .96, .08, TOM.ripa, .02)); }, { ry: -.1 });
+	m.em(farol[0] - 1.5, H(farol[0] - 1.5, farol[1] + 2), farol[1] + 2, () => rolo(m, .3));
 	{ const q = poe(m.geo(), peleCapricho, 2.5, g); q.layers.enable(2), q.layers.enable(3); } R.chaoAPe.mais = m;
 }
 function mostraDePerto(R, v) { if (!R.deperto) return; R.deperto.visible = v; if (v) for (const q of R.mato) q.geometry.instanceCount = Math.ceil(q.total * FRACAO[Q.nivel]); }

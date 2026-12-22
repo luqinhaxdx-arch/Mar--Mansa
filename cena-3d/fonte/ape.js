@@ -99,7 +99,7 @@ function cameraAPe(dt) {
 function amarra(t) {
 	const A = aPe.regiao.chaoAPe.vaga, w = A.lado(k(B.meia[1] + .3)), p = V3(w[0], 0, w[1]).applyMatrix4(aPe.regiao.modelo.matrixWorld), g = A.giro - RUMO, b = barco.boat.rotation.y;
 	pescadorDoBarco(false); // nos barcos de cabine o jogo religa o pescador a cada quadro
-	boiando.position.set(p.x, -.14 + .05 * sin(t * 1.1), p.z), boiando.rotation.y = g - b, U.uBarco.value.set(p.x, p.z, g), U.uBoia.value.z = 0, boia.visible = false;
+	boiando.position.set(p.x, -.14 + .05 * sin(t * 1.1) + (.12 + .22 * tempo.agitado) * sin(U.uOnda.value[0] * 2 * PI), p.z), boiando.rotation.x = .05 * tempo.agitado * sin(U.uOnda.value[0] * 2 * PI + 1), boiando.rotation.y = g - b, U.uBarco.value.set(p.x, p.z, g), U.uBoia.value.z = 0, boia.visible = false;
 }
 const pescadorDoBarco = (v) => { const c = barco.boat.getObjectByName("fisher-head"); if (c) c.parent.visible = v; };
 const podeDescer = () => viagem.etapa === "pesca" && !!regiaoAgora.chaoAPe;
@@ -109,7 +109,7 @@ function desce(x, z, giro) {
 	desvia(aPe.mapa), pescadorDoBarco(false), U.uAPe.value = 1, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), mexeCorpo(0, 0), cameraAPe(1); document.body.classList.add("aterra"), avisa(); abre();
 }
 function embarca() {
-	if (!aPe.ligado) return; aPe.ligado = false, aPe.gente.raiz.visible = false, mostraDePerto(aPe.regiao, false), pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.y = 0, boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
+	if (!aPe.ligado) return; aPe.ligado = false, aPe.gente.raiz.visible = false, mostraDePerto(aPe.regiao, false), pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
 }
 let trocando = false;
 function trocaDeModo() { // escurece, troca e clareia
