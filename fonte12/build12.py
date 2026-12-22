@@ -49,6 +49,10 @@ if p.exists():
 p = here / 'audio.py'
 if p.exists():
     exec(p.read_text(encoding='utf-8'))
+# 3g) Lote 1 de correções (ranking, aurora, jacaré, Peixe Dourado, presente, moedas, FPS, exportar save): lote1.py.
+p = here / 'lote1.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
 
 if os.environ.get('MM_DEBUG'):
     # Só para testes (nunca publicado): expõe o estado interno do jogo.

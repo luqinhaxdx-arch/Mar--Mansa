@@ -4,6 +4,7 @@ Um relatório por tarefa terminada, o mais novo em cima. O modelo está em `ANTI
 
 | Data | Relatório | Resumo |
 |---|---|---|
+| 21/12/2026 | [Lotes 0 e 1: mapa do código e 8 bugs](2026-12-21-lote-0-1.md) | Mapa do código, ranking sem ChatGPT, aurora, jacaré, Peixe Dourado, presente, moedas, 60 FPS, exportar save; não publicado |
 | 21/12/2026 | [Trilha sonora híbrida e efeitos](2026-12-21-trilha-sonora.md) | Trilhas CC0 por mapa, ambiente vivo, sons dos bichos, moedas em código e volumes separados; publicado |
 | 21/12/2026 | [Prompt da análise completa](2026-12-21-prompt-analise.md) | Prompt para um chat novo analisar o jogo inteiro e propor os próximos passos |
 | 21/12/2026 | [Chalana com vida](2026-12-21-chalana-vida.md) | Rotina da viagem, lanches e 8 animações e escada polida; pesca igual com e sem elas; publicado |
