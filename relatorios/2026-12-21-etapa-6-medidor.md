@@ -1,6 +1,6 @@
 # Etapa 6: medidor para testar no iPhone (21/12/2026)
 
-Feito no branch deste lote, saído do `main` publicado (`d84a54f37839`). **Não publicado** ainda.
+Feito no branch deste lote, saído do `main` publicado (`d84a54f37839`). **Publicado** no `main` com aprovação do dono ("Pode publicar").
 
 ## O que mudou
 
