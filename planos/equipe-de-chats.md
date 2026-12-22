@@ -14,7 +14,15 @@ para escrever `planos/passagem-<papel>.md` (o que está feito, o que falta, em q
 
 ## Regras de todos
 
-- Falar em português do Brasil, curto e simples; sem porcentagens; ser sincero. O dono fala por voz e lê no celular.
+- Falar em português do Brasil, curto e simples; sem porcentagens; ser sincero. O dono lê no celular.
+- O dono **sempre fala por voz**: ignorar as palavras de enchimento e focar no que é mais importante.
+- **Antes de começar cada etapa, recomendar**: qual é a próxima etapa, qual modelo usar, qual esforço
+  (médio, alto ou extra) e por quê. Quem troca no seletor é o dono.
+- **Economia de tokens sem perder qualidade:** começar pelo mais barato que dá conta e só pedir esforço extra
+  com motivo concreto; um objetivo por pedido, com jeito claro de conferir; testar pequeno antes de fazer tudo;
+  um chat novo por etapa grande, deixando antes o que precisa escrito no GitHub.
+- O **Diretor** é o chat principal: guia o dono e os outros chats. Plano atual: `planos/plano-3d.md`.
+- Publicação e Balanceamento ficam parados durante o rework 3D, salvo bug ou problema nos números.
 - Ler antes: `ANTIGRAVITY.md`, `MAPA-DO-CODIGO.md`, `relatorios/README.md` e a análise em
   `git show origin/analise:planos/analise-completa-2026-12-21.md`.
 - O estado atual do jogo é o `origin/main` (o branch `amazonia` ficou para trás). Sempre `git fetch` antes de começar.

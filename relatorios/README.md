@@ -4,6 +4,7 @@ Um relatório por tarefa terminada, o mais novo em cima. O modelo está em `ANTI
 
 | Data | Relatório | Resumo |
 |---|---|---|
+| 22/12/2026 | [Plano do rework 3D e regras da equipe](2026-12-22-plano-3d.md) | Clone do jogo em 3D com câmera em órbita, etapas, regras de voz, modelo e economia; só texto |
 | 21/12/2026 | [Etapa 6: medidor para o iPhone](2026-12-21-etapa-6-medidor.md) | Caixinha de medição só com ?medir no endereço e roteiro para medir no iPhone 16; publicado |
 | 21/12/2026 | [Lotes 2 a 5: leve, som, pets, presente, hora](2026-12-21-lote-2-5.md) | Imagens fora do index e jogo sem internet, sons novos num motor só, dourados com clique mesmo com pet, salvar a sequência do presente, hora 1 dia por hora; publicado |
 | 21/12/2026 | [Lotes 0 e 1: mapa do código e 8 bugs](2026-12-21-lote-0-1.md) | Mapa do código, ranking sem ChatGPT, aurora, jacaré, Peixe Dourado, presente, moedas, 60 FPS, exportar save; publicado |
