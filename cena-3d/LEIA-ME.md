@@ -27,6 +27,8 @@ node cena-3d/fonte/montar.mjs
 No endereço dá para pôr `?az=180&el=20&dist=17&barco=1&t=14&parado&limpo` (fotos sempre iguais) e `?medir`
 (o título da aba mostra o tempo de cada quadro).
 
-**Corte da água:** na vista baixa, a água é cortada por um plano rente ao barco, sempre de frente para a câmera; é o que
-mantém a tela de hoje (metade fora, metade dentro d'água) em qualquer ângulo. Quando a câmera sobe, o corte
-recua para trás dela e vira mar aberto, com os peixes em silhueta vistos através da superfície.
+**Só a superfície (decisão do dono, 22/12/2026):** o jogo 3D não mostra embaixo d'água, em nenhum ângulo. Sem linha de
+corte e sem vista do fundo; a câmera desce até quase a horizontal, mas fica sempre acima das ondas. Os peixes
+continuam como silhuetas vistas através da superfície: somem na vista rasante e ficam mais fracos quanto mais fundo.
+
+Fotos: `bash cena-3d/fonte/fotos.sh cena-3d/fotos`

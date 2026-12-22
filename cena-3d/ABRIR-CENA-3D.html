@@ -12016,7 +12016,7 @@ function altura(x, z, t) {
 const n = (v) => v.toFixed(5);
 const GLSL_BASE = `
 precision highp float;
-uniform float uT; uniform vec3 uCam; uniform vec3 uCorte; uniform vec3 uSol;
+uniform float uT; uniform vec3 uCam; uniform vec3 uSol;
 float altura(vec2 p){ float h=0., s;
 ${ONDAS.map((o) => `s=sin(dot(p,vec2(${n(o.x)},${n(o.z)}))*${n(o.k)}-${n(o.w)}*uT+${n(o.f)}); h+=${n(o.a)}*(s+.22*s*s-.11);`).join("\n")}
 return h*(1.-smoothstep(60.,220.,length(p))); }
@@ -12029,7 +12029,7 @@ const hex = (s) => `hex(${[1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) +
 const FIM = "\n#include <colorspace_fragment>\n";
 
 const U = {
-	uT: { value: 0 }, uCam: { value: new J.Vector3() }, uCorte: { value: new J.Vector3(0, 1, 2) }, // direção x, z e distância do corte
+	uT: { value: 0 }, uCam: { value: new J.Vector3() },
 	uSol: { value: new J.Vector3() }, uLuz: { value: new J.Vector3(-.45, .86, .45).normalize() },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: new J.Vector3(1, 1, 1) },
 	uBarco: { value: new J.Vector3(0, 0, 0) }, uCasco: { value: new J.Vector3(0, 2.4, .86) }, uBoia: { value: new J.Vector3() }
@@ -12131,7 +12131,6 @@ horizonte();
 		return vec3(linha,mix(r,.5,smoothstep(.2,.7,w)),sorte(vec2(floor(f),3.)));
 	}
 	void main(){
-		if(dot(vP.xz,uCorte.xy)>uCorte.z) discard;
 		vec3 V=uCam-vP; float dist=length(V.xz), e=V.y/max(length(V),.01);
 		vec3 c=mix(${hex("#8fd6c9")},${hex("#61c8c3")},smoothstep(.002,.016,e));
 		c=mix(c,${hex("#2aa9a7")},smoothstep(.012,.04,e)); c=mix(c,${hex("#0b8a91")},smoothstep(.035,.085,e));
@@ -12143,7 +12142,7 @@ horizonte();
 		c=mix(c,mix(${hex("#5fe3da")},${hex("#e5fff2")},smoothstep(.09,.01,e)),f.x*mix(.62,.5,smoothstep(.3,.8,e)));
 		// brilho do sol na água
 		vec2 S=normalize(uSol.xz), D=-V.xz/dist; float lado=abs(S.x*D.y-S.y*D.x), frente=step(0.,dot(S,D));
-		float lg=.05+.12*smoothstep(150.,8.,dist), alvo=exp(-lado*lado/(lg*lg))*frente*smoothstep(.5,.12,e);
+		float lg=.05+.12*smoothstep(150.,8.,dist), alvo=exp(-lado*lado/(lg*lg))*frente*smoothstep(.26,.1,e);
 		vec2 gl=vec2(S.x*vP.x+S.y*vP.z,S.x*vP.z-S.y*vP.x)/max(1.,dist*.03);
 		float br=ruido(gl*vec2(3.4,.8)+vec2(uT*.5,uT*.12))*.62+ruido(gl*vec2(7.,1.9)-uT*vec2(.4,.2))*.38;
 		c=mix(c,${hex("#fff4bc")},alvo*.28*smoothstep(10.,120.,dist));
@@ -12164,32 +12163,6 @@ horizonte();
 			c=mix(c,${hex("#f5ffec")},(1.-a)*.8*(1.-smoothstep(.012,.035,abs(rb-.14-a*.6)))); }
 		c=mix(c,${hex("#fbeec8")},.55*smoothstep(500.,2100.,dist));
 		gl_FragColor=vec4(c,1.);${FIM}}`), 2);
-}
-
-// ======================================================== corte da água: a parede azul-esverdeada da tela de hoje
-{
-	const p = [], id = [], N = 420;
-	for (let i = 0; i <= N; i++) {
-		const x = Math.sinh((i / N * 2 - 1) * 4.2) * 5;
-		p.push(x, 0, 0, x, 1, 0);
-		if (i) { const b = i * 2; id.push(b - 2, b, b - 1, b - 1, b, b + 1); }
-	}
-	const g = new J.BufferGeometry();
-	g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), g.setIndex(id);
-	poe(g, material(`varying vec3 vC; void main(){ vec2 d=uCorte.xy, q=d*uCorte.z+vec2(d.y,-d.x)*position.x; float h=altura(q);
-		vC=vec3(position.x,position.y>.5?0.:h+70.,atan(d.x,d.y)); gl_Position=projectionMatrix*viewMatrix*vec4(q.x,position.y>.5?h:-70.,q.y,1.); }`, `
-	varying vec3 vC; void main(){ float y=vC.y, x=vC.x, a=x+vC.z*14.;
-		vec3 c=mix(${hex("#25bdb0")},${hex("#0f9d9c")},smoothstep(0.,2.6,y)); c=mix(c,${hex("#077488")},smoothstep(2.,5.2,y));
-		c=mix(c,${hex("#04405f")},smoothstep(4.6,8.4,y)); c=mix(c,${hex("#031b38")},smoothstep(7.6,12.,y));
-		c=mix(c,${hex("#48e6cd")},.62*exp(-x*x/34.-y*y/7.));
-		// raios de luz descendo em leque
-		float fe=(x+3.)/(y+13.)*13.+vC.z*14.; float r=smoothstep(.6,.66,ruido(vec2(fe*.95,uT*.05)))*(.65+.35*sin(fe*3.+uT*.4));
-		c=mix(c,${hex("#7df0dc")},.17*r*(1.-smoothstep(1.,10.5,y)));
-		// riscos de luz logo abaixo da superfície e a linha clara da borda
-		float w=fwidth(y); float on=y-.32-.16*sin(a*1.1+uT*.6)-.12*sin(a*2.3-uT*.5);
-		c=mix(c,${hex("#a0ffeb")},.3*(1.-smoothstep(.01,.01+w*1.5,abs(on))));
-		c=mix(c,${hex("#70ffdb")},.5*(1.-smoothstep(.05,.12,y))); c=mix(c,${hex("#e2fff6")},.9*(1.-smoothstep(.022,.022+w*1.5,y)));
-		gl_FragColor=vec4(c,1.);${FIM}}`), 3);
 }
 
 // ======================================================== peixes em silhueta
@@ -12215,11 +12188,8 @@ const peixes = [];
 	const comum = molde(1, .62), alto = molde(1.35, .5), grande = molde(.88, .8, true);
 	const vs = `uniform vec3 uNado; varying vec3 vP; void main(){ vec3 p=position; float f=.5-p.x; p.z+=sin(uNado.x-f*4.5)*uNado.y*f*f; vP=(modelMatrix*vec4(p,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
 	const fs = `uniform vec3 uNado; varying vec3 vP; void main(){
-		vec3 R=vP-uCam; float ate=uCorte.z-dot(uCam.xz,uCorte.xy), an=dot(R.xz,uCorte.xy), k=ate/min(an,-.0001), fundo=max(0.,-vP.y), a;
-		float atras=uCorte.z-dot(vP.xz,uCorte.xy); vec3 q=uCam+R*k;
-		bool pelaParede=ate<0. && k<1. && q.y<altura(q.xz);
-		if(pelaParede) a=.8*exp(-max(0.,atras-2.)*.075)*smoothstep(-.1,1.,atras);
-		else a=smoothstep(.1,.42,-R.y/length(R))*.66*exp(-fundo*.17)*(ate<0.?smoothstep(-.1,1.,atras):1.);
+		// só aparecem através da superfície: somem na vista rasante e quanto mais fundo, mais fracos
+		vec3 R=vP-uCam; float fundo=max(0.,-vP.y), a=smoothstep(.07,.34,-R.y/length(R))*.7*exp(-fundo*.17);
 		if(vP.y>altura(vP.xz)||a<.01) discard;
 		gl_FragColor=vec4(mix(${hex("#03384a")},${hex("#022538")},smoothstep(2.,8.,fundo)),a);${FIM}}`;
 	const cria = (g, tam, o) => {
@@ -12300,7 +12270,7 @@ function flutua(t, dt) {
 	}
 }
 
-// linha de pesca, boia e anzol
+// linha de pesca e boia (debaixo da água nada aparece)
 const faixa = (N, cor, larg, ordem, extra) => {
 	const g = new J.BufferGeometry(), id = []; g.setAttribute("position", new J.Float32BufferAttribute(new Float32Array(N * 6), 3));
 	for (let i = 1; i < N; i++) id.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1);
@@ -12318,7 +12288,7 @@ const faixa = (N, cor, larg, ordem, extra) => {
 		a.needsUpdate = true;
 	};
 };
-const linhaAr = faixa(28, "#e9f4ea", .0085, 6), linhaAgua = faixa(20, "#d9fff8", .009, 6, { a: ".62", m: { depthTest: false, depthWrite: false } });
+const linhaAr = faixa(28, "#e9f4ea", .0085, 6);
 const boia = J.grupo(); cena.add(boia);
 {
 	const g = J.grupo(boia);
@@ -12326,11 +12296,9 @@ const boia = J.grupo(); cena.add(boia);
 	J.cilindro(g, 0x06293a, 0, .2, 0, .014, .014, .16, 8), J.bola(g, 0xfd4b18, 0, .3, 0, .045, .06, .045);
 	J.pintar(g), g.children[0].renderOrder = 6, g.children[0].layers.enable(1);
 }
-const isca = poe(new J.SphereGeometry(1, 12, 8), material(`void main(){ gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); }`, `void main(){ gl_FragColor=vec4(${hex("#eea24d")},.95);${FIM}}`, { depthTest: false, depthWrite: false }), 6);
-isca.scale.set(.045, .075, .045);
 
 // ======================================================== câmera em volta do barco
-const NORMAL = { az: 0, el: .09, dist: 28 };
+const NORMAL = { az: 0, el: .085, dist: 24 };
 const num = (k, p) => pedido.has(k) ? +pedido.get(k) : p;
 const quer = { az: num("az", 0) * PI / 180, el: pedido.has("el") ? num("el") * PI / 180 : NORMAL.el, dist: num("dist", NORMAL.dist) }, cam = { ...quer };
 let girar = pedido.has("girar"), mexeu = -99;
@@ -12371,15 +12339,11 @@ function posicionaCamera(dt) {
 	prende();
 	const s = 1 - exp(-dt * 9); for (const k in cam) cam[k] += (quer[k] - cam[k]) * s;
 	const perto = suave(26, 9, cam.dist), alto = suave(.15, .6, cam.el), estreita = min(1, camera.aspect / 1.5);
-	const D = cam.dist * (B.meia[0] > 5 ? 1.22 : 1) / max(.55, estreita), ay = entre(entre(.75, B.olho, perto), .6, alto), ax = entre(1.1 + B.centro, .3 + B.centro, perto) * (1 - alto);
+	const D = cam.dist * (B.meia[0] > 5 ? 1.22 : 1) / max(.55, estreita), ay = entre(entre(1.25, B.olho, perto), .6, alto), ax = entre(1.1 + B.centro, .3 + B.centro, perto) * (1 - alto);
 	const c = camera.position.set(ax + sin(cam.az) * cos(cam.el) * D, ay + sin(cam.el) * D, cos(cam.az) * cos(cam.el) * D);
 	c.y = max(c.y, altura(c.x, c.z, U.uT.value) + .45);
 	camera.lookAt(ax, ay, 0), camera.updateMatrixWorld();
 	U.uCam.value.copy(c);
-	// corte da água: rente ao barco na vista baixa; some para trás da câmera quando ela sobe
-	const dx = sin(cam.az), dz = cos(cam.az), g = barco.boat.rotation.y, frente = abs(dx * cos(g) - dz * sin(g)), lado = sqrt(max(0, 1 - frente * frente));
-	const rente = max(B.meia[0] * frente + B.meia[1] * lado + abs(B.centro) * frente, dx * boia.position.x + dz * boia.position.z + .3) + .2;
-	U.uCorte.value.set(dx, dz, entre(rente, D * 1.15 + 4, suave(.2, .5, cam.el) ** 1.6));
 }
 
 // ======================================================== quadro a quadro
@@ -12390,7 +12354,7 @@ function mede() {
 	larg = w * r, alt = h * r, motor.setPixelRatio(r), motor.setSize(w, h, false), camera.aspect = w / h, camera.updateProjectionMatrix();
 	reflexo.setSize(Math.ceil(larg / 2), Math.ceil(alt / 2)), U.uTela.value.set(floor(larg), floor(alt), 1);
 }
-const VIES = new J.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), ponta = new J.Vector3(), anzol = new J.Vector3();
+const VIES = new J.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), ponta = new J.Vector3();
 function quadro(t, dt) {
 	U.uT.value = t, mede(), flutua(t, dt);
 	boiando.position.set(0, fisica.y - .17, 0);
@@ -12401,9 +12365,6 @@ function quadro(t, dt) {
 	nada(t), posicionaCamera(dt);
 	const by = boia.position.y + .34;
 	linhaAr((k, p) => p.set(entre(ponta.x, bx, k), entre(ponta.y, by, k) - sin(PI * k) * (.28 + .05 * sin(t * 2)), entre(ponta.z, bz, k)));
-	anzol.set(bx + .3 * sin(t * .97), -3 - .2 * sin(t * 1.45), bz + .2 * cos(t * .8));
-	linhaAgua((k, p) => p.set(entre(bx, anzol.x, k) + sin(PI * k) * .16 * cos(t * 1.41), entre(boia.position.y - .1, anzol.y, k), entre(bz, anzol.z, k)));
-	isca.position.copy(anzol);
 
 	const L = U.uLuz.value; camSombra.position.set(B.centro + L.x * 14, 1.4 + L.y * 14, L.z * 14), camSombra.lookAt(B.centro, 1.4, 0);
 	const m = B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
