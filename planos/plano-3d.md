@@ -39,7 +39,7 @@ Decidido com o dono em 22/12/2026.
 6. Lendas, bichos e peixes.
 7. Celular.
 
-## Em aberto
+## Embaixo d'água (decidido pelo dono em 22/12/2026)
 
-- Como ver embaixo d'água com a câmera girando. Ideia proposta, ainda sem resposta do dono: água
-  transparente e a câmera podendo mergulhar.
+- Os peixes aparecem como **silhuetas** na água: pequenas para peixes pequenos, grandes para peixes grandes.
+- Entra já na cena de teste, com poucas silhuetas de tamanhos diferentes nadando perto do barco.
