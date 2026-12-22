@@ -1,0 +1,95 @@
+// ======================================================== barco e pescador (os modelos do jogo, com luz ao vivo)
+const alvoTx = (l, a) => { const r = new J.WebGLRenderTarget(l, a); r.texture.generateMipmaps = false; return r; };
+const sombra = alvoTx(1024, 1024), reflexo = alvoTx(8, 8), matBarco = {};
+sombra.texture.type = 1015, sombra.texture.minFilter = sombra.texture.magFilter = 1003;
+U.uSombra.value = sombra.texture, U.uReflexo.value = reflexo.texture;
+const camSombra = new J.OrthographicCamera(-6, 6, 6, -6, .1, 30);
+camSombra.layers.set(1);
+const VS_PELE = `uniform float uEspelho; varying vec3 vP,vN,vCor; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`;
+J.pele.material = material(VS_PELE, `
+	uniform float uEspelho; uniform vec3 uLuz; uniform sampler2D uSombra; uniform mat4 uMSombra; varying vec3 vP,vN,vCor;
+	void main(){
+		if(uEspelho<0.&&vP.y<.02) discard;
+		vec3 N=normalize(vN), V=normalize(uCam-vP); if(dot(N,V)<0.) N=-N;
+		vec4 s=uMSombra*vec4(vP+N*.035,1.); float so=0.;
+		for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) so+=step(texture2D(uSombra,s.xy+vec2(i,j)/900.).r+.0022,s.z);
+		so=1.-so/9.;
+		// mesma receita de luz do jogo de hoje; a segunda luz é o sol do horizonte, para o barco ficar bonito também por trás
+		vec3 L2=normalize(vec3(uSol.x,.62,uSol.z)); float t=dot(N,uLuz), t2=dot(N,L2);
+		float k=clamp(.36+.17*N.y+max(.62*max(t,0.)*mix(.35,1.,so),.5*max(t2,0.))+.08*t,.19,1.25);
+		float b=pow(max(0.,dot(N,normalize(uLuz+V))),26.)*.1*so;
+		float borda=pow(1.-abs(dot(N,V)),4.)*max(0.,N.y+.25)*.2, baixo=clamp(-N.y,0.,1.)*.035;
+		vec3 c=vec3(vCor.r*k*1.11+b+borda+.004, vCor.g*(k*.93+.09)+b*.9+borda+baixo*.52+.008, vCor.b*(k*.76+.26)+b*.72+borda+baixo+.015);
+		c+=${hex("#3fd6c4")}*.09*max(0.,-N.y+.2)*smoothstep(1.4,0.,vP.y);
+		// entardecer, noite (o mesmo véu azul do jogo) e a luz quente do lampião
+		c*=mix(vec3(1.),vec3(1.08,.88,.84),uHora.y*(1.-uHora.z)); c=mix(c,${hex("#132449")},uEscuro*.47);
+		vec3 Lp=uLamp-vP; float dl=dot(Lp,Lp); c+=vCor*${hex("#ffb765")}*uForcaLamp*(.25+.75*max(0.,dot(N,normalize(Lp))))*2.6/(1.+dl*.62);
+		c+=${hex("#b3cbff")}*uRaio.x*.12; c=nevoa(c,length(uCam-vP),vP.y);
+		gl_FragColor=vec4(clamp(c,0.,1.),1.);${FIM}}`, { vertexColors: true });
+J.pele.material.uniforms = { ...U, uEspelho };
+const matSombra = material(`varying float vZ; void main(){ gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); vZ=gl_Position.z*.5+.5; }`,
+	`varying float vZ; void main(){ gl_FragColor=vec4(vZ,0.,0.,1.); }`, { transparent: false });
+
+const BARCOS = [
+	{ nome: "Clássico", tipo: {}, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, luz: [-2.797, 2.035, -.42] },
+	{ nome: "Farol", tipo: { cabin: true }, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 7, olho: 1.9, luz: [.402, 4.3, -.64] },
+	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, casco: [-.9, 4.7, 1.35], meia: [6, 1.9], centro: -.9, linha: 7, olho: 1.9, luz: [.34, 2.78, .8] }
+];
+const boiando = J.grupo(); cena.add(boiando);
+let barco, qual, B, lampiao;
+const luzLamp = brilho("#ffb14e", "uForcaLamp"), halo = poe(quadrado, luzLamp, 6.2); halo.scale.setScalar(2.1);
+const fisica = { y: 0, vy: 0, pitch: 0, vp: 0, roll: 0, vr: 0 };
+function trocaBarco(i) {
+	qual = i % BARCOS.length, B = BARCOS[qual];
+	if (barco) boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
+	barco = J.criarBarco(B.tipo), boiando.add(barco.boat);
+	lampiao = null;
+	if (!qual) { // lampião de vidro pendurado no mastro, como no desenho de hoje
+		lampiao = J.grupo(barco.boat); const g = J.grupo(lampiao);
+		J.cilindro(g, 0x112337, 0, .3, 0, .018, .018, .14, 6), J.cilindro(g, 0xb3632d, 0, .2, 0, .06, .15, .1, 8), J.cilindro(g, 0xde8435, 0, -.16, 0, .13, .14, .05, 8), J.bola(g, 0xfff0b0, 0, .01, 0, .1, .15, .1, 10);
+		for (let k = 0; k < 4; k++) J.cilindro(g, 0x311f2a, cos(k * PI / 2) * .115, .02, sin(k * PI / 2) * .115, .012, .012, .32, 5);
+		J.pintar(g), lampiao.position.set(...B.luz);
+	}
+	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
+	U.uCasco.value.set(...B.casco);
+	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
+}
+function flutua(dt) {
+	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = -.22, ca = cos(g), sa = sin(g);
+	const h = (x, z) => altura(ca * x + sa * z, -sa * x + ca * z);
+	const f = h(l, 0), a = h(-l, 0), e = h(0, w), d = h(0, -w), m = h(0, 0);
+	const alvo = [.24 * (f + a) + .3 * m + .11 * (e + d) + .1 * viagem.vel, (f - a) / (2 * l) * (1 - .35 * viagem.vel) + .062 * viagem.vel, (d - e) / (2 * w) * .8];
+	for (let i = max(1, min(8, Math.ceil(dt * 120))), s = dt / i; i--;) {
+		fisica.vy += ((alvo[0] - fisica.y) * 52 - fisica.vy * 9) * s, fisica.y += fisica.vy * s;
+		fisica.vp += ((alvo[1] - fisica.pitch) * 38 - fisica.vp * 7.5) * s, fisica.pitch += fisica.vp * s;
+		fisica.vr += ((alvo[2] - fisica.roll) * 30 - fisica.vr * 6) * s, fisica.roll += fisica.vr * s;
+	}
+}
+
+// linha de pesca e boia (debaixo da água nada aparece)
+const faixa = (N, cor, larg, ordem, extra) => {
+	const g = new J.BufferGeometry(), id = []; g.setAttribute("position", new J.Float32BufferAttribute(new Float32Array(N * 6), 3));
+	for (let i = 1; i < N; i++) id.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1);
+	g.setIndex(id);
+	const m = poe(g, material(`void main(){ gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`, `void main(){ gl_FragColor=vec4(${hex(cor)},${extra?.a || "1."});${FIM}}`, extra?.m), ordem);
+	const p = new J.Vector3(), q = new J.Vector3(), d = new J.Vector3(), v = new J.Vector3();
+	return (curva) => {
+		const a = g.attributes.position;
+		for (let i = 0; i < N; i++) {
+			curva(i / (N - 1), p), curva(min(1, i / (N - 1) + .01), q), i === N - 1 && (q.copy(p), curva(.99, d), q.add(p).sub(d));
+			d.subVectors(q, p), v.subVectors(camera.position, p);
+			const esp = larg * max(.4, v.length() / 24); d.cross(v).normalize().multiplyScalar(esp);
+			a.setXYZ(i * 2, p.x + d.x, p.y + d.y, p.z + d.z), a.setXYZ(i * 2 + 1, p.x - d.x, p.y - d.y, p.z - d.z);
+		}
+		a.needsUpdate = true;
+	};
+};
+const linhaAr = faixa(28, "#e9f4ea", .0085, 6);
+const boia = J.grupo(); cena.add(boia);
+{
+	const g = J.grupo(boia);
+	J.bola(g, 0xffbf49, 0, .1, 0, .118, .1, .118), J.bola(g, 0xe8401f, 0, .055, 0, .13, .125, .13, 20), J.bola(g, 0xfffbe6, 0, -.03, 0, .127, .12, .127, 20);
+	J.cilindro(g, 0x06293a, 0, .2, 0, .014, .014, .16, 8), J.bola(g, 0xfd4b18, 0, .3, 0, .045, .06, .045);
+	J.pintar(g), g.children[0].renderOrder = 6, g.children[0].layers.enable(1);
+}
+

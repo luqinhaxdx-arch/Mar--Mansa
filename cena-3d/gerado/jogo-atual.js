@@ -1,5 +1,43 @@
 // GERADO por fonte/extrair.mjs a partir do jogo atual (versão 1aa40dd7d738). Não editar à mão.
 // Inclui Three.js r175 (licença MIT, © three.js authors), o mesmo que já vem dentro do jogo.
+var { sin: T, cos: E, PI: D } = Math;
+var O = 2 * D;
+var k = (e) => Math.max(0, Math.min(1, e));
+var A = (e) => (e = k(e), e * e * (3 - 2 * e));
+var j = (e, t) => (e % t + t) % t;
+function M(e) {
+	return () => (e = Math.imul(e, 1664525) + 1013904223 >>> 0) / 4294967296;
+}
+var N = (e) => j(e / 15e4 + 7, 24);
+function P(e, t, n = Date.now()) {
+	let r = n === null, i = r ? j(9.35 + e / 16, 24) : N(n), a = T((i - 6) / 24 * O), o = A((.11 - a) / .38), s = A(1 - Math.abs(a - .021) / .43), c = (n, r, i, a) => {
+		let o = Math.floor(e / n), s = M(t + Math.imul(o, 55139) + a);
+		return s(), e - o * n - r - s() * i;
+	}, l = c(203, 53, 75, 17), u = (e, t, n, r = n) => A(e / n) * A((t - e) / r), d = u(l, 55, 13, 16), f = u(l - 5, 45, 12, 14), p = u(c(52, 8, 23, 752), 17, 5, 7), m = k(d * .92 + p), h = Math.floor(l / 9.6), g = M(t + Math.imul(h, 731) + Math.floor(e / 203)), _ = j(l, 9.6) - 2 - g() * 4.6, v = d * (_ < 0 ? 0 : Math.exp(-_ * 4) * A(_ * 22)), y = r ? c(490, 188, 224, 4933) : c(2700, 360, 2040, 4933), b = u(y, 25, 6, 7), x = u(y - 3.1, 19, 1.35, 4.3), S = u(y - 3.12, 3.3, .36, 2.6), C = u(_ - .18, 1.42, .12, 1.2) * d, w = d > .38 ? "Tempestade" : p > .33 ? "Mar agitado" : o > .68 ? "Noite estrelada" : s > .38 ? i > 12 ? "Entardecer" : "Amanhecer" : "Céu limpo";
+	return {
+		front: l,
+		night: o,
+		hour: i,
+		dusk: s,
+		storm: d,
+		shower: f,
+		bolt: h,
+		flash: v,
+		age: _,
+		strikeX: g() > .5 ? .7 + g() * .21 : .08 + g() * .21,
+		sea: m,
+		surge: p,
+		apparition: b,
+		encounter: y,
+		wonder: x,
+		shock: S,
+		brace: C,
+		phase: w,
+		light: Math.max(o, .77 * d),
+		skyHeight: a,
+		icon: d > .38 ? "squall" : p > .33 ? "wave" : o > .59 ? "moon" : "sun"
+	};
+}
 var ye = 1e3;
 var be = 1001;
 var xe = 1002;
@@ -11944,4 +11982,4 @@ function yl(e, t = e) {
 }
 export { pele, yl as pintar };
 
-export { el as WebGLRenderer, ci as Scene, ai as Group, Hr as Mesh, ei as PerspectiveCamera, co as OrthographicCamera, Yr as ShaderMaterial, Rt as WebGLRenderTarget, Ft as Texture, Pa as PlaneGeometry, ur as Color, z as Vector3, vn as Matrix4, Ar as BufferGeometry, Sr as Float32BufferAttribute, La as SphereGeometry, pt as Matrix3, V_ as criarBarco, ol as materialBase, P_ as contornoDoBarco, al as grupo, G as bola, fl as cilindro, pl as capsula, ml as aro, hl as tubo, gl as triangulos, $d as nuvemRisco, ef as nuvemFofa, tf as ilha, nf as montanhas, rf as veleiro, Kd as sorteio };
+export { el as WebGLRenderer, ci as Scene, ai as Group, Hr as Mesh, ei as PerspectiveCamera, co as OrthographicCamera, Yr as ShaderMaterial, Rt as WebGLRenderTarget, Ft as Texture, Pa as PlaneGeometry, ur as Color, z as Vector3, vn as Matrix4, Ar as BufferGeometry, Sr as Float32BufferAttribute, La as SphereGeometry, pt as Matrix3, V_ as criarBarco, ol as materialBase, P_ as contornoDoBarco, al as grupo, G as bola, fl as cilindro, pl as capsula, ml as aro, hl as tubo, gl as triangulos, $d as nuvemRisco, ef as nuvemFofa, tf as ilha, nf as montanhas, rf as veleiro, Kd as sorteio, P as climaDoJogo };

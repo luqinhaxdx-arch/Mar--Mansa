@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maré Mansa 3D · cena de teste</title>
+<title>Maré Mansa 3D · Mar Aberto</title>
 <style>
 @font-face { font-family: Paytone; src: url(data:font/woff2;base64,{{PAYTONE}}) format("woff2"); }
 @font-face { font-family: Nunito; src: url(data:font/woff2;base64,{{NUNITO}}) format("woff2"); font-weight: 200 1000; }
@@ -20,17 +20,33 @@ button { font: 800 15px Nunito, sans-serif; color: #fff8e2; background: linear-g
 button:hover { background: linear-gradient(#1f6480, #123c5c) }
 button:focus-visible { outline: 3px solid #ffdc89; outline-offset: 2px }
 button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color: #14324a; box-shadow: 0 4px 0 #0a263c66 }
+.lugar { position: fixed; right: 24px; top: 20px; text-align: right; pointer-events: none; background: #0d2f4bd9; border: 1.5px solid #e2d3a0; border-radius: 8px 14px; padding: 11px 18px }
+.lugar b { font: 400 27px/1.1 Paytone, Nunito, sans-serif; display: block; text-transform: uppercase; letter-spacing: .5px }
+.lugar span { display: block; font-weight: 800; font-size: 16px; margin-top: 3px } .lugar #dica { font-size: 14px; opacity: .92 }
+.painel { position: fixed; right: 24px; top: 132px; width: 390px; max-width: calc(100vw - 32px); background: #0d2f4bf0; border: 1.5px solid #e2d3a0; border-radius: 16px 9px; padding: 14px 16px 16px }
+.painel[hidden] { display: none } .painel h2 { font: 400 18px/1.2 Paytone, Nunito, sans-serif; margin-bottom: 8px } .painel h2:not(:first-child) { margin-top: 14px }
+.painel button { padding: 8px 12px; font-size: 14px } .linha { display: flex; flex-wrap: wrap; gap: 8px }
+#rota { position: relative; height: 390px; border-radius: 12px; background: radial-gradient(ellipse at center, #1c7f93 0 30%, #12586f 62%, #0d3f58) } #rota::before { content: ""; position: absolute; inset: 21% 23%; border: 2px dashed #ffe39b88; border-radius: 50% }
+#rota button { position: absolute; transform: translate(-50%, -50%); width: 90px; min-height: 36px; padding: 4px 6px; font-size: 12.5px; line-height: 1.1; box-shadow: 0 2px 0 #0a263c66 } #rota i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #fff8e2; margin-right: 4px }
+#rota button[aria-current] { background: linear-gradient(#ffe39b, #f6bd52); color: #14324a } #rota button:disabled:not([aria-current]) { opacity: .6; cursor: default }
+#barquinho { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #e8401f; border: 2.5px solid #fff8e2; pointer-events: none }
 .dica { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #0d2f4be0; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 9px 16px; pointer-events: none; transition: opacity .6s; text-align: center; max-width: calc(100vw - 32px); width: max-content }
-.mexeu .dica, .limpo .topo, .limpo .barra, .limpo .dica { opacity: 0; pointer-events: none }
-.limpo .barra, .limpo .dica { visibility: hidden; transition: none }
+.mexeu .dica, .limpo .topo, .limpo .barra, .limpo .dica, .limpo .lugar, .limpo .painel { opacity: 0; pointer-events: none }
+.limpo .barra, .limpo .dica, .limpo .painel { visibility: hidden; transition: none }
 #erro { display: none; position: fixed; inset: 0; place-content: center; text-align: center; padding: 24px; font-size: 18px }
 </style>
 </head>
 <body>
 <canvas id="mar" aria-label="Barco de pesca boiando no mar. Arraste para girar a câmera em volta."></canvas>
-<div class="topo"><b>Maré Mansa 3D</b><span>Cena de teste · etapa 1</span><div id="fps"></div></div>
+<div class="topo"><b>Maré Mansa 3D</b><span>Teste · Mar Aberto</span><div id="fps"></div></div>
+<div class="lugar" aria-live="polite"><b id="lugar"></b><span id="quando"></span><span id="dica"></span></div>
+<section class="painel" id="mapa" aria-label="Mapa do Mar Aberto" hidden><h2>Para onde vamos?</h2><div style="position:relative"><div id="rota"></div><div id="barquinho"></div></div></section>
+<section class="painel" id="clima" aria-label="Hora e clima" hidden><h2>Hora do dia</h2><div class="linha"><button type="button" data-hora="amanhecer">Amanhecer</button><button type="button" data-hora="dia">Manhã</button><button type="button" data-hora="tarde">Tarde</button><button type="button" data-hora="entardecer">Entardecer</button><button type="button" data-hora="noite">Noite</button><button type="button" id="bRapido">Tempo acelerado</button></div>
+<h2>Clima</h2><div class="linha"><button type="button" data-tempo="auto">Automático</button><button type="button" data-tempo="limpo">Céu limpo</button><button type="button" data-tempo="agitado">Mar agitado</button><button type="button" data-tempo="tempestade">Tempestade</button><button type="button" data-tempo="neblina">Neblina</button></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
 <div class="barra">
+<button id="bMapa" type="button" aria-expanded="false">Mapa</button>
+<button id="bClima" type="button" aria-expanded="false">Hora e clima</button>
 <button id="bNormal" type="button">Vista normal</button>
 <button id="bGirar" type="button" aria-pressed="false">Girar sozinho</button>
 <button id="bBarco" type="button">Barco: <span></span></button>

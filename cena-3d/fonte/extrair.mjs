@@ -102,7 +102,7 @@ const saida = {
 	Texture: classe("isTexture = !0"), PlaneGeometry: classe('"PlaneGeometry"'), Color: classe("isColor = !0"),
 	Vector3: "z", Matrix4: "vn", BufferGeometry: "Ar", Float32BufferAttribute: "Sr", SphereGeometry: "La", Matrix3: "pt",
 	criarBarco: "V_", materialBase: "ol", contornoDoBarco: "P_", grupo: "al", bola: "G", cilindro: "fl", capsula: "pl", aro: "ml", tubo: "hl", triangulos: "gl",
-	nuvemRisco: "$d", nuvemFofa: "ef", ilha: "tf", montanhas: "nf", veleiro: "rf", sorteio: "Kd"
+	nuvemRisco: "$d", nuvemFofa: "ef", ilha: "tf", montanhas: "nf", veleiro: "rf", sorteio: "Kd", climaDoJogo: "P"
 };
 const TROCADAS = new Set(["yl"]); // yl = "pintura" antiga, com a luz fixa; a cena usa a de pintura.js
 const usa = new Set(), fila = Object.values(saida);

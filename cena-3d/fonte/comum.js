@@ -1,0 +1,71 @@
+// Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
+// Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
+// comum → clima → ceu → mar → ilhas → regioes → barco → vida → cena
+// Nada aqui lê nem grava no navegador: o save do jogo não é tocado.
+const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
+const pedido = new URLSearchParams(location.search);
+const entre = (a, b, t) => a + (b - a) * t;
+const suave = (a, b, x) => (x = min(1, max(0, (x - a) / (b - a))), x * x * (3 - 2 * x));
+const roda = (a, b) => (a % b + b) % b, GRAU = PI / 180;
+
+const tela = document.getElementById("mar");
+const motor = new J.WebGLRenderer({ canvas: tela, antialias: true, stencil: true, powerPreference: "high-performance" });
+const cena = new J.Scene();
+const camera = new J.PerspectiveCamera(26, 1, .3, 4000);
+
+// ======================================================== ondas (a mesma conta no JS e na placa de vídeo)
+// direção x, direção z, comprimento, altura no mar calmo, altura a mais no mar agitado
+const ONDAS = [
+	[.96, .28, 10.5, .15, .15], [.25, .97, 7.3, .095, .08], [-.74, .67, 4.7, .05, .045], [.71, -.7, 3.1, .028, .03], [.88, -.47, 23, .02, .42]
+].map(([x, z, comp, a, mais], i) => ({ x, z, k: 2 * PI / comp, a, mais, w: sqrt(9.81 * 2 * PI / comp) * .42, f: i * 1.9 }));
+const fases = ONDAS.map(() => 0), alturas = ONDAS.map((o) => o.a);
+// o barco fica sempre no meio; quem anda é o mar (dx, dz = quanto o barco já navegou)
+function acertaOndas(t, dx, dz, agitado) {
+	ONDAS.forEach((o, i) => { fases[i] = roda((o.x * dx + o.z * dz) * o.k - o.w * t + o.f, 2 * PI), alturas[i] = o.a + o.mais * agitado; });
+}
+function altura(x, z) {
+	let h = 0;
+	for (let i = 0; i < ONDAS.length; i++) { const o = ONDAS[i], s = sin((o.x * x + o.z * z) * o.k + fases[i]); h += alturas[i] * (s + .22 * s * s - .11); }
+	return h;
+}
+
+// ======================================================== cores
+const n = (v) => v.toFixed(5);
+const rgb = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+const mist = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const linear = (v, c) => v.set(...c.map((x) => (x / 255) ** 2.2));
+const hex = (s) => `hex(${rgb(s).map((v) => v + ".").join()})`;
+const FIM = "\n#include <colorspace_fragment>\n";
+const V3 = (x = 0, y = 0, z = 0) => new J.Vector3(x, y, z);
+
+const U = {
+	uT: { value: 0 }, uCam: { value: V3() }, uFase: { value: fases }, uAlt: { value: alturas }, uVi: { value: V3() },
+	uSol: { value: V3() }, uLua: { value: V3() }, uAstro: { value: V3() }, uLuz: { value: V3(-.45, .86, .45).normalize() }, uFaseLua: { value: .25 },
+	uCeu: { value: Array.from({ length: 6 }, () => V3()) }, uSerra: { value: Array.from({ length: 4 }, () => V3()) },
+	uCorAstro: { value: V3() }, uCorIlha: { value: V3() }, uCorBruma: { value: V3() }, uCorNevoa: { value: V3() }, uCorNuvem: { value: V3() }, uCorAgua: { value: V3() },
+	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
+	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
+	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
+	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uCadente: { value: V3() }
+};
+const GLSL_BASE = `
+precision highp float;
+uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
+float altura(vec2 p){ float h=0., s;
+${ONDAS.map((o, i) => `s=sin(dot(p,vec2(${n(o.x)},${n(o.z)}))*${n(o.k)}+uFase[${i}]); h+=uAlt[${i}]*(s+.22*s*s-.11);`).join("\n")}
+return h*(1.-smoothstep(60.,220.,length(p))); }
+float sorte(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+ return mix(mix(sorte(i),sorte(i+vec2(1,0)),f.x),mix(sorte(i+vec2(0,1)),sorte(i+vec2(1,1)),f.x),f.y); }
+vec3 hex(float r,float g,float b){ return pow(vec3(r,g,b)/255.,vec3(2.2)); }
+// neblina: encorpa com a distância e fica deitada na água
+vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); return mix(c,uCorNevoa,clamp(f*1.04,0.,1.)); }
+`;
+const material = (vertexShader, fragmentShader, extra = {}, mais) =>
+	new J.ShaderMaterial({ uniforms: mais ? { ...U, ...mais } : U, vertexShader: GLSL_BASE + vertexShader, fragmentShader: GLSL_BASE + fragmentShader, transparent: true, side: 2, ...extra });
+const poe = (geo, mat, ordem, pai = cena) => { const m = new J.Mesh(geo, mat); m.renderOrder = ordem; m.frustumCulled = false; pai.add(m); return m; };
+const geometria = (p, id, mais = {}) => {
+	const g = new J.BufferGeometry(); g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), id && g.setIndex(id);
+	for (const [k, [v, t]] of Object.entries(mais)) g.setAttribute(k, new J.Float32BufferAttribute(v, t));
+	return g;
+};
