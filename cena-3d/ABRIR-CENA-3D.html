@@ -12051,7 +12051,7 @@ return { pele: pele, pintar: yl, WebGLRenderer: el, Scene: ci, Group: ai, Mesh: 
 })();
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
-// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → regioes → barco → vida → particulas → filtro → cena
+// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → capricho → enseada → regioes → barco → vida → particulas → filtro → cena
 // Nada aqui lê nem grava no navegador: o save do jogo não é tocado.
 const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
 const pedido = new URLSearchParams(location.search);
@@ -12827,7 +12827,7 @@ function oficina(semente) {
 	const boiaMar = (x, z, k = "vermelho") => { cone(x, -.8, z, 1.1, 1.25, 1.5, 10, k), cone(x, .7, z, .85, .32, 2.6, 6, "branco"), cone(x, 3.3, z, .4, .4, .5, 6, "luz", 1), cone(x, 3.8, z, .5, 0, .4, 6, k); beira(Array.from({ length: 12 }, (_, i) => [x + cos(i / 12 * 6.283) * 1.25, z + sin(i / 12 * 6.283) * 1.25]), 2); };
 
 	const no = (b, f) => (...a) => { const v = B; B = baldes[b]; const i = B.P.length / 9, q = f(...a); if (v !== B) B.peca.push([i, B.P.length / 9]); B = v; return q; };
-	return { r, vai, cor, tri, quad, caixa, cone, bola, beira, terra: no(1, terra), pinheiro: no(2, pinheiro), redonda: no(2, redonda), palmeira: no(2, palmeira), seca: no(2, seca), junco: no(2, junco), arbusto: no(2, arbusto), casa, farol, farois, cais, casco, veleiro, pedra: no(1, pedra), agulha: no(1, agulha), arco: no(1, arco), basalto, cristal, cachoeira, naufragio, boiaMar, gira,
+	return { emite, r, vai, cor, tri, quad, caixa, cone, bola, beira, terra: no(1, terra), pinheiro: no(2, pinheiro), redonda: no(2, redonda), palmeira: no(2, palmeira), seca: no(2, seca), junco: no(2, junco), arbusto: no(2, arbusto), casa, farol, farois, cais, casco, veleiro, pedra: no(1, pedra), agulha: no(1, agulha), arco: no(1, arco), basalto, cristal, cachoeira, naufragio, boiaMar, gira,
 		fecha: () => ({ malhas: baldes.map((b) => geometria(b.P, null, { normal: [b.N, 3], color: [b.C, 3], aMais: [b.X, 3] })), chao: baldes[1], plantas, emissores, praia: geometria(praia.p, praia.id, { aPraia: [praia.u, 3] }), triangulos: baldes.reduce((s, b) => s + b.P.length / 9, 0) }) };
 }
 
@@ -13044,18 +13044,408 @@ function capinzal(chao, semente, densidade) {
 	return l;
 }
 
+// ======================================================== oficina caprichada: peças com o mesmo acabamento do barquinho
+// Beiradas arredondadas, luz suave e muito detalhe pequeno, sem textura de material. É daqui que saem as regiões modeladas à mão.
+// massa(): um monte de peças que vira uma malha só. "luz": 1 = janela ou lâmpada (acende à noite). "vento": quanto balança. "folha": 1 = recebe a cor da planta.
+const tinta = (s) => rgb(s).map((v) => (v / 255) ** 2.2);
+function massa(semente = 1) {
+	const P = [], N = [], C = [], X = [], I = [], r = J.sorteio(semente), vai = (a, b) => a + (b - a) * r(); let M = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0], est = { luz: 0, vento: 0, folha: 0 };
+	const mult = (A, B) => { const o = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) o.push(A[i * 4] * B[j] + A[i * 4 + 1] * B[4 + j] + A[i * 4 + 2] * B[8 + j] + (j === 3 ? A[i * 4 + 3] : 0)); return o; };
+	// põe tudo que "faz" desenhar no lugar (x,y,z), girado (ry em pé, rx inclina, rz tomba) e no tamanho s
+	const em = (x, y, z, faz, { ry = 0, rx = 0, rz = 0, s = 1 } = {}) => {
+		const a = M, [cy, sy, cx, sx, cz, sz] = [cos(ry), sin(ry), cos(rx), sin(rx), cos(rz), sin(rz)];
+		M = mult(M, [(cy * cz + sy * sx * sz) * s, (-cy * sz + sy * sx * cz) * s, sy * cx * s, x, cx * sz * s, cx * cz * s, -sx * s, y, (-sy * cz + cy * sx * sz) * s, (sy * sz + cy * sx * cz) * s, cy * cx * s, z]); faz(); M = a;
+	};
+	const com = (o, faz) => { const a = est; est = { ...est, ...o }; faz(); est = a; };
+	const cor = (c, q = 0) => { const b = typeof c === "string" ? tinta(c) : c, m = 1 + (r() - .5) * 2 * q; return [b[0] * m, b[1] * m * (1 + (r() - .5) * q * .5), b[2] * m]; };
+	const v = (p, n, c, ve = est.vento) => {
+		P.push(M[0] * p[0] + M[1] * p[1] + M[2] * p[2] + M[3], M[4] * p[0] + M[5] * p[1] + M[6] * p[2] + M[7], M[8] * p[0] + M[9] * p[1] + M[10] * p[2] + M[11]);
+		const a = M[0] * n[0] + M[1] * n[1] + M[2] * n[2], b = M[4] * n[0] + M[5] * n[1] + M[6] * n[2], d = M[8] * n[0] + M[9] * n[1] + M[10] * n[2], l = Math.hypot(a, b, d) || 1; N.push(a / l, b / l, d / l), C.push(c[0], c[1], c[2]), X.push(est.luz, ve, est.folha); return P.length / 3 - 1;
+	};
+	const f3 = (a, b, c) => I.push(a, b, c), f4 = (a, b, c, d) => I.push(a, b, c, a, c, d);
+	// bloco com beirada arredondada, centrado; "afina" encolhe o topo
+	const bloco = (w, h, d, c, b = .04, { q = .05, afina = 1, afinaZ = afina } = {}) => {
+		const k = cor(c, q), H = [w / 2, h / 2, d / 2], B = min(b, H[0] * .9, H[1] * .9, H[2] * .9), id = {};
+		for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) for (let e = 0; e < 3; e++) { const s = [x, y, z], p = s.map((t, i) => t * (H[i] - (i === e ? 0 : B))), n = [0, 0, 0]; n[e] = s[e]; if (y > 0) p[0] *= afina, p[2] *= afinaZ; id[[x, y, z, e]] = v(p, n, k); }
+		for (let e = 0; e < 3; e++) { const a = (e + 1) % 3, g = (e + 2) % 3, t = (s, i, j) => { const q = []; q[e] = s, q[a] = i, q[g] = j; return q; };
+			for (const s of [-1, 1]) f4(...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => id[[...t(s, i, j), e]]));
+			for (const i of [-1, 1]) for (const j of [-1, 1]) f4(id[[...t(-1, i, j), a]], id[[...t(1, i, j), a]], id[[...t(1, i, j), g]], id[[...t(-1, i, j), g]]); }
+		for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) f3(id[[x, y, z, 0]], id[[x, y, z, 1]], id[[x, y, z, 2]]);
+	};
+	// torno: perfil [raio, altura] girado; quina viva quando o perfil dobra forte
+	const torno = (perfil, c, lados = 20, { q = 0, arco = 2 * PI, ini = 0, mole = .62 } = {}) => {
+		const k = cor(c, q), S = []; for (let i = 0; i + 1 < perfil.length; i++) { const dx = perfil[i + 1][0] - perfil[i][0], dy = perfil[i + 1][1] - perfil[i][1], l = Math.hypot(dx, dy) || 1; S.push([dy / l, -dx / l]); }
+		const nn = (a, b) => b && a[0] * b[0] + a[1] * b[1] > mole ? [a[0] + b[0], a[1] + b[1]] : a;
+		for (let i = 0; i < S.length; i++) { const a = nn(S[i], S[i - 1]), b = nn(S[i], S[i + 1]); let ant; for (let j = 0; j <= lados; j++) { const t = ini + j / lados * arco, x = cos(t), z = sin(t), u = v([x * perfil[i][0], perfil[i][1], z * perfil[i][0]], [x * a[0], a[1], z * a[0]], k), w = v([x * perfil[i + 1][0], perfil[i + 1][1], z * perfil[i + 1][0]], [x * b[0], b[1], z * b[0]], k); if (j) f4(ant[0], u, w, ant[1]); ant = [u, w]; } }
+	};
+	const tubo = (pts, raio, c, lados = 7, { q = .03, fecha = false, vento } = {}) => {
+		const k = cor(c, q), n = pts.length, R = typeof raio === "function" ? raio : () => raio; let e = [0, 0, 0], ant;
+		for (let i = 0; i < n + (fecha ? 1 : 0); i++) { const p = pts[i % n], a = fecha ? pts[(i + n - 1) % n] : pts[max(0, i - 1)], b = fecha ? pts[(i + 1) % n] : pts[min(n - 1, i + 1)], d = um(menos(b, a)); if (!i) e = um(cruz(d, abs(d[1]) > .9 ? [1, 0, 0] : [0, 1, 0])); else { const t = ponto3(e, d); e = um([e[0] - d[0] * t, e[1] - d[1] * t, e[2] - d[2] * t]); } const g = cruz(d, e), at = [], rr = R(i / (n - 1 || 1)), ve = vento ? vento(i / (n - 1 || 1)) : est.vento;
+			for (let j = 0; j <= lados; j++) { const t = j / lados * 2 * PI, m = [0, 1, 2].map((s) => e[s] * cos(t) + g[s] * sin(t)); at.push(v([p[0] + m[0] * rr, p[1] + m[1] * rr, p[2] + m[2] * rr], m, k, ve)); } if (ant) for (let j = 0; j < lados; j++) f4(ant[j], ant[j + 1], at[j + 1], at[j]); ant = at; }
+	};
+	const vara = (a, b, raio, c, lados = 7, o) => { const d = um(menos(b, a)), e = min(raio, .03); tubo([a, soma3(a, d, .001), soma3(b, d, -.001), b], (t) => t < .01 || t > .99 ? raio * .7 : raio, c, lados, o); return e; };
+	const aro = (R, raio, c, { n = 24, lados = 7, cores, arco = 1 } = {}) => { const pt = (t) => [cos(t) * R, sin(t) * R, 0]; if (!cores) return tubo(Array.from({ length: n }, (_, i) => pt(i / n * 2 * PI)), raio, c, lados, { fecha: true }); const m = cores.length; for (let k = 0; k < m; k++) tubo(Array.from({ length: 6 }, (_, i) => pt((k + i / 5) / m * 2 * PI)), raio, cores[k], lados); };
+	// bola lisa, com "onde" para deformar: recebe a direção, devolve o multiplicador do raio. tom(direção) clareia ou escurece
+	const bola = (rx, ry, rz, c, { n = 10, onde, tom, q = .03, vento, meia } = {}) => {
+		const k = cor(c, q), m = Math.ceil(n * 1.6), ids = [], pp = [], fim = meia ? Math.ceil(n * .5) : n;
+		for (let i = 0; i <= fim; i++) for (let j = 0; j <= m; j++) { const a = i / n * PI, b = j % m / m * 2 * PI, d = [sin(a) * cos(b), cos(a), sin(a) * sin(b)], w = onde ? onde(d) : 1; pp.push([d[0] * rx * w, d[1] * ry * w, d[2] * rz * w, d]); }
+		const W = m + 1, nor = pp.map(() => [0, 0, 0]); const F = []; for (let i = 0; i < fim; i++) for (let j = 0; j < m; j++) { const a = i * W + j; if (i) F.push([a, a + 1, a + W + 1]); if (i < n - 1) F.push([a, a + W + 1, a + W]); }
+		for (const t of F) { const g = cruz(menos(pp[t[1]], pp[t[0]]), menos(pp[t[2]], pp[t[0]])); for (const s of t) for (let e = 0; e < 3; e++) nor[s][e] += g[e]; }
+		for (let i = 0; i <= fim; i++) for (let e = 0; e < 3; e++) { const s = nor[i * W][e] + nor[i * W + m][e]; nor[i * W][e] = nor[i * W + m][e] = s; } for (let e = 0; e < 3; e++) for (const i of meia ? [0] : [0, n]) { let s = 0; for (let j = 0; j <= m; j++) s += nor[i * W + j][e]; for (let j = 0; j <= m; j++) nor[i * W + j][e] = s; }
+		pp.forEach((p, i) => { let g = nor[i]; if (ponto3(g, p[3]) < 0) g = [-g[0], -g[1], -g[2]]; const t = tom ? tom(p[3], p) : 1; ids.push(v(p, g, [k[0] * t, k[1] * t, k[2] * t], vento)); }); for (const t of F) f3(ids[t[0]], ids[t[1]], ids[t[2]]);
+	};
+	// pedra: bola cortada por planos, com as quinas amaciadas. Parece esculpida em barro
+	const pedra = (w, h, d, c = "#9fb0aa", n = 12) => {
+		const pl = Array.from({ length: 11 }, (_, i) => { const a = i * 2.4 + r(), y = i < 2 ? .8 + .2 * r() : vai(-.45, .75), q = sqrt(1 - min(1, y * y)); return [cos(a) * q, y, sin(a) * q, vai(.72, 1)]; });
+		bola(w, h, d, c, { n, q: .07, onde: (u) => { let s = 0; for (const p of pl) { const t = max(.001, (u[0] * p[0] + u[1] * p[1] + u[2] * p[2]) / p[3]); s += t ** 14; } return min(1.15, s ** (-1 / 14)); }, tom: (u) => .82 + .22 * u[1] });
+	};
+	// chapa ondulada (pano, vela, bandeira): f(u,w) -> ponto; dos dois lados
+	const pano = (f, nu, nw, c, tomU) => { const ids = [], g = (u, w) => { const e = .01, a = menos(f(u + e, w), f(u - e, w)), b = menos(f(u, w + e), f(u, w - e)); return um(cruz(a, b)); }; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nw; j++) { const k = cor(typeof c === "function" ? c(i / nu, j / nw) : c, 0), t = tomU ? tomU(i / nu, j / nw) : 1; ids.push(v(f(i / nu, j / nw), g(i / nu, j / nw), k.map((x) => x * t))); } for (let i = 0; i < nu; i++) for (let j = 0; j < nw; j++) { const a = i * (nw + 1) + j; f4(ids[a], ids[a + 1], ids[a + nw + 2], ids[a + nw + 1]); } };
+	// polígono em pé com espessura (peixe do cata-vento, placas, empena)
+	const recorte = (pts, esp, c) => { const k = cor(c, .02); let cx = 0, cy = 0; for (const p of pts) cx += p[0] / pts.length, cy += p[1] / pts.length; for (const s of [-1, 1]) { const o = v([cx, cy, s * esp / 2], [0, 0, s], k), l = pts.map((p) => v([p[0], p[1], s * esp / 2], [0, 0, s], k)); l.forEach((a, i) => f3(o, a, l[(i + 1) % l.length])); } pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], n = um([q[1] - p[1], p[0] - q[0], 0]); f4(v([p[0], p[1], -esp / 2], n, k), v([q[0], q[1], -esp / 2], n, k), v([q[0], q[1], esp / 2], n, k), v([p[0], p[1], esp / 2], n, k)); }); };
+	const geo = () => { const g = new J.BufferGeometry(); for (const [k, a] of [["position", P], ["normal", N], ["color", C], ["aMais", X]]) g.setAttribute(k, new Atributo(new Float32Array(a), 3)); g.setIndex(new Atributo(new Uint32Array(I), 1)); return g; };
+	return { P, N, C, X, I, r, vai, em, com, cor, v, f3, f4, bloco, torno, tubo, vara, aro, bola, pedra, pano, recorte, geo };
+}
+const um = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, menos = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], soma3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], ponto3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+// ---------- luz: a mesma receita do barco, mais a sombra e a distância das ilhas
+Object.assign(U, { uSombraPerto: { value: null }, uMPerto: { value: new J.Matrix4() }, uPertoOn: { value: 0 }, uLuzes: { value: Array.from({ length: 4 }, () => V3(0, -99, 0)) } });
+const GLSL_CAPRICHO = GLSL_ILHA + `
+uniform sampler2D uSombraPerto; uniform mat4 uMPerto; uniform float uPertoOn; uniform vec3 uLuzes[4];
+float chebPerto(vec2 u,float z,float L){ vec2 m=textureLod(uSombraPerto,u,L).xy; float d=z-m.x; if(d<=0.) return 1.; float v=max(m.y-m.x*m.x,4e-7); return smoothstep(.25,1.,v/(v+d*d)); }
+// sombra fina só da região modelada; fora dela vale o mapa grande
+float sombraFina(vec3 p,vec3 N){
+	if(uSombraOn<.5) return 1.; if(uPertoOn<.5) return sombraIlha(p+N*.5);
+	vec3 s=(uMPerto*vec4(p+N*.12,1.)).xyz; vec2 b=abs(s.xy-.5); float dentro=smoothstep(.5,.47,max(b.x,b.y)); if(dentro<=0.) return sombraIlha(p+N*.5);
+	float z=s.z-.00035, L=.4; vec2 t=.7/vec2(textureSize(uSombraPerto,0)); if(uSuave>.5){ float m=textureLod(uSombraPerto,s.xy,3.).x; L=.5+2.2*clamp((z-m)*30.,0.,1.); t*=exp2(L); }
+	float o=(chebPerto(s.xy+t,z,L)+chebPerto(s.xy-t,z,L)+chebPerto(s.xy+vec2(t.x,-t.y),z,L)+chebPerto(s.xy+vec2(-t.x,t.y),z,L))*.25; return dentro>=1.?o:mix(sombraIlha(p+N*.5),o,dentro); }
+vec3 capricho(vec3 cor,vec3 N,vec3 P,float so,float ao,float folha){
+	vec3 V=normalize(uCam-P), L2=normalize(vec3(uSol.x,.62,uSol.z)); float t=dot(N,uLuz), t2=dot(N,L2); t=mix(t,t*.6+.4,folha*.6);
+	float k=clamp(.33+.17*N.y+max(.72*max(t,0.)*mix(.12,1.,so),.36*max(t2,0.)*mix(.55,1.,so))+.07*t,.17,1.25)*mix(.4,1.,ao);
+	float b=pow(max(0.,dot(N,normalize(uLuz+V))),24.)*.07*so*(1.-folha), borda=pow(1.-abs(dot(N,V)),4.)*max(0.,N.y+.25)*.1*(1.-folha*.6);
+	vec3 c=vec3(cor.r*k*1.11+b+borda,cor.g*(k*.94+.075)+b*.9+borda,cor.b*(k*.78+.225)+b*.72+borda);
+	vec3 A=normalize(vec3(uAstro.x,.05,uAstro.z)); float contra=max(0.,dot(-V,A)); c+=cor*uCorAstro*pow(contra,5.)*(.1+.22*folha)*pow(1.-abs(dot(N,V))*.8,2.)*(1.-uHora.z)*(1.-uHora.x*.7)*ao;
+	c=noitece(c); float ace=smoothstep(.2,.6,uEscuro); if(ace>0.) for(int i=0;i<4;i++){ vec3 d=uLuzes[i]-P; float q=dot(d,d); c+=cor*${hex("#ffb765")}*ace*(.3+.7*max(0.,dot(N,normalize(d))))*2.3/(1.+q*.3)*ao; }
+	return c; }
+// vira a direção para quem olha só quando é mesmo o avesso da peça
+vec3 avesso(vec3 N,vec3 P){ vec3 G=cross(dFdx(P),dFdy(P)); if(dot(G,uCam-P)<0.) G=-G; return dot(N,G)<0.?-N:N; }
+`;
+const VENTO = "float so=1.+uAgitado*1.6+uHora.z*1.4;";
+const FIM_ACESO = `float ace=vM.x>.5?smoothstep(.2,.6,uEscuro):0.; if(vM.x>.5) c=mix(mix(c,vCor,.35),${hex("#ffcf6b")}*1.25,ace); c=ambiente(c,N,vP,ace>.3?1.:0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,uEspelho<0.?re:1.-ace*.8*uBrilha*(1.-.6*uNevoa));${FIM}`;
+const peleCapricho = material(`attribute vec3 aMais; uniform float uEspelho; varying vec3 vP,vN,vCor,vM; void main(){ ${VENTO} vec4 p=modelMatrix*vec4(position,1.); vM=aMais; p.x+=aMais.y*so*(sin(uT*1.5+position.x*.8+position.y*1.3)+.4*sin(uT*3.1+position.y*3.)); p.z+=aMais.y*so*.7*cos(uT*1.7+position.x*1.1+position.y); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
+	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=avesso(normalize(vN),vP); APOIO(N,vP) float ao=oclusao(); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N),ao,0.); c*=mix(1.,.66,smoothstep(.45,.05,vP.y)*step(vM.x,.5)); ${FIM_ACESO} }`, { vertexColors: true, blending: 0 });
+// plantas: um modelo repetido em muitos lugares, cada um com tamanho, giro e cor
+const pelePlanta = material(`attribute vec3 aMais; attribute vec4 aLugar,aJeito; uniform float uEspelho; varying vec3 vP,vN,vCor,vM; void main(){ ${VENTO} float c=cos(aJeito.w), s=sin(aJeito.w), T=aLugar.w; mat3 g=mat3(c,0.,-s,0.,1.,0.,s,0.,c); vec4 p=modelMatrix*vec4(g*position*T+aLugar.xyz,1.); vM=aMais; float f=aLugar.x*.13+aLugar.z*.11, a=aMais.y*so*T;
+	p.x+=a*(sin(uT*1.2+f)+.45*sin(uT*2.7+f*3.)+.35*aMais.z*sin(uT*4.1+position.x*17.+position.y*11.+f)); p.z+=a*.6*cos(uT*1.05+f*1.3); vP=p.xyz; vN=mat3(modelMatrix)*(g*normal); vCor=color*mix(vec3(1.),aJeito.rgb,aMais.z); p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
+	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=normalize(vN); if(vM.z<.5) N=avesso(N,vP); APOIO(N,vP) float ao=mix(1.,oclusao(),.85); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N*2.),ao,vM.z); c=ambiente(c,N,vP,0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { vertexColors: true, blending: 0 });
+function semeia(modelo, lista, grupo, some) { // lista: [x, y, z, tamanho, cor, giro]
+	if (!lista.length) return []; const g = new J.BufferGeometry(), a = new Float32Array(lista.length * 4), b = new Float32Array(lista.length * 4);
+	lista.forEach((q, i) => { a.set(q.slice(0, 4), i * 4), b.set([...q[4], q[5]], i * 4); }); for (const k of ["position", "normal", "color", "aMais"]) g.setAttribute(k, modelo.attributes[k]); g.setIndex(modelo.index);
+	for (const [k, w] of [["aLugar", a], ["aJeito", b]]) { const t = new Atributo(w, 4); t.isInstancedBufferAttribute = true, t.meshPerAttribute = 1, g.setAttribute(k, t); }
+	g.isInstancedBufferGeometry = true, g.instanceCount = lista.length; const m = poe(g, pelePlanta, 2.55, grupo); if (!some) m.layers.enable(2), m.layers.enable(3); m.triangulos = modelo.index.count / 3 * lista.length; return [m];
+}
+
+// ---------- plantas no jeito da Alba: massa grande e macia, com folhas soltas só na beirada
+const folhinha = (m, p, fora, t, tom, ve) => { // folha gorda dobrada no meio
+	const lado = um(cruz(fora, [m.vai(-1, 1), m.vai(-1, 1), m.vai(-1, 1)])), pta = um(soma3(cruz(lado, fora), fora, m.vai(.2, .9))), k = [tom, tom, tom], n = um(soma3(fora, [0, .3, 0])), a = m.v(p, n, k.map((x) => x * .82), ve), b = m.v(soma3(soma3(p, pta, t * .5), lado, t * .3), n, k, ve), c = m.v(soma3(p, pta, t), n, k.map((x) => x * 1.1), ve), d = m.v(soma3(soma3(p, pta, t * .5), lado, -t * .3), n, k, ve); m.f3(a, b, c), m.f3(a, c, d);
+};
+const nuvemDeFolhas = (m, bolas, folhas, meio, alto, ve) => { // copa: bolas fofas, claras em cima e escuras embaixo
+	m.com({ folha: 1 }, () => {
+		for (const [x, y, z, R, ach = .82] of bolas) { const s = m.r() * 9; m.em(x, y, z, () => m.bola(R, R * ach, R, [1, 1, 1], { n: 9, q: .05, vento: ve, onde: (d) => 1 + .07 * sin(d[0] * 7 + s) * sin(d[1] * 6 + s) + .05 * sin(d[2] * 9 + s * 2), tom: (d) => { const h = (y + d[1] * R * ach - meio[1]) / alto; return .56 + .3 * suave(-.9, .9, d[1]) + .3 * suave(-.7, .8, h); } })); }
+		for (let i = 0; i < folhas; i++) { const [x, y, z, R, ach = .82] = bolas[i % bolas.length], a = m.r() * 6.283, h = m.vai(-.75, 1), q = sqrt(1 - h * h), d = [cos(a) * q, h, sin(a) * q], p = [x + d[0] * R * .97, y + d[1] * R * ach * .97, z + d[2] * R * .97]; folhinha(m, p, um(soma3(d, menos(p, meio), .5)), R * m.vai(.26, .42), .62 + .3 * suave(-.9, .9, h) + .28 * suave(-.7, .8, (p[1] - meio[1]) / alto) + m.vai(-.05, .08), ve * 1.2); }
+	});
+};
+const CASCAS = "#8a6248", modelosCapricho = {};
+const MOLDES = {
+	// pinheiro em andares de ramos grossos, com a ponta clara
+	pinho(m, fino) {
+		m.tubo([[0, -.05, 0], [.008, .3, 0], [0, .92, 0]], (t) => .032 * (1 - t * .8), CASCAS, 7); const A = fino ? 8 : 6; if (fino) for (let i = 0; i < 5; i++) { const a = i * 1.257; m.tubo([[cos(a) * .02, .02, sin(a) * .02], [cos(a) * .06, -.03, sin(a) * .06]], (t) => .016 * (1 - t * .6), CASCAS, 5); }
+		m.com({ folha: 1 }, () => { for (let i = 0; i < A; i++) { const t = i / (A - 1), y = .19 + .69 * t ** .84, L = .235 * (1 - t) ** .9 + .052, q = fino ? Math.round(12 - 5 * t) : 8, cai = (fino ? .5 : .78) - .12 * t, NU = fino ? 4 : 2;
+			for (let k = 0; k < q; k++) { const az = (k + (i % 2) * .5) / q * 6.283 + m.vai(-.09, .09), C = L * m.vai(.88, 1.12), w = 6.283 * L / q * (fino ? .62 : .8), ca = cos(az), sa = sin(az), sobe = m.vai(-.012, .012); const ids = [];
+				for (let u = 0; u <= NU; u++) { const s = u / NU, x = .012 + C * s, h = y + sobe - C * (cai * s * s + .12 * s) + (s > .7 ? C * .1 * (s - .7) / .3 : 0), lar = w * (u === NU ? .1 : (.45 + .75 * sin(PI * min(1, s * .72 + .1)))); for (let e = -1; e <= 1; e++) { const b = e * lar, yy = h - abs(e) * lar * .55, tom = (.5 + .55 * s) * (e ? .84 : 1.04) * (.86 + .22 * t); ids.push(m.v([ca * x - sa * b, yy, sa * x + ca * b], um([ca * .75 - sa * e * .6, .72, sa * .75 + ca * e * .6]), [tom, tom, tom], .012 * y + .012 * s)); } }
+				for (let u = 0; u < NU; u++) for (let e = 0; e < 2; e++) m.f4(ids[u * 3 + e], ids[u * 3 + e + 1], ids[u * 3 + e + 4], ids[u * 3 + e + 3]); } }
+			m.em(0, .93, 0, () => m.torno([[.034, -.06], [.02, .0], [.001, .085]], [1.05, 1.05, 1.05], 6)); });
+	},
+	// pinheiro-manso da Alba: tronco torto e copa em guarda-sol
+	manso(m, fino) {
+		const T = [[0, -.05, 0], [.02, .2, .01], [.06, .42, 0], [.05, .6, -.02]]; m.tubo(T, (t) => .04 - .016 * t, "#a0694c", 8); const pontas = []; for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, L = m.vai(.16, .27), p = [.05 + cos(a) * L, .76 + m.vai(-.02, .03), -.02 + sin(a) * L]; pontas.push(p), m.tubo([[.055, .5 + i * .015, -.015], soma3([.05, .62, -.02], [cos(a), .2, sin(a)], L * .45), p], (t) => .018 * (1 - t * .6), "#a0694c", 6); }
+		nuvemDeFolhas(m, [[.05, .88, -.02, .2, .5], ...pontas.map((p) => [p[0] * 1.05, p[1] + .05, p[2] * 1.05, m.vai(.13, .17), .55]), [.12, .93, .06, .12, .6]], fino ? 230 : 40, [.05, .78, 0], .17, .012);
+	},
+	redonda(m, fino) {
+		m.tubo([[0, -.05, 0], [.015, .16, 0], [-.01, .36, .01], [.01, .52, 0]], (t) => .042 - .02 * t, CASCAS, 8); if (fino) for (let i = 0; i < 4; i++) { const a = i * 1.57 + .4; m.tubo([[cos(a) * .025, .03, sin(a) * .025], [cos(a) * .075, -.03, sin(a) * .075]], (t) => .02 * (1 - t * .6), CASCAS, 5); }
+		const b = []; for (let i = 0; i < 5; i++) { const a = i * 1.257 + .5, L = m.vai(.15, .2); b.push([cos(a) * L, m.vai(.5, .58), sin(a) * L, m.vai(.14, .17)]), m.tubo([[0, .3 + i * .02, 0], [cos(a) * L * .6, .43, sin(a) * L * .6], [cos(a) * L, .52, sin(a) * L]], (t) => .02 * (1 - t * .6), CASCAS, 5); }
+		for (let i = 0; i < 4; i++) { const a = i * 1.57; b.push([cos(a) * .11, m.vai(.7, .75), sin(a) * .11, m.vai(.13, .16)]); } b.push([.01, .85, 0, .13], [0, .62, 0, .19]); nuvemDeFolhas(m, b, fino ? 260 : 40, [0, .64, 0], .32, .012);
+	},
+	arbusto(m, fino) { nuvemDeFolhas(m, [[0, .2, 0, .3], [.26, .13, .08, .22], [-.24, .14, .06, .23], [.05, .12, .27, .22], [-.06, .14, -.24, .22]], fino ? 110 : 20, [0, .1, 0], .4, .02); },
+	// tufo de capim de lâminas curvas
+	capim(m) { m.com({ folha: 1 }, () => { for (let i = 0; i < 11; i++) { const a = i * 2.4, R = .05 + .16 * m.r(), h = m.vai(.55, 1), dx = cos(a), dz = sin(a), w = .035, o = [dx * R, 0, dz * R], c = m.vai(.25, .5) * h; const ids = []; for (let k = 0; k < 4; k++) { const t = k / 3, x = R + c * t * t, y = h * t * (1 - .16 * t), l = w * (1 - t) ** .7, tom = .6 + .5 * t, n = [dx * .3, .9, dz * .3]; ids.push(m.v([dx * x - dz * l, y, dz * x + dx * l], n, [tom, tom, tom], .06 * t * t), m.v([dx * x + dz * l, y, dz * x - dx * l], n, [tom, tom, tom], .06 * t * t)); } for (let k = 0; k < 3; k++) m.f4(ids[k * 2], ids[k * 2 + 1], ids[k * 2 + 3], ids[k * 2 + 2]); } }); },
+	flor(m) { for (let i = 0; i < 5; i++) { const a = i * 2.4, R = .1 + .2 * m.r(), h = m.vai(.45, .85), x = cos(a) * R, z = sin(a) * R; m.tubo([[x * .4, 0, z * .4], [x * .8, h * .6, z * .8], [x, h, z]], .012, "#6f9f6a", 4, { vento: (t) => .05 * t }); m.com({ folha: 1, vento: .05 }, () => { for (let k = 0; k < 5; k++) { const b = k * 1.257; m.em(x + cos(b) * .055, h, z + sin(b) * .055, () => m.bola(.05, .018, .05, [1, 1, 1], { n: 4, q: 0 })); } }); m.com({ vento: .05 }, () => m.em(x, h + .015, z, () => m.bola(.032, .025, .032, "#f1bf5b", { n: 4 }))); } }
+};
+const molde = (nome, fino = true, v = 0) => modelosCapricho[nome + fino + v] ??= (() => { const m = massa(91 + v * 37 + nome.length * 5); MOLDES[nome](m, fino); return m.geo(); })();
+
+// ---------- terreno macio: a costa nasce da soma de manchas ovais; "D" é a distância até a água (negativa no mar)
+function terreno({ manchas, morros = [], pisos = [], trilhas = [], areia = () => 5, passo = .7, semente = 1, raso = 13 }) {
+	const f = semente * 1.7, macio = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return max(a, b) + h * h * k * .25; };
+	const D = (x, z) => { const wx = x + 2.1 * sin(z * .16 + f) + .7 * sin(z * .43 + x * .2 + f), wz = z + 1.8 * sin(x * .14 + f * 2) + .7 * sin(x * .39 - z * .17); let d = -99; for (const [cx, cz, rx, rz, a = 0] of manchas) { const dx = wx - cx, dz = wz - cz, u = cos(a) * dx + sin(a) * dz, v = -sin(a) * dx + cos(a) * dz, R = Math.hypot(u / rx, v / rz) || .001, l = Math.hypot(u, v) / R || min(rx, rz); d = macio(d, (1 - R) * l, 7); } return d; };
+	const base = (x, z) => { const d = D(x, z), b = areia(x, z); if (d < 0) return max(-2.6, d * .17); const e = suave(b - .25, b + .55, d); let h = .1 * min(d, b + 2) + .24 * e; const q = suave(b - .5, b + 9, d); for (const [cx, cz, r, a, rz = r] of morros) { const t = Math.hypot((x - cx) / r, (z - cz) / rz); if (t < 1) h += a * (1 - t * t) ** 2 * q; } return h + e * (.22 * sin(x * .31 + f) * cos(z * .27) + .1 * sin(x * .8 + z * .6)); };
+	const P = pisos.map(([x, z, r, y]) => [x, z, r, y ?? base(x, z)]), H = (x, z) => { let h = base(x, z); for (const [cx, cz, r, y] of P) { const k = 1 - suave(r, r + 2.6, Math.hypot(x - cx, z - cz)); h += (y - h) * k; } return h; };
+	const naTrilha = (x, z) => { let m = 99; for (const t of trilhas) for (let i = 0; i + 1 < t.length; i++) { const [ax, az] = t[i], bx = t[i + 1][0] - ax, bz = t[i + 1][1] - az, k = min(1, max(0, ((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz))); m = min(m, Math.hypot(x - ax - bx * k, z - az - bz * k)); } return m; };
+	const X0 = min(...manchas.map((q) => q[0] - max(q[2], q[3]))) - raso - 3, X1 = max(...manchas.map((q) => q[0] + max(q[2], q[3]))) + raso + 3, Z0 = min(...manchas.map((q) => q[1] - max(q[2], q[3]))) - raso - 3, Z1 = max(...manchas.map((q) => q[1] + max(q[2], q[3]))) + raso + 3, nx = Math.ceil((X1 - X0) / passo), nz = Math.ceil((Z1 - Z0) / passo);
+	const dd = new Float32Array((nx + 1) * (nz + 1)), hh = new Float32Array(dd.length), id = (i, j) => i * (nz + 1) + j, px = (i) => X0 + i * passo, pz = (j) => Z0 + j * passo; for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) dd[id(i, j)] = D(px(i), pz(j)), hh[id(i, j)] = dd[id(i, j)] > -9 ? H(px(i), pz(j)) : -2.6;
+	const malha = (serve, faz) => { const novo = new Int32Array(dd.length).fill(-1), I = []; let n = 0; const pega = (k, i, j) => novo[k] < 0 ? (faz(i, j, k), novo[k] = n++) : novo[k]; for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const q = [id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)]; if (!q.some((k) => serve(k))) continue; const [a, b, c, d] = [pega(q[0], i, j), pega(q[1], i + 1, j), pega(q[2], i + 1, j + 1), pega(q[3], i, j + 1)]; (i + j) % 2 ? I.push(a, c, b, a, d, c) : I.push(a, d, b, b, d, c); } return new Atributo(new Uint32Array(I), 1); };
+	const pos = [], nor = [], solo = [], ps = [], us = [], g = new J.BufferGeometry(), a = new J.BufferGeometry();
+	g.setIndex(malha((k) => dd[k] > -5, (i, j, k) => { const x = px(i), z = pz(j), e = passo * .5, n = um([H(x - e, z) - H(x + e, z), 2 * e, H(x, z - e) - H(x, z + e)]); pos.push(x, hh[k], z), nor.push(...n), solo.push(dd[k], areia(x, z), naTrilha(x, z)); }));
+	for (const [k, q] of [["position", pos], ["normal", nor], ["aSolo", solo]]) g.setAttribute(k, new Atributo(new Float32Array(q), 3));
+	// água rasa e espuma: usa a mesma pele das outras praias, com a distância da costa em cada ponto
+	const lim = raso + passo; a.setIndex(malha((k) => dd[k] < 1.6 && dd[k] > -lim, (i, j, k) => { ps.push(px(i), 0, pz(j)); const x = px(i), z = pz(j), gr = Math.hypot(D(x + .4, z) - D(x - .4, z), D(x, z + .4) - D(x, z - .4)) / .8 || 1; us.push(min(1.05, max(-.15, -dd[k] / max(.6, gr) / raso)), raso, 1); })); a.setAttribute("position", new Atributo(new Float32Array(ps), 3)), a.setAttribute("aPraia", new Atributo(new Float32Array(us), 3));
+	return { D, H, naTrilha, areia, chao: g, praia: a, caixa: [X0, X1, Z0, Z1], triangulos: g.index.count / 3 };
+}
+// chão pintado: areia com ondinhas, beirada de grama gordinha, gramado em manchas largas e pedra onde é íngreme
+const peleSolo = material(`attribute vec3 aSolo; uniform float uEspelho; varying vec3 vP,vN,vL,vS; void main(){ vec4 p=modelMatrix*vec4(position,1.); vL=position; vS=aSolo; vP=p.xyz; vN=mat3(modelMatrix)*normal; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
+	varying vec3 vP,vN,vL,vS; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=normalize(vN); APOIO(N,vP)
+		vec2 q=vL.xz; float r1=ruido(q*.23), r2=ruido(q*.8+3.), r3=ruido(q*2.7), borda=vS.x-vS.y+(r2-.5)*1.1+(r3-.5)*.55, w=fwidth(borda)+.05, grama=smoothstep(-w,w,borda), px=smoothstep(170.,60.,dist);
+		// areia
+		float on=sin(vS.x*2.6+r1*7.+r2*2.5), seco=smoothstep(.1,.42,vL.y+(r1-.5)*.16); vec3 ar=mix(${hex("#edcd92")},${hex("#fbe6b6")},smoothstep(-.35,.5,on*.6+r2-.3)); ar=mix(ar,${hex("#fff2cf")},smoothstep(.66,.74,r2)*.6); ar*=1.+(r3-.5)*.07*px; ar=mix(${hex("#cda673")},ar,seco);
+		float rente=smoothstep(-1.5,0.,borda)*(1.-grama); ar*=1.-.2*rente; // sombra da grama na areia
+		// gramado
+		float m=r1*.62+ruido(q*.52+9.)*.38; vec3 gr=mix(${hex("#5c9c78")},${hex("#7db583")},smoothstep(.36,.5,m)); gr=mix(gr,${hex("#a6cb88")},smoothstep(.57,.66,m)*.8); gr=mix(gr,${hex("#4b8a72")},smoothstep(.3,.22,m)*.7);
+		float fio=ruido(vec2(q.x*5.+q.y*1.2,q.y*1.5-q.x*.4)); gr*=1.+(fio-.5)*.2*px; gr+=${hex("#d8efc0")}*.1*smoothstep(.76,.84,fio)*px; gr=mix(gr,${hex("#bcd992")},smoothstep(.55,.0,borda)*.75);
+		// trilha de terra clara
+		float tr=smoothstep(.95,.7,vS.z+(r3-.5)*.5)*grama; gr=mix(gr,mix(${hex("#e0bd86")},${hex("#f0d6a2")},r2),tr); gr*=1.-.16*smoothstep(.7,.95,vS.z)*smoothstep(1.35,.95,vS.z)*grama;
+		// pedra no que é íngreme
+		float pe=smoothstep(.66,.54,N.y+(r2-.5)*.14); vec3 ro=mix(${hex("#8fa5a0")},${hex("#b9c4b4")},smoothstep(.35,.6,r2*.6+ruido(vec2(q.x*.5+q.y*.4,vL.y*1.1))*.4)); gr=mix(gr,ro,pe);
+		vec3 cor=mix(ar,gr,grama); float ao=oclusao(); vec3 c=capricho(cor,N,vP,sombraFina(vP,N),ao,0.); c=ambiente(c,N,vP,0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { blending: 0 });
+
+// ---------- sombra fina da região modelada: a luz é fixa e a ilha só desliza, então o mapa é desenhado uma vez e anda junto
+const perto = { alvo: null, regiao: null, feito: "", cam: new J.OrthographicCamera(-1, 1, 1, -1, 1, 400), base: new J.Matrix4(), S: 0 };
+perto.cam.layers.set(5);
+function sombreiaPerto() {
+	const R = perto.regiao; U.uPertoOn.value = 0; if (!R || Q.sombras === "nao" || !R.grupo.visible || R.longe) return;
+	const T = ultra() ? 2560 : 1536, chave = T + Q.arvores; if (perto.feito !== chave) {
+		if (perto.alvo?.width !== T) perto.alvo?.dispose(), perto.alvo = new J.WebGLRenderTarget(T, T, { type: 1015, format: 1030, minFilter: 1008, magFilter: 1006, generateMipmaps: true });
+		const [x0, x1, z0, z1] = perto.caixa, L = U.uLuz.value, c = V3((x0 + x1) / 2, 0, (z0 + z1) / 2).applyMatrix4(R.modelo.matrixWorld), k = perto.cam; k.position.copy(L).multiplyScalar(200).add(c), k.lookAt(c), k.updateMatrixWorld(); const inv = k.matrixWorldInverse, l = [1e9, -1e9, 1e9, -1e9];
+		for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [0, 24]) { const p = V3(x, y, z).applyMatrix4(R.modelo.matrixWorld).applyMatrix4(inv); l[0] = min(l[0], p.x), l[1] = max(l[1], p.x), l[2] = min(l[2], p.y), l[3] = max(l[3], p.y); }
+		[k.left, k.right, k.bottom, k.top] = l, k.updateProjectionMatrix(), perto.base.multiplyMatrices(k.projectionMatrix, inv).premultiply(VIES), perto.onde = R.grupo.position.x, perto.feito = chave;
+		U.uPasso.value = 1, U.uSombraPerto.value = null, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(perto.alvo), motor.clear(), motor.render(cena, k), U.uPasso.value = 0;
+	}
+	const d = R.grupo.position.x - perto.onde; U.uSombraPerto.value = perto.alvo.texture, U.uMPerto.value.copy(perto.base).multiply(new J.Matrix4().set(1, 0, 0, -cos(RUMO) * d, 0, 1, 0, 0, 0, 0, 1, sin(RUMO) * d, 0, 0, 0, 1)), U.uPertoOn.value = 1;
+	R.luzes.forEach((p, i) => U.uLuzes.value[i].set(...p).applyMatrix4(R.modelo.matrixWorld));
+}
+
+// ======================================================== Ilhas do Norte: a enseada do começo do jogo
+// Dois braços de terra abraçam o barco: à direita a prainha com a casa do pescador, o cais e o farol no morro; à esquerda o bosque.
+// Tudo aqui usa as medidas de quem olha da vista normal: x para a direita, z negativo para o fundo, em metros.
+const TOM = {
+	cal: "#fbf0d8", cal2: "#e6dac2", vermelho: "#de624c", vermelho2: "#b94a45", telhas: ["#ea8059", "#e2744f", "#d9694c", "#ef8d66", "#cf5f49"], madeiras: ["#d9a066", "#cf955c", "#c48a55", "#b97f4e"], escura: "#75534a", ripa: "#a97351",
+	porta: "#5aa7b5", porta2: "#3a7f94", ferro: "#3d5a66", latao: "#e8b552", vidro: "#ffe9a8", corda: "#e6cf9d", pedras: ["#b9c4b8", "#a7b5ae", "#8fa5a4", "#c6cdbd", "#9aaca6"], amarelo: "#f1bf5b"
+};
+const um_de = (m, l) => l[floor(m.r() * l.length)];
+
+// ---------- peças pequenas
+const janela = (m, w, h, { venezianas = true, flores = true, redonda = false } = {}) => { // de frente para +z
+	if (redonda) { m.com({ luz: 1 }, () => m.em(0, 0, .02, () => m.torno([[w * .5, 0], [.001, .02]], TOM.vidro, 18), { rx: PI / 2 })); m.em(0, 0, .05, () => m.aro(w * .53, .065, TOM.cal2, { n: 20 })); m.bloco(w, .045, .05, TOM.cal2, .015), m.bloco(.045, w, .05, TOM.cal2, .015); return; }
+	m.com({ luz: 1 }, () => m.bloco(w, h, .04, TOM.vidro, .01, { q: 0 }));
+	for (const s of [-1, 1]) m.em(s * (w / 2 + .04), 0, .04, () => m.bloco(.1, h + .18, .13, TOM.madeiras[1], .025)), m.em(0, s * (h / 2 + .04), .04, () => m.bloco(w + .18, .1, .13, TOM.madeiras[1], .025));
+	m.em(0, 0, .035, () => { m.bloco(.05, h, .06, TOM.madeiras[0], .015), m.em(0, h * .12, 0, () => m.bloco(w, .05, .06, TOM.madeiras[0], .015)); }); m.em(0, h / 2 + .15, .07, () => m.bloco(w + .34, .08, .2, TOM.ripa, .025));
+	if (venezianas) for (const s of [-1, 1]) m.em(s * (w / 2 + .1 + w * .27), 0, .05, () => { const a = w * .5; for (const l of [-1, 1]) m.em(l * a * .44, 0, 0, () => m.bloco(a * .16, h + .12, .08, TOM.porta2, .02)); for (const l of [-1, 0, 1]) m.em(0, l * h * .5, 0, () => m.bloco(a, .1, .08, TOM.porta2, .02)); for (let i = 0; i < 9; i++) m.em(0, -h * .43 + i * h * .108, .005, () => m.bloco(a * .78, h * .085, .035, TOM.porta, .012), { rx: -.5 }); }, { ry: -s * .14 });
+	if (flores) m.em(0, -h / 2 - .2, .18, () => { m.bloco(w + .3, .24, .3, TOM.madeiras[2], .04), m.em(0, .02, .16, () => m.bloco(w + .34, .05, .04, TOM.ripa, .015)); for (let i = 0; i < 9; i++) { const x = (i / 8 - .5) * (w + .12); m.em(x, .16 + m.vai(-.03, .05), m.vai(-.06, .08), () => m.bola(.11, .1, .11, i % 2 ? "#7fb283" : "#8fbf7f", { n: 5 })); m.em(x + m.vai(-.05, .05), .27 + m.vai(-.03, .06), m.vai(.0, .13), () => m.bola(.065, .05, .065, um_de(m, ["#f2a08a", "#fff3dc", "#f1bf5b", "#e2664f"]), { n: 5 })); } });
+};
+const lanterna = (m, s = 1) => m.em(0, 0, 0, () => { m.torno([[.13, -.2], [.15, -.17], [.15, -.13], [.1, -.12]], TOM.ferro, 8); m.com({ luz: 1 }, () => m.torno([[.1, -.13], [.115, 0], [.1, .13]], TOM.vidro, 8)); for (let k = 0; k < 4; k++) { const a = k * PI / 2 + PI / 4; m.vara([cos(a) * .125, -.15, sin(a) * .125], [cos(a) * .125, .15, sin(a) * .125], .014, TOM.ferro, 5); } m.torno([[.17, .12], [.16, .15], [.07, .24], [.03, .26], [.001, .27]], TOM.ferro, 8); m.em(0, .31, 0, () => m.aro(.05, .012, TOM.ferro, { n: 10, lados: 5 })); }, { s });
+const barril = (m, c = 1) => { m.torno([[.001, .0], [.27, 0], [.31, .16], [.335, .36], [.31, .56], [.27, .72], [.24, .72], [.24, .68], [.001, .68]], TOM.madeiras[c], 12); for (const [y, r] of [[.1, .3], [.24, .328], [.48, .328], [.62, .3]]) m.torno([[r, y - .025], [r + .012, y - .02], [r + .012, y + .02], [r, y + .025]], TOM.ferro, 12); };
+const caixote = (m, a = .6, dentro) => { const h = a * .72; m.em(0, h * .5, 0, () => m.bloco(a * .9, h * .9, a * .9, TOM.escura, .02)); for (const [x, z, g] of [[0, 1, 0], [0, -1, 0], [1, 0, PI / 2], [-1, 0, PI / 2]]) m.em(x * a * .47, 0, z * a * .47, () => { for (let i = 0; i < 3; i++) m.em(0, h * (.17 + i * .33), 0, () => m.bloco(a, h * .27, .045, TOM.madeiras[i % 3], .015)); }, { ry: g }); for (const x of [-1, 1]) for (const z of [-1, 1]) m.em(x * a * .47, h * .5, z * a * .47, () => m.bloco(.08, h * 1.04, .08, TOM.ripa, .02)); dentro && m.em(0, h, 0, dentro); };
+const rolo = (m, R = .3) => { const p = []; for (let i = 0; i <= 70; i++) { const t = i / 70, a = t * 6.283 * 5, r = R - .035 * (floor(t * 5) % 2) - .02 * t; p.push([cos(a) * r, .04 + .055 * t * 5 * .6, sin(a) * r]); } m.tubo(p, .035, TOM.corda, 5); };
+const boiaSalva = (m, R = .34) => { m.aro(R, R * .3, 0, { cores: [TOM.vermelho, TOM.cal, TOM.vermelho, TOM.cal, TOM.vermelho, TOM.cal, TOM.vermelho, TOM.cal], lados: 9 }); m.aro(R * 1.32, .016, TOM.corda, { n: 20, lados: 5 }); };
+const vaso = (m, planta = "flor") => { m.torno([[.001, 0], [.15, 0], [.2, .24], [.235, .24], [.235, .31], [.19, .31], [.18, .26], [.001, .26]], "#d9785a", 12); if (planta === "flor") for (let i = 0; i < 7; i++) { const a = i * 2.4, r = .05 * sqrt(i) + .02; m.em(cos(a) * r, .4 + .08 * m.r(), sin(a) * r, () => m.bola(.11, .1, .11, i % 2 ? "#7fb283" : "#94c283", { n: 5 })), m.em(cos(a) * r * 1.4, .52 + .06 * m.r(), sin(a) * r * 1.4, () => m.bola(.055, .045, .055, um_de(m, ["#f2a08a", "#fff3dc", "#f1bf5b"]), { n: 5 })); } else for (let i = 0; i < 9; i++) { const a = i * 2.4; m.tubo([[0, .26, 0], [cos(a) * .1, .5, sin(a) * .1], [cos(a) * .3, .55 + .2 * m.r(), sin(a) * .3]], (t) => .03 * (1 - t * .9), "#8fbf7f", 5); } };
+const gaivota = (m) => { m.em(0, .17, 0, () => m.bola(.1, .085, .19, "#fffaf0", { n: 8, q: 0 }), { rx: -.25 }); m.em(0, .29, .13, () => m.bola(.07, .07, .075, "#fffaf0", { n: 7, q: 0 })); m.em(0, .275, .22, () => m.torno([[.02, 0], [.001, .09]], "#f0a045", 6), { rx: PI / 2 }); for (const s of [-1, 1]) { m.em(s * .085, .185, -.03, () => m.bola(.028, .06, .18, "#a9bcc0", { n: 6, q: 0 }), { rx: -.2 }); m.em(s * .05, .31, .17, () => m.bola(.013, .013, .013, "#22333c", { n: 4, q: 0 })); m.vara([s * .04, 0, .01], [s * .04, .11, .01], .011, "#f0a045", 4); } m.em(0, .13, -.2, () => m.bloco(.09, .025, .14, "#3d5a66", .01), { rx: .15 }); };
+const parede_pedras = (m, w, h, d, tam = .36) => { m.em(0, h / 2, 0, () => m.bloco(w - .1, h, d - .1, "#8c9c98", .03)); const lado = (L, prof, g) => { for (let y = 0, i = 0; y < h - .05; y += tam * .7, i++) for (let x = -L / 2 + (i % 2 ? .1 : 0); x < L / 2 - .08;) { const a = min(L / 2 - x, tam * m.vai(.8, 1.5)); m.em(x + a / 2, y + tam * .34, prof / 2 - .04, () => m.bloco(a * .94, tam * .62, .2, um_de(m, TOM.pedras), .06, { q: .06 }), {}); x += a; } }; for (const [L, p, g] of [[w, d, 0], [w, d, PI], [d, w, PI / 2], [d, w, -PI / 2]]) m.em(0, 0, 0, () => lado(L, p), { ry: g }); };
+
+// ---------- telhado de telhas soltas; a cumeeira corre em x
+const telhado = (m, w, d, y, alto, aba = .45, col = 15, lin = 8) => {
+	const beiral = d / 2 + aba, desce = alto * beiral / (d / 2), ang = Math.atan2(desce, beiral), L = Math.hypot(desce, beiral), W = w + aba * 1.5;
+	for (const g of [0, PI]) m.em(0, y + alto, 0, () => m.em(0, .02, 0, () => {
+		m.em(0, -.09, L / 2, () => m.bloco(W, .09, L, TOM.escura, .02)); const lt = L / lin, a = W / col;
+		for (let i = 0; i < lin; i++) for (let j = 0; j < col + (i % 2); j++) { const x = -W / 2 + a * (j + (i % 2 ? 0 : .5)), k = um_de(m, TOM.telhas), meio = i % 2 && (j === 0 || j === col); m.em(x + (meio ? (j ? -a / 4 : a / 4) : 0), .02 + m.vai(-.01, .014), lt * (i + .5) + .02, () => m.bloco(a * (meio ? .46 : .95), .1, lt * 1.22, k, .04, { q: .05 }), { rx: -.085, rz: m.vai(-.02, .02) }); }
+		m.em(0, -.12, L + .02, () => m.bloco(W + .06, .16, .07, TOM.cal2, .025), { rx: -ang }); // testeira
+		for (const s of [-1, 1]) m.em(s * (W / 2 + .02), -.07, L / 2, () => m.bloco(.08, .2, L + .06, TOM.cal2, .025));
+		for (let i = 0; i < 9; i++) m.em((i / 8 - .5) * (W - .5), -.17, L - .28, () => m.bloco(.1, .12, .62, TOM.ripa, .02));
+	}, { rx: ang }), { ry: g });
+	for (let i = 0; i < 12; i++) m.em(-W / 2 + W / 12 * (i + .5), y + alto + .07, 0, () => m.em(0, 0, 0, () => m.torno([[.15, -W / 24 * 1.08], [.165, -W / 24 * .8], [.15, W / 24 * 1.02]], um_de(m, TOM.telhas), 9), { rz: PI / 2 }));
+};
+
+// ---------- a casinha
+function casinha(m) {
+	const w = 5.6, d = 4.2, h = 2.55, alto = 1.95, y0 = .42; parede_pedras(m, w + .3, y0, d + .3);
+	m.em(0, y0, 0, () => {
+		m.em(0, h / 2, 0, () => m.bloco(w, h, d, TOM.cal, .07, { q: 0 })); for (const x of [-1, 1]) for (const z of [-1, 1]) m.em(x * (w / 2 - .02), h / 2, z * (d / 2 - .02), () => m.bloco(.22, h, .22, TOM.madeiras[2], .04)); // esteios
+		for (const z of [-1, 1]) m.em(0, h - .12, z * d / 2, () => m.bloco(w + .1, .18, .12, TOM.madeiras[2], .03)), m.em(0, .1, z * d / 2, () => m.bloco(w + .06, .2, .1, TOM.cal2, .03));
+		// reboco descascado: uns tijolinhos à mostra
+		for (const [x, y, n] of [[-2.35, .55, 5], [2.3, 2.02, 4], [.75, 2.1, 3]]) for (let i = 0; i < n; i++) m.em(x + (i % 2) * .27 - .1 + (floor(i / 2) % 2) * .1, y + floor(i / 2) * .13, d / 2 + .01, () => m.bloco(.24, .1, .05, um_de(m, ["#d98a68", "#cc7a5c", "#e09a78"]), .02));
+		// empenas de tábuas, com janelinha redonda
+		for (const s of [-1, 1]) m.em(s * (w / 2 - .06), h, 0, () => { m.recorte([[-d / 2, 0], [d / 2, 0], [0, alto - .04]], .1, TOM.cal2); const n = 8; for (let i = 0; i < n; i++) { const y = alto * (i + .5) / n, c = d * (1 - (i + .62) / n) - .1; c > .2 && m.em(0, y - .02, .07, () => m.bloco(c, alto / n * .9, .07, i % 2 ? "#f3e4c6" : "#eedcba", .025, { q: .03 })); } m.em(0, alto * .36, .12, () => janela(m, .62, 0, { redonda: true })); }, { ry: s * PI / 2 });
+		telhado(m, w, d, h, alto);
+		// chaminé de pedra
+		m.em(1.65, h + .55, -.75, () => { m.em(0, .9, 0, () => m.bloco(.66, 1.8, .66, "#94a39e", .05)); for (let y = 0; y < 7; y++) for (let k = 0; k < 4; k++) for (const l of [-1, 1]) m.em(0, .12 + y * .25, 0, () => m.em(l * .18 + (y % 2 ? .06 : -.06), 0, .34, () => m.bloco(m.vai(.28, .36), .22, .1, um_de(m, TOM.pedras), .045, { q: .06 })), { ry: k * PI / 2 }); m.em(0, 1.88, 0, () => m.bloco(.94, .16, .94, "#c6cdbd", .05)); m.em(0, 1.96, 0, () => m.torno([[.2, 0], [.17, .34], [.21, .36], [.21, .42], [.13, .42], [.13, .1]], "#cf7355", 10)); });
+		// frente: porta, janelas
+		for (const x of [-1.72, 1.72]) m.em(x, 1.36, d / 2 + .01, () => janela(m, .84, .9)); for (const s of [-1, 1]) m.em(s * (w / 2 + .01), 1.36, s * .1, () => janela(m, .8, .9, { flores: s < 0 }), { ry: s * PI / 2 }); for (const x of [-1.3, 1.1]) m.em(x, 1.36, -d / 2 - .01, () => janela(m, .8, .9, { flores: false }), { ry: PI });
+		m.em(0, 0, d / 2 + .02, () => {
+			for (let i = 0; i < 5; i++) m.em((i - 2) * .185, .98, .03, () => m.bloco(.175, 1.94, .08, i % 2 ? TOM.porta : "#63b0bd", .025)); for (const s of [-1, 1]) m.em(s * .54, 1.02, .04, () => m.bloco(.15, 2.08, .17, TOM.madeiras[1], .035)); m.em(0, 2.06, .04, () => m.bloco(1.34, .17, .19, TOM.madeiras[1], .035));
+			for (const y of [.42, 1.55]) m.em(-.1, y, .085, () => m.bloco(.7, .07, .03, TOM.ferro, .012)); m.em(.35, .98, .12, () => m.bola(.055, .055, .055, TOM.latao, { n: 6 })); m.em(0, 1.32, .09, () => janela(m, .34, 0, { redonda: true }));
+			m.em(0, 2.2, .5, () => { for (const [g, s] of [[.5, 1], [-.5, -1]]) for (let i = 0; i < 4; i++) m.em(s * .43, .1, -.4 + i * .28, () => m.bloco(.98, .08, .32, um_de(m, TOM.telhas), .035), { rz: -g }); m.em(0, .34, .02, () => m.torno([[.07, -.6], [.075, .6]], TOM.telhas[1], 8), { rx: PI / 2 }); for (const s of [-1, 1]) m.vara([s * .66, -.1, .4], [s * .6, -.62, -.42], .045, TOM.ripa, 6), m.em(s * .66, -.12, 0, () => m.bloco(.09, .09, 1.05, TOM.ripa, .02)); });
+			m.em(.98, 1.72, .24, () => lanterna(m, 1.05)); m.tubo([[.98, 2.02, .02], [.98, 2.14, .14], [.98, 2.07, .24]], .02, TOM.ferro, 5);
+		});
+		m.em(-2.55, 1.5, d / 2 + .12, () => {}); m.em(-.95, 1.55, d / 2 + .09, () => boiaSalva(m, .24));
+	});
+	// varanda de tábuas, com degraus
+	m.em(0, 0, d / 2 + .15 + .85, () => {
+		for (let i = 0; i < 17; i++) m.em((i - 8) * .345, y0 - .06, m.vai(-.015, .015), () => m.bloco(.325, .09, 1.7, um_de(m, TOM.madeiras), .025)); m.em(0, y0 - .2, .8, () => m.bloco(5.86, .17, .1, TOM.ripa, .03)); for (let i = 0; i < 5; i++) m.em((i - 2) * 1.4, y0 / 2 - .2, .72, () => m.bloco(.18, y0 + .2, .18, TOM.escura, .03));
+		for (const [y, z] of [[.19, 1.02], [.02, 1.34]]) m.em(0, y, z, () => { m.bloco(1.5, .1, .38, TOM.madeiras[0], .03), m.em(0, -.13, 0, () => m.bloco(1.3, .2, .28, TOM.escura, .02)); });
+		// guarda-corpo dos dois lados da escada
+		for (const s of [-1, 1]) { for (const x of [.98, 1.92, 2.84]) m.em(s * x, y0 + .42, .74, () => { m.bloco(.11, .86, .11, TOM.madeiras[2], .03), m.em(0, .47, 0, () => m.bola(.075, .075, .075, TOM.madeiras[0], { n: 6 })); }); for (const y of [.3, .74]) m.em(s * 1.91, y0 + y, .74, () => m.bloco(1.86, .075, .06, TOM.madeiras[0], .02)); m.em(s * 2.84, y0 + .74, 0, () => m.bloco(.06, .075, 1.5, TOM.madeiras[0], .02)); for (let i = 0; i < 2; i++) m.em(s * (1.45 + i * .94), y0 + .52, .74, () => m.bloco(.6, .05, .035, TOM.ripa, .01), { rz: s * .62 }); }
+		// banco, vasos, varas de pesca, balde
+		m.em(1.9, y0, -.35, () => { for (let i = 0; i < 3; i++) m.em(0, .42, i * .13 - .13, () => m.bloco(1.25, .05, .115, TOM.porta, .018)); for (let i = 0; i < 2; i++) m.em(0, .64 + i * .17, -.26, () => m.bloco(1.25, .13, .045, TOM.porta, .018), { rx: -.12 }); for (const s of [-1, 1]) { m.em(s * .55, .2, .1, () => m.bloco(.07, .42, .07, TOM.porta2, .015)), m.em(s * .55, .42, -.24, () => m.bloco(.07, .86, .07, TOM.porta2, .015)); } m.em(-.3, .5, -.12, () => m.bola(.2, .16, .1, TOM.amarelo, { n: 7 }), { rx: -.3 }); });
+		m.em(-1.35, y0, -.55, () => vaso(m)), m.em(-2.5, y0, .4, () => vaso(m, "folhas")), m.em(2.62, y0, .42, () => vaso(m)); m.em(-2.15, y0, -.5, () => barril(m));
+		for (const [x, a, c] of [[-2.62, .1, TOM.escura], [-2.48, .02, "#b94a45"], [-2.36, -.07, TOM.madeiras[2]]]) { m.vara([x, y0, -.35], [x + a * 2.2, y0 + 2.02, -.78], .022, c, 5), m.vara([x, y0, -.35], [x + a * .5, y0 + .5, -.43], .035, TOM.corda, 6); m.em(x + a * .55, y0 + .56, -.37, () => m.torno([[.06, -.03], [.06, .03]], TOM.ferro, 8), { rx: PI / 2 }); }
+	});
+	// lado da casa: lenha empilhada debaixo de um telhadinho e rede pendurada
+	m.em(w / 2 + .62, 0, -.95, () => { for (let y = 0; y < 5; y++) for (let i = 0; i < 6 - (y > 3 ? 2 : 0); i++) m.em(m.vai(-.04, .04), .14 + y * .21, -.62 + i * .245 + (y % 2) * .1, () => { m.torno([[.105, -.36], [.11, .36]], um_de(m, ["#8a6248", "#75534a", "#96694a"]), 8), m.torno([[.105, .36], [.001, .362]], "#e6b987", 8); }, { rz: -PI / 2 }); for (const z of [-.86, .92]) m.em(.3, .75, z, () => m.bloco(.1, 1.5, .1, TOM.ripa, .02)); for (let i = 0; i < 5; i++) m.em(.02, 1.56, -.8 + i * .42, () => m.bloco(1.05, .06, .4, um_de(m, TOM.madeiras), .02), { rz: -.2 }); });
+}
+
+// ---------- o farol
+function farolzinho(m) {
+	const N = 28, R = (y) => 1.12 + .72 * max(0, 1 - y / 10.4) ** 1.7, faixa = 10.4 / 7;
+	for (let l = 0; l < 3; l++) for (let i = 0, q = 15 - l; i < q; i++) m.em(0, .16 + l * .3, 0, () => m.em(0, 0, 2.3 - l * .16, () => m.bloco(.94 - l * .05, .32, .55, um_de(m, TOM.pedras), .09, { q: .07 })), { ry: (i + l * .5) / q * 6.283 }); m.torno([[2.2, 0], [2.12, .85], [1.9, .95], [1.7, 1]], "#b3beb2", N);
+	m.em(0, .95, 0, () => {
+		for (let i = 0; i < 7; i++) { const p = []; for (let k = 0; k <= 3; k++) { const y = faixa * (i + k / 3); p.push([R(y), y]); } m.torno(p, i % 2 ? TOM.cal : TOM.vermelho, N); if (i) { const y = faixa * i, r = R(y); m.torno([[r, y - .075], [r + .055, y - .055], [r + .055, y + .055], [r, y + .075]], TOM.cal2, N); } }
+		// tijolinhos marcados de leve no reboco
+		for (let i = 0; i < 26; i++) { const y = m.vai(.4, 9.8), a = m.r() * 6.283, v = floor(y / faixa) % 2; if (abs(y % faixa - faixa / 2) > .5) continue; m.em(0, y, 0, () => m.em(0, 0, R(y) - .015, () => m.bloco(.34, .13, .06, v ? "#efe1c3" : "#cb5746", .025)), { ry: a }); }
+		// janelas subindo em volta, com moldura e pingadeira
+		for (const [y, a] of [[3.7, .12], [6.7, -.35], [5.2, 1.9], [8.2, 2.7], [4.6, -2.2]]) m.em(0, y, 0, () => m.em(0, 0, R(y) - .02, () => { m.com({ luz: 1 }, () => m.bloco(.4, .62, .1, TOM.vidro, .02, { q: 0 })); for (const s of [-1, 1]) m.em(s * .25, 0, .03, () => m.bloco(.12, .78, .17, TOM.cal2, .03)); m.em(0, -.4, .06, () => m.bloco(.74, .11, .28, TOM.cal2, .03)); for (let k = 0; k < 5; k++) { const t = (k - 2) * .42; m.em(sin(t) * .27, .32 + cos(t) * .12, .04, () => m.bloco(.17, .15, .19, k % 2 ? TOM.cal : TOM.cal2, .03), { rz: -t }); } m.em(0, .02, .06, () => { m.bloco(.035, .6, .04, TOM.ferro, .01), m.bloco(.4, .035, .04, TOM.ferro, .01); }); }), { ry: a });
+		// porta em arco com degraus
+		m.em(0, 0, R(0) - .1, () => { for (let i = 0; i < 4; i++) m.em((i - 1.5) * .22, .82 + (i % 3 ? .1 : 0), .12, () => m.bloco(.21, 1.6 + (i % 3 ? .2 : 0), .1, i % 2 ? TOM.porta : "#63b0bd", .025)); for (const s of [-1, 1]) for (let y = 0; y < 5; y++) m.em(s * .54, .16 + y * .32, .1, () => m.bloco(y % 2 ? .26 : .2, .3, .34, um_de(m, TOM.pedras), .05)); for (let k = 0; k < 7; k++) { const t = (k - 3) * .46; m.em(sin(t) * .54, 1.62 + cos(t) * .45, .1, () => m.bloco(.27, .26, .36, um_de(m, TOM.pedras), .05), { rz: -t }); } for (const y of [.45, 1.3]) m.em(-.06, y, .18, () => m.bloco(.62, .06, .03, TOM.ferro, .01)); m.em(.3, .85, .2, () => m.bola(.05, .05, .05, TOM.latao, { n: 6 })); for (let i = 0; i < 4; i++) m.em(0, -.12 - i * .24, .5 + i * .3, () => m.bloco(1.5 + i * .18, .24, .7, um_de(m, TOM.pedras), .06)); m.em(.86, 1.75, .2, () => lanterna(m)); });
+		// varanda: mãos-francesas, piso, guarda-corpo
+		m.em(0, 10.4, 0, () => {
+			m.torno([[1.12, -.35], [1.2, -.22], [1.22, -.05], [1.5, .12], [1.66, .16]], TOM.cal2, N); for (let i = 0; i < 14; i++) m.em(0, 0, 0, () => m.em(0, -.12, 1.32, () => { m.bloco(.12, .3, .4, TOM.ferro, .03), m.em(0, -.22, -.12, () => m.bloco(.1, .22, .16, TOM.ferro, .03)); }), { ry: i / 14 * 6.283 });
+			m.torno([[1.62, .1], [1.8, .12], [1.84, .18], [1.84, .26], [1.78, .3], [.8, .3]], TOM.ferro, N); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; m.vara([cos(a) * 1.7, .28, sin(a) * 1.7], [cos(a) * 1.7, 1.12, sin(a) * 1.7], .032, TOM.ferro, 6), m.em(cos(a) * 1.7, 1.18, sin(a) * 1.7, () => m.bola(.058, .058, .058, TOM.latao, { n: 5 })); } for (const y of [.55, .82, 1.08]) m.em(0, y, 0, () => m.aro(1.7, y > 1 ? .042 : .024, TOM.ferro, { n: 32, lados: 6 }), { rx: PI / 2 });
+			// sala da luz
+			m.torno([[1.02, .28], [1.02, .84], [1.08, .86], [1.08, .96], [.9, .98]], TOM.vermelho, 20); for (let i = 0; i < 8; i++) m.em(0, .57, 0, () => m.em(0, 0, 1.01, () => m.bloco(.5, .34, .05, TOM.vermelho2, .02)), { ry: i / 8 * 6.283 });
+			m.com({ luz: 1 }, () => { m.torno([[.88, .96], [.88, 2.3]], "#fff0bd", 20); }); m.em(0, 1.62, 0, () => { for (let i = 0; i < 5; i++) m.em(0, (i - 2) * .22, 0, () => m.aro(.9, .02, TOM.latao, { n: 20, lados: 4 }), { rx: PI / 2 }); });
+			for (let i = 0; i < 10; i++) { const a = (i + .5) / 10 * 6.283; m.vara([cos(a) * .92, .94, sin(a) * .92], [cos(a) * .92, 2.32, sin(a) * .92], .042, TOM.ferro, 6); }
+			// cúpula com gomos, bola e peixe de cata-vento
+			m.torno([[.9, 2.28], [1.2, 2.3], [1.27, 2.36], [1.25, 2.44], [1.1, 2.5]], TOM.cal2, N); const cup = Array.from({ length: 9 }, (_, i) => { const a = i / 8 * PI / 2; return [1.14 * cos(a) + .001, 2.48 + 1.02 * sin(a)]; }); m.torno(cup, TOM.vermelho, N); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; m.tubo(cup.map(([r, y]) => [cos(a) * (r + .012), y + .012, sin(a) * (r + .012)]), .035, TOM.vermelho2, 5); }
+			m.torno([[.24, 3.44], [.26, 3.5], [.15, 3.6], [.13, 3.74], [.2, 3.78], [.001, 3.9]], TOM.cal2, 12); m.em(0, 3.98, 0, () => m.bola(.14, .14, .14, TOM.latao, { n: 8 })); m.vara([0, 4, 0], [0, 4.95, 0], .026, TOM.ferro, 6); m.em(0, 4.74, 0, () => m.recorte([[.46, 0], [.3, .13], [.05, .17], [-.2, .06], [-.42, .19], [-.36, 0], [-.42, -.19], [-.2, -.06], [.05, -.15], [.3, -.11]], .04, TOM.latao), { ry: .35 }); m.em(0, 4.4, 0, () => { m.bloco(.62, .025, .025, TOM.ferro, .01), m.bloco(.025, .025, .62, TOM.ferro, .01); });
+		});
+	});
+}
+
+// ---------- barquinho de madeira. L = comprimento
+function bote(m, L, casco = TOM.vermelho, faixa = TOM.cal, remos = true) {
+	const W = L * .2, q = (t, u, s, e = 0) => { const a = abs(t * 2 - 1), w = W * (t > .45 ? max(0, 1 - ((t - .45) / .55) ** 2.7) : 1 - .3 * ((.45 - t) / .45) ** 2), ke = .02 + L * .1 * max(0, (t - .62) / .38) ** 2, bo = L * (.135 + .05 * a * a + (t > .5 ? .035 * (t * 2 - 1) ** 2 : 0)); return [(t - .5) * L + (t > .8 ? u * .05 * L * (t - .8) * 5 : 0), ke + (bo - ke) * u + e, s * max(.012, w * sin(min(1, .1 + u) * PI / 2) ** .62 - e)]; };
+	for (const s of [-1, 1]) { for (const [a, b, c] of [[0, .3, TOM.ferro], [.3, .62, casco], [.62, .66, TOM.cal2], [.66, .97, faixa]]) m.pano((u, w) => q(u, a + (b - a) * w, s), 16, 3, c); m.pano((u, w) => q(u, w * .97, s, .035), 14, 4, TOM.madeiras[3]); m.tubo(Array.from({ length: 15 }, (_, i) => { const p = q(i / 14, 1, s); return [p[0], p[1], p[2]]; }), L * .012 + .012, TOM.madeiras[0], 7); for (let i = 1; i < 7; i++) m.tubo([.06, .4, .7, .95].map((u) => q(i / 7.5, u, s, .05)), .022, TOM.ripa, 5); for (let i = 0; i < 4; i++) { const p = q(.2 + i * .17, .82, s); m.em(p[0], p[1], p[2] + s * .012, () => m.bola(.026, .026, .02, TOM.latao, { n: 5 })); } }
+	const p = q(0, 1, 1), b = q(0, 0, 1); m.pano((u, w) => { const k = q(0, w, u * 2 - 1 || .01); return [k[0], k[1], abs(k[2]) * (u * 2 - 1)]; }, 6, 4, casco); m.em(p[0], p[1], 0, () => m.bloco(.07, .1, p[2] * 2 + .05, TOM.madeiras[0], .02));
+	for (const t of [.16, .45, .72]) { const k = q(t, .7, 1); m.em(k[0], k[1], 0, () => m.bloco(L * .075, .05, k[2] * 2, TOM.madeiras[1], .015)); } m.em((.5) * L + .02, L * .2, 0, () => m.bloco(.08, .16, .08, TOM.madeiras[2], .025));
+	if (remos) for (const s of [-1, 1]) { m.vara([-.4 * L, L * .17, s * W * .3], [.3 * L, L * .185, s * W * .42], .024, TOM.madeiras[0], 6); m.em(.36 * L, L * .187, s * W * .43, () => m.bloco(L * .15, .025, .13, TOM.vermelho, .012), { ry: -s * .05 }); }
+}
+
+// ---------- cais: começa na areia e entra na água na direção +x
+function caisinho(m, C = 13, alt = 1.05) {
+	for (let i = 0, x = 0; x < C; i++, x += .36) m.em(x, alt + m.vai(-.012, .012), m.vai(-.05, .05), () => m.bloco(.33, .09, 2.1, um_de(m, TOM.madeiras), .025, { q: .08 }), { ry: m.vai(-.025, .025) }); for (const z of [-.72, .72]) m.em(C / 2, alt - .14, z, () => m.bloco(C, .18, .14, TOM.ripa, .03));
+	const estacas = []; for (let x = .6, i = 0; x < C + .2; x += 2.45, i++) for (const s of [-1, 1]) { const topo = alt + .46 + m.vai(-.08, .1), z = s * 1.12; estacas.push([x, z, topo]); m.em(x, 0, z, () => { m.torno([[.15, -2.4], [.15, .28]], "#5d5a50", 9), m.torno([[.15, .28], [.14, topo - .05], [.11, topo], [.001, topo + .02]], TOM.ripa, 9); m.torno([[.165, topo - .22], [.175, topo - .19], [.175, topo - .09], [.165, topo - .06]], TOM.cal, 9); if (i % 2 === 0) for (let k = 0; k < 3; k++) m.em(0, alt - .3 + k * .06, 0, () => m.aro(.165, .03, TOM.corda, { n: 12, lados: 5 }), { rx: PI / 2 }); }, { rz: m.vai(-.03, .03) }); if (s > 0) m.vara([x, alt - .15, -1.05], [x, -.3, 1.05], .055, TOM.escura, 6); }
+	for (let i = 0; i + 2 < estacas.length; i += 2) { const a = estacas[i], b = estacas[i + 2]; m.tubo(Array.from({ length: 9 }, (_, k) => { const t = k / 8; return [entre(a[0], b[0], t), entre(a[2], b[2], t) - .14 - sin(PI * t) * .26, a[1]]; }), .028, TOM.corda, 5); }
+	const f = estacas[estacas.length - 1]; m.em(C - .2, alt + .04, -.72, () => { m.vara([0, 0, 0], [0, 2.35, 0], .06, TOM.ripa, 7), m.tubo([[0, 2.2, 0], [.1, 2.42, .12], [.16, 2.4, .36]], .025, TOM.ferro, 6); m.em(.16, 2.04, .37, () => lanterna(m, 1.15)); });
+	m.em(C - 1.3, alt + .05, .62, () => rolo(m)); m.em(C - 2.2, alt + .05, -.66, () => caixote(m, .62, () => { for (let i = 0; i < 6; i++) m.em((i % 3 - 1) * .15, .02, floor(i / 3) * .2 - .1, () => m.bola(.2, .055, .075, i % 2 ? "#8fb6bd" : "#a9c9c8", { n: 6 }), { ry: m.vai(-.5, .5) }); }), { ry: .2 }); m.em(C - 3.2, alt + .05, -.6, () => { m.torno([[.13, 0], [.17, .3], [.19, .31], [.15, .3], [.12, .03], [.001, .03]], TOM.porta, 12); m.tubo([[-.17, .3, 0], [-.1, .46, 0], [.1, .46, 0], [.17, .3, 0]], .012, TOM.ferro, 5); }); m.em(4.6, alt + .05, .64, () => barril(m, 0));
+	m.em(f[0], f[2] + .02, f[1], () => gaivota(m), { ry: .7 }), m.em(estacas[2][0], estacas[2][2] + .02, estacas[2][1], () => gaivota(m), { ry: -2 }); for (const z of [-.24, .24]) m.vara([C + .1, -.9, z - .1], [C + .06, alt + .3, z - .1], .035, TOM.ripa, 6); for (let i = 0; i < 4; i++) m.vara([C + .09, -.1 + i * .3, -.36], [C + .09, -.1 + i * .3, .16], .028, TOM.madeiras[0], 6);
+	return estacas;
+}
+
+// ---------- coisas da praia
+function varal(m, C = 5.2) {
+	for (const s of [-1, 1]) m.em(s * C / 2, 0, 0, () => { m.vara([0, -.3, 0], [0, 2.1, 0], .06, TOM.ripa, 7), m.em(0, 1.98, 0, () => m.bloco(.09, .09, .74, TOM.madeiras[1], .025)), m.vara([s * .02, 1.4, 0], [s * .85, -.1, 0], .02, TOM.corda, 5), m.vara([0, 1.55, 0], [0, 1.95, .3], .025, TOM.ripa, 5); }, { rz: -s * .03 });
+	const y = (x, k = 0) => 2 - .24 * (1 - (x / (C / 2)) ** 2) - .02 * k; for (const z of [-.3, .3]) m.tubo(Array.from({ length: 13 }, (_, i) => { const x = (i / 12 - .5) * C; return [x, y(x, 0), z]; }), .014, TOM.cal2, 5);
+	const prende_ = (x) => m.em(x, y(x) + .01, .3, () => m.bloco(.035, .1, .05, TOM.madeiras[0], .01));
+	m.com({ vento: .035 }, () => {
+		for (const [x, w, h, c] of [[-1.95, .8, 1.05, (u, v) => floor(v * 6 + .01) % 2 ? TOM.cal : TOM.porta], [.05, .95, 1.15, () => TOM.amarelo], [2, .72, .9, (u, v) => floor(v * 5 + .01) % 2 ? TOM.vermelho : TOM.cal]]) { m.pano((u, v) => [x + (u - .5) * w, y(x + (u - .5) * w) - v * h, .3 + .07 * sin(u * 8 + v * 3) * v + .05 * v], 10, 12, c), prende_(x - w * .42), prende_(x + w * .42); }
+		m.em(-1, y(-1) - .02, .3, () => m.recorte([[-.2, 0], [.2, 0], [.52, -.2], [.42, -.42], [.26, -.32], [.27, -.82], [-.27, -.82], [-.26, -.32], [-.42, -.42], [-.52, -.2]], .05, TOM.vermelho)), prende_(-1.15), prende_(-.85); m.em(1.08, y(1.08) - .02, .3, () => m.recorte([[-.26, 0], [.26, 0], [.32, -.82], [.05, -.84], [0, -.34], [-.05, -.84], [-.32, -.82]], .05, TOM.porta2)), prende_(.88), prende_(1.28);
+	});
+	m.em(.4, 0, .95, () => { m.torno([[.24, 0], [.33, .3], [.36, .31], [.3, .3], [.22, .06], [.001, .06]], TOM.corda, 12); m.em(0, .26, 0, () => m.bola(.26, .12, .26, TOM.cal, { n: 7 })), m.em(.1, .33, .05, () => m.bola(.14, .09, .12, TOM.vermelho, { n: 6 })); });
+}
+function guardaSol(m) {
+	m.em(0, 0, 0, () => { m.vara([0, -.3, 0], [0, 2.5, 0], .045, TOM.cal, 8); m.em(0, 2.5, 0, () => m.bola(.07, .09, .07, TOM.latao, { n: 6 })); const G = 8, f = (u, w, g) => { const a = (g + w) / G * 6.283, r = 1.62 * u * (1 - .05 * sin(w * PI)), q = 1 + .0 * w; return [cos(a) * r, 2.46 - .62 * abs(u) ** 1.9 + .06 * sin(w * PI) * u * (1 - u) * 3, sin(a) * r * q]; }; for (let g = 0; g < G; g++) { const c = g % 2 ? TOM.cal : TOM.vermelho; m.pano((u, w) => f(u, w, g), 7, 5, c), m.pano((u, w) => { const p = f(1, w, g); return [p[0], p[1] - .2 * u * (.55 + .45 * sin(w * PI)), p[2]]; }, 1, 6, g % 2 ? "#f0e2c6" : TOM.vermelho2); m.tubo([0, .25, .5, .75, 1].map((u) => { const p = f(u, 0, g); return [p[0] * .995, p[1] - .025, p[2] * .995]; }), .016, TOM.escura, 5), m.vara([0, 1.55, 0], (() => { const p = f(.6, 0, g); return [p[0], p[1] - .03, p[2]]; })(), .012, TOM.escura, 4); } }, { rz: .13, rx: .1 });
+	m.em(1.25, .05, .5, () => m.pano((u, v) => [(u - .5) * 1.05, .02 * sin(v * 9 + u * 3), (v - .5) * 2.1], 6, 16, (u, v) => floor(v * 8 + .01) % 2 ? TOM.cal : TOM.porta), { ry: .15 }); m.em(-1.15, 0, .4, () => { for (const s of [-1, 1]) m.vara([s * .36, 0, .55], [s * .36, .95, -.55], .035, TOM.madeiras[0], 6), m.vara([s * .36, 0, -.5], [s * .36, .5, .4], .035, TOM.madeiras[1], 6); m.pano((u, v) => [(u - .5) * .66, .92 - .74 * v + .1 * v * v - .16 * sin(v * PI), -.52 + .98 * v], 6, 12, (u) => floor(u * 6 + .01) % 2 ? TOM.cal : TOM.amarelo); m.vara([-.36, .94, -.54], [.36, .94, -.54], .03, TOM.madeiras[0], 6); }, { ry: .35 });
+	m.em(.3, 0, 1.75, () => { m.em(0, .13, 0, () => m.bola(.17, .17, .17, TOM.cal, { n: 9, q: 0, tom: (d) => sin(Math.atan2(d[2], d[0]) * 3) > 0 ? 1 : .8 })); });
+	m.em(2.55, 0, 1.3, () => { for (const [x, z, r, h] of [[0, 0, .3, .42], [-.4, .1, .17, .36], [.4, .1, .17, .36], [0, .38, .17, .3]]) m.em(x, 0, z, () => { m.torno([[r * 1.08, 0], [r * .82, h], [r * .5, h], [r * .5, h - .06], [.001, h - .06]], "#e6c386", 10); for (let k = 0; k < 5; k++) m.em(cos(k * 1.257) * r * .68, h + .03, sin(k * 1.257) * r * .68, () => m.bloco(.08, .08, .08, "#ecca90", .02)); }); m.vara([0, .3, 0], [0, .85, 0], .012, TOM.escura, 4); m.com({ vento: .02 }, () => m.em(.13, .76, 0, () => m.recorte([[-.13, .08], [.14, 0], [-.13, -.08]], .015, TOM.vermelho))); });
+}
+const estrela = (m, s, c) => m.com({}, () => { for (let k = 0; k < 5; k++) m.em(0, .03, 0, () => m.em(s * .5, 0, 0, () => m.bola(s * .55, s * .16, s * .19, c, { n: 5 })), { ry: k * 1.257 }); });
+const cercaDe = (m, T, pts) => { for (let i = 0; i < pts.length; i++) { const [x, z] = pts[i], y = T.H(x, z); m.em(x, y, z, () => { m.em(0, .38, 0, () => m.bloco(.14, 1.1, .14, TOM.madeiras[i % 3], .035)), m.em(0, .95, 0, () => m.torno([[.095, 0], [.001, .1]], TOM.madeiras[i % 3], 4)); }, { rz: m.vai(-.06, .06), ry: m.vai(-.2, .2) }); if (i) { const [a, b] = pts[i - 1], q = T.H(a, b); for (const h of [.38, .72]) { const p0 = [a, q + h + m.vai(-.03, .03), b], p1 = [x, y + h + m.vai(-.03, .03), z]; m.em((a + x) / 2, (p0[1] + p1[1]) / 2, (b + z) / 2, () => m.bloco(Math.hypot(x - a, z - b) + .12, .1, .06, TOM.madeiras[(i + 1) % 3], .02), { ry: Math.atan2(-(z - b), x - a), rz: Math.atan2(p1[1] - p0[1], Math.hypot(x - a, z - b)) }); } } } };
+
+// ---------- montagem
+function enseada(R, o) {
+	const G = R.modelo = J.grupo(R.grupo); G.rotation.y = -RUMO; const paraRegiao = (x, z) => [cos(RUMO) * x - sin(RUMO) * z, sin(RUMO) * x + cos(RUMO) * z], m = massa(77), r = J.sorteio(303), vai = (a, b) => a + (b - a) * r();
+	const casa = [24.5, -103.5, .16], farol = [44, -119], cais = [9.5, -99.5], doVaral = [15.6, -106.5];
+	const D_ = terreno({ semente: 2, manchas: [[18, -112, 21, 13, .12], [40, -108, 26, 19, -.15], [64, -96, 26, 19, -.45], [88, -80, 20, 14, -.6]], morros: [[45, -121, 27, 9.6, 17], [72, -100, 24, 6.5, 17], [90, -80, 15, 3.5, 12], [22, -117, 15, 2.6, 10]],
+		pisos: [[casa[0], casa[1] + .6, 3.6, 1.45], [farol[0], farol[1], 3], [doVaral[0], doVaral[1], 2.4]], areia: (x, z) => 2.4 + 8 * suave(-111, -101, z + max(0, x - 44) * -.5) * suave(-1, 9, x) * suave(78, 54, x), trilhas: [[[24, -100], [22, -97], [17, -98.5], [11, -101]], [[26, -99.6], [32, -101], [36, -107], [38, -112], [44, -116]]] });
+	const E_ = terreno({ semente: 5, manchas: [[-33, -112, 16, 11, .25], [-55, -103, 25, 18, .35], [-81, -95, 22, 17, .42]], morros: [[-58, -107, 24, 8, 15], [-83, -97, 19, 6, 15], [-36, -113, 12, 2, 9]], areia: (x, z) => 2 + 5 * suave(-110, -101, z) * suave(-50, -36, x) });
+	const T = (x, z) => D_.D(x, z) > E_.D(x, z) ? D_ : E_, H = (x, z) => T(x, z).H(x, z), malhas = [];
+	const poeM = (g, pele, ordem = 2.5) => { const q = poe(g, pele, ordem, G); q.frustumCulled = true, q.layers.enable(2), q.layers.enable(3), q.layers.enable(5), malhas.push(q); return q; };
+	for (const t of [D_, E_]) poeM(t.chao, peleSolo), poe(t.praia, pelePraia, 2.4, G).frustumCulled = true;
+
+	// construções
+	m.em(casa[0], 1.42, casa[1], () => casinha(m), { ry: casa[2] }); const fy = H(...farol); m.em(farol[0], fy - .25, farol[1], () => farolzinho(m), { ry: -.22, s: .84 });
+	const giraCais = -.98, estacas = (() => { let e; m.em(cais[0], 0, cais[1], () => { e = caisinho(m); }, { ry: giraCais }); return e; })(), noCais = (x, z) => [cais[0] + cos(giraCais) * x + sin(giraCais) * z, cais[1] - sin(giraCais) * x + cos(giraCais) * z];
+	{ const [x, z] = noCais(9.4, 2.9); m.em(x, -.12, z, () => bote(m, 4.2, TOM.porta, TOM.cal), { ry: giraCais + .1 }); const a = noCais(10.4, 1.2); m.tubo([[a[0], 1.1, a[1]], [(a[0] + x) / 2 + .5, .55, (a[1] + z) / 2 + .8], [x + 1.05, .62, z + 1.7]], .02, TOM.corda, 5); }
+	m.em(33.5, H(33.5, -95.8) + .02, -95.8, () => bote(m, 4, TOM.vermelho, TOM.cal), { ry: .35, rx: .16 }); m.em(doVaral[0], H(...doVaral), doVaral[1], () => varal(m), { ry: .12 }); m.em(41, H(41, -96.2), -96.2, () => guardaSol(m), { ry: -.25 });
+	m.em(29.7, H(29.7, -101) - .02, -101, () => { caixote(m, .75), m.em(.1, .55, 0, () => caixote(m, .55), { ry: .4 }), m.em(.85, 0, .15, () => barril(m, 0)); }); m.em(19.3, H(19.3, -100.3), -100.3, () => { m.vara([0, -.3, 0], [0, 1.5, 0], .06, TOM.ripa, 7), m.em(.1, 1.3, .06, () => m.recorte([[-.5, .17], [.42, .17], [.62, 0], [.42, -.17], [-.5, -.17]], .07, TOM.madeiras[0]), { rz: .04 }), m.em(-.08, .92, .07, () => m.recorte([[.42, .14], [-.38, .14], [-.56, 0], [-.38, -.14], [.42, -.14]], .07, TOM.madeiras[2]), { rz: -.05 }); });
+	cercaDe(m, D_, [[29.2, -105.6], [31.4, -105.2], [33.4, -106.3], [34.8, -108.2]]), cercaDe(m, D_, [[19.6, -106.2], [18.8, -108.4], [19.4, -110.6], [21.4, -111.9], [24, -112.3], [26.6, -111.9]]);
+	// degraus de pedra subindo para o farol e pedras do caminho
+	for (const t of D_ && [[[25, -99.2], [22, -97], [17, -98.5], [12, -100.6]], [[27.5, -99.6], [32, -101], [36, -107], [38, -112], [43.4, -115.6]]]) for (let i = 0; i + 1 < t.length; i++) { const L = Math.hypot(t[i + 1][0] - t[i][0], t[i + 1][1] - t[i][1]), n = Math.round(L / .95); for (let k = 0; k < n; k++) { const x = entre(t[i][0], t[i + 1][0], k / n) + vai(-.2, .2), z = entre(t[i][1], t[i + 1][1], k / n) + vai(-.2, .2); m.em(x, H(x, z) + .02, z, () => m.bola(vai(.3, .42), .1, vai(.24, .34), um_de(m, TOM.pedras), { n: 7, onde: (d) => 1 + .1 * sin(d[0] * 5 + d[2] * 4 + k) }), { ry: r() * 6 }); } }
+	for (const [x, z, s, c] of [[37, -94.5, .22, "#e8876a"], [28, -95.4, .18, TOM.amarelo], [47, -95, .2, "#f2a08a"]]) m.em(x, H(x, z), z, () => estrela(m, s, c), { ry: x }); for (let i = 0; i < 40; i++) { const x = vai(6, 60), z = vai(-104, -86), d = D_.D(x, z); if (d > .3 && d < 5) m.em(x, H(x, z) + .01, z, () => m.bola(vai(.05, .12), .05, vai(.05, .1), um_de(m, ["#fff3dc", "#e9d3ae", "#c9cdbf", "#f3c9ae"]), { n: 5 })); }
+
+	// pedras em grupinhos, na beira e na água
+	const grupo = (x, z, s, n) => { for (let i = 0; i < n; i++) { const a = i * 2.1 + r() * 2, q = i ? s * vai(.8, 1.5) : 0, k = i ? s * vai(.3, .6) : s, px = x + cos(a) * q, pz = z + sin(a) * q * .8, d = T(px, pz).D(px, pz), y = max(-.25, H(px, pz)); m.em(px, y + k * .16, pz, () => m.pedra(k * vai(1, 1.35), k * vai(.62, .85), k, um_de(m, TOM.pedras), i ? 9 : 13), { ry: r() * 6 }); if (d < k * .8) { const [u, v] = paraRegiao(px, pz); o.beira(Array.from({ length: 12 }, (_, j) => [u + cos(j / 12 * 6.283) * k * 1.12, v + sin(j / 12 * 6.283) * k]), 2.2, .8); } if (!i && s > 1.1 && d < 1.5) { const [u, v] = paraRegiao(px, pz); o.emite("espirro", u, 0, v, 3, k * 1.25); } } };
+	for (const [x, z, s, n] of [[-3.5, -110, 1.3, 5], [1, -105.4, .9, 4], [52, -86.8, 1.7, 6], [60, -81.5, 1.2, 5], [72, -76, 1.8, 6], [84, -66.5, 1.5, 5], [-17.5, -110.5, 1.2, 5], [-22, -104, .8, 4], [-37, -96.4, 1.7, 6], [-46, -88.5, 1.3, 5], [-61, -85.5, 1.8, 6], [-75, -78.5, 1.4, 5], [36, -113.5, .9, 4], [58, -104, 1.1, 4], [-48, -98, .9, 4], [-66, -92, 1.2, 4], [20, -124, 1.4, 5], [48, -128, 1.7, 5], [-50, -120, 1.6, 5], [-78, -106, 1.5, 5]]) grupo(x, z, s, n);
+	for (const e of estacas) { const [x, z] = noCais(e[0], e[1]); if (D_.D(x, z) < .4) o.beira(Array.from({ length: 8 }, (_, j) => { const [u, v] = paraRegiao(x, z); return [u + cos(j / 8 * 6.283) * .2, v + sin(j / 8 * 6.283) * .2]; }), .8, .7); }
+	poeM(m.geo(), peleCapricho); R.triangulosM = m.I.length / 3 + D_.triangulos + E_.triangulos;
+
+	// ---------- plantas: em grupos, com clareiras, para o morro não ficar com cara de escova
+	const L = { pinho: [], manso: [], redonda: [], arbusto: [], capim: [], flor: [] }, ocupado = [[casa[0], casa[1], 4.6], [casa[0], casa[1] + 4, 3.4], [farol[0], farol[1], 4.4], [doVaral[0], doVaral[1], 3.4], [44, -112, 3.2], [36, -103, 2.2]];
+	const cores = { pinho: ["#6aa890", "#5c9c88", "#558f82", "#74b096"], manso: ["#93c27f", "#84b67b", "#a3c987"], redonda: ["#9cc886", "#8abb7c", "#aed08c", "#7fb283"], arbusto: ["#8fc084", "#7cb07f", "#a5cb88"], capim: ["#a9cf86", "#bcd992", "#93c083"], flor: ["#fff3dc", "#f2a08a", "#f1bf5b", "#f6c9b4"] };
+	const planta_ = (tipo, x, z, s, folga = 0) => { const t = T(x, z), d = t.D(x, z); if (d < t.areia(x, z) + folga || t.naTrilha(x, z) < .8 + folga * .4 || ocupado.some(([a, b, q]) => Math.hypot(x - a, z - b) < q + folga * .4)) return false; const c = tinta(um_de({ r }, cores[tipo])).map((v) => v * vai(.93, 1.07)); L[tipo].push([x, t.H(x, z) - .05, z, s, c, r() * 6.283]); return true; };
+	const bosque = (tipo, x, z, n, R_, s0, s1, junto = 1.7) => { const p = []; for (let i = 0, k = 0; i < n && k < n * 12; k++) { const a = r() * 6.283, q = R_ * sqrt(r()), u = x + cos(a) * q, v = z + sin(a) * q * .75; if (p.every(([c, d]) => Math.hypot(c - u, d - v) > junto) && planta_(tipo, u, v, vai(s0, s1) * (1.08 - .3 * q / R_), .7)) p.push([u, v]), i++; } };
+	for (const [x, z, n, q] of [[8, -113, 6, 6], [56, -121, 8, 7], [66, -112, 9, 8], [80, -98, 11, 9], [92, -84, 7, 7], [30, -122, 5, 6], [-46, -112, 9, 8], [-58, -112, 11, 8], [-70, -104, 10, 9], [-86, -101, 12, 9], [-34, -117, 5, 5]]) bosque("pinho", x, z, n, q, 6.2, 9.2);
+	for (const [x, z, n, q] of [[30, -112, 3, 4], [54, -107, 4, 5], [68, -95, 5, 6], [84, -78, 3, 5], [14, -116, 3, 4], [-40, -106, 4, 5], [-54, -98, 4, 6], [-73, -93, 5, 6]]) bosque("redonda", x, z, n, q, 4.6, 6.2, 2.9);
+	for (const [x, z, s] of [[31.6, -108.6, 6.4], [50, -100, 6], [60, -97, 5.2], [6, -109.4, 5.4], [-29, -106.6, 5.6], [-62, -92, 6], [76, -84, 5.6]]) planta_("manso", x, z, s);
+	for (let i = 0; i < 900 && L.arbusto.length < 90; i++) { const esq = r() < .42, x = esq ? vai(-96, -20) : vai(0, 100), z = vai(-130, -72), t = T(x, z), b = t.D(x, z) - t.areia(x, z); if (b > .2 && b < (r() < .7 ? 2.4 : 12)) planta_("arbusto", x, z, vai(.9, 2), .1); } for (const [x, z, s] of [[21.2, -100.6, 1.1], [20.9, -102, 1.4], [28.2, -101.4, 1], [28.4, -104.6, 1.4], [41, -116.6, 1.3], [47, -116.4, 1.5], [47.6, -120, 1.6]]) L.arbusto.push([x, H(x, z) - .05, z, s, tinta(cores.arbusto[floor(r() * 3)]), r() * 6]);
+	for (let i = 0; i < 16000 && L.capim.length < 2100; i++) { const esq = r() < .4, x = esq ? vai(-98, -18) : vai(-2, 102), z = vai(-132, -70), t = T(x, z), b = t.D(x, z) - t.areia(x, z); if (b < -1.1 || b > 1.4 && r() < .72 || t.D(x, z) < 1.4) continue; if (t.naTrilha(x, z) < .8 || Math.hypot(x - casa[0], z - casa[1] - 1) < 3.9 || Math.hypot(x - farol[0], z - farol[1]) < 2.7) continue; L.capim.push([x, t.H(x, z) - .04, z, vai(.35, .8) * (b < .8 ? 1.15 : 1), tinta(cores.capim[floor(r() * 3)]), r() * 6]); }
+	for (let k = 0; k < 26; k++) { const esq = r() < .35, x = esq ? vai(-70, -26) : vai(6, 66), z = vai(-118, -88), c = floor(r() * 4); for (let i = 0; i < 9; i++) { const u = x + vai(-1.4, 1.4), v = z + vai(-1, 1), t = T(u, v); if (t.D(u, v) > t.areia(u, v) + .3 && t.naTrilha(u, v) > .9 && Math.hypot(u - casa[0], v - casa[1] - 1) > 3.8) L.flor.push([u, t.H(u, v) - .03, v, vai(.5, .85), tinta(cores.flor[c]), r() * 6]); } }
+	R.verde = { fino: [], simples: [], miudo: [] }; const vale = (lista) => { for (const q of lista) q.layers.enable(5); return lista; };
+	for (const k of ["pinho", "manso", "redonda", "arbusto"]) { const v = k === "arbusto" ? 1 : 2; for (let i = 0; i < v; i++) { const l = L[k].filter((_, j) => j % v === i); R.verde.fino.push(...vale(semeia(molde(k, true, i), l, G))), R.verde.simples.push(...vale(semeia(molde(k, false, i), l, G))); } } R.verde.miudo.push(...semeia(molde("capim"), L.capim, G, true), ...semeia(molde("flor"), L.flor, G, true)); for (const q of R.verde.miudo) q.layers.enable(3);
+
+	// ---------- ilhotas em volta, no mesmo jeito, mais simples porque ficam longe
+	const longe = { pinho: [], redonda: [] }; [[58, 210, 34, 20, 9], [96, 330, 42, 24, 13], [140, 230, 28, 17, 8], [-150, 250, 38, 20, 9], [-105, 200, 26, 16, 7], [-62, 310, 40, 22, 12], [172, 380, 54, 26, 14]].forEach(([ang, d, rx, rz, h], i) => {
+		const [s, l] = naRota(ang, d), x = cos(RUMO) * s + sin(RUMO) * l, z = -sin(RUMO) * s + cos(RUMO) * l, a = ang * GRAU, g = [cos(a), sin(a)], t = terreno({ semente: 11 + i, passo: 2.1, raso: 11, manchas: [[x, z, rx * .72, rz, a], [x + g[0] * rx * .5, z + g[1] * rx * .5, rx * .55, rz * .75, a], [x - g[0] * rx * .52, z - g[1] * rx * .52, rx * .5, rz * .7, a]], morros: [[x, z, rz * 1.6, h * .75], [x + g[0] * rx * .55, z + g[1] * rx * .55, rz * 1.2, h * .4]], areia: () => 2.6 });
+		const q = poe(t.chao, peleSolo, 2.5, G); q.frustumCulled = true, q.layers.enable(2), q.layers.enable(3); poe(t.praia, pelePraia, 2.4, G).frustumCulled = true; R.triangulosM += t.triangulos;
+		for (let k = 0, n = 0; n < rx * 1.5 && k < 900; k++) { const u = x + vai(-rx, rx) * 1.2, v = z + vai(-rx, rx) * 1.2; if (t.D(u, v) > 5 && ruidoJS(u * .07, v * .07) > .42) longe[r() < .8 ? "pinho" : "redonda"].push([u, t.H(u, v) - .1, v, r() < .8 ? vai(6, 10) : vai(5, 7), tinta(cores.pinho[floor(r() * 4)]), r() * 6]), n++; }
+	}); R.verde.longe = [...semeia(molde("pinho", false), longe.pinho, G), ...semeia(molde("redonda", false), longe.redonda, G)];
+
+	// luzes acesas à noite, fumaça, folhas e vaga-lumes
+	const noCasa = (x, y, z) => [casa[0] + cos(casa[2]) * x + sin(casa[2]) * z, 1.42 + y, casa[1] - sin(casa[2]) * x + cos(casa[2]) * z], emite = (tipo, p, n, raio) => { const [u, v] = paraRegiao(p[0], p[2]); o.emite(tipo, u, p[1], v, n, raio); }, lc = noCais(12.8, -.35);
+	R.luzes = [noCasa(1, 1.9, 2.9), noCasa(-1.6, 1.5, 3.1), [lc[0], 3, lc[1]], [farol[0], fy + 3, farol[1] + 3.2]]; emite("fumaca", noCasa(1.65, 5.5, -.75), 12, 100.3);
+	for (const k of ["redonda", "manso"]) for (const p of L[k]) if (r() < .5) emite("folha", [p[0], p[1] + p[3] * .7, p[2]], 2, 100 + p[3] * .35); for (const p of L.arbusto) if (r() < .4) emite("vagalume", p, 2, 102.5);
+	{ const [u, v] = paraRegiao(...farol); o.farois.push({ x: u, y: fy - .25 + 12.97 * .84, z: v, h: 13 }); }
+	perto.regiao = R, perto.caixa = [-100, 106, -134, -64]; R.triangulosM += [...R.verde.fino, ...R.verde.miudo].reduce((s, q) => s + q.triangulos, 0);
+}
+const ruidoJS = (x, y) => .5 + .25 * sin(x * 2.1 + 1.3 * sin(y * 1.7)) + .25 * sin(y * 2.7 + 1.1 * sin(x * 1.3 + 2));
+function mexeEnseada(R, d) { // de longe, plantas simples; os níveis mais leves também
+	const v = R.verde, fino = abs(d) < 330 && Q.arvores === "fractais"; for (const q of v.fino) q.visible = fino; for (const q of v.simples) q.visible = !fino && !R.longe; for (const q of v.miudo) q.visible = fino && Q.nivel !== "leve" && Q.nivel !== "medio"; for (const q of v.longe) q.visible = !R.longe;
+}
+
 // ======================================================== as 12 regiões do Mar Aberto, numa volta que se fecha
 // Nomes e ordem do jogo. "agua": cor que tinge o mar e força; "nevoa": bruma fixa do lugar.
 // Dentro de monta(o, L): L(ângulo, distância) dá o ponto visto do barco parado no meio da região
 // (0 = fundo da vista normal, 90 = direita, 180 = atrás da câmera). O caminho do barco precisa ficar livre.
 const PASSO = 520, VOLTA_MAR = PASSO * 12, RUMO = -.22;
 const REGIOES = [
-	{ nome: "Ilhas do Norte", dica: "Pinheiros e o velho farol", monta(o, L) {
-		const ilhota = (ang, d, rx, rz, h, n, k) => { const [x, z] = L(ang, d), t = o.terra(x, z, rx, rz, h, { topo: k || "mato", rot: ang * GRAU + RUMO }); t.solta(n, (a, b, c) => o.pinheiro(a, b, c, o.vai(5.5, 10)), 0, .78); return t; };
-		ilhota(-18.5, 235, 34, 17, 7.5, 46);
-		const [x, z] = L(17.5, 245), t = o.terra(x, z, 34, 17, 6.5, { rot: .1 }); o.farol(x + 3, t.H(0, .08), z, 25), o.casa(x - 6.5, t.H(3, .3), z + 4, 4.2, .15); t.solta(26, (a, b, c) => abs(a - x + 1) > 9 && o.pinheiro(a, b, c, o.vai(5, 9.5)), .3, .8);
-		ilhota(58, 210, 40, 24, 11, 50, "mato2"), ilhota(96, 330, 46, 26, 15, 40), ilhota(140, 230, 30, 18, 8, 34), ilhota(-150, 250, 42, 22, 10, 46, "mato2"), ilhota(-105, 200, 28, 18, 7, 26), ilhota(-62, 310, 44, 24, 14, 40), ilhota(172, 380, 60, 26, 16, 40);
-		for (const [a, d, s] of [[-31, 180, 4], [-34, 186, 2.4], [38, 170, 3.5], [118, 150, 5], [-80, 160, 4], [-172, 170, 4.5]]) o.pedra(...L(a, d), s);
+	{ nome: "Ilhas do Norte", dica: "A prainha e a casa do pescador", monta(o, L) {
+		enseada(this, o);
 		veleiros(this, [[9.8, 330, 11, 0], [6.6, 480, 10, .5], [-128, 300, 11, 2]]);
 	} },
 	{ nome: "Enseada das Velas", dica: "Baía cheia de barcos a vela", agua: ["#1b9fb4", .35], monta(o, L) {
@@ -13161,7 +13551,7 @@ REGIOES.forEach((R, i) => {
 	const o = oficina(4711 + i * 379); R.grupo = J.grupo(rumo), R.id = i;
 	R.monta(o, naRota);
 	if (i % 2 === 0) o.boiaMar(PASSO / 2, -46, i % 4 ? "pinho2" : "vermelho");
-	const f = o.fecha(); triangulos += f.triangulos;
+	const f = o.fecha(); triangulos += f.triangulos + (R.triangulosM || 0);
 	if (pedido.has("medir")) { const q = f.malhas.flatMap((g) => [...g.attributes.position.array]); let perto = 1e9, longe = 0; for (let k = 0; k < q.length; k += 3) if (q[k + 1] > .3) { if (q[k + 1] < 12) perto = min(perto, abs(q[k + 2])); longe = max(longe, abs(q[k])); } console.warn(R.nome, "rota livre até", perto.toFixed(0), "m; comprimento", longe.toFixed(0), "m;", f.triangulos, "triângulos"); }
 	// construções, chão simples e plantas simples; o visual completo troca as duas últimas por malha fina e árvores fractais
 	R.simples = f.malhas.map((g) => { const m = poe(g, peleIlha, 2.5, R.grupo); m.layers.enable(2), m.layers.enable(3), m.frustumCulled = true; return m; }), R.chao = f.chao, R.plantas = f.plantas, R.emissores = f.emissores;
@@ -13184,7 +13574,7 @@ function* capricha(R) {
 }
 const rumoFora = (m) => { m.parent.remove(m), m.geometry.dispose(); };
 let obra = null, obraDe = null;
-const falta = (R) => R.nivel !== malhaFina() && malhaFina() > 0 || Q.arvores === "fractais" && !R.bosque;
+const falta = (R) => !R.modelo && (R.nivel !== malhaFina() && malhaFina() > 0 || Q.arvores === "fractais" && !R.bosque);
 const distancia = (R) => abs(roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2);
 function trabalha(prazo) { // prazo em milésimos de segundo; Infinity termina na hora
 	const fim = performance.now() + prazo;
@@ -13221,6 +13611,7 @@ function mexeRegioes(t) {
 	regiaoAgora = REGIOES[i % 12];
 	U.uCorAgua.value.copy(a.cor).multiplyScalar(1 - k).addScaledVector(b.cor, k), U.uForcaAgua.value = entre(a.forca, b.forca, k);
 	for (const R of REGIOES) { let d = roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2; R.grupo.position.x = d, R.grupo.visible = abs(d) < 1500, R.longe = abs(d) > (ultra() ? 640 : 430);
+		if (R.modelo) mexeEnseada(R, d);
 		const fino = !R.longe && !!R.fina && malhaFina() > 0, mato = !R.longe && !!R.bosque && Q.arvores === "fractais"; R.simples[1].visible = !fino, R.simples[2].visible = !mato; if (R.fina) R.fina.visible = fino; if (R.bosque) for (const m of R.bosque) m.visible = mato; if (R.capim) for (const m of R.capim) m.visible = mato && Q.nivel !== "medio"; }
 	U.uVi.value.set(cos(RUMO) * viagem.andou, viagem.andou, -sin(RUMO) * viagem.andou);
 	for (const l of lampadas) l.v.rotation.y = l.c.rotation.y = -t * .55 + l.f, l.c.visible = U.uEscuro.value > .2 && Q.volume === "sim", l.v.visible = U.uEscuro.value > .2 && !l.c.visible;
@@ -13359,25 +13750,25 @@ const boia = J.grupo(); cena.add(boia);
 
 // ======================================================== partículas: tudo se mexe na placa de vídeo, sem conta no processador
 // Cada região tem as suas (fumaça das casas, espirro nas pedras, névoa da cachoeira, folhas caindo, vaga-lumes, faíscas dos cristais)
-// e em volta do barco há sempre pólen de dia e luzinhas à noite. "Poucas" desenha uma parte da mesma lista, já embaralhada.
+// (raio acima de 100 = versão miúda, das regiões modeladas à mão) e em volta do barco há sempre pólen de dia e luzinhas à noite. "Poucas" desenha uma parte da mesma lista, já embaralhada.
 const TIPOS = { fumaca: 0, espirro: 1, cascata: 2, folha: 3, vagalume: 4, faisca: 5, polen: 6 };
 const peleParticula = material(`attribute vec4 aLugar,aSorte; attribute float aTipo; varying vec2 vU; varying vec4 vC; varying float vZ,vT; uniform vec3 uCorAstro;
-	void main(){ float t=aTipo+.5, f=0., T=1., a=0.; vec3 o=aLugar.xyz, cor=vec3(1.); float R=aLugar.w, som=0.; vU=uv; vT=aTipo; vec4 S=aSorte; float ve=1.+uAgitado+uHora.z;
-	 if(t<1.){ f=fract(uT*.055+S.x); o+=vec3((f*7.+f*f*9.)*ve*.8+S.y*.6,f*9.*(1.-.35*f)+.2,S.z*.8+sin(f*5.+S.w*6.)*f*1.4); T=.4+f*2.; a=.15*smoothstep(0.,.1,f)*(1.-f)*(1.-f); cor=mix(vec3(.72,.76,.76),${hex("#38506e")},uEscuro*.85); }
+	void main(){ float t=aTipo+.5, f=0., T=1., a=0.; vec3 o=aLugar.xyz, cor=vec3(1.); float R=aLugar.w, som=0.; vU=uv; vT=aTipo; float mi=step(100.,R); R-=100.*mi; vec4 S=aSorte; float ve=1.+uAgitado+uHora.z;
+	 if(t<1.){ f=fract(uT*.055+S.x); o+=vec3((f*7.+f*f*9.)*ve*.8+S.y*.6,f*9.*(1.-.35*f)+.2,S.z*.8+sin(f*5.+S.w*6.)*f*1.4); T=(.4+f*2.)*mix(1.,.8,mi); a=mix(.15,.12,mi)*smoothstep(0.,.1,f)*(1.-f)*(1.-f); cor=mix(vec3(.72,.76,.76),${hex("#38506e")},uEscuro*.85); }
 	 else if(t<2.){ float p=3.2+2.4*S.w, k=uT/p+S.x*.25+fract(aLugar.x*.137), n=floor(k); f=fract(k)*p/1.5; float g=6.2832*fract(S.y+n*.37), fo=(.45+1.1*uAgitado)*(.55+.7*fract(S.z+n*.61)); o.xz+=vec2(cos(g),sin(g))*(R*(.8+.25*S.w)+f*1.3*fo); o.y=altura((modelMatrix*vec4(o,1.)).xz)+fo*(5.2*f-4.6*f*f); T=(.35+.9*f)*(.7+.6*S.w)*(.7+.5*uAgitado); a=f<1.2?mix(.3,.75,uAgitado)*(1.-f/1.2)*smoothstep(0.,.08,f):0.; cor=mix(vec3(.95,1.,.98),${hex("#7fa6c4")},uEscuro); }
 	 else if(t<3.){ f=fract(uT*.16+S.x); o+=vec3((S.y-.5)*2.*R,f*7.5*S.w+.2,(S.z-.2)*7.+f*4.); T=1.6+f*4.; a=.2*sin(3.1416*f); cor=mix(vec3(.93,1.,1.),${hex("#6f93b5")},uEscuro); }
-	 else if(t<4.){ f=fract(uT*.05*(1.+.4*S.w)+S.x); o+=vec3((S.y-.5)*2.*R+f*8.*ve+sin(f*16.+S.z*6.)*.9,-f*R*2.1,(S.z-.5)*2.*R+cos(f*13.+S.y*6.)*.8); T=.34; a=smoothstep(0.,.06,f)*smoothstep(1.,.9,f); cor=mix(${hex("#7fae4e")},${hex("#e2a64a")},S.w)*mix(1.,.3,uEscuro); vU.x*=.4+.6*abs(sin(uT*2.6+S.x*20.)); vU.x/=max(.3,abs(cos(uT*1.7+S.y*9.))); }
-	 else if(t<5.){ o+=vec3(sin(uT*.31+S.x*40.)*2.+S.y*R,1.2+1.3*sin(uT*.43+S.z*30.)+S.w*2.5,cos(uT*.27+S.y*40.)*2.+S.z*R); T=.85; a=uHora.x*(1.-uHora.z)*pow(.5+.5*sin(uT*(1.1+S.w)+S.x*50.),3.); cor=${hex("#e4ff7a")}*1.25; som=1.; }
+	 else if(t<4.){ f=fract(uT*.05*(1.+.4*S.w)+S.x); o+=vec3((S.y-.5)*2.*R+f*8.*ve+sin(f*16.+S.z*6.)*.9,-f*R*2.1,(S.z-.5)*2.*R+cos(f*13.+S.y*6.)*.8); T=mix(.34,.13,mi); a=smoothstep(0.,.06,f)*smoothstep(1.,.9,f); cor=mix(${hex("#7fae4e")},${hex("#e2a64a")},S.w)*mix(1.,.3,uEscuro); vU.x*=.4+.6*abs(sin(uT*2.6+S.x*20.)); vU.x/=max(.3,abs(cos(uT*1.7+S.y*9.))); }
+	 else if(t<5.){ o+=vec3(sin(uT*.31+S.x*40.)*2.+S.y*R,1.2+1.3*sin(uT*.43+S.z*30.)+S.w*2.5,cos(uT*.27+S.y*40.)*2.+S.z*R); T=mix(.85,.36,mi); a=uHora.x*(1.-uHora.z)*pow(.5+.5*sin(uT*(1.1+S.w)+S.x*50.),3.); cor=${hex("#e4ff7a")}*1.25; som=1.; }
 	 else if(t<6.){ f=fract(uT*.08+S.x); o+=vec3((S.y-.5)*2.4*R+sin(uT+S.z*9.)*.4,f*R*2.6,(S.z-.5)*2.4*R); T=.75*(1.-.5*f); a=sin(3.1416*f)*(.3+.7*uEscuro)*(.6+.4*sin(uT*5.+S.w*40.)); cor=mix(${hex("#b48cff")},${hex("#7fe0ff")},step(.5,S.w))*1.2; som=1.; }
 	 else { vec3 cx=vec3(44.,11.,44.); o=mod(S.xyz*cx+vec3(uT*.7*ve,sin(uT*.2+S.w*30.)*.6,uT*.22)-uCam-uVi*vec3(1.,0.,1.),cx)-cx*.5+uCam; o.y=.5+mod(S.y*11.+sin(uT*.23+S.x*20.),11.)*.8; float d=length(o-uCam); T=.022+.03*S.w*S.w; a=smoothstep(6.,11.,d)*smoothstep(27.,19.,d)*max(0.,.25+.6*sin(uT*.9+S.w*60.))*(1.-uHora.z)*(1.-uNevoa*.8)*mix(.75,.55,uHora.x); cor=mix(uCorAstro,${hex("#9dfff0")},uHora.x); som=1.; }
-	 vec4 w=t>6.?vec4(o,1.):modelMatrix*vec4(o,1.), e=viewMatrix*w; float dist=length(w.xyz-uCam); vZ=-e.z; e.xy+=uv*T*(t>6.?1.:max(1.,dist*.0024/T)); if(som<.5) cor=mix(cor,uCorNevoa,clamp(uNevoa*(1.-exp(-dist*.008)),0.,1.)); a*=1.-som*clamp(uNevoa*dist*.004,0.,1.);
+	 vec4 w=t>6.?vec4(o,1.):modelMatrix*vec4(o,1.), e=viewMatrix*w; float dist=length(w.xyz-uCam); vZ=-e.z; e.xy+=uv*T*(t>6.?1.:max(1.,dist*mix(.0024,.0011,mi)/T)); if(som<.5) cor=mix(cor,uCorNevoa,clamp(uNevoa*(1.-exp(-dist*.008)),0.,1.)); a*=1.-som*clamp(uNevoa*dist*.004,0.,1.);
 	 vC=vec4(cor*a,som>.5?0.:a); gl_Position=a<.004?vec4(2.,2.,2.,1.):projectionMatrix*e; }`,
 	`uniform sampler2D uProf; uniform vec3 uTela; varying vec2 vU; varying vec4 vC; varying float vZ,vT;
 	void main(){ float d=length(vU); if(d>1.) discard; float z=texture2D(uProf,gl_FragCoord.xy/uTela.xy).w, m=z>.1?smoothstep(0.,1.6,z-vZ+.8):1.; // some aos poucos ao encostar numa pedra, sem linha de corte
 	 if(vT<2.5) d+=(ruido(vU*1.7+vZ*.01+vec2(uT*.3,vT*7.))-.5)*(vT<.5?.5:.9)+(ruido(vU*5.+uT*.4)-.5)*(vT<.5?.0:.35); d=max(d,0.); float s=vT>2.5&&vT<3.5?step(d,.8):vT>3.5?(1.-d)*(1.-d)*.6+smoothstep(.3,.0,d):smoothstep(1.,.15,d); gl_FragColor=vec4(vC.rgb,vC.a)*s*m;${FIM}}`,
 	{ depthWrite: false, blending: 5, blendEquation: 100, blendSrc: 201, blendDst: 205, blendEquationAlpha: 100, blendSrcAlpha: 201, blendDstAlpha: 205 });
 function particulas(emissores, grupo, semente) {
-	const r = J.sorteio(semente), l = []; for (const e of emissores) for (let i = 0; i < e.n; i++) l.push([r(), e.x, e.y, e.z, e.raio, TIPOS[e.tipo], r(), r(), r(), r()]);
+	const r = J.sorteio(semente), l = []; for (const e of emissores) for (let i = 0; i < e.n; i++) l.push([e.raio > 99 && e.tipo === "fumaca" ? 0 : r(), e.x, e.y, e.z, e.raio, TIPOS[e.tipo], e.raio > 99 && e.tipo === "fumaca" ? r() * .3 / e.n + i / e.n : r(), r(), r(), r()]);
 	if (!l.length) return null; l.sort((a, b) => a[0] - b[0]);
 	const g = new J.BufferGeometry(), b = quadrado.attributes; g.setAttribute("position", b.position), g.setAttribute("uv", b.uv), g.setIndex(quadrado.index);
 	for (const [k, i, q] of [["aLugar", 1, 4], ["aTipo", 5, 1], ["aSorte", 6, 4]]) { const t = new Atributo(new Float32Array(l.flatMap((v) => v.slice(i, i + q))), q); t.isInstancedBufferAttribute = true, t.meshPerAttribute = 1, g.setAttribute(k, t); }
@@ -13532,7 +13923,7 @@ function quadro(t, dt, seco) {
 	const m = B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
-	cena.overrideMaterial = null, mexeParticulas(), modoFolha(false), preparaApoio();
+	cena.overrideMaterial = null, mexeParticulas(), modoFolha(false), sombreiaPerto(), preparaApoio();
 	uEspelho.value = -1, camera.layers.set(1), camera.layers.enable(2), Q.reflexo === "alto" && camera.layers.enable(4), motor.setClearColor(0, 0), motor.setRenderTarget(reflexo), motor.clear(), motor.render(cena, camera);
 	uEspelho.value = 1, modoFolha(true), U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera), passaFiltro(t);
 }
@@ -13591,6 +13982,11 @@ function anda(agora) {
 if (pedido.has("medir")) { // ?medir no endereço: tempo de verdade de cada quadro na placa de vídeo
 	const gl = motor.getContext(), px = new Uint8Array(4), roda = (k) => { const i = performance.now(); while (k--) quadro(12 + k / 60, 1 / 60, true), k % 8 || gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - i; }; // confere a cada 8 quadros: parando em todos, a placa economiza energia e mede errado
 	roda(160), document.title = "medida: " + (roda(320) / 320).toFixed(2) + " ms por quadro em " + larg + "x" + alt;
+}
+{ // as Ilhas do Norte não usam as árvores nem o chão das outras regiões: uma amostra de cada, longe da vista, prepara tudo já na abertura
+	const g = J.grupo(cena); g.position.y = -60, g.scale.setScalar(.01); planta(["pinheiro", "capim"].map((tipo) => ({ tipo, x: 0, y: 0, z: 0, s: 1, q: .5, tinta: "pinho" })), g);
+	poe(geometria([0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 1, 2], { normal: [[0, 0, 1, 0, 0, 1, 0, 0, 1], 3], color: [[1, 1, 1, 1, 1, 1, 1, 1, 1], 3], aFeito: [Array(12).fill(0), 4], aRelevo: [[0, 0, 0], 1] }), peleFina, 2.5, g).layers.enable(3);
+	setTimeout(() => cena.remove(g), 4000);
 }
 { // desenha uma vez tudo que ainda está escondido, para nada ser preparado no meio da viagem
 	const escondidos = []; cena.traverse((o) => { if (o.isMesh && !o.visible) escondidos.push(o), o.visible = true; }); modoFolha(true); motor.compile(cena, camera); for (const o of escondidos) o.visible = false;

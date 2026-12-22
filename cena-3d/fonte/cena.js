@@ -92,7 +92,7 @@ function quadro(t, dt, seco) {
 	const m = B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
-	cena.overrideMaterial = null, mexeParticulas(), modoFolha(false), preparaApoio();
+	cena.overrideMaterial = null, mexeParticulas(), modoFolha(false), sombreiaPerto(), preparaApoio();
 	uEspelho.value = -1, camera.layers.set(1), camera.layers.enable(2), Q.reflexo === "alto" && camera.layers.enable(4), motor.setClearColor(0, 0), motor.setRenderTarget(reflexo), motor.clear(), motor.render(cena, camera);
 	uEspelho.value = 1, modoFolha(true), U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera), passaFiltro(t);
 }
@@ -151,6 +151,11 @@ function anda(agora) {
 if (pedido.has("medir")) { // ?medir no endereço: tempo de verdade de cada quadro na placa de vídeo
 	const gl = motor.getContext(), px = new Uint8Array(4), roda = (k) => { const i = performance.now(); while (k--) quadro(12 + k / 60, 1 / 60, true), k % 8 || gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - i; }; // confere a cada 8 quadros: parando em todos, a placa economiza energia e mede errado
 	roda(160), document.title = "medida: " + (roda(320) / 320).toFixed(2) + " ms por quadro em " + larg + "x" + alt;
+}
+{ // as Ilhas do Norte não usam as árvores nem o chão das outras regiões: uma amostra de cada, longe da vista, prepara tudo já na abertura
+	const g = J.grupo(cena); g.position.y = -60, g.scale.setScalar(.01); planta(["pinheiro", "capim"].map((tipo) => ({ tipo, x: 0, y: 0, z: 0, s: 1, q: .5, tinta: "pinho" })), g);
+	poe(geometria([0, 0, 0, 1, 0, 0, 0, 1, 0], [0, 1, 2], { normal: [[0, 0, 1, 0, 0, 1, 0, 0, 1], 3], color: [[1, 1, 1, 1, 1, 1, 1, 1, 1], 3], aFeito: [Array(12).fill(0), 4], aRelevo: [[0, 0, 0], 1] }), peleFina, 2.5, g).layers.enable(3);
+	setTimeout(() => cena.remove(g), 4000);
 }
 { // desenha uma vez tudo que ainda está escondido, para nada ser preparado no meio da viagem
 	const escondidos = []; cena.traverse((o) => { if (o.isMesh && !o.visible) escondidos.push(o), o.visible = true; }); modoFolha(true); motor.compile(cena, camera); for (const o of escondidos) o.visible = false;

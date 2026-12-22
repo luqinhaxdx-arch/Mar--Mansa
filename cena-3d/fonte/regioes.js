@@ -4,12 +4,8 @@
 // (0 = fundo da vista normal, 90 = direita, 180 = atrás da câmera). O caminho do barco precisa ficar livre.
 const PASSO = 520, VOLTA_MAR = PASSO * 12, RUMO = -.22;
 const REGIOES = [
-	{ nome: "Ilhas do Norte", dica: "Pinheiros e o velho farol", monta(o, L) {
-		const ilhota = (ang, d, rx, rz, h, n, k) => { const [x, z] = L(ang, d), t = o.terra(x, z, rx, rz, h, { topo: k || "mato", rot: ang * GRAU + RUMO }); t.solta(n, (a, b, c) => o.pinheiro(a, b, c, o.vai(5.5, 10)), 0, .78); return t; };
-		ilhota(-18.5, 235, 34, 17, 7.5, 46);
-		const [x, z] = L(17.5, 245), t = o.terra(x, z, 34, 17, 6.5, { rot: .1 }); o.farol(x + 3, t.H(0, .08), z, 25), o.casa(x - 6.5, t.H(3, .3), z + 4, 4.2, .15); t.solta(26, (a, b, c) => abs(a - x + 1) > 9 && o.pinheiro(a, b, c, o.vai(5, 9.5)), .3, .8);
-		ilhota(58, 210, 40, 24, 11, 50, "mato2"), ilhota(96, 330, 46, 26, 15, 40), ilhota(140, 230, 30, 18, 8, 34), ilhota(-150, 250, 42, 22, 10, 46, "mato2"), ilhota(-105, 200, 28, 18, 7, 26), ilhota(-62, 310, 44, 24, 14, 40), ilhota(172, 380, 60, 26, 16, 40);
-		for (const [a, d, s] of [[-31, 180, 4], [-34, 186, 2.4], [38, 170, 3.5], [118, 150, 5], [-80, 160, 4], [-172, 170, 4.5]]) o.pedra(...L(a, d), s);
+	{ nome: "Ilhas do Norte", dica: "A prainha e a casa do pescador", monta(o, L) {
+		enseada(this, o);
 		veleiros(this, [[9.8, 330, 11, 0], [6.6, 480, 10, .5], [-128, 300, 11, 2]]);
 	} },
 	{ nome: "Enseada das Velas", dica: "Baía cheia de barcos a vela", agua: ["#1b9fb4", .35], monta(o, L) {
@@ -115,7 +111,7 @@ REGIOES.forEach((R, i) => {
 	const o = oficina(4711 + i * 379); R.grupo = J.grupo(rumo), R.id = i;
 	R.monta(o, naRota);
 	if (i % 2 === 0) o.boiaMar(PASSO / 2, -46, i % 4 ? "pinho2" : "vermelho");
-	const f = o.fecha(); triangulos += f.triangulos;
+	const f = o.fecha(); triangulos += f.triangulos + (R.triangulosM || 0);
 	if (pedido.has("medir")) { const q = f.malhas.flatMap((g) => [...g.attributes.position.array]); let perto = 1e9, longe = 0; for (let k = 0; k < q.length; k += 3) if (q[k + 1] > .3) { if (q[k + 1] < 12) perto = min(perto, abs(q[k + 2])); longe = max(longe, abs(q[k])); } console.warn(R.nome, "rota livre até", perto.toFixed(0), "m; comprimento", longe.toFixed(0), "m;", f.triangulos, "triângulos"); }
 	// construções, chão simples e plantas simples; o visual completo troca as duas últimas por malha fina e árvores fractais
 	R.simples = f.malhas.map((g) => { const m = poe(g, peleIlha, 2.5, R.grupo); m.layers.enable(2), m.layers.enable(3), m.frustumCulled = true; return m; }), R.chao = f.chao, R.plantas = f.plantas, R.emissores = f.emissores;
@@ -138,7 +134,7 @@ function* capricha(R) {
 }
 const rumoFora = (m) => { m.parent.remove(m), m.geometry.dispose(); };
 let obra = null, obraDe = null;
-const falta = (R) => R.nivel !== malhaFina() && malhaFina() > 0 || Q.arvores === "fractais" && !R.bosque;
+const falta = (R) => !R.modelo && (R.nivel !== malhaFina() && malhaFina() > 0 || Q.arvores === "fractais" && !R.bosque);
 const distancia = (R) => abs(roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2);
 function trabalha(prazo) { // prazo em milésimos de segundo; Infinity termina na hora
 	const fim = performance.now() + prazo;
@@ -175,6 +171,7 @@ function mexeRegioes(t) {
 	regiaoAgora = REGIOES[i % 12];
 	U.uCorAgua.value.copy(a.cor).multiplyScalar(1 - k).addScaledVector(b.cor, k), U.uForcaAgua.value = entre(a.forca, b.forca, k);
 	for (const R of REGIOES) { let d = roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2; R.grupo.position.x = d, R.grupo.visible = abs(d) < 1500, R.longe = abs(d) > (ultra() ? 640 : 430);
+		if (R.modelo) mexeEnseada(R, d);
 		const fino = !R.longe && !!R.fina && malhaFina() > 0, mato = !R.longe && !!R.bosque && Q.arvores === "fractais"; R.simples[1].visible = !fino, R.simples[2].visible = !mato; if (R.fina) R.fina.visible = fino; if (R.bosque) for (const m of R.bosque) m.visible = mato; if (R.capim) for (const m of R.capim) m.visible = mato && Q.nivel !== "medio"; }
 	U.uVi.value.set(cos(RUMO) * viagem.andou, viagem.andou, -sin(RUMO) * viagem.andou);
 	for (const l of lampadas) l.v.rotation.y = l.c.rotation.y = -t * .55 + l.f, l.c.visible = U.uEscuro.value > .2 && Q.volume === "sim", l.v.visible = U.uEscuro.value > .2 && !l.c.visible;

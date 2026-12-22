@@ -1,7 +1,7 @@
 // Junta tudo num arquivo só, que abre com dois cliques: node cena-3d/fonte/montar.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 const le = (a) => readFileSync(a, "utf8"), b64 = (a) => readFileSync(a).toString("base64");
-let jogo = le("cena-3d/gerado/jogo-atual.js"), cena = ["comum", "qualidade", "luz", "texturas", "clima", "ceu", "mar", "ilhas", "arvores", "regioes", "barco", "vida", "particulas", "filtro", "cena"].map((a) => le(`cena-3d/fonte/${a}.js`)).join("\n");
+let jogo = le("cena-3d/gerado/jogo-atual.js"), cena = ["comum", "qualidade", "luz", "texturas", "clima", "ceu", "mar", "ilhas", "arvores", "capricho", "enseada", "regioes", "barco", "vida", "particulas", "filtro", "cena"].map((a) => le(`cena-3d/fonte/${a}.js`)).join("\n");
 // os dois arquivos viram um: o do jogo fica fechado numa função e devolve só o que exporta
 const saidas = [];
 jogo = jogo.replace(/^export \{([^}]*)\};?$/gm, (_, l) => (saidas.push(...l.split(",").map((x) => { const [a, b] = x.trim().split(" as "); return `${b || a}: ${a}`; })), ""));

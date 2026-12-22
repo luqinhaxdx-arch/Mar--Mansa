@@ -198,7 +198,7 @@ function oficina(semente) {
 	const boiaMar = (x, z, k = "vermelho") => { cone(x, -.8, z, 1.1, 1.25, 1.5, 10, k), cone(x, .7, z, .85, .32, 2.6, 6, "branco"), cone(x, 3.3, z, .4, .4, .5, 6, "luz", 1), cone(x, 3.8, z, .5, 0, .4, 6, k); beira(Array.from({ length: 12 }, (_, i) => [x + cos(i / 12 * 6.283) * 1.25, z + sin(i / 12 * 6.283) * 1.25]), 2); };
 
 	const no = (b, f) => (...a) => { const v = B; B = baldes[b]; const i = B.P.length / 9, q = f(...a); if (v !== B) B.peca.push([i, B.P.length / 9]); B = v; return q; };
-	return { r, vai, cor, tri, quad, caixa, cone, bola, beira, terra: no(1, terra), pinheiro: no(2, pinheiro), redonda: no(2, redonda), palmeira: no(2, palmeira), seca: no(2, seca), junco: no(2, junco), arbusto: no(2, arbusto), casa, farol, farois, cais, casco, veleiro, pedra: no(1, pedra), agulha: no(1, agulha), arco: no(1, arco), basalto, cristal, cachoeira, naufragio, boiaMar, gira,
+	return { emite, r, vai, cor, tri, quad, caixa, cone, bola, beira, terra: no(1, terra), pinheiro: no(2, pinheiro), redonda: no(2, redonda), palmeira: no(2, palmeira), seca: no(2, seca), junco: no(2, junco), arbusto: no(2, arbusto), casa, farol, farois, cais, casco, veleiro, pedra: no(1, pedra), agulha: no(1, agulha), arco: no(1, arco), basalto, cristal, cachoeira, naufragio, boiaMar, gira,
 		fecha: () => ({ malhas: baldes.map((b) => geometria(b.P, null, { normal: [b.N, 3], color: [b.C, 3], aMais: [b.X, 3] })), chao: baldes[1], plantas, emissores, praia: geometria(praia.p, praia.id, { aPraia: [praia.u, 3] }), triangulos: baldes.reduce((s, b) => s + b.P.length / 9, 0) }) };
 }
 

@@ -41,6 +41,8 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `mar.js` | água, reflexo, rastro, chuva na água e silhuetas dos peixes |
 | `ilhas.js` | oficina: terra, árvores, casas, faróis, rochas, arcos, cais, veleiros |
 | `arvores.js` | árvores fractais (redonda, pinheiro, palmeira, seca), arbusto, junco e capim |
+| `capricho.js` | oficina das regiões modeladas à mão: peças de beirada arredondada, terreno macio, chão pintado, plantas em massa e sombra fina |
+| `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
 | `vida.js` | gaivotas, chuva e respingos |
@@ -71,4 +73,8 @@ câmera, `&barco=1`, `&brilho=nao` (ou `suave`, `forte`), `&grao=nao`, `&q=leve`
 corte e sem vista do fundo; a câmera desce até quase a horizontal, mas fica sempre acima das ondas. Os peixes
 continuam como silhuetas vistas através da superfície: somem na vista rasante e ficam mais fracos quanto mais fundo.
 
-Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`.
+**Regiões modeladas à mão.** A primeira é a Ilhas do Norte (`enseada.js`), com o visual aprovado em `referencias/ilhas-do-norte/`: cor lisa,
+volume e detalhe no nível do barquinho, sem textura realista. Ela usa as medidas de quem olha da vista normal (x para a direita, z negativo para o fundo).
+As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
+
+Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`, Ilhas do Norte de perto em `fotos/ilhas-do-norte/`.
