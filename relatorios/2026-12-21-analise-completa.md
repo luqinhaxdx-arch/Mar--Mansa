@@ -24,3 +24,10 @@
 ## Como foi testado
 - Build local de diagnóstico gerado em pasta temporária fora do repositório (`MM_DEBUG=... python -I fonte12/build12.py`) e servido exclusivamente em `http://127.0.0.1:<porta>/dbg/` via Playwright + Chromium (SwiftShader).
 - Nenhuma chave de save real alterada; nenhum acesso ao site publicado; nenhum arquivo do jogo modificado (`git diff --name-only main` contém apenas os arquivos da análise e relatório).
+
+## Segunda rodada (mesmo dia, à noite)
+- Testes refeitos com **placa de vídeo real** (a primeira rodada usou desenho por software), sempre em `http://127.0.0.1`, com perfil de navegador temporário e build de teste fora do repositório.
+- **Correções:** o aviso "Jogo lento", a imagem borrada e o serrilhado forte de algumas fotos vinham do teste por software; o barco faz **6 a 35** desenhos 3D por quadro (medido), não "250 a 400".
+- **Novos achados:** trocar de endereço ou virar app zera o save de todos (falta "Exportar/Importar save"); jogo fechado 2 h não ganha nada (testado); a hora do jogo segue o tempo jogado, ao contrário do `BALANCEAMENTO.md`; o celular começa com limite de 120 quadros por segundo; o aviso de moedas cobre o balão da caixinha; o momento da captura é igual do Comum ao Abissal.
+- Seção 13 nova em `planos/analise-completa-2026-12-21.md`, correções no texto das Seções 8, 11 e 12 e no resumo, e 27 fotos novas em JPG (3,9 MB) na parte G do Anexo.
+- Nenhum arquivo do jogo alterado.

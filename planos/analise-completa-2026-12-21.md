@@ -6,6 +6,13 @@ Escopo: diagnóstico técnico, visual, sonoro, de jogabilidade e comercial — *
 
 > Como ler este documento: em cada bloco, separo sempre **O que vi e testei** (fatos lidos no código e vistos nas 65 fotos tiradas em servidor local `127.0.0.1`) de **O que acho / suponho** (interpretação, risco comercial e estimativa de mercado). Todas as proporções estão em linguagem simples, sem porcentagens.
 
+> **Segunda rodada de testes (mesmo dia, à noite) — leia junto.** A primeira rodada desenhou o jogo **por software** (sem placa de vídeo). Refiz os testes com **placa de vídeo de verdade** e achei 2 erros e 5 pontos que faltavam. Tudo está na **Seção 13**. O mais importante:
+> 1. **Cuidado com domínio próprio.** O save fica preso ao endereço do site. Se o jogo mudar de `luqinhaxdx-arch.github.io` para `maremansa.com.br` (ou virar app), **todo jogador começa do zero**, a não ser que antes exista um jeito de levar o save. Por isso, o "Exportar/Importar save" vem **antes** de qualquer troca de endereço.
+> 2. **Testado de verdade:** com o jogo fechado por 2 horas, o barco não pescou nada (mesmos peixes e moedas na volta).
+> 3. **Correção:** com placa de vídeo, o jogo roda liso. O aviso "Jogo lento", a imagem borrada e o serrilhado de algumas fotos da primeira rodada vieram do teste por software, não do jogo. E o barco faz **de 6 a 35 desenhos por quadro** (medido), não "250 a 400".
+> 4. **No celular, o jogador novo começa com limite de 120 quadros por segundo** (no PC são 60). Em celular com tela de 120 Hz, isso gasta o dobro de trabalho num jogo calmo.
+> 5. **A hora do jogo segue o tempo jogado, não o relógio.** Fechei às 12:19 do jogo e, 2 horas depois, voltei às 10:29. O `BALANCEAMENTO.md` diz que a hora é igual para todos.
+
 ---
 
 ## Resumo de uma página — Os 10 pontos mais urgentes para vender o jogo
@@ -22,7 +29,7 @@ O **Maré Mansa** já tem alma, identidade carismática (Seu Chico, Dona Rosa, 3
    Hoje o jogo é montado aplicando **392 trocas de texto (`once()`)** em cima de `base-11.5.2.html` minificado. Para continuar evoluindo o jogo comercialmente (corrigir bugs, trocar modelos 3D, colocar compra na loja, save na nuvem e traduções) sem quebrar o que está no ar, é obrigatório separar o código em módulos organizados (Vite + ES Modules) preservando intactas as chaves `mare-mansa-*` no `localStorage`.
 
 4. **Resolver a falta de save na nuvem, privacidade (LGPD), licenças e trava de celular em pé (Urgente para venda — Esforço médio / Impacto alto):**
-   Hoje o save existe só no navegador local (trocou de celular ou limpou o Safari, perdeu tudo), não existe **Política de Privacidade**, **Termos de Uso**, tela de créditos/licenças dos áudios CC0 (`audio/*.mp3`) nem telemetria básica. Além disso, segurar o celular em pé bloqueia totalmente o jogo com *"Gire o celular"* (`tela-celular-em-pe.png`), afastando quem joga casual com uma mão só.
+   Hoje o save existe só no navegador local (trocou de celular ou limpou o Safari, perdeu tudo; **mudar o endereço do site ou lançar o app também zera todo mundo** — ver Seção 13), não existe **Política de Privacidade**, **Termos de Uso**, tela de créditos/licenças dos áudios CC0 (`audio/*.mp3`) nem telemetria básica. Além disso, segurar o celular em pé bloqueia totalmente o jogo com *"Gire o celular"* (`tela-celular-em-pe.png`), afastando quem joga casual com uma mão só.
 
 5. **Corrigir a direção de arte quebrada na Amazônia e a qualidade desigual das lendas (Alta prioridade — Esforço médio / Impacto alto):**
    Mar Aberto e Ártico têm visual coeso e gostoso de olhar. A Amazônia destoa forte: metade de baixo da tela é um marrom-oliva chapado quase vazio (`amazonia-dia-pc.png`), as árvores parecem bolhas verdes repetidas e as lendas misturam **3 estilos incompatíveis** no mesmo mapa — Boitatá em vetor limpo, Iara em ilustração 2D pintada e Mapinguari em sprite pixelado com borda serrilhada (`lenda-amazonia-boitata.png`, `lenda-amazonia-iara.png`, `lenda-amazonia-mapinguari.png`).
@@ -31,7 +38,7 @@ O **Maré Mansa** já tem alma, identidade carismática (Seu Chico, Dona Rosa, 3
    O jogo não é 3D completo de cena: ele renderiza barco, pescador, pets e peixes num WebGL ortográfico offscreen (sem perspectiva, sem sombra projetada e sem reflexo na água) e cola como figurinha sobre um canvas 2D. Os piores modelos vistos de perto são o **Papagaio** (parece um pino de boliche verde — nota 2/5), os **tubarões e peixes lendários/abissais 3D** da coleção (todos têm olho fofo gigante e corpo de salsicha — nota 2/5), a **parede lisa da Chalana** (caixa branca sem textura — nota 2,5/5) e as **mãos/pés em blocos** dos pescadores (nota 2,5/5).
 
 7. **Ajustar antissinergias graves de economia e ritmo (Prioridade média-alta — Esforço pequeno / Impacto alto):**
-   Hoje comprar o **Cachorro** (650 moedas) e o **Gato** (1.000 moedas) **pune o jogador ativo**, bloqueando o *Fishing Rush* e o *Animal Rush* e obrigando o dono a deixar os pets que comprou em terra (`pets-loja-perto.png`). Há também um abismo de preço entre o Farol (**3.500 moedas**) e a Chalana (**100.000 moedas**, quase 29 vezes mais cara, chegando a 280.000 com as duas varas extras), raridade **Relíquia em 1 a cada 50.000 peixes** (mais de 200 horas de tela ligada) e zero progresso real de peixes/moedas com o aplicativo fechado (só simula salto de tempo na mesma sessão em aba minimizada).
+   Hoje comprar o **Cachorro** (650 moedas) e o **Gato** (1.000 moedas) **pune o jogador ativo**, bloqueando o *Fishing Rush* e o *Animal Rush* e obrigando o dono a deixar os pets que comprou em terra (`pets-loja-perto.png`). Há também um abismo de preço entre o Farol (**3.500 moedas**) e a Chalana (**100.000 moedas**, quase 29 vezes mais cara, chegando a 280.000 com as duas varas extras), raridade **Relíquia em 1 a cada 50.000 peixes** (mais de 200 horas de tela ligada) e zero progresso real de peixes/moedas com o aplicativo fechado (só simula salto de tempo na mesma sessão em aba minimizada). **Testado na 2ª rodada:** jogo fechado por 2 horas → mesmos 3 peixes e 99 moedas na volta (`volta-depois-de-2h-celular.jpg`).
 
 8. **Melhorar "fotografia", iluminação noturna e integração barco-água (Prioridade média — Esforço médio / Impacto médio-alto):**
    À noite, a cabine da Chalana fica totalmente apagada (só acende o lampião perto da madrugada), a lua bate atrás do HUD ou da bandeira (`artico-noite-pc.png`), e o encontro do casco com a água é um corte seco sem reflexo nem sombra submersa. Acender as janelas à noite, suavizar a linha d'água e dar textura de madeira/tecido aos modelos eleva muito a cara de "jogo pago".
@@ -340,8 +347,8 @@ Hoje o jogo usa um **sistema híbrido com 2 motores Web Audio rodando em paralel
   1. **Dois contextos WebGL2 ativos + Canvas 2D principal em loop contínuo:** um WebGL2 em `Sl()` (barco, pescador, pets, peixes 3D com `antialias: true`) + um WebGL2 em `Kg` (shader de água submersa) + Canvas 2D principal repintando a tela inteira a cada quadro (`requestAnimationFrame`). Em PCs e celulares sem limite travado em 30 FPS ou quando o jogador escolhe qualidade alta (`5,2 milhões` de pixels), a CPU+GPU trabalha pesado copiando texturas entre WebGL e Canvas 2D (`ctx.drawImage(webglCanvas)` causa sincronização GPU→CPU/compositor todo quadro!).
   2. **Redimensionamento do canvas WebGL em `Sl().render()`:** Quando o mesmo renderizador `Sl()` desenha tamanhos diferentes (ex.: barco principal e cartões de peixe/pets), `n.setSize(o, s, false)` realoca *renderbuffers* na GPU.
   3. **Cache de árvores e nuvens da Amazônia (`mmJTile` e `mmKClouds`):** `mmJTile` cria até 3 canvases offscreen de largura até **4096 pixels** × altura da tela × DPR (em celular Retina 2x, são dezenas de megabytes de RAM de imagem só para a mata de fundo!), embora o código já tenha um ótimo cuidado de repintar no máximo 1 camada por quadro quando a luz muda.
-  4. **Geometria procedural recriada e número de primitivas:** A Chalana sozinha monta **mais de 196 primitivas** (`93` caixas `K`, `37` esferas `G`, `31` cilindros `fl`, `35` tubos `pl`), o Clássico ~134, o Farol ~92 e o pescador ~109 — tudo em *draw calls* individuais sem mesclagem (*instancing* ou *mergeGeometries*), somando facilmente **250 a 400 chamadas de desenho por quadro** só no barco + pescador + 3 pets!
-  5. **Renderização de teste (SwiftShader):** Nos nossos testes em software, forçar qualidade `high` (2732×1536) travou um quadro por mais de 30 segundos, enquanto o modo `auto` caiu dinamicamente para `732×412` e exibiu o alerta *"Jogo lento? Experimente o modo Notebook"*.
+  4. **Geometria procedural recriada e número de primitivas:** A Chalana sozinha monta **mais de 196 primitivas** (`93` caixas `K`, `37` esferas `G`, `31` cilindros `fl`, `35` tubos `pl`), o Clássico ~134, o Farol ~92 e o pescador ~109 — tudo em *draw calls* individuais sem mesclagem (*instancing* ou *mergeGeometries*). **Correção da 2ª rodada (medido, não estimado):** com placa de vídeo real, a contagem ficou em **6 a 35 desenhos 3D por quadro** (6,5 no Clássico no celular, 8,7 na Chalana na Amazônia no celular, 35 na Chalana no PC) — bem abaixo dos "250 a 400" estimados lendo o código. Mesclar peças continua sendo uma boa ideia, mas **não é urgente**.
+  5. **Renderização de teste (SwiftShader):** Nos nossos testes em software, forçar qualidade `high` (2732×1536) travou um quadro por mais de 30 segundos, enquanto o modo `auto` caiu dinamicamente para `732×412` e exibiu o alerta *"Jogo lento? Experimente o modo Notebook"*. **Atenção (2ª rodada):** isso é efeito do teste por software. Com placa de vídeo real (PC), o mesmo jogo rodou a **120 quadros por segundo** na tela de celular e **sem** o aviso "Jogo lento" (ver `placa-de-video-*.jpg` e a Seção 13).
 
 ### O que precisa ser medido em aparelhos reais (obrigatório antes de lançar)
 Como o teste aqui rodou por software (SwiftShader), os números reais de fluidez **não podem ser chutados** — precisam ser medidos fisicamente em **um iPhone 16** (seu aparelho), **um iPhone antigo (ex.: iPhone 11/SE)** e **um Android intermediário (ex.: Moto G / Galaxy A de 4 GB de RAM)**:
@@ -425,7 +432,7 @@ Ao mesmo tempo, continuar no caminho (a) (392 patches em cima de HTML minificado
 - **O problema:** Só publicar no GitHub Pages não gera descoberta orgânica nem facilita pagamento no celular (ninguém digita cartão de crédito num site casual para comprar roupinha de R\$ 9,90 — no iPhone/Android a pessoa paga com Face ID em 2 segundos).
 - **Por que importa:** Onde o jogo está publicado define quantas pessoas encontram o jogo e se elas confiam para pagar.
 - **Como resolver (estratégia em 2 degraus):**
-  1. **Web / PWA melhorado (imediato, custo zero):** domínio próprio (`maremansa.com.br`), Service Worker offline e distribuição em portais web (Itch.io ou Poki/CrazyGames se fizer versão adaptada) para validar retenção e boca a boca.
+  1. **Web / PWA melhorado (imediato, custo zero):** domínio próprio (`maremansa.com.br`) — **só depois de existir "Exportar/Importar save", senão todos os jogadores perdem o progresso na troca (Seção 13.1)** —, Service Worker offline e distribuição em portais web (Itch.io ou Poki/CrazyGames se fizer versão adaptada) para validar retenção e boca a boca.
   2. **App Store (iOS) e Google Play (Android) via Capacitor (médio prazo):** o **Capacitor** empacota exatamente seu código web/Three.js num app nativo com acesso a **Apple StoreKit / Google Play Billing** (via **RevenueCat**), vibração nativa, tela cheia real e login nativo.
      - **Custos oficiais:** Apple Developer = **US\$ 99/ano**; Google Play Console = **US\$ 25 taxa única**. Comissão das lojas para pequenos desenvolvedores (*Small Business Program*): cerca de **um sétimo a um sexto** da venda (~15 de cada 100 reais faturados).
      - **Alerta crítico da Apple (Diretriz 4.2 — Funcionalidade Mínima):** a Apple **rejeita** apps que parecem "apenas um site empacotado". Para passar tranquilo na revisão da App Store, o app precisa: rodar totalmente offline (assets dentro do app, sem puxar HTML de servidor externo), ter compras in-app nativas, notificações locais opcionais ou Game Center, e interface adaptada às áreas seguras do iPhone (Dynamic Island / barra inferior).
@@ -498,6 +505,12 @@ Ao mesmo tempo, continuar no caminho (a) (392 patches em cima de HTML minificado
 5. **Medir desempenho em aparelhos reais (iPhone 16 + Android intermediário)** *(Esforço: Pequeno · Impacto: Alto)*:
    - Registrar FPS real, tempo de abertura no 4G, pico de RAM e aquecimento em 20 min antes de iniciar a reforma 3D.
 
+**Entram também no "Agora" (2ª rodada — detalhes na Seção 13):**
+- **Botão "Exportar / Importar save"** em Configurações, antes de qualquer troca de endereço, app ou nuvem *(Esforço: Pequeno · Impacto: Alto)*.
+- **Limite padrão de 60 quadros por segundo também no celular** (hoje o jogador novo no celular começa em 120) *(Esforço: Pequeno · Impacto: Médio)*.
+- **Decidir se a hora do jogo segue o relógio de verdade ou o tempo jogado**, e deixar o código e o `BALANCEAMENTO.md` dizendo a mesma coisa **`[PRECISA DA SUA APROVAÇÃO]`** *(Esforço: Pequeno · Impacto: Médio)*.
+- **Aviso de moedas não pode cobrir o balão da caixinha** (entra junto com a fila de textos flutuantes do item 1) *(Esforço: Pequeno · Impacto: Médio)*.
+
 ### Médio prazo (1 a 2 meses) · *Salto de qualidade visual, base limpa e retenção mobile*
 6. **Sair dos 392 patches `once()` para projeto modular em Vite + ES Modules** *(Esforço: Médio · Impacto: Alto)*:
    - Preservando **todas as chaves `mare-mansa-*`**, sem desligar o jogo no ar.
@@ -520,9 +533,92 @@ Ao mesmo tempo, continuar no caminho (a) (392 patches em cima de HTML minificado
 
 ---
 
+## 13. Segunda rodada de testes (placa de vídeo real) — o que muda e o que faltava
+
+### Como foi feito
+- Mesmo cuidado da primeira rodada: build de teste fora do repositório, servido só em `http://127.0.0.1`, perfil de navegador temporário (nenhum save real tocado), nada no site publicado, nenhum arquivo do jogo alterado.
+- Diferença: o navegador usou a **placa de vídeo do PC** (desenho por hardware), e não o desenho por software. Por isso as medidas de fluidez abaixo valem mais que as da primeira rodada — mas **ainda não são de celular**: o "celular" aqui é a tela do PC imitando o tamanho e o toque de um celular.
+- Versão testada: build de teste de antes da trilha sonora entrar no `main` (commit `dfb9f01`). Os pontos abaixo não dependem do som e conferi no `main` atual que o código continua igual.
+- 27 fotos novas em JPG (mais leves: 3,9 MB no total), listadas no fim do Anexo (parte G).
+
+### O que vi e testei
+| Teste | Resultado |
+|---|---|
+| Jogo fechado por 2 horas (simulei o relógio andando 2 h com a aba fechada) | **Nada aconteceu:** 3 peixes e 99 moedas antes e depois (`volta-depois-de-2h-celular.jpg`). |
+| Hora do jogo depois de 2 h fechado | Era 12:19 no jogo; voltei e estava **10:29**. A hora segue o tempo **jogado**, não o relógio. O `fonte11/BALANCEAMENTO.md` diz "igual para todos os jogadores". |
+| Fluidez na tela de celular, Chalana na Amazônia | **120 quadros por segundo**, 8,7 desenhos 3D por quadro, cerca de 15 mil triângulos, 42 MB de memória. |
+| Fluidez na tela de celular, Clássico no Mar Aberto | 6,5 desenhos 3D por quadro, cerca de 11 mil triângulos, 69 MB de memória. |
+| PC, Chalana no Mar Aberto | 35 desenhos 3D por quadro, cerca de 60 mil triângulos, 68 MB de memória. |
+| Aviso "Jogo lento" com placa de vídeo | **Não apareceu** em nenhum teste (ver `placa-de-video-*.jpg`, bem mais nítidas). |
+| Resolução que o modo automático escolheu no "celular" | Clássico no Mar: cerca de 2 terços dos pixels da tela. **Chalana na Amazônia: cerca de 1 quarto dos pixels da tela** (imagem mais mole). Não sei ainda por que ele desceu tanto ali. |
+| Limite de quadros por segundo de quem começa do zero | **Celular: 120. PC: 60.** Está no código (`limit: 120` quando a tela é de toque). |
+| Desenho do jogo na Chalana (canvas 2D) | Entre 127 e 847 operações de desenho 2D por quadro e cerca de 29 degradês criados a cada quadro. |
+| Aviso "+2 MOEDAS · Pelo peixe, na caixinha" | Fica **por cima do balão de moedas** do barco e os dois textos se misturam (`aviso-moedas-por-cima-pc.jpg`). |
+| Momento da captura (comum, raro, lendário, mítico, abissal) | É o **mesmo cartão pequeno** no alto da tela, com o peixe do tamanho de um ícone. Muda só a etiqueta e a cor (`captura-*.jpg`). |
+| Começo do jogo (jogador novo, celular) | 5 caixas de texto da Benedita. Depois de uns 4 minutos de jogo: **2 peixes e 21 moedas** (`comeco-*.jpg`). Os avisos do tutorial podem ter atrasado a pesca no teste. |
+| Erros no console | Nenhum, em nenhum teste. |
+| Analítica, política de privacidade, termos | Não existem no jogo (confirmado no código). |
+
+### O que acho / suponho + como resolver
+
+#### Ponto 13.1 — Trocar de endereço ou virar app apaga o save de todo mundo
+- **O problema:** o save mora no `localStorage`, e o navegador guarda o `localStorage` **por endereço**. O que está salvo em `luqinhaxdx-arch.github.io` não aparece em `maremansa.com.br`, nem dentro de um app (Capacitor), nem numa versão de PC para Steam. Hoje não existe "Exportar save".
+- **Por que importa:** o plano da Seção 11 sugere domínio próprio logo no começo. Se isso for feito antes, **todos os jogadores atuais começam do zero** — o pior jeito de tratar quem já gosta do jogo.
+- **Como resolver:**
+  1. Primeiro, colocar em Configurações **"Exportar save"** (gera um código ou arquivo com as chaves `mare-mansa-*`) e **"Importar save"** (lê o código e grava as mesmas chaves). Isso não mexe em nada do save de hoje.
+  2. Só depois, trocar de endereço. O site antigo continua no ar por uns meses com um aviso "o jogo mudou para…" e um botão que leva o save junto (o código de exportação vai no link ou é copiado e colado).
+  3. Mais tarde, o save na nuvem (Seção 11.3) resolve de vez a troca de aparelho.
+- **Ferramenta:** só código (JSON + `btoa`/compressão). Para o link curto, um QR code gerado no próprio jogo.
+- **Esforço:** Pequeno. **Impacto:** Alto.
+
+#### Ponto 13.2 — Ganho com o jogo fechado (testado: hoje é zero)
+- Confirma o Ponto 1.3 com teste de verdade. Para um jogo de "deixar pescando", isso é o ponto de retenção mais forte que falta.
+- **Proposta (precisa da sua aprovação, mexe na economia):** ao abrir, calcular o tempo fora pelo relógio e entregar uma parte da renda até um teto ligado à Caixinha (por exemplo, até 2 horas no começo, subindo com as melhorias). Mostrar um cartão "Enquanto você estava fora…" com peixes e moedas.
+- **Esforço:** Pequeno a médio. **Impacto:** Alto.
+
+#### Ponto 13.3 — Hora do jogo: relógio de verdade ou tempo jogado?
+- **O problema:** o documento de economia diz uma coisa e o jogo faz outra. Hoje, quem joga sempre na hora do almoço pode nunca ver a noite (ou o contrário), e lendas que dependem da noite ficam mais difíceis para quem joga pouco.
+- **Proposta (precisa da sua aprovação):** escolher uma das duas regras e deixar o código e o `BALANCEAMENTO.md` iguais. Eu prefiro o **relógio de verdade** (todo mundo vê a mesma hora, o que combina com o ranking e com o ganho fora do jogo).
+- **Esforço:** Pequeno. **Impacto:** Médio.
+
+#### Ponto 13.4 — Celular começa em 120 quadros por segundo
+- **O problema:** num jogo calmo, 120 quadros por segundo dobra o trabalho do celular em relação a 60, sem ganho que o jogador perceba. Só pesa em celulares com tela de 120 Hz (iPhone Pro, muitos Android); em tela de 60 Hz o próprio celular já trava em 60.
+- **Como resolver:** começar em 60 no celular, como no PC, e deixar 120 como opção. Jogadores que já mudaram a opção continuam com a escolha deles.
+- **Esforço:** Pequeno. **Impacto:** Médio (bateria e calor).
+
+#### Ponto 13.5 — Correções nas fotos e nos números da primeira rodada
+- Fotos da primeira rodada que mostram "Jogo lento", imagem borrada ou serrilhado forte (por exemplo `mar-aberto-temporal-pc.png`, `artico-dia-pc.png`, `lenda-mar-kraken.png`) mostram o **teste por software**, não o que um jogador com placa de vídeo vê. Para página de loja e para julgar a arte, use as fotos `placa-de-video-*.jpg`.
+- Os "250 a 400 desenhos por quadro" eram estimativa. O medido foi **6 a 35**. Mesclar peças continua útil, mas sai do "urgente".
+- O que **continua valendo**: a resolução automática do celular cai muito na Amazônia com a Chalana (1 quarto dos pixels). Isso deve ser medido num celular de verdade antes de mexer.
+
+#### Ponto 13.6 — O momento da captura é fraco para peixes raros
+- **O problema:** um Abissal (1 em 10.000) aparece no mesmo cartãozinho de um Comum, com o peixe do tamanho de um ícone (`captura-abissal-pc.jpg` × `captura-comum-pc.jpg`).
+- **Como resolver:** do Raro para cima, mostrar o peixe grande no meio da tela por 2 segundos (salto da água, respingo, brilho na cor da raridade, som próprio e vibração leve no celular). No Comum, fica como está.
+- **Esforço:** Pequeno a médio. **Impacto:** Alto (é o momento que as pessoas filmam e mandam para os amigos).
+
+#### Ponto 13.7 — O pirata que leva moedas briga com o nome "Maré Mansa"
+- **O que vi no `BALANCEAMENTO.md`:** o pirata passa a cada 2 a 4 minutos e leva 10 de cada 100 moedas da pilha; só o gato bloqueia.
+- **Acho:** perder moedas de tempos em tempos é tensão, não calma. E faz o gato virar "seguro obrigatório".
+- **Proposta (precisa da sua aprovação):** transformar o pirata em chance (tocar nele a tempo dá um bônus) e deixar o gato dar um bônus extra, em vez de ser o único jeito de não perder.
+- **Esforço:** Pequeno. **Impacto:** Médio.
+
+#### Ponto 13.8 — Uma porta de venda que combina muito: PC na Steam, "no canto da tela"
+- **O que vi:** o jogo já tem **"Janela flutuante"** (o jogo numa janelinha por cima das outras), pesca sozinho e tem visual calmo.
+- **Acho:** jogos de "deixar no canto da tela enquanto trabalha" venderam bem na Steam nos últimos anos (por exemplo *Rusty's Retirement* e *Bongo Cat*). O Maré Mansa encaixa nesse estilo quase sem mudar nada.
+- **Como resolver:** empacotar a versão web para PC (Tauri ou Electron), com uma janela fina na parte de baixo da tela e preço único baixo. Atenção: o save do PC também fica em outro "endereço" (ver 13.1), e a Steam pede para declarar se usou IA para gerar arte ou som.
+- **Custo:** taxa da Steam de US\$ 100 por jogo (devolvida depois de US\$ 1.000 em vendas, pela regra que eu conheço — confira antes).
+- **Esforço:** Médio. **Impacto:** Médio a alto. **`[PRECISA DA SUA APROVAÇÃO]`**
+
+#### Ponto 13.9 — GitHub Pages e venda
+- **Acho (conferir nos termos do GitHub):** o GitHub Pages não é feito para hospedar site cujo foco principal é vender. Enquanto o jogo for grátis, está tudo bem. Quando houver compra dentro do jogo na web, é melhor mudar para uma hospedagem própria (Cloudflare Pages ou Netlify têm plano grátis) — sempre depois do 13.1.
+
+---
+
 ## Anexo: Galeria completa das 65 fotos (com o que está bom e o que está ruim em cada uma)
 
 Todas as 65 fotos foram tiradas em servidor local (`http://127.0.0.1`), em resolução `2×` (`deviceScaleFactor: 2`), nas telas de celular deitado (`852×393`, toque/mobile) e PC (`1366×768`), salvas em `planos/analise-fotos/`.
+
+> **Aviso da 2ª rodada:** estas 65 fotos foram desenhadas **por software**. O aviso "Jogo lento", a imagem borrada e o serrilhado forte que aparecem em algumas delas vêm do teste, não do jogo num aparelho com placa de vídeo. As fotos da parte G (`*.jpg`) foram feitas com placa de vídeo.
 
 ### A. Mapas — Dia, Noite e Temporal (Celular e PC)
 
@@ -736,3 +832,87 @@ Todas as 65 fotos foram tiradas em servidor local (`http://127.0.0.1`), em resol
 65. **`analise-fotos/tela-celular-em-pe.png`** — Celular em pé (`393×852`).
     - **Bom:** Tela de aviso limpa, com ícone animado e botão para tentar tela cheia horizontal.
     - **Ruim:** **Bloqueia completamente o uso com uma mão em pé**, o que é um grande obstáculo para jogo casual de celular vendido em loja.
+
+### G. Fotos da 2ª rodada (placa de vídeo real, JPG)
+
+66. **`analise-fotos/captura-comum-pc.jpg`** — Momento da captura de um Comum (Peixe-palhaço).
+    - **Bom:** Cartão limpo no alto, não atrapalha a cena; a cena do Mar Aberto com placa de vídeo é nítida e bonita.
+    - **Ruim:** O peixe é do tamanho de um ícone.
+67. **`analise-fotos/captura-raro-pc.jpg`** — Captura de um Raro (Peixe-leão).
+    - **Bom:** Etiqueta da raridade com cor própria.
+    - **Ruim:** Mesmo cartão e mesmo tamanho do Comum; nada na cena comemora.
+68. **`analise-fotos/captura-lendario-pc.jpg`** — Captura de um Lendário (Tubarão-baleia).
+    - **Bom:** O jogo avisa a raridade na etiqueta.
+    - **Ruim:** Um tubarão-baleia lendário aparece como um peixinho redondo no mesmo cartão pequeno. Momento de festa desperdiçado.
+69. **`analise-fotos/captura-mitico-pc.jpg`** — Captura de um Mítico.
+    - **Bom:** Cartão legível mesmo com o mar agitado.
+    - **Ruim:** Igual aos outros; o jogador quase não percebe que pegou algo muito raro.
+70. **`analise-fotos/captura-abissal-pc.jpg`** — Captura de um Abissal (Jörmungandr), na tempestade.
+    - **Bom:** A tempestade com a lanterna do barco é linda.
+    - **Ruim:** Peixe de 1 em 10.000 no mesmo cartãozinho do Comum.
+71. **`analise-fotos/lenda-artico-narval.jpg`** — Lenda Narval de ouro no Ártico.
+    - **Bom:** Chifre dourado e silhueta forte, combina com o estilo do Ártico.
+    - **Ruim:** Fica cortada na borda esquerda da tela no começo da aparição.
+72. **`analise-fotos/lenda-artico-cervo.jpg`** — Lenda Cervo de cristal no Ártico.
+    - **Bom:** Cristal claro e brilhante, muito bonito contra o céu rosado.
+    - **Ruim:** Parte do corpo some na borda esquerda; pequeno em relação ao barco.
+73. **`analise-fotos/lenda-amazonia-onca.jpg`** — Lenda Onça no temporal da Amazônia.
+    - **Bom:** Onça simpática, bem desenhada, encaixa no clima de chuva.
+    - **Ruim:** É uma pintura 2D com traço diferente do barco 3D e do Boitatá; a água embaixo vira quase preto.
+74. **`analise-fotos/lenda-amazonia-boto.jpg`** — Lenda Boto cor-de-rosa.
+    - **Bom:** O rosa se destaca bem no rio escuro.
+    - **Ruim:** Desenho simples demais para uma lenda; parece um bicho visitante comum.
+75. **`analise-fotos/lenda-mar-navio.jpg`** — Lenda Navio fantasma no Mar Aberto.
+    - **Bom:** Ideia ótima e cor verde-fantasma clara.
+    - **Ruim:** Aparece pequeno, no canto direito, quase saindo da tela. Passa despercebido.
+76. **`analise-fotos/pescador-chico-fantasia-viking.jpg`** — Seu Chico de Viking (de perto, no Clássico).
+    - **Bom:** Capacete com chifres e barba ficam muito simpáticos; boa foto para ícone e loja.
+    - **Ruim:** Mãos em bolinha e corpo em blocos, como nas outras fantasias.
+77. **`analise-fotos/pescador-chico-fantasia-boto.jpg`** — Seu Chico de Boto encantado.
+    - **Bom:** Cores claras e chapéu branco bem diferentes da roupa normal.
+    - **Ruim:** Roupa branca lisa, sem dobras nem sombra, parece plástico.
+78. **`analise-fotos/pescador-rosa-fantasia-rainha.jpg`** — Dona Rosa de Rainha.
+    - **Bom:** Coroa e capa dão leitura imediata.
+    - **Ruim:** Mesmo corpo duro do molde base.
+79. **`analise-fotos/pescador-rosa-fantasia-natal.jpg`** — Dona Rosa de Natal.
+    - **Bom:** Gorro e bandeira de Natal combinam; ótima para evento de fim de ano.
+    - **Ruim:** O balão "Cheia" e a pilha de moedas ficam colados ao rosto dela, disputando atenção.
+80. **`analise-fotos/comeco-1-abertura-celular.jpg`** — Primeira tela de um jogador novo.
+    - **Bom:** A Benedita se apresenta com texto curto e amigável.
+    - **Ruim:** A primeira coisa que a pessoa vê é uma caixa de texto por cima de uma cena escura, não o jogo.
+81. **`analise-fotos/comeco-2-agora-celular.jpg`** — Tutorial: "Espere o Agora!".
+    - **Bom:** Explica a fisgada.
+    - **Ruim:** Explica com texto em vez de mostrar; usa "Gold Fish" em inglês.
+82. **`analise-fotos/comeco-3-primeiros-minutos-celular.jpg`** — Depois de uns 4 minutos de jogo.
+    - **Bom:** Dica sobre a caixinha e o pirata aparece na hora certa.
+    - **Ruim:** Só 2 peixes e 21 moedas; ainda há caixa de dica cobrindo a água.
+83. **`analise-fotos/volta-depois-de-2h-celular.jpg`** — Volta depois de 2 horas fechado.
+    - **Bom:** O save voltou certinho.
+    - **Ruim:** **Nada foi pescado** enquanto o jogo estava fechado (mesmos 3 peixes e 99 moedas).
+84. **`analise-fotos/placa-de-video-mar-aberto-temporal-pc.jpg`** — Mar Aberto na tempestade (placa de vídeo).
+    - **Bom:** A foto mais bonita do jogo: onda alta, chuva, lanterna acesa, farol ao fundo. Serve para a loja.
+    - **Ruim:** Barco sem reflexo nem sombra na água.
+85. **`analise-fotos/placa-de-video-artico-dia-pc.jpg`** — Ártico de dia (placa de vídeo).
+    - **Bom:** Nítido, sem serrilhado e sem o aviso "Jogo lento" da primeira rodada.
+    - **Ruim:** O fundo submerso azul é grande e vazio.
+86. **`analise-fotos/placa-de-video-amazonia-dia-pc.jpg`** — Amazônia de dia (placa de vídeo).
+    - **Bom:** Nítida, mata com flores e palmeiras.
+    - **Ruim:** Mesmo com imagem boa, a metade de baixo continua marrom e vazia: o problema é de arte, não de qualidade de imagem.
+87. **`analise-fotos/aviso-moedas-por-cima-pc.jpg`** — Aviso de moedas por cima do balão (Ártico, com urso polar).
+    - **Bom:** Urso com filhotes e foca no gelo deixam a cena viva.
+    - **Ruim:** "+2 MOEDAS · Pelo peixe, na caixinha" fica em cima do balão de moedas do barco; os dois ficam ilegíveis.
+88. **`analise-fotos/bicho-artico-filhote-foca.jpg`** — Filhote de foca no Ártico, ao pôr do sol.
+    - **Bom:** Filhote fofo pulando do gelo; céu rosado muito bonito.
+    - **Ruim:** Aviso "Caixinha cheia!" no meio da tela, por cima do barco.
+89. **`analise-fotos/bicho-amazonia-tracaja.jpg`** — Tracajá nadando na Amazônia.
+    - **Bom:** Bicho brasileiro reconhecível, nadando perto do anzol.
+    - **Ruim:** Pequeno e escuro contra a água marrom; quase some.
+90. **`analise-fotos/bicho-amazonia-macaco-ladrao.jpg`** — Macacos-ladrões no telhado da Chalana.
+    - **Bom:** A ideia (macaco-prego roubando a caixinha) é engraçada e bem brasileira.
+    - **Ruim:** Os macacos 3D são tão pequenos que parecem dois borrões marrons.
+91. **`analise-fotos/tela-aquario-pc.jpg`** — Aquário.
+    - **Bom:** Tela bonita e calma, com os peixes pescados nadando entre corais. Ótima para "olhar e relaxar".
+    - **Ruim:** Os peixes simples ficam ainda mais evidentes ao lado do fundo pintado detalhado.
+92. **`analise-fotos/tela-configuracoes-pc.jpg`** — Configurações.
+    - **Bom:** Opções claras de qualidade e de quadros por segundo, com explicação.
+    - **Ruim:** Falta "Exportar / Importar save" (ver 13.1) e um tamanho de letra maior.
