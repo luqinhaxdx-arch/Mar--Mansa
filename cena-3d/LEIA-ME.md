@@ -75,6 +75,12 @@ continuam como silhuetas vistas através da superfície: somem na vista rasante 
 
 **Regiões modeladas à mão.** A primeira é a Ilhas do Norte (`enseada.js`), com o visual aprovado em `referencias/ilhas-do-norte/`: cor lisa,
 volume e detalhe no nível do barquinho, sem textura realista. Ela usa as medidas de quem olha da vista normal (x para a direita, z negativo para o fundo).
+
+**Escala: a régua é o pescador** (o dono quer explorar as ilhas a pé e entrar nas casas). Em pé ele tem cerca de 3,1 e o chapéu 1,6.
+Toda porta nasce com vão perto de 2,5 de largura por 4,3 de altura, para caber skin e chapéu maiores sem ninguém se abaixar; cais e caminho têm uns 4 de largura.
+Em `enseada.js`, `ESCALA` aumenta tudo e afasta do olho na mesma medida, então a vista do barco não muda. `?regua` no endereço põe bonecos em pé para conferir
+(nas portas, um maior: 3,6 de altura e chapéu de 2,1).
+
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 
 Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`, Ilhas do Norte de perto em `fotos/ilhas-do-norte/`.

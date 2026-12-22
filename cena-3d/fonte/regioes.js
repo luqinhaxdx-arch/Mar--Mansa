@@ -75,7 +75,7 @@ const REGIOES = [
 	} },
 	{ nome: "Recifes do Norte", dica: "Pedras baixas e muita espuma", agua: ["#13869c", .35], monta(o, L) {
 		let k = 0; for (const [a, d] of [[-28, 120], [-21, 150], [-13, 128], [-5, 165], [4, 130], [12, 155], [20, 122], [29, 145], [42, 130], [65, 140], [90, 130], [118, 145], [142, 125], [168, 140], [-168, 130], [-142, 145], [-115, 130], [-88, 145], [-62, 128], [-44, 150]]) { const [x, z] = L(a, d); k++; if (!longeDaRota(x, z)) continue; for (let i = 0; i < 5; i++) o.pedra(x + o.vai(-11, 11), z + o.vai(-7, 7), o.vai(1.4, i ? 3.6 : 5.6), i % 2 ? "pedra2" : "pedra", { raso: 9, topo: o.r() < .3 ? "musgo" : null }); }
-		for (const [a, d, rx, h] of [[-15, 320, 66, 62], [24, 340, 60, 48], [100, 330, 64, 56], [-160, 340, 70, 60], [-80, 340, 60, 50]]) { const [x, z] = L(a, d), t = o.terra(x, z, rx, rx * .55, h, { perfil: "pico", topo: "pedra", lado: "pedra2", beirada: "pedra", neve: .42, aneis: 10, lados: 40 }); t.solta(24, (u, b, w) => b < h * .3 && o.pinheiro(u, b, w, o.vai(6, 10)), .55, .85); }
+		for (const [a, d, rx, h] of [[-15, 320, 66, 62], [24, 340, 60, 48], [50, 345, 64, 56], [-160, 340, 70, 60], [-80, 340, 60, 50]]) { const [x, z] = L(a, d), t = o.terra(x, z, rx, rx * .55, h, { perfil: "pico", topo: "pedra", lado: "pedra2", beirada: "pedra", neve: .42, aneis: 10, lados: 40 }); t.solta(24, (u, b, w) => b < h * .3 && o.pinheiro(u, b, w, o.vai(6, 10)), .55, .85); }
 		for (const [a, d, c] of [[-9, 108, "vermelho"], [15.5, 112, "pinho2"], [150, 105, "vermelho"], [-120, 108, "pinho2"]]) o.boiaMar(...L(a, d), c); const [x, z] = L(7, 215), t = o.terra(x, z, 14, 9, 5, { topo: "pedra", lado: "pedra2", beirada: "pedra2" }); o.farol(x, t.H(0, 0), z, 19, { b: "coral", faixas: 2 });
 	} }
 ];
@@ -92,9 +92,9 @@ const naRota = (ang, d) => { // nada fica no caminho do barco: o que cairia na r
 };
 const feixe = material(`varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); }`,
 	`varying vec2 vU; void main(){ float a=(1.-vU.x)*(1.-vU.x)*(1.-smoothstep(.2,1.,abs(vU.y)))*smoothstep(.2,.6,uEscuro)*.62; gl_FragColor=vec4(${hex("#ffe9a8")}*a,a);${FIM}}`, { depthWrite: false, blending: 2 });
-const brilho = (cor, forca) => material(`varying vec2 vU; void main(){ vU=uv; vec4 p=viewMatrix*modelMatrix*vec4(0.,0.,0.,1.); float s=length(modelMatrix[0].xyz); p.xy+=uv*s; p.z+=min(s*.3,.7); gl_Position=projectionMatrix*p; }`,
+const brilho = (cor, forca, folga = .7) => material(`varying vec2 vU; void main(){ vU=uv; vec4 p=viewMatrix*modelMatrix*vec4(0.,0.,0.,1.); float s=length(modelMatrix[0].xyz); p.xy+=uv*s; p.z+=min(s*.3,${folga.toFixed(2)}); gl_Position=projectionMatrix*p; }`,
 	`varying vec2 vU; void main(){ float d=length(vU), a=max(0.,1.-d); a=(a*a*.5+smoothstep(.16,.0,d)*.8)*${forca}; gl_FragColor=vec4(${hex(cor)}*a,a);${FIM}}`, { depthWrite: false, blending: 2 });
-const luzFarol = brilho("#ffe3a6", "smoothstep(.2,.6,uEscuro)"), quadrado = geometria([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], [0, 1, 2, 0, 2, 3], { uv: [[-1, -1, 1, -1, 1, 1, -1, 1], 2] });
+const luzFarol = brilho("#ffe3a6", "smoothstep(.2,.6,uEscuro)"), luzFarolGrande = brilho("#ffe3a6", "smoothstep(.2,.6,uEscuro)", 2), quadrado = geometria([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], [0, 1, 2, 0, 2, 3], { uv: [[-1, -1, 1, -1, 1, 1, -1, 1], 2] });
 const geoFeixe = (() => { const p = [], uv = [], id = []; for (const e of [0, 1]) { const b = p.length / 3; for (let i = 0; i <= 8; i++) for (let j = -2; j <= 2; j++) { const x = i / 8 * 95, w = (1.1 + x * .085) * j / 2; p.push(x, e ? w : 0, e ? 0 : w), uv.push(i / 8, j / 2); if (i && j > -2) { const q = b + i * 5 + j + 2; id.push(q - 6, q - 1, q, q - 6, q, q - 5); } } } return geometria(p, id, { uv: [uv, 2] }); })();
 // facho volumétrico: um cone de verdade; soma a poeira iluminada ao longo do olhar, então funciona de qualquer ângulo
 const geoCone = (() => { const p = [], id = [], L = 12; for (let i = 0; i <= 1; i++) for (let j = 0; j < L; j++) { const a = j / L * 6.2832, w = (.7 + i * 9.6) * 1.06; p.push(i * 105, cos(a) * w, sin(a) * w); } for (let j = 0; j < L; j++) { const k = (j + 1) % L; id.push(j, k, L + j, L + j, k, L + k); j > 1 && id.push(0, j - 1, j, L, L + j, L + j - 1); } return geometria(p, id); })();
@@ -117,7 +117,7 @@ REGIOES.forEach((R, i) => {
 	R.simples = f.malhas.map((g) => { const m = poe(g, peleIlha, 2.5, R.grupo); m.layers.enable(2), m.layers.enable(3), m.frustumCulled = true; return m; }), R.chao = f.chao, R.plantas = f.plantas, R.emissores = f.emissores;
 	poe(f.praia, pelePraia, 2.4, R.grupo).frustumCulled = true;
 	for (const l of o.farois) {
-		const g = J.grupo(R.grupo); g.position.set(l.x, l.y, l.z); const b = poe(quadrado, luzFarol, 4.6, g); b.scale.setScalar(l.h * .42);
+		const g = J.grupo(R.grupo); g.position.set(l.x, l.y, l.z); const b = poe(quadrado, l.vidro ? luzFarolGrande : luzFarol, 4.6, g); b.scale.setScalar(l.h * .42);
 		const v = poe(geoFeixe, feixe, 4.5, g); v.frustumCulled = b.frustumCulled = false; const c = poe(geoCone, feixeVol, 4.5, g); lampadas.push({ v, c, g, f: i + l.x * .1 });
 	}
 	R.cor = linear(V3(), rgb(R.agua?.[0] || "#0b8a91")), R.forca = R.agua?.[1] || 0;

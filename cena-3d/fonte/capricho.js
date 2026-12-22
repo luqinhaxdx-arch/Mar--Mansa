@@ -79,19 +79,21 @@ vec3 capricho(vec3 cor,vec3 N,vec3 P,float so,float ao,float folha){
 	float b=pow(max(0.,dot(N,normalize(uLuz+V))),24.)*.07*so*(1.-folha), borda=pow(1.-abs(dot(N,V)),4.)*max(0.,N.y+.25)*.1*(1.-folha*.6);
 	vec3 c=vec3(cor.r*k*1.11+b+borda,cor.g*(k*.94+.075)+b*.9+borda,cor.b*(k*.78+.225)+b*.72+borda);
 	vec3 A=normalize(vec3(uAstro.x,.05,uAstro.z)); float contra=max(0.,dot(-V,A)); c+=cor*uCorAstro*pow(contra,5.)*(.1+.22*folha)*pow(1.-abs(dot(N,V))*.8,2.)*(1.-uHora.z)*(1.-uHora.x*.7)*ao;
-	c=noitece(c); float ace=smoothstep(.2,.6,uEscuro); if(ace>0.) for(int i=0;i<4;i++){ vec3 d=uLuzes[i]-P; float q=dot(d,d); c+=cor*${hex("#ffb765")}*ace*(.3+.7*max(0.,dot(N,normalize(d))))*2.3/(1.+q*.3)*ao; }
+	c=noitece(c); float ace=smoothstep(.2,.6,uEscuro); if(ace>0.) for(int i=0;i<4;i++){ vec3 d=uLuzes[i]-P; float q=dot(d,d); c+=cor*${hex("#ffb765")}*ace*(.3+.7*max(0.,dot(N,normalize(d))))*2.3/(1.+q*.085)*ao; }
 	return c; }
+// a região cresceu e foi para mais longe: a bruma continua a de antes, para a cor não desbotar
+vec3 longeDe(vec3 P){ vec3 R=P-uCam; vec3 q=uCam+R*mix(.526,1.,smoothstep(240.,340.,length(R))); q.y=P.y; return q; }
 // vira a direção para quem olha só quando é mesmo o avesso da peça
 vec3 avesso(vec3 N,vec3 P){ vec3 G=cross(dFdx(P),dFdy(P)); if(dot(G,uCam-P)<0.) G=-G; return dot(N,G)<0.?-N:N; }
 `;
 const VENTO = "float so=1.+uAgitado*1.6+uHora.z*1.4;";
-const FIM_ACESO = `float ace=vM.x>.5?smoothstep(.2,.6,uEscuro):0.; if(vM.x>.5) c=mix(mix(c,vCor,.35),${hex("#ffcf6b")}*1.25,ace); c=ambiente(c,N,vP,ace>.3?1.:0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,uEspelho<0.?re:1.-ace*.8*uBrilha*(1.-.6*uNevoa));${FIM}`;
+const FIM_ACESO = `float ace=vM.x>.5?smoothstep(.2,.6,uEscuro):0.; if(vM.x>.5) c=mix(mix(c,vCor,.35),${hex("#ffcf6b")}*1.25,ace); c=ambiente(c,N,longeDe(vP),ace>.3?1.:0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,uEspelho<0.?re:1.-ace*.8*uBrilha*(1.-.6*uNevoa));${FIM}`;
 const peleCapricho = material(`attribute vec3 aMais; uniform float uEspelho; varying vec3 vP,vN,vCor,vM; void main(){ ${VENTO} vec4 p=modelMatrix*vec4(position,1.); vM=aMais; p.x+=aMais.y*so*(sin(uT*1.5+position.x*.8+position.y*1.3)+.4*sin(uT*3.1+position.y*3.)); p.z+=aMais.y*so*.7*cos(uT*1.7+position.x*1.1+position.y); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
 	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=avesso(normalize(vN),vP); APOIO(N,vP) float ao=oclusao(); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N),ao,0.); c*=mix(1.,.66,smoothstep(.45,.05,vP.y)*step(vM.x,.5)); ${FIM_ACESO} }`, { vertexColors: true, blending: 0 });
 // plantas: um modelo repetido em muitos lugares, cada um com tamanho, giro e cor
 const pelePlanta = material(`attribute vec3 aMais; attribute vec4 aLugar,aJeito; uniform float uEspelho; varying vec3 vP,vN,vCor,vM; void main(){ ${VENTO} float c=cos(aJeito.w), s=sin(aJeito.w), T=aLugar.w; mat3 g=mat3(c,0.,-s,0.,1.,0.,s,0.,c); vec4 p=modelMatrix*vec4(g*position*T+aLugar.xyz,1.); vM=aMais; float f=aLugar.x*.13+aLugar.z*.11, a=aMais.y*so*T;
 	p.x+=a*(sin(uT*1.2+f)+.45*sin(uT*2.7+f*3.)+.35*aMais.z*sin(uT*4.1+position.x*17.+position.y*11.+f)); p.z+=a*.6*cos(uT*1.05+f*1.3); vP=p.xyz; vN=mat3(modelMatrix)*(g*normal); vCor=color*mix(vec3(1.),aJeito.rgb,aMais.z); p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
-	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=normalize(vN); if(vM.z<.5) N=avesso(N,vP); APOIO(N,vP) float ao=mix(1.,oclusao(),.85); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N*2.),ao,vM.z); c=ambiente(c,N,vP,0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { vertexColors: true, blending: 0 });
+	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=normalize(vN); if(vM.z<.5) N=avesso(N,vP); APOIO(N,vP) float ao=mix(1.,oclusao(),.85); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N*2.),ao,vM.z); c=ambiente(c,N,longeDe(vP),0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { vertexColors: true, blending: 0 });
 function semeia(modelo, lista, grupo, some) { // lista: [x, y, z, tamanho, cor, giro]
 	if (!lista.length) return []; const g = new J.BufferGeometry(), a = new Float32Array(lista.length * 4), b = new Float32Array(lista.length * 4);
 	lista.forEach((q, i) => { a.set(q.slice(0, 4), i * 4), b.set([...q[4], q[5]], i * 4); }); for (const k of ["position", "normal", "color", "aMais"]) g.setAttribute(k, modelo.attributes[k]); g.setIndex(modelo.index);
@@ -138,7 +140,7 @@ const MOLDES = {
 const molde = (nome, fino = true, v = 0) => modelosCapricho[nome + fino + v] ??= (() => { const m = massa(91 + v * 37 + nome.length * 5); MOLDES[nome](m, fino); return m.geo(); })();
 
 // ---------- terreno macio: a costa nasce da soma de manchas ovais; "D" é a distância até a água (negativa no mar)
-function terreno({ manchas, morros = [], pisos = [], trilhas = [], areia = () => 5, passo = .7, semente = 1, raso = 13 }) {
+function terreno({ manchas, morros = [], pisos = [], trilhas = [], areia = () => 5, passo = .7, semente = 1, raso = 13, escala = 1 }) {
 	const f = semente * 1.7, macio = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return max(a, b) + h * h * k * .25; };
 	const D = (x, z) => { const wx = x + 2.1 * sin(z * .16 + f) + .7 * sin(z * .43 + x * .2 + f), wz = z + 1.8 * sin(x * .14 + f * 2) + .7 * sin(x * .39 - z * .17); let d = -99; for (const [cx, cz, rx, rz, a = 0] of manchas) { const dx = wx - cx, dz = wz - cz, u = cos(a) * dx + sin(a) * dz, v = -sin(a) * dx + cos(a) * dz, R = Math.hypot(u / rx, v / rz) || .001, l = Math.hypot(u, v) / R || min(rx, rz); d = macio(d, (1 - R) * l, 7); } return d; };
 	const base = (x, z) => { const d = D(x, z), b = areia(x, z); if (d < 0) return max(-2.6, d * .17); const e = suave(b - .25, b + .55, d); let h = .1 * min(d, b + 2) + .24 * e; const q = suave(b - .5, b + 9, d); for (const [cx, cz, r, a, rz = r] of morros) { const t = Math.hypot((x - cx) / r, (z - cz) / rz); if (t < 1) h += a * (1 - t * t) ** 2 * q; } return h + e * (.22 * sin(x * .31 + f) * cos(z * .27) + .1 * sin(x * .8 + z * .6)); };
@@ -151,13 +153,13 @@ function terreno({ manchas, morros = [], pisos = [], trilhas = [], areia = () =>
 	g.setIndex(malha((k) => dd[k] > -5, (i, j, k) => { const x = px(i), z = pz(j), e = passo * .5, n = um([H(x - e, z) - H(x + e, z), 2 * e, H(x, z - e) - H(x, z + e)]); pos.push(x, hh[k], z), nor.push(...n), solo.push(dd[k], areia(x, z), naTrilha(x, z)); }));
 	for (const [k, q] of [["position", pos], ["normal", nor], ["aSolo", solo]]) g.setAttribute(k, new Atributo(new Float32Array(q), 3));
 	// água rasa e espuma: usa a mesma pele das outras praias, com a distância da costa em cada ponto
-	const lim = raso + passo; a.setIndex(malha((k) => dd[k] < 1.6 && dd[k] > -lim, (i, j, k) => { ps.push(px(i), 0, pz(j)); const x = px(i), z = pz(j), gr = Math.hypot(D(x + .4, z) - D(x - .4, z), D(x, z + .4) - D(x, z - .4)) / .8 || 1; us.push(min(1.05, max(-.15, -dd[k] / max(.6, gr) / raso)), raso, 1); })); a.setAttribute("position", new Atributo(new Float32Array(ps), 3)), a.setAttribute("aPraia", new Atributo(new Float32Array(us), 3));
+	const lim = raso + passo; a.setIndex(malha((k) => dd[k] < 1.6 && dd[k] > -lim, (i, j, k) => { ps.push(px(i), 0, pz(j)); const x = px(i), z = pz(j), gr = Math.hypot(D(x + .4, z) - D(x - .4, z), D(x, z + .4) - D(x, z - .4)) / .8 || 1; us.push(min(1.05, max(-.15, -dd[k] / max(.6, gr) / raso)), raso * escala, 1); })); a.setAttribute("position", new Atributo(new Float32Array(ps), 3)), a.setAttribute("aPraia", new Atributo(new Float32Array(us), 3));
 	return { D, H, naTrilha, areia, chao: g, praia: a, caixa: [X0, X1, Z0, Z1], triangulos: g.index.count / 3 };
 }
 // chão pintado: areia com ondinhas, beirada de grama gordinha, gramado em manchas largas e pedra onde é íngreme
 const peleSolo = material(`attribute vec3 aSolo; uniform float uEspelho; varying vec3 vP,vN,vL,vS; void main(){ vec4 p=modelMatrix*vec4(position,1.); vL=position; vS=aSolo; vP=p.xyz; vN=mat3(modelMatrix)*normal; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
 	varying vec3 vP,vN,vL,vS; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=normalize(vN); APOIO(N,vP)
-		vec2 q=vL.xz; float r1=ruido(q*.23), r2=ruido(q*.8+3.), r3=ruido(q*2.7), borda=vS.x-vS.y+(r2-.5)*1.1+(r3-.5)*.55, w=fwidth(borda)+.05, grama=smoothstep(-w,w,borda), px=smoothstep(170.,60.,dist);
+		vec2 q=vL.xz; float r1=ruido(q*.23), r2=ruido(q*.8+3.), r3=ruido(q*2.7), borda=vS.x-vS.y+(r2-.5)*1.1+(r3-.5)*.55, w=fwidth(borda)+.05, grama=smoothstep(-w,w,borda), px=smoothstep(320.,115.,dist);
 		// areia
 		float on=sin(vS.x*2.6+r1*7.+r2*2.5), seco=smoothstep(.1,.42,vL.y+(r1-.5)*.16); vec3 ar=mix(${hex("#edcd92")},${hex("#fbe6b6")},smoothstep(-.35,.5,on*.6+r2-.3)); ar=mix(ar,${hex("#fff2cf")},smoothstep(.66,.74,r2)*.6); ar*=1.+(r3-.5)*.07*px; ar=mix(${hex("#cda673")},ar,seco);
 		float rente=smoothstep(-1.5,0.,borda)*(1.-grama); ar*=1.-.2*rente; // sombra da grama na areia
@@ -168,16 +170,16 @@ const peleSolo = material(`attribute vec3 aSolo; uniform float uEspelho; varying
 		float tr=smoothstep(.95,.7,vS.z+(r3-.5)*.5)*grama; gr=mix(gr,mix(${hex("#e0bd86")},${hex("#f0d6a2")},r2),tr); gr*=1.-.16*smoothstep(.7,.95,vS.z)*smoothstep(1.35,.95,vS.z)*grama;
 		// pedra no que é íngreme
 		float pe=smoothstep(.66,.54,N.y+(r2-.5)*.14); vec3 ro=mix(${hex("#8fa5a0")},${hex("#b9c4b4")},smoothstep(.35,.6,r2*.6+ruido(vec2(q.x*.5+q.y*.4,vL.y*1.1))*.4)); gr=mix(gr,ro,pe);
-		vec3 cor=mix(ar,gr,grama); float ao=oclusao(); vec3 c=capricho(cor,N,vP,sombraFina(vP,N),ao,0.); c=ambiente(c,N,vP,0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { blending: 0 });
+		vec3 cor=mix(ar,gr,grama); float ao=oclusao(); vec3 c=capricho(cor,N,vP,sombraFina(vP,N),ao,0.); c=ambiente(c,N,longeDe(vP),0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { blending: 0 });
 
 // ---------- sombra fina da região modelada: a luz é fixa e a ilha só desliza, então o mapa é desenhado uma vez e anda junto
-const perto = { alvo: null, regiao: null, feito: "", cam: new J.OrthographicCamera(-1, 1, 1, -1, 1, 400), base: new J.Matrix4(), S: 0 };
+const perto = { alvo: null, regiao: null, feito: "", cam: new J.OrthographicCamera(-1, 1, 1, -1, 1, 900), base: new J.Matrix4(), S: 0 };
 perto.cam.layers.set(5);
 function sombreiaPerto() {
 	const R = perto.regiao; U.uPertoOn.value = 0; if (!R || Q.sombras === "nao" || !R.grupo.visible || R.longe) return;
 	const T = ultra() ? 2560 : 1536, chave = T + Q.arvores; if (perto.feito !== chave) {
 		if (perto.alvo?.width !== T) perto.alvo?.dispose(), perto.alvo = new J.WebGLRenderTarget(T, T, { type: 1015, format: 1030, minFilter: 1008, magFilter: 1006, generateMipmaps: true });
-		const [x0, x1, z0, z1] = perto.caixa, L = U.uLuz.value, c = V3((x0 + x1) / 2, 0, (z0 + z1) / 2).applyMatrix4(R.modelo.matrixWorld), k = perto.cam; k.position.copy(L).multiplyScalar(200).add(c), k.lookAt(c), k.updateMatrixWorld(); const inv = k.matrixWorldInverse, l = [1e9, -1e9, 1e9, -1e9];
+		const [x0, x1, z0, z1] = perto.caixa, L = U.uLuz.value, c = V3((x0 + x1) / 2, 0, (z0 + z1) / 2).applyMatrix4(R.modelo.matrixWorld), k = perto.cam; k.position.copy(L).multiplyScalar(420).add(c), k.lookAt(c), k.updateMatrixWorld(); const inv = k.matrixWorldInverse, l = [1e9, -1e9, 1e9, -1e9];
 		for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [0, 24]) { const p = V3(x, y, z).applyMatrix4(R.modelo.matrixWorld).applyMatrix4(inv); l[0] = min(l[0], p.x), l[1] = max(l[1], p.x), l[2] = min(l[2], p.y), l[3] = max(l[3], p.y); }
 		[k.left, k.right, k.bottom, k.top] = l, k.updateProjectionMatrix(), perto.base.multiplyMatrices(k.projectionMatrix, inv).premultiply(VIES), perto.onde = R.grupo.position.x, perto.feito = chave;
 		U.uPasso.value = 1, U.uSombraPerto.value = null, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(perto.alvo), motor.clear(), motor.render(cena, k), U.uPasso.value = 0;
