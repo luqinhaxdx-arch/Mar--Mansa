@@ -233,6 +233,7 @@ function enseada(R, o) {
 		{ x: cais[0], z: cais[1], giro: giraCais, y: (u, v) => u > -.16 && u < 13.05 && abs(v) < 1.03 ? 1.05 + tab : abs(u - P.x) < P.larga / 2 && v < -1 && v > -P.fim - .15 ? entre(1.05, finalDaRampa, max(0, (-v - P.plano) / (P.fim - P.plano))) + tab : -9 },
 		{ x: casa[0], z: casa[1], giro: casa[2], y: (u, v) => abs(u) < 3.42 && v > 2.1 && v < 3.95 ? 1.83 : abs(u) < 1 && v >= 3.95 && v < 4.68 ? entre(1.83, 1.45, (v - 3.95) / .73) : -9 }],
 		troncos: [...L.pinho.map((p) => [p[0], p[2], p[3] * .15]), ...L.manso.map((p) => [p[0], p[2], p[3] * .055]), ...L.redonda.map((p) => [p[0], p[2], p[3] * .06]), ...L.arbusto.map((p) => [p[0], p[2], p[3] * .36])],
+		copas: [...L.pinho.map((p) => [p[0], p[2], p[3] * .2]), ...L.manso.map((p) => [p[0], p[2], p[3] * .36]), ...L.redonda.map((p) => [p[0], p[2], p[3] * .28])],
 		volumes: [{ x: casa[0], z: casa[1], giro: casa[2], w: 3.4, d: 2.2, y0: 0, y1: 5.2 }, { x: casa[0] + sin(casa[2]) * 3, z: casa[1] + cos(casa[2]) * 3, giro: casa[2], w: 3.4, d: .1, y0: 9, y1: 9 }, { x: farol[0], z: farol[1], r: 1.55, y0: 0, y1: fB + 13 }],
 		partida: [...ini, Math.atan2(dir[0], dir[1])], vaga: { giro: giraCais, lado: (w) => noCais(4.7, 1.3 + w) } }; }
 

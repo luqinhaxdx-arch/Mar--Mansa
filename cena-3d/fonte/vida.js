@@ -16,11 +16,12 @@
 }
 { // chuva: riscos inclinados que acompanham a câmera
 	const p = [], a = [], id = [], r = J.sorteio(12);
-	for (let i = 0; i < 1500; i++) { const s = [r(), r(), r()], v = i * 4; for (const [x, y] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) p.push(x, y, r()), a.push(...s); id.push(v, v + 1, v + 2, v, v + 2, v + 3); }
-	const m = poe(geometria(p, id, { aGota: [a, 3] }), material(`attribute vec3 aGota; varying float vA; void main(){
-		vec3 cx=vec3(46.,26.,46.), v=vec3(-7.,-24.,1.5), q=aGota*cx+v*uT*(.85+.3*aGota.x)-uCam-uVi*vec3(1.,0.,1.); q=mod(q,cx)-cx*.5+uCam; q.y+=6.; float L=.55+.6*aGota.z;
+	for (let i = 0; i < 3000; i++) { const s = [r(), r(), r(), i < 1500 ? 0 : 1], v = i * 4; // a segunda metade só aparece a pé, mais perto dele
+		 for (const [x, y] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) p.push(x, y, r()), a.push(...s); id.push(v, v + 1, v + 2, v, v + 2, v + 3); }
+	const m = poe(geometria(p, id, { aGota: [a, 4] }), material(`attribute vec4 aGota; uniform float uAPe; varying float vA; ${GLSL_TETO} void main(){
+		vec3 cx=mix(vec3(46.,26.,46.),vec3(20.,15.,20.),aGota.w), v=vec3(${VENTO_CHUVA.map((x) => x.toFixed(1)).join()}), q=aGota.xyz*cx+v*uT*(.85+.3*aGota.x)-uCam-uVi*vec3(1.,0.,1.); q=mod(q,cx)-cx*.5+uCam; q.y+=6.-3.*aGota.w; float L=.55+.6*aGota.z;
 		vec3 d=normalize(v), pt=q-d*L*position.y, l=normalize(cross(d,uCam-q)); float dist=length(uCam-q); pt+=l*position.x*(.006+dist*.00062);
-		vA=(1.-position.y*.8)*smoothstep(2.,7.,dist)*step(altura(q.xz),q.y); gl_Position=projectionMatrix*viewMatrix*vec4(pt,1.); }`,
+		vA=(1.-position.y*.8)*smoothstep(2.-aGota.w,7.-3.5*aGota.w,dist)*step(max(altura(q.xz),max(tetoFixo(q),tetoVivo(q))),q.y)*mix(1.,uAPe,aGota.w); gl_Position=projectionMatrix*viewMatrix*vec4(pt,1.); }`,
 		`varying float vA; void main(){ gl_FragColor=vec4(${hex("#d3f5ff")},vA*.5*uChuva);${FIM}}`, { depthWrite: false }), 7);
 	m.onBeforeRender = () => { }; var chuva = m;
 }

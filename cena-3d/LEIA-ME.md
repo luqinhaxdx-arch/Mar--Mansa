@@ -95,6 +95,12 @@ As roupas do varal (`varalVivo`) são tecido de verdade: malha de pontos presa n
 A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e ritmo vêm do clima. Para outra ilha, basta chamar `poeCosta` como em `enseada.js` e informar `R.costa.olho` (ponto do mar visto da praia).
 `?onda=0.35` congela a onda num momento, para comparar fotos.
 
+**Nada atravessa (`mapaDeAndar` em `ape.js`):** o mapa sai do próprio desenho da ilha. Peça mais baixa que `JEITO.pisa` vira chão e ele pisa em cima; mais alta vira obstáculo. Cada pé procura o próprio chão (`pisaNoChao`). Toda peça sólida precisa entrar em `R.chaoAPe.pecas`; árvores entram em `troncos` (batida) e `copas` (abrigo da chuva).
+
+**Chuva (`chuva.js`):** a ilha é vista de cima, na direção da chuva, e o mapa guarda onde a gota bate. Dele saem a gota que para no telhado, o pingo no chão e nos objetos, e o que fica seco embaixo de abrigo. Vale para qualquer ilha com `R.chaoAPe`; peça que só existe de perto precisa da camada 6.
+
+**Molhar e secar (`molhado.js`):** roupa, bota, pegadas e respingo do pé. Os tempos ficam em `TEMPO`. `?roupa=1` e `?molhado=1`, junto com `?parado`, mostram a roupa e o chão molhados sem esperar a chuva.
+
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 
 Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`, Ilhas do Norte de perto em `fotos/ilhas-do-norte/`.

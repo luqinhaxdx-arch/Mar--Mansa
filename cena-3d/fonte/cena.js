@@ -74,7 +74,7 @@ function pesca(t) {
 }
 function quadro(t, dt, seco) {
 	trabalha(primeiro || seco || viagem.etapa === "recolhe" && viagem.t > PARTIDA - .1 && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false;
-	U.uT.value = t, mede(), navega(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), mexeCosta(t, dt, seco), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), flutua(dt), mexeCeu(t);
+	U.uT.value = t, mede(), navega(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), molhaTudo(t, dt, seco), mexeCosta(t, dt, seco), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), flutua(dt), mexeCeu(t);
 	const v = viagem.vel, [etapa, passo1, naAgua] = pesca(t); U.uVel.value = v;
 	boiando.position.set(0, fisica.y - .17 + .05 * v, 0);
 	const vento = { power: .25 + .55 * tempo.temporal + .35 * v };
@@ -87,7 +87,7 @@ function quadro(t, dt, seco) {
 	if (aPe.ligado) amarra(t);
 	boiando.updateMatrixWorld(true), barco.boat.localToWorld(luzB.set(...B.luz)), U.uLamp.value.copy(luzB), halo.position.copy(luzB), halo.visible = U.uForcaLamp.value > .01;
 	const lc = barco.boat.getObjectByName("chalana-lamp"); if (lc) lc.children[1].visible = !(lc.children[2].visible = halo.visible);
-	chuva.visible = tempo.chuva > .02, respingo.visible = v > .02;
+	mexeChuva(), respingo.visible = v > .02;
 	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size) comandos(dt); aPe.ligado ? cameraAPe(seco ? 1 : dt) : posicionaCamera(dt);
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
 	linhaAr((k, p) => aPe.ligado ? p.set(0, -40, k) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
@@ -97,7 +97,7 @@ function quadro(t, dt, seco) {
 	const m = aPe.ligado ? 4 : B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
-	cena.overrideMaterial = null, mexeParticulas(), modoFolha(false), sombreiaPerto(), preparaApoio();
+	cena.overrideMaterial = null, mapeiaChuva(), mexeParticulas(), modoFolha(false), sombreiaPerto(), preparaApoio();
 	uEspelho.value = -1, camera.layers.set(1), camera.layers.enable(2), Q.reflexo === "alto" && camera.layers.enable(4), motor.setClearColor(0, 0), motor.setRenderTarget(reflexo), motor.clear(), motor.render(cena, camera);
 	uEspelho.value = 1, modoFolha(true), U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera), passaFiltro(t);
 }
@@ -144,7 +144,7 @@ if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)), navega(PARTIDA + .01); for (let i = 0; i < 200; i++) navega(num("indo", 5) / 200), flutua(1 / 60); camVel = viagem.vel; }
 }
-if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas }; } // ?ape=x,z,giro,câmera para testar num ponto certo
+if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, molha, uRoupa, uBota, U }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;
 function anda(agora) {

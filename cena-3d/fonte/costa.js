@@ -49,7 +49,7 @@ function poeCosta(R, G, terrenos, { escala, abrigo, obstaculos }) {
 		const g = new J.BufferGeometry(); g.setIndex(new Atributo(new Uint32Array(I), 1)); for (const [k, v] of [["position", P], ["aPraia", A], ["aCosta", C]]) g.setAttribute(k, new Atributo(new Float32Array(v), 3));
 		const m = poe(g, peleOnda, 2.55, G); m.frustumCulled = true; return m;
 	};
-	R.costa = { simples: terrenos.map((t) => faz(t, 1)), fina: terrenos.map((t) => faz(t, 2)) };
+	R.costa = { abrigo, simples: terrenos.map((t) => faz(t, 1)), fina: terrenos.map((t) => faz(t, 2)) };
 	// onde a onda quebra saem respingos: um ponto a cada passo da beirada, com a direção do mar guardada no "raio"
 	R.costa.beirada = []; for (const m of R.costa.simples) { const p = m.geometry.attributes.position.array, a = m.geometry.attributes.aPraia.array, c = m.geometry.attributes.aCosta.array, l = []; for (let k = 0; k < p.length; k += 3) if (abs(a[k]) < 1.2 && a[k + 2] > .7 && l.every(([x, z]) => Math.hypot(x - p[k], z - p[k + 2]) > 3.4)) l.push([p[k], p[k + 2], c[k], c[k + 1]]); R.costa.beirada.push(...l); }
 	// distância até a areia num desenho pequeno, para o mar grande saber onde abrir espaço e onde acalmar. vermelho = metros / 60; verde = ainda há chão desenhado embaixo

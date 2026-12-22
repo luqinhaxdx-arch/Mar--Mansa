@@ -65,7 +65,7 @@ const um = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / 
 
 // ---------- luz: a mesma receita do barco, mais a sombra e a distância das ilhas
 Object.assign(U, { uSombraPerto: { value: null }, uMPerto: { value: new J.Matrix4() }, uPertoOn: { value: 0 }, uLuzes: { value: Array.from({ length: 4 }, () => V3(0, -99, 0)) } });
-const GLSL_CAPRICHO = GLSL_ILHA + `
+const GLSL_CAPRICHO = GLSL_ILHA + GLSL_TETO + `
 uniform sampler2D uSombraPerto; uniform mat4 uMPerto; uniform float uPertoOn; uniform vec3 uLuzes[4];
 float chebPerto(vec2 u,float z,float L){ vec2 m=textureLod(uSombraPerto,u,L).xy; float d=z-m.x; if(d<=0.) return 1.; float v=max(m.y-m.x*m.x,4e-7); return smoothstep(.25,1.,v/(v+d*d)); }
 // sombra fina só da região modelada; fora dela vale o mapa grande
@@ -79,12 +79,12 @@ float sombraFina(vec3 p,vec3 N){ float s=sombraFina_(p,N); if(uAPe>.5&&uSombraOn
 void abreCoisa(vec3 P){ if(uAPe<.5||uPasso>.5||uEspelho<0.) return; vec3 e=uDono-uCam, r=P-uCam; float L=length(e), t=dot(r,e)/L; if(t<L-.8&&sorte(floor(gl_FragCoord.xy)*.017)>max(.15,smoothstep(.75,1.35,length(r-e*t/L)))) discard; }
 void abreMato(vec3 P){ if(uAPe<.5||uPasso>.5||uEspelho<0.) return; vec3 e=uDono-uCam, r=P-uCam; float L=length(e), t=dot(r,e)/L; if(t>L+1.6) return; float d=length(r-e*t/L); if(sorte(floor(gl_FragCoord.xy)*.017)>max(.12,smoothstep(1.1,2.6,d+max(0.,t-L)*.7))) discard; }
 vec3 capricho(vec3 cor,vec3 N,vec3 P,float so,float ao,float folha){
-	vec3 V=normalize(uCam-P), L2=normalize(vec3(uSol.x,.62,uSol.z)); float t=dot(N,uLuz), t2=dot(N,L2); t=mix(t,t*.6+.4,folha*.6);
+	float mo=folha<.5?molhado(P,N):uMolhado*.35; cor=encharca(cor,mo); vec3 V=normalize(uCam-P), L2=normalize(vec3(uSol.x,.62,uSol.z)); float t=dot(N,uLuz), t2=dot(N,L2); t=mix(t,t*.6+.4,folha*.6);
 	float k=clamp(.33+.17*N.y+max(.72*max(t,0.)*mix(.12,1.,so),.36*max(t2,0.)*mix(.55,1.,so))+.07*t,.17,1.25)*mix(.4,1.,ao);
 	float b=pow(max(0.,dot(N,normalize(uLuz+V))),24.)*.07*so*(1.-folha), borda=pow(1.-abs(dot(N,V)),4.)*max(0.,N.y+.25)*.1*(1.-folha*.6);
 	vec3 c=vec3(cor.r*k*1.11+b+borda,cor.g*(k*.94+.075)+b*.9+borda,cor.b*(k*.78+.225)+b*.72+borda);
 	vec3 A=normalize(vec3(uAstro.x,.05,uAstro.z)); float contra=max(0.,dot(-V,A)); c+=cor*uCorAstro*pow(contra,5.)*(.1+.22*folha)*pow(1.-abs(dot(N,V))*.8,2.)*(1.-uHora.z)*(1.-uHora.x*.7)*ao;
-	c=noitece(c); float ace=smoothstep(.2,.6,uEscuro); if(ace>0.) for(int i=0;i<4;i++){ vec3 d=uLuzes[i]-P; float q=dot(d,d); c+=cor*${hex("#ffb765")}*ace*(.3+.7*max(0.,dot(N,normalize(d))))*2.3/(1.+q*.085)*ao; }
+	c=noitece(c); c+=uCeu[1]*mo*max(0.,N.y)*(.05+.4*pow(1.-abs(dot(N,V)),3.))*ao*(1.-.8*folha); float ace=smoothstep(.2,.6,uEscuro); if(ace>0.) for(int i=0;i<4;i++){ vec3 d=uLuzes[i]-P; float q=dot(d,d); c+=cor*${hex("#ffb765")}*ace*(.3+.7*max(0.,dot(N,normalize(d))))*2.3/(1.+q*.085)*ao; }
 	return c; }
 // a região cresceu e foi para mais longe: a bruma continua a de antes, para a cor não desbotar
 vec3 longeDe(vec3 P){ vec3 R=P-uCam; vec3 q=uCam+R*mix(.526,1.,smoothstep(240.,340.,length(R))); q.y=P.y; return q; }
