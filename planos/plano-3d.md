@@ -33,7 +33,7 @@ Decidido com o dono em 22/12/2026.
 
 ## Etapas
 
-1. **Cena de teste:** mar, barco atual boiando, pescador e câmera girando. O dono testa no PC dele.
+1. **Cena de teste (feita, visual aprovado pelo dono em 22/12/2026; branch `visual/cena-3d`, guia em `cena-3d/LEIA-ME.md`):** mar, barco atual boiando, pescador e câmera girando. O dono testa no PC dele.
    Criar o clone completo ainda não.
 2. Mar Aberto completo no visual novo.
 3. Ligar a pesca, a loja e o save.
@@ -44,5 +44,7 @@ Decidido com o dono em 22/12/2026.
 
 ## Embaixo d'água (decidido pelo dono em 22/12/2026)
 
-- Os peixes aparecem como **silhuetas** na água: pequenas para peixes pequenos, grandes para peixes grandes.
+- **O jogo 3D mostra só a superfície, em qualquer ângulo.** Sem a linha que corta a tela e sem vista do fundo do mar.
+  A câmera pode ficar quase na horizontal, mas sempre acima da água. (Decidido depois de testar a cena.)
+- Os peixes aparecem como **silhuetas** na água, vistas através da superfície: pequenas para peixes pequenos, grandes para peixes grandes.
 - Entra já na cena de teste, com poucas silhuetas de tamanhos diferentes nadando perto do barco.
