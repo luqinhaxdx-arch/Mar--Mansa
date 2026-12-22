@@ -11,6 +11,8 @@ A cena não lê nem grava o save do jogo.
 | girar a câmera | arraste com o mouse, ou setas do teclado |
 | ver de cima | arraste para baixo |
 | aproximar e afastar | roda do mouse |
+| sair do barco e andar na ilha (só nas Ilhas do Norte) | botão "Andar na ilha" ou tecla E; WASD anda, Shift corre, mouse gira a câmera, Esc solta o mouse, E volta ao barco |
+| andar com controle | analógico esquerdo anda, direito gira a câmera, A ou gatilho direito corre, Y sai e volta ao barco |
 | voltar à vista normal | botão "Vista normal", tecla V ou dois cliques |
 | girar sozinho / trocar barco / esconder botões | teclas G, B e H |
 
@@ -80,6 +82,11 @@ volume e detalhe no nível do barquinho, sem textura realista. Ela usa as medida
 Toda porta nasce com vão perto de 2,5 de largura por 4,3 de altura, para caber skin e chapéu maiores sem ninguém se abaixar; cais e caminho têm uns 4 de largura.
 Em `enseada.js`, `ESCALA` aumenta tudo e afasta do olho na mesma medida, então a vista do barco não muda. `?regua` no endereço põe bonecos em pé para conferir
 (nas portas, um maior: 3,6 de altura e chapéu de 2,1).
+
+**A pé (`ape.js`, teste de andar):** câmera própria em terceira pessoa, separada da câmera do barco. O mapa de onde dá para pisar sai do próprio desenho da ilha:
+para liberar outra região, ela só precisa preencher `R.chaoAPe` (chão, pisos, troncos, paredes para a câmera, ponto de partida e vaga do barco), como no fim de `enseada.js`.
+Velocidade, tamanho e câmera ficam juntos em `JEITO`. O corpo é provisório: o personagem definitivo entra no lugar de `criaPescador()` e `mexeCorpo()`.
+`?ape` no endereço já abre a pé; `?ape=x,z,giro,câmera` abre num ponto certo.
 
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 

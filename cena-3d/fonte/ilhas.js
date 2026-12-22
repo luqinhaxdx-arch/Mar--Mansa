@@ -205,7 +205,8 @@ function oficina(semente) {
 // ---------- como tudo na ilha é pintado: luz em faixas suaves, pincelada, sombra, distância e hora do dia
 const GLSL_ILHA = GLSL_SOMBRA + `
 uniform float uTexto,uRelevoOn; uniform vec3 uLuz,uCorIlha,uAstro,uCorAstro; uniform sampler2D uTexMato,uTexPedra,uTexAreia,uTexReboco,uTexMadeira,uTexTelha;
-void cortaPerto(float dist){ if(uPasso<.5&&uEspelho>0.&&dist<17.&&sorte(floor(gl_FragCoord.xy)*.017)>smoothstep(5.,17.,dist)) discard; }
+uniform float uAPe; uniform vec3 uDono;
+void cortaPerto(float dist){ if(uAPe>.5){ if(uPasso<.5&&uEspelho>0.&&sorte(floor(gl_FragCoord.xy)*.017)>smoothstep(.7,1.9,dist)) discard; return; } if(uPasso<.5&&uEspelho>0.&&dist<17.&&sorte(floor(gl_FragCoord.xy)*.017)>smoothstep(5.,17.,dist)) discard; }
 // cor já com textura -> cor na luz do momento. sol: quanto de sol direto chega; folha: quanto a luz atravessa
 vec3 ilumina(vec3 cor,vec3 N,vec3 P,float pin,float sol,float ao,float folha){
 	vec3 R=P-uCam; float dist=length(R); vec3 V=-R/dist; float d=dot(N,uLuz), so=mix(smoothstep(-.12,.2,d),clamp(d*.5+.5,0.,1.),.42);

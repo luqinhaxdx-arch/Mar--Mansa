@@ -33,6 +33,8 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 #niveis button { flex: 1; font-size: 15px } .op { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 1.5px 0 } .op span { font-size: 14px } .op div { display: flex; gap: 4px } .op button { padding: 4px 9px; font-size: 13px; border-radius: 9px 5px; box-shadow: none }
 #barquinho { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #e8401f; border: 2.5px solid #fff8e2; pointer-events: none }
 .dica { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #0d2f4be0; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 9px 16px; pointer-events: none; transition: opacity .6s; text-align: center; max-width: calc(100vw - 32px); width: max-content }
+#veu { position: fixed; inset: 0; background: #0a3a4a; opacity: 0; pointer-events: none; transition: opacity .26s } #veu.fechado { opacity: 1 }
+button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: none } .aterra .dica { opacity: 0 } .aterra .dica.vista { opacity: 1 }
 #graficos h2:not(:first-child) { margin-top: 8px } #graficos p { margin-top: 6px } .painel:not([hidden]) ~ .dica { opacity: 0 }
 .mexeu .dica, .limpo .topo, .limpo .barra, .limpo .dica, .limpo .lugar, .limpo .painel { opacity: 0; pointer-events: none }
 .limpo .barra, .limpo .dica, .limpo .painel { visibility: hidden; transition: none }
@@ -48,7 +50,9 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 <h2>Clima</h2><div class="linha"><button type="button" data-tempo="auto">Automático</button><button type="button" data-tempo="limpo">Céu limpo</button><button type="button" data-tempo="agitado">Mar agitado</button><button type="button" data-tempo="tempestade">Tempestade</button><button type="button" data-tempo="neblina">Neblina</button></div></section>
 <section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Qualidade</h2><div class="linha" id="niveis"></div><p>Leve para notebook simples, Ultra para placa de vídeo forte.</p><h2>Ajustes finos</h2><div id="opcoes"></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
+<div id="veu"></div>
 <div class="barra">
+<button id="bPe" type="button" title="Tecla E">Andar na ilha</button>
 <button id="bMapa" type="button" aria-expanded="false">Mapa</button>
 <button id="bClima" type="button" aria-expanded="false">Hora e clima</button>
 <button id="bGraficos" type="button" aria-expanded="false">Gráficos</button>

@@ -68,11 +68,15 @@ const GLSL_CAPRICHO = GLSL_ILHA + `
 uniform sampler2D uSombraPerto; uniform mat4 uMPerto; uniform float uPertoOn; uniform vec3 uLuzes[4];
 float chebPerto(vec2 u,float z,float L){ vec2 m=textureLod(uSombraPerto,u,L).xy; float d=z-m.x; if(d<=0.) return 1.; float v=max(m.y-m.x*m.x,4e-7); return smoothstep(.25,1.,v/(v+d*d)); }
 // sombra fina só da região modelada; fora dela vale o mapa grande
-float sombraFina(vec3 p,vec3 N){
+float sombraFina_(vec3 p,vec3 N){
 	if(uSombraOn<.5) return 1.; if(uPertoOn<.5) return sombraIlha(p+N*.5);
 	vec3 s=(uMPerto*vec4(p+N*.12,1.)).xyz; vec2 b=abs(s.xy-.5); float dentro=smoothstep(.5,.47,max(b.x,b.y)); if(dentro<=0.) return sombraIlha(p+N*.5);
 	float z=s.z-.00035, L=.4; vec2 t=.7/vec2(textureSize(uSombraPerto,0)); if(uSuave>.5){ float m=textureLod(uSombraPerto,s.xy,3.).x; L=.5+2.2*clamp((z-m)*30.,0.,1.); t*=exp2(L); }
 	float o=(chebPerto(s.xy+t,z,L)+chebPerto(s.xy-t,z,L)+chebPerto(s.xy+vec2(t.x,-t.y),z,L)+chebPerto(s.xy+vec2(-t.x,t.y),z,L))*.25; return dentro>=1.?o:mix(sombraIlha(p+N*.5),o,dentro); }
+float sombraFina(vec3 p,vec3 N){ float s=sombraFina_(p,N); if(uAPe>.5&&uSombraOn>.5&&distance(p,uDono)<7.) s*=mix(1.,sombraBarco((uMSombra*vec4(p+N*.05,1.)).xyz,.003),.85); return s; }
+// a pé: planta que fica entre a câmera e o pescador abre um buraco pontilhado, para ele não sumir atrás da folha
+void abreCoisa(vec3 P){ if(uAPe<.5||uPasso>.5||uEspelho<0.) return; vec3 e=uDono-uCam, r=P-uCam; float L=length(e), t=dot(r,e)/L; if(t<L-.8&&sorte(floor(gl_FragCoord.xy)*.017)>max(.15,smoothstep(.75,1.35,length(r-e*t/L)))) discard; }
+void abreMato(vec3 P){ if(uAPe<.5||uPasso>.5||uEspelho<0.) return; vec3 e=uDono-uCam, r=P-uCam; float L=length(e), t=dot(r,e)/L; if(t>L+1.6) return; float d=length(r-e*t/L); if(sorte(floor(gl_FragCoord.xy)*.017)>max(.12,smoothstep(1.1,2.6,d+max(0.,t-L)*.7))) discard; }
 vec3 capricho(vec3 cor,vec3 N,vec3 P,float so,float ao,float folha){
 	vec3 V=normalize(uCam-P), L2=normalize(vec3(uSol.x,.62,uSol.z)); float t=dot(N,uLuz), t2=dot(N,L2); t=mix(t,t*.6+.4,folha*.6);
 	float k=clamp(.33+.17*N.y+max(.72*max(t,0.)*mix(.12,1.,so),.36*max(t2,0.)*mix(.55,1.,so))+.07*t,.17,1.25)*mix(.4,1.,ao);
@@ -89,11 +93,11 @@ vec3 avesso(vec3 N,vec3 P){ vec3 G=cross(dFdx(P),dFdy(P)); if(dot(G,uCam-P)<0.) 
 const VENTO = "float so=1.+uAgitado*1.6+uHora.z*1.4;";
 const FIM_ACESO = `float ace=vM.x>.5?smoothstep(.2,.6,uEscuro):0.; if(vM.x>.5) c=mix(mix(c,vCor,.35),${hex("#ffcf6b")}*1.25,ace); c=ambiente(c,N,longeDe(vP),ace>.3?1.:0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,uEspelho<0.?re:1.-ace*.8*uBrilha*(1.-.6*uNevoa));${FIM}`;
 const peleCapricho = material(`attribute vec3 aMais; uniform float uEspelho; varying vec3 vP,vN,vCor,vM; void main(){ ${VENTO} vec4 p=modelMatrix*vec4(position,1.); vM=aMais; p.x+=aMais.y*so*(sin(uT*1.5+position.x*.8+position.y*1.3)+.4*sin(uT*3.1+position.y*3.)); p.z+=aMais.y*so*.7*cos(uT*1.7+position.x*1.1+position.y); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
-	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=avesso(normalize(vN),vP); APOIO(N,vP) float ao=oclusao(); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N),ao,0.); c*=mix(1.,.66,smoothstep(.45,.05,vP.y)*step(vM.x,.5)); ${FIM_ACESO} }`, { vertexColors: true, blending: 0 });
+	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); abreCoisa(vP); vec3 N=avesso(normalize(vN),vP); APOIO(N,vP) float ao=oclusao(); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N),ao,0.); c*=mix(1.,.66,smoothstep(.45,.05,vP.y)*step(vM.x,.5)); ${FIM_ACESO} }`, { vertexColors: true, blending: 0 });
 // plantas: um modelo repetido em muitos lugares, cada um com tamanho, giro e cor
 const pelePlanta = material(`attribute vec3 aMais; attribute vec4 aLugar,aJeito; uniform float uEspelho; varying vec3 vP,vN,vCor,vM; void main(){ ${VENTO} float c=cos(aJeito.w), s=sin(aJeito.w), T=aLugar.w; mat3 g=mat3(c,0.,-s,0.,1.,0.,s,0.,c); vec4 p=modelMatrix*vec4(g*position*T+aLugar.xyz,1.); vM=aMais; float f=aLugar.x*.13+aLugar.z*.11, a=aMais.y*so*T;
 	p.x+=a*(sin(uT*1.2+f)+.45*sin(uT*2.7+f*3.)+.35*aMais.z*sin(uT*4.1+position.x*17.+position.y*11.+f)); p.z+=a*.6*cos(uT*1.05+f*1.3); vP=p.xyz; vN=mat3(modelMatrix)*(g*normal); vCor=color*mix(vec3(1.),aJeito.rgb,aMais.z); p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
-	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=normalize(vN); if(vM.z<.5) N=avesso(N,vP); APOIO(N,vP) float ao=mix(1.,oclusao(),.85); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N*2.),ao,vM.z); c=ambiente(c,N,longeDe(vP),0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { vertexColors: true, blending: 0 });
+	varying vec3 vP,vN,vCor,vM; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); abreMato(vP); vec3 N=normalize(vN); if(vM.z<.5) N=avesso(N,vP); APOIO(N,vP) float ao=mix(1.,oclusao(),.85); vec3 c=capricho(vCor,N,vP,sombraFina(vP,N*2.),ao,vM.z); c=ambiente(c,N,longeDe(vP),0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { vertexColors: true, blending: 0 });
 function semeia(modelo, lista, grupo, some) { // lista: [x, y, z, tamanho, cor, giro]
 	if (!lista.length) return []; const g = new J.BufferGeometry(), a = new Float32Array(lista.length * 4), b = new Float32Array(lista.length * 4);
 	lista.forEach((q, i) => { a.set(q.slice(0, 4), i * 4), b.set([...q[4], q[5]], i * 4); }); for (const k of ["position", "normal", "color", "aMais"]) g.setAttribute(k, modelo.attributes[k]); g.setIndex(modelo.index);
@@ -154,11 +158,13 @@ function terreno({ manchas, morros = [], pisos = [], trilhas = [], areia = () =>
 	for (const [k, q] of [["position", pos], ["normal", nor], ["aSolo", solo]]) g.setAttribute(k, new Atributo(new Float32Array(q), 3));
 	// água rasa e espuma: usa a mesma pele das outras praias, com a distância da costa em cada ponto
 	const lim = raso + passo; a.setIndex(malha((k) => dd[k] < 1.6 && dd[k] > -lim, (i, j, k) => { ps.push(px(i), 0, pz(j)); const x = px(i), z = pz(j), gr = Math.hypot(D(x + .4, z) - D(x - .4, z), D(x, z + .4) - D(x, z - .4)) / .8 || 1; us.push(min(1.05, max(-.15, -dd[k] / max(.6, gr) / raso)), raso * escala, 1); })); a.setAttribute("position", new Atributo(new Float32Array(ps), 3)), a.setAttribute("aPraia", new Atributo(new Float32Array(us), 3));
-	return { D, H, naTrilha, areia, chao: g, praia: a, caixa: [X0, X1, Z0, Z1], triangulos: g.index.count / 3 };
+	// o chão como ele é desenhado (mesmos triângulos), rápido de ler: é onde o pescador pisa. nele(x, z, dd) lê a distância da água
+	const nele = (x, z, q = hh) => { const u = min(nx - .001, max(0, (x - X0) / passo)), v = min(nz - .001, max(0, (z - Z0) / passo)), i = floor(u), j = floor(v), s = u - i, t = v - j, a = q[id(i, j)], b = q[id(i + 1, j)], c = q[id(i + 1, j + 1)], d = q[id(i, j + 1)]; return (i + j) % 2 ? s > t ? a + (b - a) * s + (c - b) * t : a + (c - d) * s + (d - a) * t : s + t < 1 ? a + (b - a) * s + (d - a) * t : c + (d - c) * (1 - s) + (b - c) * (1 - t); };
+	return { chaoEm: nele, aguaEm: (x, z) => nele(x, z, dd), D, H, naTrilha, areia, chao: g, praia: a, caixa: [X0, X1, Z0, Z1], triangulos: g.index.count / 3 };
 }
 // chão pintado: areia com ondinhas, beirada de grama gordinha, gramado em manchas largas e pedra onde é íngreme
 const peleSolo = material(`attribute vec3 aSolo; uniform float uEspelho; varying vec3 vP,vN,vL,vS; void main(){ vec4 p=modelMatrix*vec4(position,1.); vL=position; vS=aSolo; vP=p.xyz; vN=mat3(modelMatrix)*normal; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_CAPRICHO + `
-	varying vec3 vP,vN,vL,vS; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); cortaPerto(dist); vec3 N=normalize(vN); APOIO(N,vP)
+	varying vec3 vP,vN,vL,vS; void main(){ if(uEspelho<0.&&vP.y<0.) discard; float dist=length(vP-uCam); if(uAPe<.5) cortaPerto(dist); vec3 N=normalize(vN); APOIO(N,vP)
 		vec2 q=vL.xz; float r1=ruido(q*.23), r2=ruido(q*.8+3.), r3=ruido(q*2.7), borda=vS.x-vS.y+(r2-.5)*1.1+(r3-.5)*.55, w=fwidth(borda)+.05, grama=smoothstep(-w,w,borda), px=smoothstep(320.,115.,dist);
 		// areia
 		float on=sin(vS.x*2.6+r1*7.+r2*2.5), seco=smoothstep(.1,.42,vL.y+(r1-.5)*.16); vec3 ar=mix(${hex("#edcd92")},${hex("#fbe6b6")},smoothstep(-.35,.5,on*.6+r2-.3)); ar=mix(ar,${hex("#fff2cf")},smoothstep(.66,.74,r2)*.6); ar*=1.+(r3-.5)*.07*px; ar=mix(${hex("#cda673")},ar,seco);

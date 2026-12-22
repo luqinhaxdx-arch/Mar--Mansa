@@ -1,23 +1,25 @@
 // ======================================================== câmera em volta do barco
-const NORMAL = { az: 0, el: .085, dist: 24 };
 const num = (k, p) => pedido.has(k) ? +pedido.get(k) : p;
+const NORMAL = { az: 0, el: .085, dist: 24 };
+
 const quer = { az: num("az", 0) * PI / 180, el: pedido.has("el") ? num("el") * PI / 180 : NORMAL.el, dist: num("dist", NORMAL.dist) }, cam = { ...quer };
 let girar = pedido.has("girar"), mexeu = -99;
 const LIM = { el: [.035, 1.36], dist: [7, 60] };
 const prende = () => { quer.el = min(LIM.el[1], max(LIM.el[0], quer.el)), quer.dist = min(LIM.dist[1], max(LIM.dist[0], quer.dist)); };
 const dedos = new Map();
-tela.addEventListener("pointerdown", (e) => { tela.setPointerCapture(e.pointerId), dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
+tela.addEventListener("pointerdown", (e) => { if (aPe.ligado && e.pointerType === "mouse") { if (document.pointerLockElement === tela) return; prendeMouse(); } try { tela.setPointerCapture(e.pointerId); } catch { } dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
 tela.addEventListener("pointermove", (e) => {
 	const d = dedos.get(e.pointerId); if (!d) return;
 	const antes = dedos.size === 2 ? Math.hypot(...[0, 1].map((k) => [...dedos.values()][0][k] - [...dedos.values()][1][k])) : 0;
+	if (aPe.ligado) { if (document.pointerLockElement !== tela) olhar.x += (e.clientX - d[0]) * .005, olhar.y += (e.clientY - d[1]) * .004; d[0] = e.clientX, d[1] = e.clientY; return; }
 	if (dedos.size === 1) quer.az -= (e.clientX - d[0]) * .0062, quer.el += (e.clientY - d[1]) * .0045, mexeu = performance.now();
 	d[0] = e.clientX, d[1] = e.clientY;
 	if (antes) quer.dist *= antes / max(1, Math.hypot(...[0, 1].map((k) => [...dedos.values()][0][k] - [...dedos.values()][1][k])));
 	prende();
 });
 for (const n of ["pointerup", "pointercancel"]) tela.addEventListener(n, (e) => { dedos.delete(e.pointerId), dedos.size || tela.classList.remove("pegou"); });
-tela.addEventListener("wheel", (e) => { e.preventDefault(), quer.dist *= exp(max(-120, min(120, e.deltaY)) * .0012), prende(); }, { passive: false });
-const volta = () => { const v = Math.round(quer.az / (2 * PI)) * 2 * PI; Object.assign(quer, NORMAL, { az: v }), liga(false); };
+tela.addEventListener("wheel", (e) => { e.preventDefault(); if (aPe.ligado) return; quer.dist *= exp(max(-120, min(120, e.deltaY)) * .0012), prende(); }, { passive: false });
+const volta = () => { if (aPe.ligado) return; const v = Math.round(quer.az / (2 * PI)) * 2 * PI; Object.assign(quer, NORMAL, { az: v }), liga(false); };
 const liga = (v) => { girar = v, document.getElementById("bGirar").setAttribute("aria-pressed", v); };
 tela.addEventListener("dblclick", volta);
 const teclas = new Set();
@@ -25,10 +27,11 @@ addEventListener("keydown", (e) => {
 	const k = e.key.toLowerCase(); teclas.add(k);
 	if (k.startsWith("arrow")) e.preventDefault();
 	if (e.repeat) return;
+	if (k === "e") return trocaDeModo(); if (aPe.ligado && "vgbm".includes(k)) return;
 	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "f" && filtraOuNao(), k === "escape" && abre();
 });
 addEventListener("keyup", (e) => teclas.delete(e.key.toLowerCase())), addEventListener("blur", () => teclas.clear());
-document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
+document.getElementById("bPe").onclick = trocaDeModo, document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
 document.getElementById("bBarco").onclick = () => trocaBarco(qual + 1), document.getElementById("bTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
 
 let camVel = 0, primeiro = true;
@@ -81,15 +84,17 @@ function quadro(t, dt, seco) {
 	boia.position.set(entre(px, bx, naAgua), entre(ponta.y - pend - .34, ny, naAgua) + arco, entre(pz, bz, naAgua)), boia.rotation.set(.12 * sin(t * 1.7), 0, -.14 * sin(3 * t) - v * .5);
 	U.uBarco.value.set(0, 0, g), U.uBoia.value.set(bx, bz, suave(.97, 1, naAgua));
 	if (lampiao) lampiao.rotation.set(0, 0, .12 * sin(3 * t) - .34 * fisica.pitch + .2 * v);
+	if (aPe.ligado) amarra(t);
 	boiando.updateMatrixWorld(true), barco.boat.localToWorld(luzB.set(...B.luz)), U.uLamp.value.copy(luzB), halo.position.copy(luzB), halo.visible = U.uForcaLamp.value > .01;
 	const lc = barco.boat.getObjectByName("chalana-lamp"); if (lc) lc.children[1].visible = !(lc.children[2].visible = halo.visible);
 	chuva.visible = tempo.chuva > .02, respingo.visible = v > .02;
-	nada(t), posicionaCamera(dt);
+	nada(t); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size) comandos(dt); aPe.ligado ? cameraAPe(seco ? 1 : dt) : posicionaCamera(dt);
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
-	linhaAr((k, p) => p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
+	linhaAr((k, p) => aPe.ligado ? p.set(0, -40, k) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
 	const L = U.uLuz.value; camSombra.position.set(B.centro + L.x * 14, 1.4 + L.y * 14, L.z * 14), camSombra.lookAt(B.centro, 1.4, 0);
-	const m = B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
+	if (aPe.ligado) { const p = U.uDono.value; camSombra.position.copy(L).multiplyScalar(14).add(p), camSombra.lookAt(p); } // a pé, a sombra viva acompanha o pescador
+	const m = aPe.ligado ? 4 : B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
 	cena.overrideMaterial = null, mexeParticulas(), modoFolha(false), sombreiaPerto(), preparaApoio();
@@ -99,7 +104,7 @@ function quadro(t, dt, seco) {
 
 // ======================================================== mapa, hora e clima
 const $ = (id) => document.getElementById(id), HORAS = { amanhecer: 6.1, dia: 9.35, tarde: 14, entardecer: 17.75, noite: 21 };
-function abre(id) { for (const [p, b] of [["mapa", "bMapa"], ["clima", "bClima"], ["graficos", "bGraficos"]]) { const v = p === id && $(p).hidden; $(p).hidden = !v, $(b).setAttribute("aria-expanded", v); } }
+function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); for (const [p, b] of [["mapa", "bMapa"], ["clima", "bClima"], ["graficos", "bGraficos"]]) { const v = p === id && $(p).hidden; $(p).hidden = !v, $(b).setAttribute("aria-expanded", v); } }
 $("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima"), $("bGraficos").onclick = () => abre("graficos");
 $("rota").innerHTML = REGIOES.map((R, i) => { const a = i / 12 * 2 * PI - PI / 2; return `<button type="button" data-r="${i}" style="left:${50 + Math.sign(cos(a)) * abs(cos(a)) ** .72 * 38}%;top:${50 + Math.sign(sin(a)) * abs(sin(a)) ** 1.8 * 43}%"><i style="background:${R.agua?.[0] || "#0b8a91"}"></i>${R.nome}</button>`; }).join("");
 $("rota").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b && viaja(+b.dataset.r)) matchMedia("(max-width:900px)").matches && abre(); };
@@ -125,7 +130,7 @@ let guardado; const filtraOuNao = () => { guardado ? (Object.assign(Q, guardado)
 let placa = "";
 function letreiro() {
 	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");
-	if (txt === placa) return; placa = txt; const [a, b, c] = txt.split("|"); $("lugar").textContent = a, $("quando").textContent = b, $("dica").textContent = c;
+	$("bPe").hidden = !aPe.ligado && !podeDescer(); if (txt === placa) return; placa = txt; const [a, b, c] = txt.split("|"); $("lugar").textContent = a, $("quando").textContent = b, $("dica").textContent = c;
 	for (const b of $("rota").children) b.toggleAttribute("aria-current", +b.dataset.r === regiaoAgora.id), b.disabled = viagem.etapa !== "pesca";
 	const f = viagem.S / VOLTA_MAR * 2 * PI - PI / 2; $("barquinho").style.left = 50 + cos(f) * 27 + "%", $("barquinho").style.top = 50 + sin(f) * 29 + "%";
 }
@@ -138,6 +143,7 @@ if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)), navega(PARTIDA + .01); for (let i = 0; i < 200; i++) navega(num("indo", 5) / 200), flutua(1 / 60); camVel = viagem.vel; }
 }
+if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;
 function anda(agora) {
