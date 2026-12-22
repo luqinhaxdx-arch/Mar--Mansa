@@ -1,6 +1,6 @@
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
-// comum → clima → ceu → mar → ilhas → regioes → barco → vida → filtro → cena
+// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → regioes → barco → vida → particulas → filtro → cena
 // Nada aqui lê nem grava no navegador: o save do jogo não é tocado.
 const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
 const pedido = new URLSearchParams(location.search);
@@ -46,11 +46,15 @@ const U = {
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
 	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
-	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 }, uCadente: { value: V3() }
+	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 },
+	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
+	uEspelho: { value: 1 }, uPasso: { value: 0 }, uTexto: { value: 0 }, uRelevoOn: { value: 0 }, uOclusao: { value: 0 }, uSuave: { value: 0 }, uSombraOn: { value: 0 }, uTamSombra: { value: 1024 }, uReflexoBom: { value: 0 },
+	uAO: { value: null }, uProf: { value: null }, uSombraIlha: { value: null }, uMIlha: { value: new J.Matrix4() },
+	uTexMato: { value: null }, uTexPedra: { value: null }, uTexAreia: { value: null }, uTexReboco: { value: null }, uTexMadeira: { value: null }, uTexTelha: { value: null }, uRelevo: { value: null }, uFolhas: { value: null }, uCadente: { value: V3() }
 };
 const GLSL_BASE = `
 precision highp float;
-uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel,uBrilha; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
+uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
 float altura(vec2 p){ float h=0., s;
 ${ONDAS.map((o, i) => `s=sin(dot(p,vec2(${n(o.x)},${n(o.z)}))*${n(o.k)}+uFase[${i}]); h+=uAlt[${i}]*(s+.22*s*s-.11);`).join("\n")}
 return h*(1.-smoothstep(60.,220.,length(p))); }
@@ -63,6 +67,15 @@ vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0
 `;
 const material = (vertexShader, fragmentShader, extra = {}, mais) =>
 	new J.ShaderMaterial({ uniforms: mais ? { ...U, ...mais } : U, vertexShader: GLSL_BASE + vertexShader, fragmentShader: GLSL_BASE + fragmentShader, transparent: true, side: 2, ...extra });
+// passe de tela cheia: um retângulo com um sombreador, para filtros e para pintar texturas
+const cenaFiltro = new J.Scene(), camFiltro = new J.OrthographicCamera(-1, 1, 1, -1, 0, 1), chapaFiltro = new J.Mesh(new J.PlaneGeometry(2, 2));
+chapaFiltro.frustumCulled = false, cenaFiltro.add(chapaFiltro);
+const passe = (frag, unis, extra) => new J.ShaderMaterial({
+	uniforms: { uDe: { value: null }, uPx: { value: new J.Vector3() }, ...unis }, depthTest: false, depthWrite: false, blending: 0, ...extra,
+	vertexShader: "varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }", fragmentShader: "precision highp float; varying vec2 vU; uniform sampler2D uDe; uniform vec3 uPx;\n" + frag
+});
+const roda1 = (mat, de, para, l, a) => { mat.uniforms.uDe.value = de, mat.uniforms.uPx.value.set(1 / l, 1 / a, mat.uniforms.uPx.value.z), chapaFiltro.material = mat, motor.setRenderTarget(para), motor.render(cenaFiltro, camFiltro); };
+const alvo = (l, a, o = {}) => new J.WebGLRenderTarget(l, a, { generateMipmaps: false, ...o });
 const poe = (geo, mat, ordem, pai = cena) => { const m = new J.Mesh(geo, mat); m.renderOrder = ordem; m.frustumCulled = false; pai.add(m); return m; };
 const geometria = (p, id, mais = {}) => {
 	const g = new J.BufferGeometry(); g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), id && g.setIndex(id);

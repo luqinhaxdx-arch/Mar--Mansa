@@ -31,7 +31,7 @@ addEventListener("keyup", (e) => teclas.delete(e.key.toLowerCase())), addEventLi
 document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
 document.getElementById("bBarco").onclick = () => trocaBarco(qual + 1), document.getElementById("bTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
 
-let camVel = 0;
+let camVel = 0, primeiro = true;
 function posicionaCamera(dt) {
 	camVel += (viagem.vel - camVel) * (1 - exp(-dt * 1.2));
 	const v = dt * 1.5;
@@ -45,19 +45,22 @@ function posicionaCamera(dt) {
 	const D = cam.dist * (B.meia[0] > 5 ? 1.22 : 1) * (1 + .16 * camVel) / max(.55, estreita), ay = entre(entre(1.25, B.olho, perto), .6, alto), ax = entre(1.1 + B.centro, .3 + B.centro, perto) * (1 - alto);
 	const c = camera.position.set(ax + sin(cam.az) * cos(cam.el) * D, ay + sin(cam.el) * D, cos(cam.az) * cos(cam.el) * D);
 	c.y = max(c.y, altura(c.x, c.z) + .45 + .25 * tempo.agitado);
-	camera.lookAt(ax, ay, 0), camera.updateMatrixWorld();
+	camera.lookAt(ax, ay, 0);
+	if (pedido.has("luneta")) { const a = (num("luneta") - quer.az / GRAU) * GRAU; camera.fov = num("fov", 9), camera.updateProjectionMatrix(), camera.lookAt(c.x + sin(a) * 100, c.y + num("sobe", 2), c.z - cos(a) * 100); } // ?luneta=-18 olha as ilhas de perto, para conferir detalhe
+	camera.updateMatrixWorld();
 	U.uCam.value.copy(c);
 }
 
 // ======================================================== quadro a quadro
-let larg = 0, alt = 0;
+let larg = 0, alt = 0, refazTelas = false;
 function mede() {
-	const w = innerWidth, h = innerHeight, r = min(devicePixelRatio || 1, w * h > 2.5e6 ? 1.25 : 2);
-	if (w * r === larg && h * r === alt) return;
+	const w = innerWidth, h = innerHeight, d = devicePixelRatio || 1, r = Q.nitidez === "alta" ? min(d, w * h > 2.5e6 ? 1.25 : 2) : Q.nitidez === "media" ? min(d, 1) : min(d, 1) * .75;
+	if (w * r === larg && h * r === alt && !refazTelas) return; refazTelas = false;
 	larg = w * r, alt = h * r, motor.setPixelRatio(r), motor.setSize(w, h, false), camera.aspect = w / h, camera.updateProjectionMatrix();
-	reflexo.setSize(Math.ceil(larg / 2), Math.ceil(alt / 2)), U.uTela.value.set(floor(larg), floor(alt), 1), medeFiltro(floor(larg), floor(alt));
+	{ const f = { baixo: 3, medio: 2, alto: 1 }[Q.reflexo], bom = f === 1; reflexo.dispose(), reflexo = new J.WebGLRenderTarget(Math.ceil(larg / f), Math.ceil(alt / f), { generateMipmaps: bom, minFilter: bom ? 1008 : 1006, magFilter: 1006 }), U.uReflexo.value = reflexo.texture, U.uReflexoBom.value = bom ? 1 : 0; }
+	medeApoio(floor(larg), floor(alt)), U.uTela.value.set(floor(larg), floor(alt), 1), medeFiltro(floor(larg), floor(alt));
 }
-const VIES = new J.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), ponta = V3(), luzB = V3();
+const ponta = V3(), luzB = V3();
 // em que pé está a linha: 0 = recolhida na ponta da vara, 1 = na água
 function pesca(t) {
 	const { etapa, t: s } = viagem;
@@ -67,6 +70,7 @@ function pesca(t) {
 	return ["wait", (t * .1) % 1, 1];
 }
 function quadro(t, dt, seco) {
+	trabalha(primeiro || seco || viagem.etapa === "recolhe" && viagem.t > PARTIDA - .1 && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false;
 	U.uT.value = t, mede(), navega(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), flutua(dt), mexeCeu(t);
 	const v = viagem.vel, [etapa, passo1, naAgua] = pesca(t); U.uVel.value = v;
 	boiando.position.set(0, fisica.y - .17 + .05 * v, 0);
@@ -88,8 +92,9 @@ function quadro(t, dt, seco) {
 	const m = B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
-	cena.overrideMaterial = null, uEspelho.value = -1, camera.layers.set(1), camera.layers.enable(2), motor.setClearColor(0, 0), motor.setRenderTarget(reflexo), motor.clear(), motor.render(cena, camera);
-	uEspelho.value = 1, U.uBrilha.value = filtro.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera), passaFiltro(t);
+	cena.overrideMaterial = null, mexeParticulas(), modoFolha(false), preparaApoio();
+	uEspelho.value = -1, camera.layers.set(1), camera.layers.enable(2), Q.reflexo === "alto" && camera.layers.enable(4), motor.setClearColor(0, 0), motor.setRenderTarget(reflexo), motor.clear(), motor.render(cena, camera);
+	uEspelho.value = 1, modoFolha(true), U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera), passaFiltro(t);
 }
 
 // ======================================================== mapa, hora e clima
@@ -101,12 +106,22 @@ $("rota").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b && vi
 for (const b of document.querySelectorAll("[data-hora]")) b.onclick = () => { tempo.hora = HORAS[b.dataset.hora]; };
 for (const b of document.querySelectorAll("[data-tempo]")) b.onclick = () => { tempo.modo = b.dataset.tempo, marca(); };
 $("bRapido").onclick = () => { tempo.rapido = !tempo.rapido, marca(); };
-const marca = () => { for (const b of document.querySelectorAll("[data-tempo]")) b.setAttribute("aria-pressed", b.dataset.tempo === tempo.modo); $("bRapido").setAttribute("aria-pressed", tempo.rapido);
-	for (const b of document.querySelectorAll("[data-brilho]")) b.setAttribute("aria-pressed", b.dataset.brilho === filtro.brilho); $("bGrao").setAttribute("aria-pressed", filtro.grao), $("bGrao").textContent = filtro.grao ? "Ligado" : "Desligado"; };
-for (const b of document.querySelectorAll("[data-brilho]")) b.onclick = () => { filtro.brilho = b.dataset.brilho, marca(); };
-$("bGrao").onclick = () => { filtro.grao = !filtro.grao, marca(); };
-// tecla F: liga e desliga o filtro inteiro, para comparar
-let guardado; const filtraOuNao = () => { guardado ? (Object.assign(filtro, guardado), guardado = null) : (guardado = { brilho: filtro.brilho, grao: filtro.grao }, filtro.brilho = "nao", filtro.grao = false), marca(); };
+const marca = () => { for (const b of document.querySelectorAll("[data-tempo]")) b.setAttribute("aria-pressed", b.dataset.tempo === tempo.modo); $("bRapido").setAttribute("aria-pressed", tempo.rapido); };
+
+// ======================================================== gráficos: quatro níveis prontos e cada recurso separado
+const linhasOpcao = OPCOES.map(([k, nome, v]) => `<div class="op"><span>${nome}</span><div>${Object.entries(v).map(([a, b]) => `<button type="button" data-op="${k}" data-v="${a}" aria-label="${nome}: ${b}">${b}</button>`).join("")}</div></div>`).join("");
+$("niveis").innerHTML = Object.entries(NOME_NIVEL).map(([k, v]) => `<button type="button" data-nivel="${k}">${v}</button>`).join(""), $("opcoes").innerHTML = linhasOpcao;
+function aplica() { // passa as escolhas para os sombreadores
+	const sim = (k) => Q[k] === "sim" ? 1 : 0, T = Q.sombras === "suaves" ? 2048 : 1024;
+	U.uTexto.value = sim("texturas"), U.uRelevoOn.value = sim("relevo"), U.uOclusao.value = sim("oclusao"), U.uSuave.value = Q.sombras === "suaves" ? 1 : 0, U.uSombraOn.value = Q.sombras === "nao" ? 0 : 1, U.uTamSombra.value = T;
+	if (sombra.width !== T) sombra.dispose(), sombra = alvoTx(T, T), sombra.texture.type = 1015, sombra.texture.minFilter = sombra.texture.magFilter = 1003, U.uSombra.value = sombra.texture;
+	refazObra(), refazTelas = apoio.sujo = true;
+	for (const b of document.querySelectorAll("[data-op]")) b.setAttribute("aria-pressed", Q[b.dataset.op] === b.dataset.v);
+	for (const b of document.querySelectorAll("[data-nivel]")) b.setAttribute("aria-pressed", b.dataset.nivel === Q.nivel && OPCOES.every(([k]) => Q[k] === NIVEIS[Q.nivel][k]));
+}
+$("graficos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; b.dataset.nivel ? Object.assign(Q, NIVEIS[b.dataset.nivel], { nivel: b.dataset.nivel }) : Q[b.dataset.op] = b.dataset.v, aplica(); });
+// tecla F: tira e põe tudo de uma vez, para comparar com o visual simples
+let guardado; const filtraOuNao = () => { guardado ? (Object.assign(Q, guardado), guardado = null) : (guardado = { ...Q }, Object.assign(Q, NIVEIS.leve, { nivel: Q.nivel, nitidez: Q.nitidez, brilho: "nao", grao: "nao" })), aplica(); };
 let placa = "";
 function letreiro() {
 	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");
@@ -115,7 +130,7 @@ function letreiro() {
 	const f = viagem.S / VOLTA_MAR * 2 * PI - PI / 2; $("barquinho").style.left = 50 + cos(f) * 27 + "%", $("barquinho").style.top = 50 + sin(f) * 29 + "%";
 }
 
-trocaBarco(num("barco", 0)), liga(girar);
+trocaBarco(num("barco", 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
 if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
@@ -134,8 +149,11 @@ function anda(agora) {
 	if (++conta && agora - desde > 1000) fps.textContent = Math.round(conta * 1000 / (agora - desde)) + " quadros por segundo", conta = 0, desde = agora;
 }
 if (pedido.has("medir")) { // ?medir no endereço: tempo de verdade de cada quadro na placa de vídeo
-	const gl = motor.getContext(), px = new Uint8Array(4), roda = (k) => { const i = performance.now(); while (k--) quadro(12 + k / 60, 1 / 60, true), gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - i; };
-	roda(20), document.title = "medida: " + (roda(120) / 120).toFixed(2) + " ms por quadro em " + larg + "x" + alt;
+	const gl = motor.getContext(), px = new Uint8Array(4), roda = (k) => { const i = performance.now(); while (k--) quadro(12 + k / 60, 1 / 60, true), k % 8 || gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - i; }; // confere a cada 8 quadros: parando em todos, a placa economiza energia e mede errado
+	roda(160), document.title = "medida: " + (roda(320) / 320).toFixed(2) + " ms por quadro em " + larg + "x" + alt;
+}
+{ // desenha uma vez tudo que ainda está escondido, para nada ser preparado no meio da viagem
+	const escondidos = []; cena.traverse((o) => { if (o.isMesh && !o.visible) escondidos.push(o), o.visible = true; }); modoFolha(true); motor.compile(cena, camera); for (const o of escondidos) o.visible = false;
 }
 requestAnimationFrame(anda);
 document.body.classList.add("pronto");

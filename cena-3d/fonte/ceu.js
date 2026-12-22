@@ -52,9 +52,9 @@ function painel(ALT, desenha, frag, ordem, cor) {
 			for (const j of [0, 1]) p.push(sin(a) * R, baixo + j * h, -cos(a) * R), uv.push(i / 64 * (1 - 1 / MEIO) + .5 / MEIO, j);
 			if (i) { const b = i * 2; id.push(b - 2, b, b - 1, b - 1, b, b + 1); }
 		}
-		poe(geometria(p, id, { uv: [uv, 2] }), material(`varying vec2 vUv; varying float vE; void main(){ vUv=uv; vE=degrees(atan(position.y,1500.)); vec3 p=(modelMatrix*vec4(position,1.)).xyz; p.xz+=uCam.xz*.9; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-			`uniform sampler2D uArte; uniform vec3 uSerra[4],uCorNuvem; varying vec2 vUv; varying float vE; void main(){ vec4 t=texture2D(uArte,vUv); ${frag} ${FIM}}`,
-			{ depthWrite: false, depthTest: false }, { uArte: { value: tx } }), ordem, grupo);
+		const m = poe(geometria(p, id, { uv: [uv, 2] }), material(`uniform float uEspelho; varying vec2 vUv; varying float vE; void main(){ vUv=uv; vE=degrees(atan(position.y,1500.)); vec3 p=(modelMatrix*vec4(position,1.)).xyz; p.xz+=uCam.xz*.9; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
+			`uniform sampler2D uArte; uniform vec3 uSerra[4],uCorNuvem; uniform float uEspelho; varying vec2 vUv; varying float vE; void main(){ vec4 t=texture2D(uArte,vUv); ${frag} if(uEspelho<0.) gl_FragColor.a*=.55; ${FIM}}`,
+			{ depthWrite: false, depthTest: false }, { uArte: { value: tx } }), ordem, grupo); ordem > 1 && m.layers.enable(4); // só as serras entram no espelho d'água
 	}
 	return grupo;
 }

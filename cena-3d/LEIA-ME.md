@@ -7,7 +7,7 @@ A cena não lê nem grava o save do jogo.
 |---|---|
 | viajar para outra região | botão "Mapa" (tecla M) e clique no nome |
 | trocar a hora e o clima | botão "Hora e clima" (tecla C) |
-| ligar e desligar o brilho e o granulado | botão "Gráficos"; a tecla F tira e põe o filtro para comparar |
+| escolher a qualidade (Leve, Médio, Alto, Ultra) ou ligar e desligar cada efeito | botão "Gráficos"; a tecla F tira e põe o brilho e o granulado para comparar |
 | girar a câmera | arraste com o mouse, ou setas do teclado |
 | ver de cima | arraste para baixo |
 | aproximar e afastar | roda do mouse |
@@ -21,6 +21,9 @@ A cena não lê nem grava o save do jogo.
 - **Clima** automático (a mesma conta do jogo) ou escolhido: céu limpo, mar agitado, tempestade e neblina.
 - **Viagem:** recolhe a linha, navega com rastro e respingos, chega e lança. Trecho longo passa por um banco de neblina que encurta o caminho.
 - **Filtro por cima da imagem:** brilho nos reflexos da água, no sol e nas luzes da noite (desligado, suave ou forte) e o granulado do jogo de hoje, um pouco mais forte.
+- **Visual Ultra (começa ligado):** texturas e relevo feitos por conta, árvores fractais com folhas recortadas, sombras suaves,
+  sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
+- **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
 - **Não tem (é das próximas etapas):** pesca de verdade, loja, moedas, save, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
@@ -30,13 +33,18 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | Arquivo | O que é |
 |---|---|
 | `comum.js` | ondas, cores, luz e funções usadas pelos sombreadores |
+| `qualidade.js` | os quatro níveis e a lista de ajustes; o estado atual fica em `Q` |
+| `luz.js` | sombras suaves, sombra nos cantos (oclusão) e raios de luz |
+| `texturas.js` | texturas, mapa de relevo e folhas recortadas, desenhados na placa ao abrir |
 | `clima.js` | hora do dia, clima e as tabelas de cor (dia, entardecer, noite, tempestade) |
 | `ceu.js` | céu, sol, lua com a fase do dia, estrelas, nuvens, serras e raio |
 | `mar.js` | água, reflexo, rastro, chuva na água e silhuetas dos peixes |
 | `ilhas.js` | oficina: terra, árvores, casas, faróis, rochas, arcos, cais, veleiros |
+| `arvores.js` | árvores fractais (redonda, pinheiro, palmeira, seca), arbusto, junco e capim |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
 | `vida.js` | gaivotas, chuva e respingos |
+| `particulas.js` | fumaça, respingos, cachoeira, folhas, vaga-lumes, faíscas e poeira de luz |
 | `filtro.js` | brilho (bloom) e granulado; cada sombreador marca no canal alfa o quanto o ponto brilha |
 | `cena.js` | câmera, quadro a quadro, mapa e botões |
 | `pintura.js` | guarda cor e direção das superfícies do barco para a luz ao vivo |
@@ -48,18 +56,19 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 ```bash
 node --expose-internals cena-3d/fonte/extrair.mjs   # só se o jogo atual mudar
 node cena-3d/fonte/montar.mjs
-node cena-3d/fonte/fotos.mjs                        # refaz as fotos de cena-3d/fotos/etapa-2
+node cena-3d/fonte/fotos.mjs                        # refaz as fotos de cena-3d/fotos/ultra
 ```
 
 - **O barco fica sempre no centro; o mundo é que anda** (`viagem.S` = lugar na volta, em metros; 520 m por região).
 - Em `monta(o, L)`, `L(ângulo, distância)` é o ponto visto do barco parado (0 = fundo da vista normal, 90 = direita). O que cairia na rota é empurrado para o lado.
+- As regiões abrem na versão simples e ganham o detalhe aos poucos (`trabalha`), para não travar. A mais próxima vem primeiro.
 - Para ligar a viagem do jogo (etapa 3): `viaja(número da região)` começa e `viagem.etapa` diz em que pé está.
 
 No endereço: `?r=6` região (0 a 11), `&h=21` hora, `&clima=tempestade`, `&indo=10` já navegando há 10 s, `&az=180&el=20&dist=17`
-câmera, `&barco=1`, `&brilho=nao` (ou `suave`, `forte`), `&grao=nao`, `&parado&limpo` para fotos iguais, `&raio` e `?medir` (tempo de cada quadro no título da aba).
+câmera, `&barco=1`, `&brilho=nao` (ou `suave`, `forte`), `&grao=nao`, `&q=leve` (ou `medio`, `alto`, `ultra`) e cada ajuste pelo nome que está em `qualidade.js` (ex.: `&volume=nao`), `&luneta=-18&fov=9` olha as ilhas de perto, `&parado&limpo` para fotos iguais, `&raio` e `?medir` (tempo de cada quadro no título da aba).
 
 **Só a superfície (decisão do dono, 22/12/2026):** o jogo 3D não mostra embaixo d'água, em nenhum ângulo. Sem linha de
 corte e sem vista do fundo; a câmera desce até quase a horizontal, mas fica sempre acima das ondas. Os peixes
 continuam como silhuetas vistas através da superfície: somem na vista rasante e ficam mais fracos quanto mais fundo.
 
-Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/`.
+Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`.

@@ -1,22 +1,20 @@
 // ======================================================== barco e pescador (os modelos do jogo, com luz ao vivo)
 const alvoTx = (l, a) => { const r = new J.WebGLRenderTarget(l, a); r.texture.generateMipmaps = false; return r; };
-const sombra = alvoTx(1024, 1024), reflexo = alvoTx(8, 8), matBarco = {};
+let sombra = alvoTx(1024, 1024), reflexo = alvoTx(8, 8); const matBarco = {};
 sombra.texture.type = 1015, sombra.texture.minFilter = sombra.texture.magFilter = 1003;
 U.uSombra.value = sombra.texture, U.uReflexo.value = reflexo.texture;
 const camSombra = new J.OrthographicCamera(-6, 6, 6, -6, .1, 30);
 camSombra.layers.set(1);
 const VS_PELE = `uniform float uEspelho; varying vec3 vP,vN,vCor; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`;
 J.pele.material = material(VS_PELE, `
-	uniform float uEspelho; uniform vec3 uLuz; uniform sampler2D uSombra; uniform mat4 uMSombra; varying vec3 vP,vN,vCor;
+	${GLSL_SOMBRA} uniform vec3 uLuz; varying vec3 vP,vN,vCor;
 	void main(){
 		if(uEspelho<0.&&vP.y<.02) discard;
 		vec3 N=normalize(vN), V=normalize(uCam-vP); if(dot(N,V)<0.) N=-N;
-		vec4 s=uMSombra*vec4(vP+N*.035,1.); float so=0.;
-		for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) so+=step(texture2D(uSombra,s.xy+vec2(i,j)/900.).r+.0022,s.z);
-		so=1.-so/9.;
+		vec4 s=uMSombra*vec4(vP+N*.035,1.); float so=sombraBarco(s.xyz,.0022), ao=oclusao();
 		// mesma receita de luz do jogo de hoje; a segunda luz é o sol do horizonte, para o barco ficar bonito também por trás
 		vec3 L2=normalize(vec3(uSol.x,.62,uSol.z)); float t=dot(N,uLuz), t2=dot(N,L2);
-		float k=clamp(.36+.17*N.y+max(.62*max(t,0.)*mix(.35,1.,so),.5*max(t2,0.))+.08*t,.19,1.25);
+		float k=clamp(.36+.17*N.y+max(.62*max(t,0.)*mix(.35,1.,so),.5*max(t2,0.))+.08*t,.19,1.25)*mix(.45,1.,ao);
 		float b=pow(max(0.,dot(N,normalize(uLuz+V))),26.)*.1*so;
 		float borda=pow(1.-abs(dot(N,V)),4.)*max(0.,N.y+.25)*.2, baixo=clamp(-N.y,0.,1.)*.035;
 		vec3 c=vec3(vCor.r*k*1.11+b+borda+.004, vCor.g*(k*.93+.09)+b*.9+borda+baixo*.52+.008, vCor.b*(k*.76+.26)+b*.72+borda+baixo+.015);

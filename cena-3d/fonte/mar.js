@@ -12,7 +12,7 @@
 	const g = new J.BufferGeometry();
 	g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), g.setIndex(id);
 	poe(g, material(`varying vec3 vP; void main(){ vP=position; vP.y=altura(vP.xz); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`, `
-	uniform sampler2D uSombra,uReflexo; uniform mat4 uMSombra; uniform vec3 uTela,uBarco,uCasco,uBoia,uAstro,uCorAstro,uCorAgua; uniform float uForcaAgua; varying vec3 vP;
+	${GLSL_SOMBRA} uniform sampler2D uReflexo; uniform float uReflexoBom; uniform vec3 uBarco,uCasco,uBoia,uAstro,uCorAstro,uCorAgua; uniform float uForcaAgua; varying vec3 vP;
 	// linhas claras das cristas, como as faixas desenhadas do jogo, mas presas na água (não giram com a câmera)
 	float relevo(vec2 p,float esc){
 		vec2 q=p/esc; q+=.55*vec2(ruido(q*.7+uT*.05),ruido(q*.7+7.3-uT*.04));
@@ -55,10 +55,13 @@
 		c=mix(c,mix(uCorAstro,${hex("#fffee6")},.65-.4*uHora.y),cint*.95);
 		// barco: reflexo, sombra e espuma em volta do casco
 		vec2 uv=gl_FragCoord.xy/uTela.xy; float on=ruido(vP.xz*4.+uT*.8)-.5;
-		float lg2=smoothstep(25.,180.,dist), on2=ruido(vec2(vP.x*.35,vP.z*.12)+uT*.35)-.5; vec2 ds=mix(vec2(on*.012,on*.004),vec2(on2*.008,abs(on2)*.045+on*.006),lg2); vec4 rf=(texture2D(uReflexo,uv+ds)*2.+texture2D(uReflexo,uv+ds*1.5+vec2(.0012,.003))+texture2D(uReflexo,uv+ds*.6-vec2(.0012,.003)))*.25; c=mix(c,rf.rgb/max(rf.a,.001)*vec3(.62,.86,.9),rf.a*mix(.42,.34,smoothstep(25.,90.,dist))*(1.-.4*uHora.z));
+		float lg2=smoothstep(25.,180.,dist), on2=ruido(vec2(vP.x*.35,vP.z*.12)+uT*.35)-.5; vec2 ds=mix(vec2(on*.012,on*.004),vec2(on2*.008,abs(on2)*.045+on*.006),lg2); float forca=mix(.42,.34,smoothstep(25.,90.,dist)), lr=0.;
+		if(uReflexoBom>.5){ // espelho d'água: entorta com a inclinação da onda, borra com a distância e a agitação, e reflete mais quanto mais rasante o olhar
+			vec2 inc=vec2(altura(vP.xz+vec2(.35,0.))-al,altura(vP.xz+vec2(0.,.35))-al); ds=ds*.55+inc*vec2(.09,.13)*smoothstep(160.,12.,dist); lr=clamp(.35+dist*.004+uAgitado*1.6+abs(on)*.7,0.,4.); forca=mix(forca*1.02,.62,pow(1.-clamp(e,0.,1.),14.))*(1.-.3*uAgitado); }
+		vec4 rf=(textureLod(uReflexo,uv+ds,lr)*2.+textureLod(uReflexo,uv+ds*1.5+vec2(.0012,.003),lr)+textureLod(uReflexo,uv+ds*.6-vec2(.0012,.003),lr))*.25; c=mix(c,rf.rgb/max(rf.a,.001)*mix(vec3(.62,.86,.9),vec3(.74,.92,.94),uReflexoBom),rf.a*forca*(1.-.4*uHora.z));
 		vec4 s=uMSombra*vec4(vP,1.); vec2 b=vP.xz-uBarco.xy; float ca=cos(uBarco.z), sa=sin(uBarco.z);
 		vec2 q=vec2(ca*b.x-sa*b.y,sa*b.x+ca*b.y); q.x-=uCasco.x;
-		if(all(lessThan(abs(s.xy-.5),vec2(.5)))) c*=1.-.34*(1.-.85*uEscuro)*step(texture2D(uSombra,s.xy).r,.999)*step(texture2D(uSombra,s.xy).r+.002,s.z);
+		c*=1.-.34*(1.-.85*uEscuro)*(1.-sombraBarco(s.xyz,.002)); if(dist>40.) c*=1.-.3*(1.-.8*uEscuro)*(1.-sombraIlha(vP));
 		float fx=q.x/uCasco.y, lz=uCasco.z*sqrt(max(0.,1.-pow(max(0.,fx),1.9)))*(1.-.36*smoothstep(-.5,-1.,fx));
 		float dc=fx>1.?length(vec2(q.x-uCasco.y,q.y)):fx<-1.?length(vec2(q.x+uCasco.y,max(0.,abs(q.y)-uCasco.z*.64))):abs(q.y)-lz;
 		c*=1.-.3*exp(-max(dc,0.)*2.2);
