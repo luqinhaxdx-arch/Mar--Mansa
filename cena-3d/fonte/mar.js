@@ -50,8 +50,9 @@
 		float lg=.05+.12*smoothstep(150.,8.,dist), alvo=exp(-lado*lado/(lg*lg))*frente*smoothstep(.26,.1,e)*(1.-uHora.z*.93)*mix(1.,.8,uHora.x);
 		vec2 gl=vec2(S.x*vP.x+S.y*vP.z,S.x*vP.z-S.y*vP.x)/max(1.,dist*.03);
 		float br=ruido(gl*vec2(3.4,.8)+vec2(uT*.5,uT*.12))*.62+ruido(gl*vec2(7.,1.9)-uT*vec2(.4,.2))*.38;
+		float cint=smoothstep(.7,.75,br+alvo*.13)*alvo, luzir=cint+alvo*.1*smoothstep(10.,120.,dist)+f.x*.1*(1.-.5*L); // luzir = quanto este ponto brilha no filtro
 		c=mix(c,uCorAstro,alvo*.28*smoothstep(10.,120.,dist));
-		c=mix(c,mix(uCorAstro,${hex("#fffee6")},.65-.4*uHora.y),smoothstep(.7,.75,br+alvo*.13)*alvo*.95);
+		c=mix(c,mix(uCorAstro,${hex("#fffee6")},.65-.4*uHora.y),cint*.95);
 		// barco: reflexo, sombra e espuma em volta do casco
 		vec2 uv=gl_FragCoord.xy/uTela.xy; float on=ruido(vP.xz*4.+uT*.8)-.5;
 		float lg2=smoothstep(25.,180.,dist), on2=ruido(vec2(vP.x*.35,vP.z*.12)+uT*.35)-.5; vec2 ds=mix(vec2(on*.012,on*.004),vec2(on2*.008,abs(on2)*.045+on*.006),lg2); vec4 rf=(texture2D(uReflexo,uv+ds)*2.+texture2D(uReflexo,uv+ds*1.5+vec2(.0012,.003))+texture2D(uReflexo,uv+ds*.6-vec2(.0012,.003)))*.25; c=mix(c,rf.rgb/max(rf.a,.001)*vec3(.62,.86,.9),rf.a*mix(.42,.34,smoothstep(25.,90.,dist))*(1.-.4*uHora.z));
@@ -79,13 +80,14 @@
 			float d2=length(fract(g2)-.3-.4*vec2(s1,s0))/(k==0?1.3:2.1); c=mix(c,${hex("#cafaff")},uChuva*(1.-a)*.3*(1.-smoothstep(.012,.03+dist*.0012,abs(d2-a*.2)))*smoothstep(60.,18.,dist)*step(.5,s1)); } }
 		// pontinhos de luz do mar à noite
 		if(uHora.x>.05){ vec2 g3=M*.62+vec2(0.,uT*.05), ci=floor(g3); float s0=sorte(ci+2.), pis=pow(.5+.5*sin(s0*50.+uT*(.7+s0)),3.), d3=length(fract(g3)-.2-.6*vec2(sorte(ci+8.),sorte(ci+4.)));
+			luzir+=uHora.x*step(.62,s0)*pis*(1.-smoothstep(.02,.1,d3))*smoothstep(75.,20.,dist);
 			c+=uHora.x*step(.62,s0)*pis*(${hex("#00b4fe")}*.5*(1.-smoothstep(.0,.13,d3))+${hex("#72fff4")}*(1.-smoothstep(.02,.045,d3)))*smoothstep(75.,20.,dist); }
 		// clarão do lampião em volta do barco
 		if(uForcaLamp>.01){ vec2 dl=vP.xz-uLamp.xz; float fl=1./(1.+dot(dl,dl)*.16), tr=smoothstep(.42,.62,ruido(vP.xz*vec2(1.6,5.)+vec2(uT*.5,uT*.3)));
-			c+=${hex("#ffa845")}*uForcaLamp*fl*(.13+.4*tr*smoothstep(.5,.1,e)); }
+			c+=${hex("#ffa845")}*uForcaLamp*fl*(.13+.4*tr*smoothstep(.5,.1,e)); luzir+=uForcaLamp*fl*tr*.35*smoothstep(.5,.1,e); }
 		c+=${hex("#b3cbff")}*uRaio.x*.09;
 		c=mix(c,uCeu[0],.55*smoothstep(500.,2100.,dist)); c=nevoa(c,dist,0.);
-		gl_FragColor=vec4(c,1.);${FIM}}`), 2);
+		gl_FragColor=vec4(c,1.-clamp(luzir,0.,1.)*(1.-.8*uNevoa)*uBrilha);${FIM}}`, { blending: 0 }), 2);
 }
 
 // ======================================================== peixes em silhueta

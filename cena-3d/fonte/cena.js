@@ -25,7 +25,7 @@ addEventListener("keydown", (e) => {
 	const k = e.key.toLowerCase(); teclas.add(k);
 	if (k.startsWith("arrow")) e.preventDefault();
 	if (e.repeat) return;
-	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "escape" && abre();
+	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "f" && filtraOuNao(), k === "escape" && abre();
 });
 addEventListener("keyup", (e) => teclas.delete(e.key.toLowerCase())), addEventListener("blur", () => teclas.clear());
 document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
@@ -55,7 +55,7 @@ function mede() {
 	const w = innerWidth, h = innerHeight, r = min(devicePixelRatio || 1, w * h > 2.5e6 ? 1.25 : 2);
 	if (w * r === larg && h * r === alt) return;
 	larg = w * r, alt = h * r, motor.setPixelRatio(r), motor.setSize(w, h, false), camera.aspect = w / h, camera.updateProjectionMatrix();
-	reflexo.setSize(Math.ceil(larg / 2), Math.ceil(alt / 2)), U.uTela.value.set(floor(larg), floor(alt), 1);
+	reflexo.setSize(Math.ceil(larg / 2), Math.ceil(alt / 2)), U.uTela.value.set(floor(larg), floor(alt), 1), medeFiltro(floor(larg), floor(alt));
 }
 const VIES = new J.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), ponta = V3(), luzB = V3();
 // em que pé está a linha: 0 = recolhida na ponta da vara, 1 = na água
@@ -89,19 +89,24 @@ function quadro(t, dt, seco) {
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
 	cena.overrideMaterial = null, uEspelho.value = -1, camera.layers.set(1), camera.layers.enable(2), motor.setClearColor(0, 0), motor.setRenderTarget(reflexo), motor.clear(), motor.render(cena, camera);
-	uEspelho.value = 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera);
+	uEspelho.value = 1, U.uBrilha.value = filtro.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera), passaFiltro(t);
 }
 
 // ======================================================== mapa, hora e clima
 const $ = (id) => document.getElementById(id), HORAS = { amanhecer: 6.1, dia: 9.35, tarde: 14, entardecer: 17.75, noite: 21 };
-function abre(id) { for (const p of ["mapa", "clima"]) { const v = p === id && $(p).hidden; $(p).hidden = !v, $(p === "mapa" ? "bMapa" : "bClima").setAttribute("aria-expanded", v); } }
-$("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima");
+function abre(id) { for (const [p, b] of [["mapa", "bMapa"], ["clima", "bClima"], ["graficos", "bGraficos"]]) { const v = p === id && $(p).hidden; $(p).hidden = !v, $(b).setAttribute("aria-expanded", v); } }
+$("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima"), $("bGraficos").onclick = () => abre("graficos");
 $("rota").innerHTML = REGIOES.map((R, i) => { const a = i / 12 * 2 * PI - PI / 2; return `<button type="button" data-r="${i}" style="left:${50 + Math.sign(cos(a)) * abs(cos(a)) ** .72 * 38}%;top:${50 + Math.sign(sin(a)) * abs(sin(a)) ** 1.8 * 43}%"><i style="background:${R.agua?.[0] || "#0b8a91"}"></i>${R.nome}</button>`; }).join("");
 $("rota").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b && viaja(+b.dataset.r)) matchMedia("(max-width:900px)").matches && abre(); };
 for (const b of document.querySelectorAll("[data-hora]")) b.onclick = () => { tempo.hora = HORAS[b.dataset.hora]; };
 for (const b of document.querySelectorAll("[data-tempo]")) b.onclick = () => { tempo.modo = b.dataset.tempo, marca(); };
 $("bRapido").onclick = () => { tempo.rapido = !tempo.rapido, marca(); };
-const marca = () => { for (const b of document.querySelectorAll("[data-tempo]")) b.setAttribute("aria-pressed", b.dataset.tempo === tempo.modo); $("bRapido").setAttribute("aria-pressed", tempo.rapido); };
+const marca = () => { for (const b of document.querySelectorAll("[data-tempo]")) b.setAttribute("aria-pressed", b.dataset.tempo === tempo.modo); $("bRapido").setAttribute("aria-pressed", tempo.rapido);
+	for (const b of document.querySelectorAll("[data-brilho]")) b.setAttribute("aria-pressed", b.dataset.brilho === filtro.brilho); $("bGrao").setAttribute("aria-pressed", filtro.grao), $("bGrao").textContent = filtro.grao ? "Ligado" : "Desligado"; };
+for (const b of document.querySelectorAll("[data-brilho]")) b.onclick = () => { filtro.brilho = b.dataset.brilho, marca(); };
+$("bGrao").onclick = () => { filtro.grao = !filtro.grao, marca(); };
+// tecla F: liga e desliga o filtro inteiro, para comparar
+let guardado; const filtraOuNao = () => { guardado ? (Object.assign(filtro, guardado), guardado = null) : (guardado = { brilho: filtro.brilho, grao: filtro.grao }, filtro.brilho = "nao", filtro.grao = false), marca(); };
 let placa = "";
 function letreiro() {
 	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");

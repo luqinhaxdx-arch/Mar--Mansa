@@ -218,7 +218,8 @@ const peleIlha = material(`attribute vec2 aMais; uniform float uEspelho; varying
 		c+=${hex("#b3cbff")}*uRaio.x*(.05+.12*max(0.,N.y));
 		if(vM.x<.5||vM.x>1.5||uEscuro<.3) c=mix(c,uCorBruma,(1.-exp(-max(0.,dist-90.)/780.))*mix(1.,.62,smoothstep(0.,60.,vP.y))); else c=mix(c,uCorBruma,.12);
 		c=nevoa(c,dist,vP.y);
-		float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re); // no reflexo da água as ilhas ficam mais leves que o barco${FIM}}`, { vertexColors: true, blending: 0 }, { uEspelho });
+		float re=uEspelho<0.?.5:1.; float ace=vM.x>.5&&vM.x<1.5?smoothstep(.25,.6,uEscuro)*.8:vM.x>1.5&&vM.x<2.5?.3*uEscuro:0.; // janelas, faróis e cristais acesos brilham no filtro
+		gl_FragColor=vec4(c*re,uEspelho<0.?re:1.-ace*uBrilha*(1.-.6*uNevoa)); // no reflexo da água as ilhas ficam mais leves que o barco${FIM}}`, { vertexColors: true, blending: 0 }, { uEspelho });
 const pelePraia = material(`attribute vec3 aPraia; varying vec3 vP,vU; void main(){ vec4 p=modelMatrix*vec4(position,1.); p.y=altura(p.xz)+.06+.0012*length(p.xz-uCam.xz); vP=p.xyz; vU=aPraia; gl_Position=projectionMatrix*viewMatrix*p; }`, `
 	uniform vec3 uCorAgua; uniform float uForcaAgua; varying vec3 vP,vU;
 	void main(){ float dist=length(vP-uCam), u=vU.x, m=u*vU.y; vec2 q=vP.xz+uVi.xz; float r1=ruido(q*.55+vec2(uT*.12,0.)), r2=ruido(q*1.7-vec2(0.,uT*.2)), v=u<0.?0.:1.;

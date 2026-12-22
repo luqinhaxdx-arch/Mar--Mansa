@@ -43,10 +43,13 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 <section class="painel" id="mapa" aria-label="Mapa do Mar Aberto" hidden><h2>Para onde vamos?</h2><div style="position:relative"><div id="rota"></div><div id="barquinho"></div></div></section>
 <section class="painel" id="clima" aria-label="Hora e clima" hidden><h2>Hora do dia</h2><div class="linha"><button type="button" data-hora="amanhecer">Amanhecer</button><button type="button" data-hora="dia">Manhã</button><button type="button" data-hora="tarde">Tarde</button><button type="button" data-hora="entardecer">Entardecer</button><button type="button" data-hora="noite">Noite</button><button type="button" id="bRapido">Tempo acelerado</button></div>
 <h2>Clima</h2><div class="linha"><button type="button" data-tempo="auto">Automático</button><button type="button" data-tempo="limpo">Céu limpo</button><button type="button" data-tempo="agitado">Mar agitado</button><button type="button" data-tempo="tempestade">Tempestade</button><button type="button" data-tempo="neblina">Neblina</button></div></section>
+<section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Brilho da luz</h2><div class="linha"><button type="button" data-brilho="nao">Desligado</button><button type="button" data-brilho="suave">Suave</button><button type="button" data-brilho="forte">Forte</button></div>
+<h2>Granulado</h2><div class="linha"><button type="button" id="bGrao"></button></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
 <div class="barra">
 <button id="bMapa" type="button" aria-expanded="false">Mapa</button>
 <button id="bClima" type="button" aria-expanded="false">Hora e clima</button>
+<button id="bGraficos" type="button" aria-expanded="false">Gráficos</button>
 <button id="bNormal" type="button">Vista normal</button>
 <button id="bGirar" type="button" aria-pressed="false">Girar sozinho</button>
 <button id="bBarco" type="button">Barco: <span></span></button>
@@ -12046,7 +12049,7 @@ return { pele: pele, pintar: yl, WebGLRenderer: el, Scene: ci, Group: ai, Mesh: 
 })();
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
-// comum → clima → ceu → mar → ilhas → regioes → barco → vida → cena
+// comum → clima → ceu → mar → ilhas → regioes → barco → vida → filtro → cena
 // Nada aqui lê nem grava no navegador: o save do jogo não é tocado.
 const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
 const pedido = new URLSearchParams(location.search);
@@ -12092,11 +12095,11 @@ const U = {
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
 	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
-	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uCadente: { value: V3() }
+	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 }, uCadente: { value: V3() }
 };
 const GLSL_BASE = `
 precision highp float;
-uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
+uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel,uBrilha; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
 float altura(vec2 p){ float h=0., s;
 ${ONDAS.map((o, i) => `s=sin(dot(p,vec2(${n(o.x)},${n(o.z)}))*${n(o.k)}+uFase[${i}]); h+=uAlt[${i}]*(s+.22*s*s-.11);`).join("\n")}
 return h*(1.-smoothstep(60.,220.,length(p))); }
@@ -12200,7 +12203,7 @@ const ceu = poe(new J.SphereGeometry(2500, 48, 32), material(
 	  c=mix(c,cb,m*min(1.,T*1.4)); } }
 	 float rz=exp(-pow(abs(mod(az-uRaio.y+540.,360.)-180.)/26.,2.)); c+=${hex("#b3cbff")}*uRaio.x*(.05+.3*rz)*smoothstep(-2.,3.,e0);
 	 c=mix(c,uCorNevoa,uNevoa*(1.-smoothstep(1.,13.+9.*uNevoa,e0))*.97);
-	 gl_FragColor=vec4(c,1.);${FIM}}`, { depthWrite: false, depthTest: false }), 0);
+	 gl_FragColor=vec4(c,1.-uBrilha*(1.-uNevoa)*(.55*(1.-smoothstep(1.,1.3,a))*sol+.1*(1.-smoothstep(1.,1.3,b))*lua));${FIM}}`, { depthWrite: false, depthTest: false, blending: 0 }), 0);
 
 // ======================================================== nuvens e serras: os desenhos do jogo numa volta de 360 graus
 // As serras guardam só "que parte é" em cada canal; a cor entra ao vivo, então elas acompanham a hora do dia.
@@ -12321,8 +12324,9 @@ function mexeCeu(t) {
 		float lg=.05+.12*smoothstep(150.,8.,dist), alvo=exp(-lado*lado/(lg*lg))*frente*smoothstep(.26,.1,e)*(1.-uHora.z*.93)*mix(1.,.8,uHora.x);
 		vec2 gl=vec2(S.x*vP.x+S.y*vP.z,S.x*vP.z-S.y*vP.x)/max(1.,dist*.03);
 		float br=ruido(gl*vec2(3.4,.8)+vec2(uT*.5,uT*.12))*.62+ruido(gl*vec2(7.,1.9)-uT*vec2(.4,.2))*.38;
+		float cint=smoothstep(.7,.75,br+alvo*.13)*alvo, luzir=cint+alvo*.1*smoothstep(10.,120.,dist)+f.x*.1*(1.-.5*L); // luzir = quanto este ponto brilha no filtro
 		c=mix(c,uCorAstro,alvo*.28*smoothstep(10.,120.,dist));
-		c=mix(c,mix(uCorAstro,${hex("#fffee6")},.65-.4*uHora.y),smoothstep(.7,.75,br+alvo*.13)*alvo*.95);
+		c=mix(c,mix(uCorAstro,${hex("#fffee6")},.65-.4*uHora.y),cint*.95);
 		// barco: reflexo, sombra e espuma em volta do casco
 		vec2 uv=gl_FragCoord.xy/uTela.xy; float on=ruido(vP.xz*4.+uT*.8)-.5;
 		float lg2=smoothstep(25.,180.,dist), on2=ruido(vec2(vP.x*.35,vP.z*.12)+uT*.35)-.5; vec2 ds=mix(vec2(on*.012,on*.004),vec2(on2*.008,abs(on2)*.045+on*.006),lg2); vec4 rf=(texture2D(uReflexo,uv+ds)*2.+texture2D(uReflexo,uv+ds*1.5+vec2(.0012,.003))+texture2D(uReflexo,uv+ds*.6-vec2(.0012,.003)))*.25; c=mix(c,rf.rgb/max(rf.a,.001)*vec3(.62,.86,.9),rf.a*mix(.42,.34,smoothstep(25.,90.,dist))*(1.-.4*uHora.z));
@@ -12350,13 +12354,14 @@ function mexeCeu(t) {
 			float d2=length(fract(g2)-.3-.4*vec2(s1,s0))/(k==0?1.3:2.1); c=mix(c,${hex("#cafaff")},uChuva*(1.-a)*.3*(1.-smoothstep(.012,.03+dist*.0012,abs(d2-a*.2)))*smoothstep(60.,18.,dist)*step(.5,s1)); } }
 		// pontinhos de luz do mar à noite
 		if(uHora.x>.05){ vec2 g3=M*.62+vec2(0.,uT*.05), ci=floor(g3); float s0=sorte(ci+2.), pis=pow(.5+.5*sin(s0*50.+uT*(.7+s0)),3.), d3=length(fract(g3)-.2-.6*vec2(sorte(ci+8.),sorte(ci+4.)));
+			luzir+=uHora.x*step(.62,s0)*pis*(1.-smoothstep(.02,.1,d3))*smoothstep(75.,20.,dist);
 			c+=uHora.x*step(.62,s0)*pis*(${hex("#00b4fe")}*.5*(1.-smoothstep(.0,.13,d3))+${hex("#72fff4")}*(1.-smoothstep(.02,.045,d3)))*smoothstep(75.,20.,dist); }
 		// clarão do lampião em volta do barco
 		if(uForcaLamp>.01){ vec2 dl=vP.xz-uLamp.xz; float fl=1./(1.+dot(dl,dl)*.16), tr=smoothstep(.42,.62,ruido(vP.xz*vec2(1.6,5.)+vec2(uT*.5,uT*.3)));
-			c+=${hex("#ffa845")}*uForcaLamp*fl*(.13+.4*tr*smoothstep(.5,.1,e)); }
+			c+=${hex("#ffa845")}*uForcaLamp*fl*(.13+.4*tr*smoothstep(.5,.1,e)); luzir+=uForcaLamp*fl*tr*.35*smoothstep(.5,.1,e); }
 		c+=${hex("#b3cbff")}*uRaio.x*.09;
 		c=mix(c,uCeu[0],.55*smoothstep(500.,2100.,dist)); c=nevoa(c,dist,0.);
-		gl_FragColor=vec4(c,1.);${FIM}}`), 2);
+		gl_FragColor=vec4(c,1.-clamp(luzir,0.,1.)*(1.-.8*uNevoa)*uBrilha);${FIM}}`, { blending: 0 }), 2);
 }
 
 // ======================================================== peixes em silhueta
@@ -12628,7 +12633,8 @@ const peleIlha = material(`attribute vec2 aMais; uniform float uEspelho; varying
 		c+=${hex("#b3cbff")}*uRaio.x*(.05+.12*max(0.,N.y));
 		if(vM.x<.5||vM.x>1.5||uEscuro<.3) c=mix(c,uCorBruma,(1.-exp(-max(0.,dist-90.)/780.))*mix(1.,.62,smoothstep(0.,60.,vP.y))); else c=mix(c,uCorBruma,.12);
 		c=nevoa(c,dist,vP.y);
-		float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re); // no reflexo da água as ilhas ficam mais leves que o barco${FIM}}`, { vertexColors: true, blending: 0 }, { uEspelho });
+		float re=uEspelho<0.?.5:1.; float ace=vM.x>.5&&vM.x<1.5?smoothstep(.25,.6,uEscuro)*.8:vM.x>1.5&&vM.x<2.5?.3*uEscuro:0.; // janelas, faróis e cristais acesos brilham no filtro
+		gl_FragColor=vec4(c*re,uEspelho<0.?re:1.-ace*uBrilha*(1.-.6*uNevoa)); // no reflexo da água as ilhas ficam mais leves que o barco${FIM}}`, { vertexColors: true, blending: 0 }, { uEspelho });
 const pelePraia = material(`attribute vec3 aPraia; varying vec3 vP,vU; void main(){ vec4 p=modelMatrix*vec4(position,1.); p.y=altura(p.xz)+.06+.0012*length(p.xz-uCam.xz); vP=p.xyz; vU=aPraia; gl_Position=projectionMatrix*viewMatrix*p; }`, `
 	uniform vec3 uCorAgua; uniform float uForcaAgua; varying vec3 vP,vU;
 	void main(){ float dist=length(vP-uCam), u=vU.x, m=u*vU.y; vec2 q=vP.xz+uVi.xz; float r1=ruido(q*.55+vec2(uT*.12,0.)), r2=ruido(q*1.7-vec2(0.,uT*.2)), v=u<0.?0.:1.;
@@ -12922,6 +12928,63 @@ const boia = J.grupo(); cena.add(boia);
 		`varying vec2 vU; varying float vA; void main(){ float d=length(vU); if(d>1.) discard; gl_FragColor=vec4(mix(${hex("#f2fff7")},${hex("#8fb9cf")},uEscuro),vA*smoothstep(1.,.55,d));${FIM}}`, { depthWrite: false }), 6.5);
 }
 
+// ======================================================== filtro por cima de tudo: brilho (bloom) e granulado
+// A cena é desenhada na tela como sempre; aqui ela é copiada, os pontos de luz são espalhados e voltam somados.
+// Quem brilha é escolhido em cada sombreador: a água e o sol marcam a própria luz no canal alfa (1 = sem brilho).
+// Com os dois desligados nada disto roda e a imagem é a de antes.
+const FORCAS = { nao: 0, suave: .62, forte: 1.15 };
+const filtro = { brilho: pedido.get("brilho") in FORCAS ? pedido.get("brilho") : "suave", grao: pedido.get("grao") !== "nao", passos: [], copia: null };
+{
+	// o mesmo granulado do jogo de hoje: quadradinho de 192 pontos claros e escuros, sorteado igual
+	const L = 192, tl = document.createElement("canvas"), c = tl.getContext("2d"), r = J.sorteio(515); tl.width = tl.height = L;
+	const d = c.createImageData(L, L);
+	for (let i = 0; i < d.data.length; i += 4) { const t = r() + r() - 1; d.data[i] = 128 + t * 127, d.data[i + 3] = 255; }
+	c.putImageData(d, 0, 0), filtro.areia = new J.Texture(tl), filtro.areia.wrapS = filtro.areia.wrapT = 1000, filtro.areia.minFilter = filtro.areia.magFilter = 1003, filtro.areia.generateMipmaps = false, filtro.areia.needsUpdate = true;
+}
+const cenaFiltro = new J.Scene(), camFiltro = new J.OrthographicCamera(-1, 1, 1, -1, 0, 1), chapaFiltro = new J.Mesh(new J.PlaneGeometry(2, 2)), semMovimento = matchMedia("(prefers-reduced-motion:reduce)");
+chapaFiltro.frustumCulled = false, cenaFiltro.add(chapaFiltro);
+const passe = (frag, unis, extra) => new J.ShaderMaterial({
+	uniforms: { uDe: { value: null }, uPx: { value: V3() }, ...unis }, depthTest: false, depthWrite: false, blending: 0, ...extra,
+	vertexShader: "varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }", fragmentShader: "precision highp float; varying vec2 vU; uniform sampler2D uDe; uniform vec3 uPx;\n" + frag
+});
+// 1) separa a luz: o que a água e o sol marcaram e, no escuro, tudo que for claro (janelas, faróis, lampião, lua)
+const pSepara = passe(`uniform float uNoite;
+	vec3 luz(vec2 u){ vec4 t=texture2D(uDe,u); vec3 c=pow(t.rgb,vec3(2.2)); float l=dot(c,vec3(.3,.55,.15));
+		return c*((1.-t.a)*2.6+smoothstep(mix(.8,.35,uNoite),1.1,l)*mix(.12,.55,uNoite)); }
+	void main(){ gl_FragColor=vec4((luz(vU+uPx.xy*vec2(.5,.5))+luz(vU+uPx.xy*vec2(-.5,.5))+luz(vU+uPx.xy*vec2(.5,-.5))+luz(vU+uPx.xy*vec2(-.5,-.5)))*.25,1.); }`, { uNoite: U.uEscuro });
+// 2) espalha: vai encolhendo e borrando, depois volta somando os tamanhos
+const pDesce = passe(`void main(){ vec3 c=texture2D(uDe,vU).rgb*4.; for(int i=0;i<4;i++) c+=texture2D(uDe,vU+uPx.xy*vec2(i<2?-1.:1.,i==0||i==2?-1.:1.)).rgb; gl_FragColor=vec4(c/8.,1.); }`);
+const pSobe = passe(`void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec2 s=vec2(i<2?-1.:1.,i==0||i==2?-1.:1.); c+=texture2D(uDe,vU+uPx.xy*s*.5).rgb*2.+texture2D(uDe,vU+uPx.xy*(i==0?vec2(-1.,0.):i==1?vec2(1.,0.):i==2?vec2(0.,1.):vec2(0.,-1.))).rgb; } gl_FragColor=vec4(c/12.*uPx.z,1.); }`, {}, { blending: 2, transparent: true });
+// 3) junta tudo na tela
+const pJunta = passe(`uniform sampler2D uLuzes,uAreia; uniform float uForca,uGrao; uniform vec3 uAnda;
+	void main(){ vec3 c=pow(texture2D(uDe,vU).rgb,vec3(2.2)), b=texture2D(uLuzes,vU).rgb*uForca;
+		c=c+b*(1.-.55*c); c=pow(clamp(c,0.,1.),vec3(1./2.2));
+		// grão claro clareia e grão escuro escurece, bem de leve, como a película do jogo
+		float g=(texture2D(uAreia,(floor(gl_FragCoord.xy/uAnda.z)+uAnda.xy+.5)/192.).r-.5)*2.; c=mix(c,vec3(step(0.,g)),abs(g)*uGrao);
+		gl_FragColor=vec4(c,1.); }`, { uLuzes: { value: null }, uAreia: { value: filtro.areia }, uForca: { value: 0 }, uGrao: { value: 0 }, uAnda: { value: V3() } });
+
+function medeFiltro(l, a) {
+	filtro.copia?.dispose(), filtro.passos.forEach((p) => p.dispose()), filtro.passos = [];
+	const c = filtro.copia = new J.Texture({ width: l, height: a }); c.isFramebufferTexture = true, c.generateMipmaps = false, c.minFilter = c.magFilter = 1006, c.needsUpdate = true;
+	for (let i = 0; i < 6; i++) l = max(2, l >> 1), a = max(2, a >> 1), filtro.passos.push(new J.WebGLRenderTarget(l, a, { type: 1016, depthBuffer: false, generateMipmaps: false }));
+}
+const roda1 = (mat, de, para, l, a) => { mat.uniforms.uDe.value = de, mat.uniforms.uPx.value.set(1 / l, 1 / a, mat.uniforms.uPx.value.z), chapaFiltro.material = mat, motor.setRenderTarget(para), motor.render(cenaFiltro, camFiltro); };
+function passaFiltro(t) {
+	const forca = FORCAS[filtro.brilho], P = filtro.passos, l = floor(larg), a = floor(alt);
+	if (!forca && !filtro.grao) return;
+	motor.copyFramebufferToTexture(filtro.copia), motor.autoClear = false;
+	if (forca) {
+		roda1(pSepara, filtro.copia, P[0], l, a);
+		for (let i = 1; i < P.length; i++) roda1(pDesce, P[i - 1].texture, P[i], P[i - 1].width, P[i - 1].height);
+		pSobe.uniforms.uPx.value.z = .8;
+		for (let i = P.length - 1; i > 0; i--) roda1(pSobe, P[i].texture, P[i - 1], P[i].width, P[i].height);
+	}
+	const q = floor((semMovimento.matches ? 0 : t) * 14), u = pJunta.uniforms;
+	u.uLuzes.value = P[0].texture, u.uForca.value = forca * .3, u.uGrao.value = filtro.grao ? filtro.forcaGrao : 0, u.uAnda.value.set(q * 137 % 192, q * 79 % 192, motor.getPixelRatio());
+	roda1(pJunta, filtro.copia, null, l, a), motor.autoClear = true;
+}
+filtro.forcaGrao = pedido.has("graos") ? +pedido.get("graos") : .06; // no jogo de hoje é 15/255
+
 // ======================================================== câmera em volta do barco
 const NORMAL = { az: 0, el: .085, dist: 24 };
 const num = (k, p) => pedido.has(k) ? +pedido.get(k) : p;
@@ -12949,7 +13012,7 @@ addEventListener("keydown", (e) => {
 	const k = e.key.toLowerCase(); teclas.add(k);
 	if (k.startsWith("arrow")) e.preventDefault();
 	if (e.repeat) return;
-	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "escape" && abre();
+	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "f" && filtraOuNao(), k === "escape" && abre();
 });
 addEventListener("keyup", (e) => teclas.delete(e.key.toLowerCase())), addEventListener("blur", () => teclas.clear());
 document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
@@ -12979,7 +13042,7 @@ function mede() {
 	const w = innerWidth, h = innerHeight, r = min(devicePixelRatio || 1, w * h > 2.5e6 ? 1.25 : 2);
 	if (w * r === larg && h * r === alt) return;
 	larg = w * r, alt = h * r, motor.setPixelRatio(r), motor.setSize(w, h, false), camera.aspect = w / h, camera.updateProjectionMatrix();
-	reflexo.setSize(Math.ceil(larg / 2), Math.ceil(alt / 2)), U.uTela.value.set(floor(larg), floor(alt), 1);
+	reflexo.setSize(Math.ceil(larg / 2), Math.ceil(alt / 2)), U.uTela.value.set(floor(larg), floor(alt), 1), medeFiltro(floor(larg), floor(alt));
 }
 const VIES = new J.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), ponta = V3(), luzB = V3();
 // em que pé está a linha: 0 = recolhida na ponta da vara, 1 = na água
@@ -13013,19 +13076,24 @@ function quadro(t, dt, seco) {
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
 	cena.overrideMaterial = null, uEspelho.value = -1, camera.layers.set(1), camera.layers.enable(2), motor.setClearColor(0, 0), motor.setRenderTarget(reflexo), motor.clear(), motor.render(cena, camera);
-	uEspelho.value = 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera);
+	uEspelho.value = 1, U.uBrilha.value = filtro.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setRenderTarget(null), motor.render(cena, camera), passaFiltro(t);
 }
 
 // ======================================================== mapa, hora e clima
 const $ = (id) => document.getElementById(id), HORAS = { amanhecer: 6.1, dia: 9.35, tarde: 14, entardecer: 17.75, noite: 21 };
-function abre(id) { for (const p of ["mapa", "clima"]) { const v = p === id && $(p).hidden; $(p).hidden = !v, $(p === "mapa" ? "bMapa" : "bClima").setAttribute("aria-expanded", v); } }
-$("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima");
+function abre(id) { for (const [p, b] of [["mapa", "bMapa"], ["clima", "bClima"], ["graficos", "bGraficos"]]) { const v = p === id && $(p).hidden; $(p).hidden = !v, $(b).setAttribute("aria-expanded", v); } }
+$("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima"), $("bGraficos").onclick = () => abre("graficos");
 $("rota").innerHTML = REGIOES.map((R, i) => { const a = i / 12 * 2 * PI - PI / 2; return `<button type="button" data-r="${i}" style="left:${50 + Math.sign(cos(a)) * abs(cos(a)) ** .72 * 38}%;top:${50 + Math.sign(sin(a)) * abs(sin(a)) ** 1.8 * 43}%"><i style="background:${R.agua?.[0] || "#0b8a91"}"></i>${R.nome}</button>`; }).join("");
 $("rota").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b && viaja(+b.dataset.r)) matchMedia("(max-width:900px)").matches && abre(); };
 for (const b of document.querySelectorAll("[data-hora]")) b.onclick = () => { tempo.hora = HORAS[b.dataset.hora]; };
 for (const b of document.querySelectorAll("[data-tempo]")) b.onclick = () => { tempo.modo = b.dataset.tempo, marca(); };
 $("bRapido").onclick = () => { tempo.rapido = !tempo.rapido, marca(); };
-const marca = () => { for (const b of document.querySelectorAll("[data-tempo]")) b.setAttribute("aria-pressed", b.dataset.tempo === tempo.modo); $("bRapido").setAttribute("aria-pressed", tempo.rapido); };
+const marca = () => { for (const b of document.querySelectorAll("[data-tempo]")) b.setAttribute("aria-pressed", b.dataset.tempo === tempo.modo); $("bRapido").setAttribute("aria-pressed", tempo.rapido);
+	for (const b of document.querySelectorAll("[data-brilho]")) b.setAttribute("aria-pressed", b.dataset.brilho === filtro.brilho); $("bGrao").setAttribute("aria-pressed", filtro.grao), $("bGrao").textContent = filtro.grao ? "Ligado" : "Desligado"; };
+for (const b of document.querySelectorAll("[data-brilho]")) b.onclick = () => { filtro.brilho = b.dataset.brilho, marca(); };
+$("bGrao").onclick = () => { filtro.grao = !filtro.grao, marca(); };
+// tecla F: liga e desliga o filtro inteiro, para comparar
+let guardado; const filtraOuNao = () => { guardado ? (Object.assign(filtro, guardado), guardado = null) : (guardado = { brilho: filtro.brilho, grao: filtro.grao }, filtro.brilho = "nao", filtro.grao = false), marca(); };
 let placa = "";
 function letreiro() {
 	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");

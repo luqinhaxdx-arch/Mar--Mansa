@@ -33,7 +33,7 @@ const ceu = poe(new J.SphereGeometry(2500, 48, 32), material(
 	  c=mix(c,cb,m*min(1.,T*1.4)); } }
 	 float rz=exp(-pow(abs(mod(az-uRaio.y+540.,360.)-180.)/26.,2.)); c+=${hex("#b3cbff")}*uRaio.x*(.05+.3*rz)*smoothstep(-2.,3.,e0);
 	 c=mix(c,uCorNevoa,uNevoa*(1.-smoothstep(1.,13.+9.*uNevoa,e0))*.97);
-	 gl_FragColor=vec4(c,1.);${FIM}}`, { depthWrite: false, depthTest: false }), 0);
+	 gl_FragColor=vec4(c,1.-uBrilha*(1.-uNevoa)*(.55*(1.-smoothstep(1.,1.3,a))*sol+.1*(1.-smoothstep(1.,1.3,b))*lua));${FIM}}`, { depthWrite: false, depthTest: false, blending: 0 }), 0);
 
 // ======================================================== nuvens e serras: os desenhos do jogo numa volta de 360 graus
 // As serras guardam só "que parte é" em cada canal; a cor entra ao vivo, então elas acompanham a hora do dia.
