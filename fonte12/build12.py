@@ -67,6 +67,15 @@ if os.environ.get('MM_DEBUG'):
     h = h[:i] + dbg + h[i:]
     out = pathlib.Path(os.environ['MM_DEBUG'])
 
+# 3g2) Som num motor só, pets e dourados, salvar a sequência do presente: lote2.py.
+p = here / 'lote2.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
+# 3h) Jogo mais leve: imagens grandes viram arquivos em img/ e o Service Worker (sw.js) é gerado: leve.py.
+p = here / 'leve.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
+
 # 4) Aviso de "nova versão": data-release = hash da página, igual ao version.txt.
 assert h.count('data-release="v4"') == 1
 ver = hashlib.sha256(h.encode()).hexdigest()[:12]

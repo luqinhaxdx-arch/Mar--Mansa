@@ -370,6 +370,106 @@
 		});
 	}
 
+
+	// ---------- Lote 2 (21/12/2026): sons de interface e de pesca, feitos em código (sem arquivo de fora) ----------
+	function env(g, t, a, peak, d) {
+		g.gain.setValueAtTime(0.0001, t);
+		g.gain.linearRampToValueAtTime(peak, t + a);
+		g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+	}
+	function tone(f, t, d, peak, type = "sine", f2 = 0, lp = 0) {
+		const o = ctx.createOscillator(), g = ctx.createGain();
+		o.type = type; o.frequency.setValueAtTime(f, t);
+		f2 && o.frequency.exponentialRampToValueAtTime(f2, t + d);
+		env(g, t, Math.min(0.012, d / 4), peak, d);
+		let n = o;
+		if (lp) { const fl = ctx.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = lp; o.connect(fl); n = fl; }
+		n.connect(g).connect(busSfx);
+		o.start(t); o.stop(t + d + 0.03);
+	}
+	let noiseBuf = null;
+	function noise(t, d, peak, type, f, f2 = 0, q = 0.8) {
+		if (!noiseBuf) {
+			noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+			const c = noiseBuf.getChannelData(0);
+			for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1;
+		}
+		const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+		s.buffer = noiseBuf; fl.type = type; fl.Q.value = q;
+		fl.frequency.setValueAtTime(f, t);
+		f2 && fl.frequency.exponentialRampToValueAtTime(f2, t + d);
+		env(g, t, Math.min(0.03, d / 3), peak, d);
+		s.connect(fl).connect(g).connect(busSfx);
+		s.start(t, Math.random()); s.stop(t + d + 0.03);
+	}
+	const NEW_SFX = {
+		// toque em botão: "toc" de madeira, bem baixo
+		clique: (t) => { tone(820, t, 0.05, 0.07, "triangle", 520, 2400); noise(t, 0.03, 0.03, "bandpass", 1800, 0, 2); },
+		// arremesso: assobio da linha passando
+		arremesso: (t) => { noise(t, 0.42, 0.11, "bandpass", 700, 2600, 1.6); },
+		// boia caindo na água: "ploc"
+		boia: (t) => { tone(520, t, 0.12, 0.13, "sine", 180); noise(t + 0.01, 0.16, 0.06, "lowpass", 1200, 300); },
+		// mordida: dois toques curtos de sino
+		mordida: (t) => { tone(1318, t, 0.16, 0.09); tone(1760, t + 0.09, 0.2, 0.08); },
+		// molinete: catraca rápida
+		molinete: (t) => { for (let i = 0; i < 9; i++) noise(t + i * 0.055, 0.025, 0.05, "highpass", 3200, 0, 1.2); },
+		// peixe escapou: duas notas descendo
+		escapou: (t) => { tone(523, t, 0.22, 0.08, "triangle"); tone(392, t + 0.13, 0.32, 0.08, "triangle", 330); },
+		// peixe raro ou melhor: brilho subindo
+		raro: (t) => { [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, t + i * 0.07, 0.6, 0.06, "sine")); noise(t, 0.7, 0.025, "highpass", 6000); },
+		// compra na loja: caixa registradora calma
+		compra: (t) => { tone(1568, t, 0.25, 0.08); tone(2093, t + 0.08, 0.4, 0.08); noise(t, 0.05, 0.05, "bandpass", 2500, 0, 3); },
+		// presente diário: fanfarra curta
+		presente: (t) => { [523, 659, 784, 1046].forEach((f, i) => tone(f, t + i * 0.09, 0.5, 0.08, "triangle")); },
+		// baú: tampa de madeira + moedinhas (n = toque 1, 2, 3...)
+		bau: (t, n = 1) => { tone(140, t, 0.12, 0.16, "triangle", 90, 900); noise(t, 0.08, 0.06, "bandpass", 900, 0, 2); tone(880 + n * 110, t + 0.05, 0.25, 0.06); },
+		// trovão: ruído grave rolando (no lugar dos 7 osciladores antigos)
+		trovao: (t) => { noise(t, 0.35, 0.22, "lowpass", 900, 200); noise(t + 0.15, 2.8, 0.2, "lowpass", 260, 60); noise(t + 0.6, 1.6, 0.1, "lowpass", 180, 70); }
+	};
+	let lastClickAt = 0;
+	function playNew(name, arg) {
+		if (!enabled || document.hidden || vol.sfx < 0.02 || !ensure() || ctx.state !== "running" || !NEW_SFX[name]) return;
+		NEW_SFX[name](ctx.currentTime + 0.005, arg);
+		globalThis.__mmSfx?.push(name);
+	}
+	// cliques em botões das janelas e do topo (moedas, boia e "!" já têm som próprio)
+	addEventListener("click", (e) => {
+		const b = e.target.closest?.("button");
+		if (!b || b.disabled || b.closest("#mmCoinHit,#mmHook,#strike,#pirateHit,#huntHit,#mmRodHit")) return;
+		const now = performance.now();
+		if (now - lastClickAt < 70) return;
+		lastClickAt = now, playNew("clique");
+	}, true);
+	// etapas da pesca, compras e presente: olha o jogo 8 vezes por segundo
+	let lastPhase = "", lastCatchRef = null, lastCoins = null, lastDaily = null;
+	setInterval(() => {
+		const g = globalThis.mmGame, S = globalThis.mmCoins?.S;
+		if (!g || !enabled) return;
+		const ph = g.phase;
+		if (ph !== lastPhase) {
+			if (ph === "cast") playNew("arremesso");
+			else if (ph === "wait" && lastPhase === "cast") playNew("boia");
+			else if (ph === "bite") playNew("mordida");
+			else if (ph === "reel") playNew("molinete");
+			lastPhase = ph;
+		}
+		const c = g.lastCatch;
+		if (c && c !== lastCatchRef) {
+			if (lastCatchRef !== null && !document.hidden) {
+				if (c.escaped) playNew("escapou");
+				else if ((globalThis.mmSpecies?.[c.id]?.rank ?? 0) >= 4) playNew("raro");
+			}
+			lastCatchRef = c;
+		}
+		if (S) {
+			if (lastCoins !== null && S.coins < lastCoins) playNew("compra");
+			lastCoins = S.coins;
+			const d = S.daily?.last || "";
+			if (lastDaily !== null && d && d !== lastDaily) playNew("presente");
+			lastDaily = d;
+		}
+	}, 125);
+
 	globalThis.mmAudio = {
 		setEnabled(on, v) {
 			enabled = !!on;
@@ -401,6 +501,9 @@
 			applyVolumes();
 		},
 		getVol() { return { ...vol }; },
+		// sons antigos do jogo (captura, baú, sino da Chalana, lenda) usam este mesmo motor e o volume de Efeitos
+		legacy() { return ensure() ? { ctx, bus: busSfx } : null; },
+		play: playNew,
 		once(key, fn) {
 			if (!enabled || seenKeys.has(key)) return;
 			seenKeys.add(key);

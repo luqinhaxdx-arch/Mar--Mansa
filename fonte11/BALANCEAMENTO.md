@@ -47,7 +47,7 @@ Preços: melhorias com fim sobem ~×1,7 por nível; o Petisco é infinito, preç
 sozinho até chegar um barco ou mar novo que multiplica tudo).
 
 ## Relógio e lendas (`lendas.py`)
-- Relógio do mar: um dia inteiro a cada 1 hora real (2,5 min por hora do jogo), igual para todos os jogadores.
+- Relógio do mar: um dia inteiro a cada 1 hora real (2,5 min por hora do jogo), igual para todos os jogadores. Segue o relógio de verdade: com o jogo fechado ele continua andando (conferido no Lote 2 a 5, 21/12/2026; código: `N()` no base, `Date.now() / 150000`).
   Ranking e datas do diário continuam no horário real.
 - Espera por etapa (não mudou): Incomum 10–20 min · Rara 25–45 · Lendária 1–2 h · Mítica 3–5 h.
 - Pista perdida: o círculo dourado volta em ~90 s (antes a espera inteira era sorteada de novo).
