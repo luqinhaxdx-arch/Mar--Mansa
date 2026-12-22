@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maré Mansa 3D · cena de teste</title>
+<style>
+@font-face { font-family: Paytone; src: url(data:font/woff2;base64,{{PAYTONE}}) format("woff2"); }
+@font-face { font-family: Nunito; src: url(data:font/woff2;base64,{{NUNITO}}) format("woff2"); font-weight: 200 1000; }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; background: #0a4a5c; color: #fff8e2; font: 700 15px/1.35 Nunito, system-ui, sans-serif }
+#mar { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: 0 }
+#mar.pegou { cursor: grabbing }
+.topo { position: fixed; left: 24px; top: 20px; pointer-events: none; background: #0d2f4bd9; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 12px 18px }
+.topo b { font: 400 24px/1 Paytone, Nunito, sans-serif; letter-spacing: .5px; display: block }
+.topo span { display: block; margin-top: 5px; font-weight: 800; font-size: 14px }
+#fps { font-size: 13px; opacity: .85; font-weight: 700; margin-top: 2px }
+.barra { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100vw - 32px) }
+button { font: 800 15px Nunito, sans-serif; color: #fff8e2; background: linear-gradient(#17506a, #0d2f4b); border: 1.5px solid #e2d3a0; border-radius: 14px 8px 14px 8px; padding: 11px 18px; cursor: pointer; box-shadow: inset 0 0 0 3px #0c2b44, 0 4px 0 #0a263c66 }
+button:hover { background: linear-gradient(#1f6480, #123c5c) }
+button:focus-visible { outline: 3px solid #ffdc89; outline-offset: 2px }
+button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color: #14324a; box-shadow: 0 4px 0 #0a263c66 }
+.dica { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #0d2f4be0; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 9px 16px; pointer-events: none; transition: opacity .6s; text-align: center; max-width: calc(100vw - 32px); width: max-content }
+.mexeu .dica, .limpo .topo, .limpo .barra, .limpo .dica { opacity: 0; pointer-events: none }
+.limpo .barra, .limpo .dica { visibility: hidden; transition: none }
+#erro { display: none; position: fixed; inset: 0; place-content: center; text-align: center; padding: 24px; font-size: 18px }
+</style>
+</head>
+<body>
+<canvas id="mar" aria-label="Barco de pesca boiando no mar. Arraste para girar a câmera em volta."></canvas>
+<div class="topo"><b>Maré Mansa 3D</b><span>Cena de teste · etapa 1</span><div id="fps"></div></div>
+<div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
+<div class="barra">
+<button id="bNormal" type="button">Vista normal</button>
+<button id="bGirar" type="button" aria-pressed="false">Girar sozinho</button>
+<button id="bBarco" type="button">Barco: <span></span></button>
+<button id="bTela" type="button">Tela cheia</button>
+</div>
+<div id="erro">A cena não abriu neste navegador.<br>Tente no Chrome ou no Edge atualizado.</div>
+<script>addEventListener("error", (e) => { if (!document.body.classList.contains("pronto")) document.getElementById("erro").style.display = "grid"; });</script>
+<script type="module">
+{{CODIGO}}
+</script>
+</body>
+</html>
