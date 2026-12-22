@@ -71,6 +71,10 @@ if os.environ.get('MM_DEBUG'):
 p = here / 'lote2.py'
 if p.exists():
     exec(p.read_text(encoding='utf-8'))
+# 3g3) Medidor de desempenho (só com ?medir no endereço): medir.py.
+p = here / 'medir.py'
+if p.exists():
+    exec(p.read_text(encoding='utf-8'))
 # 3h) Jogo mais leve: imagens grandes viram arquivos em img/ e o Service Worker (sw.js) é gerado: leve.py.
 p = here / 'leve.py'
 if p.exists():
