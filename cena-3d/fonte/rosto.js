@@ -64,7 +64,8 @@ function humor(t, dt) {
 	if (aPe.ligado) {
 		const agua = max(...molha.agua), anda_ = aPe.ritmo > .25; c.parado = anda_ ? 0 : c.parado + dt, c.correndo = aPe.corre > .6 ? c.correndo + dt : max(0, c.correndo - dt * .7), c.subindo = entre(c.subindo, anda_ ? aPe.ladeira || 0 : 0, 1 - exp(-dt * 4));
 		if (agua > .08 && c.seco) { c.seco = false; sente("surpreso", 1.1); return "surpreso"; } if (agua < -.3) c.seco = true;
-		if (c.subindo > (c.agora === "esforco" ? .08 : .24) || c.correndo > 6) return "esforco"; if (molha.roupa > .45) return "frio";
+		if (c.subindo > (c.agora === "esforco" ? .08 : .24) || c.correndo > 6 || c.agora === "esforco" && t - c.desde < 1.3) return "esforco"; if (molha.roupa > .45) return "frio";
+		if (aPe.senta?.fase === "fica") return c.parado > (noite ? 60 : 150) ? "sono" : roda(c.parado, 18) > 6 && bom ? "feliz" : "tranquilo"; // apreciando a vista
 		if (c.parado > (noite ? 22 : 55)) return "sono"; if (c.parado > 5 && bom && !noite && roda(c.parado - 5, 16) < 4.5) return "feliz"; return "tranquilo";
 	}
 	c.parado = 0; const e = viagem.etapa; if (e === "lanca") return viagem.t < CHEGADA * .5 ? "esforco" : "concentrado"; if (e === "recolhe") return "concentrado";

@@ -59,7 +59,9 @@ function massa(semente = 1) {
 	const recorte = (pts, esp, c) => { const k = cor(c, .02); let cx = 0, cy = 0; for (const p of pts) cx += p[0] / pts.length, cy += p[1] / pts.length; for (const s of [-1, 1]) { const o = v([cx, cy, s * esp / 2], [0, 0, s], k), l = pts.map((p) => v([p[0], p[1], s * esp / 2], [0, 0, s], k)); l.forEach((a, i) => f3(o, a, l[(i + 1) % l.length])); } pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], n = um([q[1] - p[1], p[0] - q[0], 0]); f4(v([p[0], p[1], -esp / 2], n, k), v([q[0], q[1], -esp / 2], n, k), v([q[0], q[1], esp / 2], n, k), v([p[0], p[1], esp / 2], n, k)); }); };
 	const geo = () => { const g = new J.BufferGeometry(); for (const [k, a] of [["position", P], ["normal", N], ["color", C], ["aMais", X]]) g.setAttribute(k, new Atributo(new Float32Array(a), 3)); g.setIndex(new Atributo(new Uint32Array(I), 1)); return g; };
 	const finge = (faz) => { const L = [P, N, C, X, I], n = L.map((a) => a.length); faz(), L.forEach((a, i) => a.length = n[i]); }; // gasta o mesmo sorteio sem desenhar: o resto da ilha não muda de cor nem de forma
-	return { P, N, C, X, I, r, vai, finge, em, com, cor, v, f3, f4, bloco, torno, tubo, vara, aro, bola, pedra, pano, recorte, geo };
+	// marca um lugar de sentar: topo da tábua, frente para +z, folga para os lados
+	const assentos = [], assento = (x, y, z, folga = [0, 0], jeito = {}) => assentos.push({ x: M[0] * x + M[1] * y + M[2] * z + M[3], y: M[4] * x + M[5] * y + M[6] * z + M[7], z: M[8] * x + M[9] * y + M[10] * z + M[11], giro: Math.atan2(M[2], M[10]), folga, ...jeito });
+	return { P, N, C, X, I, assentos, assento, r, vai, finge, em, com, cor, v, f3, f4, bloco, torno, tubo, vara, aro, bola, pedra, pano, recorte, geo };
 }
 const um = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, menos = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], soma3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], ponto3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 

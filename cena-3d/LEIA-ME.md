@@ -47,6 +47,8 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `capricho.js` | oficina das regiões modeladas à mão: peças de beirada arredondada, terreno macio, chão pintado, plantas em massa e sombra fina |
 | `molhado.js` | roupa e bota que molham e secam, pegadas e respingo do pé |
 | `rosto.js` | expressões do pescador, quando cada uma aparece e o painel de teste |
+| `corpo.js` | andar, correr, morro, gestos parado, pose no ar e sentado |
+| `sentar.js` | bancos e cadeiras: achar, sentar, levantar e a câmera da vista |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
@@ -105,6 +107,14 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 **Molhar e secar (`molhado.js`):** roupa, bota, pegadas e respingo do pé. Os tempos ficam em `TEMPO`. `?roupa=1` e `?molhado=1`, junto com `?parado`, mostram a roupa e o chão molhados sem esperar a chuva.
 
 **Rosto (`rosto.js`):** olhos, sobrancelhas, bigode e bochechas são recortados da própria cabeça do modelo; a boca é nova e muda de forma. As oito expressões ficam em `ROSTOS`; `humor()` escolhe qual aparece. Outra parte do jogo pode pedir uma com `sente("feliz", 2)` (nome e segundos). `?rosto=feliz` prende uma expressão e `?retrato` abre com a câmera na frente dele.
+
+**Corpo (`corpo.js`):** o pé que apoia fica preso no chão e o resto do corpo se ajeita em volta. Ladeira, arrancada, freada e curva inclinam o tronco. Parado, ele alterna os gestos de `GESTOS`. O pulo e a queda ficam em `caminha()`, em `ape.js`; força e peso ficam em `JEITO`.
+
+**Pulo sem bugar:** no ar valem as mesmas paredes do chão, mais o mapa `teto` (o que está em cima da cabeça). Por isso ele não passa por cima de cerca nem sobe em telhado.
+
+**Sentar (`sentar.js`):** quem desenha o banco marca o lugar com `m.assento(x, y, z, folga)`, com y no topo da tábua e a frente para +z. `{ reclina: 1 }` recosta e `{ vista: ângulo }` escolhe o lado da câmera. Bancos das próximas ilhas devem ser marcados do mesmo jeito. Precisa haver na frente um lugar livre onde ele caiba em pé.
+
+**Teclas a pé:** WASD anda, Shift corre, Espaço pula, E senta, levanta ou volta para o barco. No controle: A pula, B ou gatilho direito corre, Y faz o mesmo que o E.
 
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 

@@ -34,6 +34,8 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 #niveis button { flex: 1; font-size: 15px } .op { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 1.5px 0 } .op span { font-size: 14px } .op div { display: flex; gap: 4px } .op button { padding: 4px 9px; font-size: 13px; border-radius: 9px 5px; box-shadow: none }
 #barquinho { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #e8401f; border: 2.5px solid #fff8e2; pointer-events: none }
 .dica { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #0d2f4be0; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 9px 16px; pointer-events: none; transition: opacity .6s; text-align: center; max-width: calc(100vw - 32px); width: max-content }
+#bAcao { position: fixed; left: 50%; bottom: 142px; transform: translateX(-50%) } #bAcao kbd { font: inherit; background: #fff8e2; color: #14324a; border-radius: 6px; padding: 1px 8px; margin-right: 5px }
+.topo, .lugar, .barra, #bAcao { transition: opacity .8s } .admira .topo, .admira .lugar, .admira .barra, .admira #bAcao, .limpo #bAcao { opacity: 0 }
 #veu { position: fixed; inset: 0; background: #0a3a4a; opacity: 0; pointer-events: none; transition: opacity .26s } #veu.fechado { opacity: 1 }
 button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: none } .aterra .dica { opacity: 0 } .aterra .dica.vista { opacity: 1 }
 #graficos h2:not(:first-child) { margin-top: 8px } #graficos p { margin-top: 6px } .painel:not([hidden]) ~ .dica { opacity: 0 }
@@ -52,6 +54,7 @@ button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBar
 <section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Qualidade</h2><div class="linha" id="niveis"></div><p>Leve para notebook simples, Ultra para placa de vídeo forte.</p><h2>Ajustes finos</h2><div id="opcoes"></div></section>
 <section class="painel" id="rosto" aria-label="Expressões do rosto" hidden><h2>Que cara ele faz?</h2><div class="linha" id="rostos"></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
+<button id="bAcao" type="button" hidden><kbd>E</kbd> <span></span></button>
 <div id="veu"></div>
 <div class="barra">
 <button id="bPe" type="button" title="Tecla E">Andar na ilha</button>
@@ -12058,7 +12061,7 @@ return { pele: pele, pintar: yl, WebGLRenderer: el, Scene: ci, Group: ai, Mesh: 
 })();
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
-// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → chuva → capricho → costa → deperto → enseada → regioes → barco → vida → particulas → molhado → rosto → ape → filtro → cena
+// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → chuva → capricho → costa → deperto → enseada → regioes → barco → vida → particulas → molhado → rosto → corpo → sentar → ape → filtro → cena
 // Nada aqui lê nem grava no navegador: o save do jogo não é tocado.
 const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
 const pedido = new URLSearchParams(location.search);
@@ -13181,7 +13184,9 @@ function massa(semente = 1) {
 	const recorte = (pts, esp, c) => { const k = cor(c, .02); let cx = 0, cy = 0; for (const p of pts) cx += p[0] / pts.length, cy += p[1] / pts.length; for (const s of [-1, 1]) { const o = v([cx, cy, s * esp / 2], [0, 0, s], k), l = pts.map((p) => v([p[0], p[1], s * esp / 2], [0, 0, s], k)); l.forEach((a, i) => f3(o, a, l[(i + 1) % l.length])); } pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], n = um([q[1] - p[1], p[0] - q[0], 0]); f4(v([p[0], p[1], -esp / 2], n, k), v([q[0], q[1], -esp / 2], n, k), v([q[0], q[1], esp / 2], n, k), v([p[0], p[1], esp / 2], n, k)); }); };
 	const geo = () => { const g = new J.BufferGeometry(); for (const [k, a] of [["position", P], ["normal", N], ["color", C], ["aMais", X]]) g.setAttribute(k, new Atributo(new Float32Array(a), 3)); g.setIndex(new Atributo(new Uint32Array(I), 1)); return g; };
 	const finge = (faz) => { const L = [P, N, C, X, I], n = L.map((a) => a.length); faz(), L.forEach((a, i) => a.length = n[i]); }; // gasta o mesmo sorteio sem desenhar: o resto da ilha não muda de cor nem de forma
-	return { P, N, C, X, I, r, vai, finge, em, com, cor, v, f3, f4, bloco, torno, tubo, vara, aro, bola, pedra, pano, recorte, geo };
+	// marca um lugar de sentar: topo da tábua, frente para +z, folga para os lados
+	const assentos = [], assento = (x, y, z, folga = [0, 0], jeito = {}) => assentos.push({ x: M[0] * x + M[1] * y + M[2] * z + M[3], y: M[4] * x + M[5] * y + M[6] * z + M[7], z: M[8] * x + M[9] * y + M[10] * z + M[11], giro: Math.atan2(M[2], M[10]), folga, ...jeito });
+	return { P, N, C, X, I, assentos, assento, r, vai, finge, em, com, cor, v, f3, f4, bloco, torno, tubo, vara, aro, bola, pedra, pano, recorte, geo };
 }
 const um = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, menos = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], soma3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], ponto3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -13504,9 +13509,9 @@ function montaDePerto(R) { // chamado na primeira vez que ele desce
 		});
 	}, { ry: casa[2] });
 	// farol: um banquinho de mirante, virado para o mar
-	m.em(farol[0] + .9, H(farol[0] + .9, farol[1] + 2.75) - .02, farol[1] + 2.75, () => { for (let i = 0; i < 3; i++) m.em(0, .46, i * .14 - .14, () => m.bloco(1.5, .06, .125, TOM.madeiras[0], .02)); for (let i = 0; i < 2; i++) m.em(0, .7 + i * .18, -.28, () => m.bloco(1.5, .14, .05, TOM.madeiras[1], .02), { rx: -.12 }); for (const s of [-1, 1]) m.em(s * .62, .2, .08, () => m.bloco(.1, .52, .1, TOM.ripa, .02)), m.em(s * .62, .42, -.26, () => m.bloco(.1, .96, .08, TOM.ripa, .02)); }, { ry: -.1 });
+	m.em(farol[0] + .9, H(farol[0] + .9, farol[1] + 2.75) - .02, farol[1] + 2.75, () => { m.assento(0, .49, .07, [-.42, .42]); for (let i = 0; i < 3; i++) m.em(0, .46, i * .14 - .14, () => m.bloco(1.5, .06, .125, TOM.madeiras[0], .02)); for (let i = 0; i < 2; i++) m.em(0, .7 + i * .18, -.28, () => m.bloco(1.5, .14, .05, TOM.madeiras[1], .02), { rx: -.12 }); for (const s of [-1, 1]) m.em(s * .62, .2, .08, () => m.bloco(.1, .52, .1, TOM.ripa, .02)), m.em(s * .62, .42, -.26, () => m.bloco(.1, .96, .08, TOM.ripa, .02)); }, { ry: -.1 });
 	m.em(farol[0] - 1.5, H(farol[0] - 1.5, farol[1] + 2), farol[1] + 2, () => rolo(m, .3));
-	{ const q = poe(m.geo(), peleCapricho, 2.5, g); q.layers.enable(2), q.layers.enable(3), q.layers.enable(6); } R.chaoAPe.mais = m;
+	{ const q = poe(m.geo(), peleCapricho, 2.5, g); q.layers.enable(2), q.layers.enable(3), q.layers.enable(6); } R.chaoAPe.mais = m; R.chaoAPe.assentos.push(...m.assentos);
 }
 function mostraDePerto(R, v) { if (!R.deperto) return; R.deperto.visible = v; if (v) for (const q of R.mato) q.geometry.instanceCount = Math.ceil(q.total * FRACAO[Q.nivel]); }
 
@@ -13581,7 +13586,7 @@ function casinha(m) {
 		for (const s of [-1, 1]) { for (const x of [1.12, 2.22, 3.32]) m.em(s * x, y0 + .42, .74, () => { m.bloco(.11, .86, .11, TOM.madeiras[2], .03), m.em(0, .47, 0, () => m.bola(.075, .075, .075, TOM.madeiras[0], { n: 6 })); }); for (const y of [.3, .74]) m.em(s * 2.22, y0 + y, .74, () => m.bloco(2.2, .075, .06, TOM.madeiras[0], .02)); m.em(s * 3.32, y0 + .74, 0, () => m.bloco(.06, .075, 1.5, TOM.madeiras[0], .02)); for (let i = 0; i < 2; i++) m.em(s * (1.67 + i * 1.1), y0 + .52, .74, () => m.bloco(.6, .05, .035, TOM.ripa, .01), { rz: s * .62 }); }
 		m.em(-1.67, y0 + .5, .86, () => boiaSalva(m, .24));
 		// banco, vasos, varas de pesca, balde
-		m.em(2.2, y0, -.35, () => { for (let i = 0; i < 3; i++) m.em(0, .42, i * .13 - .13, () => m.bloco(1.25, .05, .115, TOM.porta, .018)); for (let i = 0; i < 2; i++) m.em(0, .64 + i * .17, -.26, () => m.bloco(1.25, .13, .045, TOM.porta, .018), { rx: -.12 }); for (const s of [-1, 1]) { m.em(s * .55, .2, .1, () => m.bloco(.07, .42, .07, TOM.porta2, .015)), m.em(s * .55, .42, -.24, () => m.bloco(.07, .86, .07, TOM.porta2, .015)); } m.em(-.3, .5, -.12, () => m.bola(.2, .16, .1, TOM.amarelo, { n: 7 }), { rx: -.3 }); });
+		m.em(2.2, y0, -.35, () => { m.assento(0, .445, .06, [.1, .32], { vista: -1.3 }); for (let i = 0; i < 3; i++) m.em(0, .42, i * .13 - .13, () => m.bloco(1.25, .05, .115, TOM.porta, .018)); for (let i = 0; i < 2; i++) m.em(0, .64 + i * .17, -.26, () => m.bloco(1.25, .13, .045, TOM.porta, .018), { rx: -.12 }); for (const s of [-1, 1]) { m.em(s * .55, .2, .1, () => m.bloco(.07, .42, .07, TOM.porta2, .015)), m.em(s * .55, .42, -.24, () => m.bloco(.07, .86, .07, TOM.porta2, .015)); } m.em(-.3, .5, -.12, () => m.bola(.2, .16, .1, TOM.amarelo, { n: 7 }), { rx: -.3 }); });
 		m.em(-1.5, y0, -.6, () => vaso(m)), m.em(-3, y0, .4, () => vaso(m, "folhas")), m.em(3.05, y0, .42, () => vaso(m)); m.em(-2.45, y0, -.5, () => barril(m));
 		for (const [x, a, c] of [[-3.12, .1, TOM.escura], [-2.98, .02, "#b94a45"], [-2.86, -.07, TOM.madeiras[2]]]) { m.vara([x, y0, -.35], [x + a * 2.2, y0 + 2.02, -.78], .022, c, 5), m.vara([x, y0, -.35], [x + a * .5, y0 + .5, -.43], .035, TOM.corda, 6); m.em(x + a * .55, y0 + .56, -.37, () => m.torno([[.06, -.03], [.06, .03]], TOM.ferro, 8), { rx: PI / 2 }); }
 	});
@@ -13662,8 +13667,8 @@ function varal(m, C = 5.2) {
 	m.em(.4, 0, .95, () => { m.torno([[.24, 0], [.33, .3], [.36, .31], [.3, .3], [.22, .06], [.001, .06]], TOM.corda, 12); m.em(0, .26, 0, () => m.bola(.26, .12, .26, TOM.cal, { n: 7 })), m.em(.1, .33, .05, () => m.bola(.14, .09, .12, TOM.vermelho, { n: 6 })); });
 }
 function guardaSol(m) {
-	m.em(0, 0, 0, () => { m.vara([0, -.3, 0], [0, 2.5, 0], .045, TOM.cal, 8); m.em(0, 2.5, 0, () => m.bola(.07, .09, .07, TOM.latao, { n: 6 })); const G = 8, f = (u, w, g) => { const a = (g + w) / G * 6.283, r = 1.62 * u * (1 - .05 * sin(w * PI)), q = 1 + .0 * w; return [cos(a) * r, 2.46 - .62 * abs(u) ** 1.9 + .06 * sin(w * PI) * u * (1 - u) * 3, sin(a) * r * q]; }; for (let g = 0; g < G; g++) { const c = g % 2 ? TOM.cal : TOM.vermelho; m.pano((u, w) => f(u, w, g), 7, 5, c), m.pano((u, w) => { const p = f(1, w, g); return [p[0], p[1] - .2 * u * (.55 + .45 * sin(w * PI)), p[2]]; }, 1, 6, g % 2 ? "#f0e2c6" : TOM.vermelho2); m.tubo([0, .25, .5, .75, 1].map((u) => { const p = f(u, 0, g); return [p[0] * .995, p[1] - .025, p[2] * .995]; }), .016, TOM.escura, 5), m.vara([0, 1.55, 0], (() => { const p = f(.6, 0, g); return [p[0], p[1] - .03, p[2]]; })(), .012, TOM.escura, 4); } }, { rz: .13, rx: .1 });
-	m.em(1.25, .05, .5, () => m.pano((u, v) => [(u - .5) * 1.05, .02 * sin(v * 9 + u * 3), (v - .5) * 2.1], 6, 16, (u, v) => floor(v * 8 + .01) % 2 ? TOM.cal : TOM.porta), { ry: .15 }); m.em(-1.15, 0, .4, () => { for (const s of [-1, 1]) m.vara([s * .36, 0, .55], [s * .36, .95, -.55], .035, TOM.madeiras[0], 6), m.vara([s * .36, 0, -.5], [s * .36, .5, .4], .035, TOM.madeiras[1], 6); m.pano((u, v) => [(u - .5) * .66, .92 - .74 * v + .1 * v * v - .16 * sin(v * PI), -.52 + .98 * v], 6, 12, (u) => floor(u * 6 + .01) % 2 ? TOM.cal : TOM.amarelo); m.vara([-.36, .94, -.54], [.36, .94, -.54], .03, TOM.madeiras[0], 6); }, { ry: .35 });
+	m.em(0, 0, 0, () => { m.vara([0, -.3, 0], [0, 2.8, 0], .045, TOM.cal, 8); m.em(0, .3, 0, () => { m.em(0, 2.5, 0, () => m.bola(.07, .09, .07, TOM.latao, { n: 6 })); /* pano acima do chapéu dele */ const G = 8, f = (u, w, g) => { const a = (g + w) / G * 6.283, r = 1.62 * u * (1 - .05 * sin(w * PI)), q = 1 + .0 * w; return [cos(a) * r, 2.46 - .62 * abs(u) ** 1.9 + .06 * sin(w * PI) * u * (1 - u) * 3, sin(a) * r * q]; }; for (let g = 0; g < G; g++) { const c = g % 2 ? TOM.cal : TOM.vermelho; m.pano((u, w) => f(u, w, g), 7, 5, c), m.pano((u, w) => { const p = f(1, w, g); return [p[0], p[1] - .2 * u * (.55 + .45 * sin(w * PI)), p[2]]; }, 1, 6, g % 2 ? "#f0e2c6" : TOM.vermelho2); m.tubo([0, .25, .5, .75, 1].map((u) => { const p = f(u, 0, g); return [p[0] * .995, p[1] - .025, p[2] * .995]; }), .016, TOM.escura, 5), m.vara([0, 1.55, 0], (() => { const p = f(.6, 0, g); return [p[0], p[1] - .03, p[2]]; })(), .012, TOM.escura, 4); } }); }, { rz: .13, rx: .1 });
+	m.em(1.25, .05, .5, () => m.pano((u, v) => [(u - .5) * 1.05, .02 * sin(v * 9 + u * 3), (v - .5) * 2.1], 6, 16, (u, v) => floor(v * 8 + .01) % 2 ? TOM.cal : TOM.porta), { ry: .15 }); m.em(-1.15, 0, .4, () => { m.assento(0, .37, .2, [0, 0], { reclina: 1 }); for (const s of [-1, 1]) m.vara([s * .36, 0, .55], [s * .36, .95, -.55], .035, TOM.madeiras[0], 6), m.vara([s * .36, 0, -.5], [s * .36, .5, .4], .035, TOM.madeiras[1], 6); m.pano((u, v) => [(u - .5) * .66, .92 - .74 * v + .1 * v * v - .16 * sin(v * PI), -.52 + .98 * v], 6, 12, (u) => floor(u * 6 + .01) % 2 ? TOM.cal : TOM.amarelo); m.vara([-.36, .94, -.54], [.36, .94, -.54], .03, TOM.madeiras[0], 6); }, { ry: .35 });
 	m.em(.3, 0, 1.75, () => { m.em(0, .13, 0, () => m.bola(.17, .17, .17, TOM.cal, { n: 9, q: 0, tom: (d) => sin(Math.atan2(d[2], d[0]) * 3) > 0 ? 1 : .8 })); });
 	m.em(2.55, 0, 1.3, () => { for (const [x, z, r, h] of [[0, 0, .3, .42], [-.4, .1, .17, .36], [.4, .1, .17, .36], [0, .38, .17, .3]]) m.em(x, 0, z, () => { m.torno([[r * 1.08, 0], [r * .82, h], [r * .5, h], [r * .5, h - .06], [.001, h - .06]], "#e6c386", 10); for (let k = 0; k < 5; k++) m.em(cos(k * 1.257) * r * .68, h + .03, sin(k * 1.257) * r * .68, () => m.bloco(.08, .08, .08, "#ecca90", .02)); }); m.vara([0, .3, 0], [0, .85, 0], .012, TOM.escura, 4); m.com({ vento: .02 }, () => m.em(.13, .76, 0, () => m.recorte([[-.13, .08], [.14, 0], [-.13, -.08]], .015, TOM.vermelho))); });
 }
@@ -13741,7 +13746,7 @@ function enseada(R, o) {
 
 	varalVivo(R, G, doVaral[0], H(...doVaral), doVaral[1], .12, varal.corda); R.paraPerto = { terra: D_, casa, farol, G };
 	// para andar a pé: pisos feitos à mão (medidas da peça), troncos, paredes para a câmera, onde ele desce e onde o barco fica
-	{ const P = PASSARELA, tab = .045, fB = fy - .25, dir = [-cos(giraCais), sin(giraCais)], ini = noCais(6.6, -.2); R.chaoAPe = { terra: D_, pecas: [[m.P, m.I]], caixa: [-6, 104, -134, -64], pisos: [
+	{ const P = PASSARELA, tab = .045, fB = fy - .25, dir = [-cos(giraCais), sin(giraCais)], ini = noCais(6.6, -.2); R.chaoAPe = { terra: D_, assentos: m.assentos, pecas: [[m.P, m.I]], caixa: [-6, 104, -134, -64], pisos: [
 		{ x: cais[0], z: cais[1], giro: giraCais, y: (u, v) => u > -.16 && u < 13.05 && abs(v) < 1.03 ? 1.05 + tab : abs(u - P.x) < P.larga / 2 && v < -1 && v > -P.fim - .15 ? entre(1.05, finalDaRampa, max(0, (-v - P.plano) / (P.fim - P.plano))) + tab : -9 },
 		{ x: casa[0], z: casa[1], giro: casa[2], y: (u, v) => abs(u) < 3.42 && v > 2.1 && v < 3.95 ? 1.83 : abs(u) < 1 && v >= 3.95 && v < 4.68 ? entre(1.83, 1.45, (v - 3.95) / .73) : -9 }],
 		troncos: [...L.pinho.map((p) => [p[0], p[2], p[3] * .15]), ...L.manso.map((p) => [p[0], p[2], p[3] * .055]), ...L.redonda.map((p) => [p[0], p[2], p[3] * .06]), ...L.arbusto.map((p) => [p[0], p[2], p[3] * .36])],
@@ -14254,7 +14259,8 @@ function humor(t, dt) {
 	if (aPe.ligado) {
 		const agua = max(...molha.agua), anda_ = aPe.ritmo > .25; c.parado = anda_ ? 0 : c.parado + dt, c.correndo = aPe.corre > .6 ? c.correndo + dt : max(0, c.correndo - dt * .7), c.subindo = entre(c.subindo, anda_ ? aPe.ladeira || 0 : 0, 1 - exp(-dt * 4));
 		if (agua > .08 && c.seco) { c.seco = false; sente("surpreso", 1.1); return "surpreso"; } if (agua < -.3) c.seco = true;
-		if (c.subindo > (c.agora === "esforco" ? .08 : .24) || c.correndo > 6) return "esforco"; if (molha.roupa > .45) return "frio";
+		if (c.subindo > (c.agora === "esforco" ? .08 : .24) || c.correndo > 6 || c.agora === "esforco" && t - c.desde < 1.3) return "esforco"; if (molha.roupa > .45) return "frio";
+		if (aPe.senta?.fase === "fica") return c.parado > (noite ? 60 : 150) ? "sono" : roda(c.parado, 18) > 6 && bom ? "feliz" : "tranquilo"; // apreciando a vista
 		if (c.parado > (noite ? 22 : 55)) return "sono"; if (c.parado > 5 && bom && !noite && roda(c.parado - 5, 16) < 4.5) return "feliz"; return "tranquilo";
 	}
 	c.parado = 0; const e = viagem.etapa; if (e === "lanca") return viagem.t < CHEGADA * .5 ? "esforco" : "concentrado"; if (e === "recolhe") return "concentrado";
@@ -14290,21 +14296,136 @@ function painelRosto() {
 }
 function retrata() { if (aPe.ligado) aPe.az = volteia(aPe.giro + .3), aPe.el = .06; else liga(false), Object.assign(quer, { az: Math.round(quer.az / (2 * PI)) * 2 * PI + .62, el: .09, dist: 8.5 }); }
 
+// ======================================================== corpo: andar, correr, morro, parado e pulo
+// Os pés mandam: cada um fica preso no chão enquanto apoia e só então dá o passo; pernas, quadril e tronco se ajeitam em volta. Medidas em metros do pescador.
+const PERNA = .36, CANELA = .3, TORNOZELO = .13, PONTA = .3, CALCANHAR = .18, LADO = .21, SOLA = [-.16, .08, .3];
+const mola = () => ({ x: 0, v: 0 }), molaVai = (m, alvo, vezes, freio, dt) => { if (!dt) { m.x = alvo, m.v = 0; return alvo; } const w = 2 * PI * vezes; for (let i = 0, n = Math.ceil(dt / .008), h = dt / n; i < n; i++) m.v += ((alvo - m.x) * w * w - 2 * freio * w * m.v) * h, m.x += m.v * h; return m.x; };
+const limita = (v, m) => max(-m, min(m, v));
+const corpo = { rampa: 0, acel: 0, vira: 0, vf: 0, giro: 0, baixa: 0, ar: 0, anda: 0, inclina: mola(), tomba: mola(), agacha: mola(), estica: mola(), pes: [0, 1].map(() => ({ dh: 0, inc: 0, wx: 0, wz: 0, s: -1, de: 0, f: 0 })), parado: 0, gesto: null, gt: 0, gp: 0, vez: 0, espera: 4.5 };
+
+// ---------- o passo: fase 0 = calcanhar toca o chão; até "apoio" o pé fica preso; depois passa para a frente
+const cicloDe = (corre, rampa) => entre(1.6, 3.1, corre) * (1 - .32 * max(0, rampa) - .24 * max(0, -rampa));
+function passada(f, S, apoio, c, rampa) {
+	if (f < apoio) { const u = f / apoio; return [S * (entre(.5, .43, c) - u), 0, -.3 * (1 - suave(0, .2, u)) * (1 - .6 * c) + entre(.55, .75, c) * suave(.62, 1, u), 1]; }
+	const u = (f - apoio) / (1 - apoio), e = u * u * (3 - 2 * u); return [S * (entre(.5, .43, c) - 1 + e), (entre(.12, .3, c) + .2 * max(0, rampa) + .05 * max(0, -rampa)) * sin(PI * u ** .85), entre(.55, .95, c) * (1 - suave(0, .55, u)) - .3 * suave(.6, 1, u) * (1 - .6 * c), 0];
+}
+// resolve quadril e joelho para o tornozelo cair no lugar
+function dobraPerna(par, z, y, gira, inc, altoQ, sentado) {
+	const p = abs(gira), ay = TORNOZELO * cos(p) + (gira > 0 ? PONTA : CALCANHAR) * sin(p), az = gira > 0 ? PONTA * (1 - cos(p)) + TORNOZELO * sin(p) : -CALCANHAR * (1 - cos(p)) - TORNOZELO * sin(p);
+	const tras = -(z + az), desce_ = altoQ - y - ay, d = min(PERNA + CANELA - .003, max(.24, Math.hypot(tras, desce_))), J2 = Math.acos(limita((d * d - PERNA * PERNA - CANELA * CANELA) / (2 * PERNA * CANELA), 1)), X = Math.atan2(tras, max(.04, desce_)) - Math.atan2(CANELA * sin(J2), PERNA + CANELA * cos(J2)), pe = limita(gira - inc - X - J2, 1.3);
+	const w = sentado.w; par[0].rotation.set(entre(X, sentado.x, w), 0, 0), par[1].rotation.x = entre(J2, sentado.j, w), par.pe.rotation.x = entre(pe, sentado.pe, w);
+}
+// leva a mão até um ponto do tronco, dobrando o cotovelo para o lado do "polo"
+function levaMao(par, alvo, polo, w) {
+	if (w < .002) return; const U0 = par[1].position, L1 = U0.length(), H0 = V3(0, -.34, .01), L2 = H0.length(), d = alvo.clone().sub(par[0].position), D = min(L1 + L2 - .004, max(.12, d.length())), n = d.normalize(), p = polo.clone().addScaledVector(n, -polo.dot(n)).normalize(), c = limita((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), 1);
+	const E = n.clone().multiplyScalar(L1 * c).addScaledVector(p, L1 * sqrt(1 - c * c)), q1 = par[0].quaternion.clone().setFromUnitVectors(U0.clone().normalize(), E.clone().normalize()), F = n.multiplyScalar(D).sub(E).normalize().applyQuaternion(q1.clone().invert()), q2 = q1.clone().setFromUnitVectors(H0.normalize(), F);
+	par[0].quaternion.slerp(q1, w), par[1].quaternion.slerp(q2, w);
+}
+
+// ---------- parado: de tempos em tempos olha o mar com as mãos na cintura ou ajeita o chapéu
+const GESTOS = { mar: 6.5, chapeu: 2.8 };
+function escolheGesto(dt, livre) {
+	const K = corpo; K.parado = livre ? K.parado + dt : 0; if (!livre) K.espera = 4.5;
+	if (K.gesto && (!livre || K.gt > GESTOS[K.gesto])) { K.gp -= dt * (livre ? 3 : 7); if (K.gp <= 0) K.gesto = null, K.gp = 0; }
+	else if (K.gesto) K.gt += dt, K.gp = min(1, K.gp + dt * 2.6);
+	else if (livre && K.parado > K.espera && molha.roupa < .45 && cara.agora !== "sono") K.gesto = K.vez++ % 2 ? "chapeu" : "mar", K.gt = K.gp = 0, K.espera = K.parado + GESTOS[K.gesto] + 5 + 5 * acaso(K.vez);
+	return K.gesto ? suave(0, 1, K.gp) : 0;
+}
+// para que lado fica o mar, contado a partir da frente dele
+function ladoDoMar() { const T = aPe.mapa.terra, e = 2.5, gx = T.aguaEm(aPe.x - e, aPe.z) - T.aguaEm(aPe.x + e, aPe.z), gz = T.aguaEm(aPe.x, aPe.z - e) - T.aguaEm(aPe.x, aPe.z + e); return volteia(Math.atan2(gx, gz) - aPe.giro); }
+
+function mexeCorpo(t, dt) {
+	const g = aPe.gente, K = corpo, M = aPe.mapa, a = aPe.ritmo, c = aPe.corre, s = sin(aPe.giro), q = cos(aPe.giro), l = (v) => dt ? 1 - exp(-dt * v) : 1, sw = aPe.senta ? aPe.senta.w : 0, sentado = suave(.25, .85, sw), rec = aPe.senta?.A.reclina ? sentado : 0;
+	// o que o corpo sente: ladeira, arrancada e curva
+	const re = .32, rampa = limita((M.lisoEm(aPe.x + s * re, aPe.z + q * re) - M.lisoEm(aPe.x - s * re, aPe.z - q * re)) / (2 * re), 1.1); K.rampa += ((aPe.ar || sw ? 0 : rampa) - K.rampa) * l(7);
+	const vf = (aPe.vx * s + aPe.vz * q) * ESCALA; if (dt) K.acel += (limita((vf - K.vf) / dt, 32) - K.acel) * l(13), K.vira += (limita(volteia(aPe.giro - K.giro) / dt, 7) - K.vira) * l(10); else K.acel = K.vira = 0; K.vf = vf, K.giro = aPe.giro;
+	K.ar += ((aPe.ar ? 1 : 0) - K.ar) * l(aPe.ar ? 22 : 26); const sobe = max(0, K.rampa) * a, desce_ = max(0, -K.rampa) * a, chao_ = 1 - K.ar;
+	const inc = molaVai(K.inclina, (.05 * a + .17 * c * a + .4 * sobe - .24 * desce_ + limita(K.acel * .011, .17)) * chao_ + K.ar * limita(aPe.vy * ESCALA * .02, .12), 2.6, .5, dt), tom = molaVai(K.tomba, -limita(K.vira * .055 * (.35 + c) * a, .26), 2.8, .6, dt), aga = molaVai(K.agacha, aPe.prepara > 0 ? -.2 : 0, aPe.prepara > 0 ? 6 : 3.4, .55, dt), est = molaVai(K.estica, 0, 3.8, .42, dt);
+	// pés
+	const f0 = aPe.passo / (2 * PI), apoio = entre(.56, .35, c), S = cicloDe(c, K.rampa) * apoio, W = K.anda = dt ? suave(.1, .45, a) : a, em = (lado, frente) => (M.alturaEm(aPe.x + (q * lado + s * frente) / ESCALA, aPe.z + (q * frente - s * lado) / ESCALA) - aPe.y) * ESCALA; let baixa = 0;
+	const pes = K.pes.map((p, i) => {
+		const lado = i ? -LADO : LADO, f = roda(f0 + i * .5, 1), [gz, gy, gg, firme] = passada(f, S, apoio, c, K.rampa); let z = 0, y = 0;
+		if (!dt || W > .97 || aPe.ar || sw) p.s = -1, p.wx = aPe.x + (q * lado + s * gz * W) / ESCALA, p.wz = aPe.z + (q * gz * W - s * lado) / ESCALA;
+		else { // parando: cada pé fica onde estava e, um de cada vez, volta para debaixo dele
+			z = limita(((p.wx - aPe.x) * s + (p.wz - aPe.z) * q) * ESCALA, .6); const x_ = ((p.wx - aPe.x) * q - (p.wz - aPe.z) * s) * ESCALA - lado;
+			if (p.s < 0 && Math.hypot(z, x_) > .09 && W < .3 && K.pes[1 - i].s < 0) p.s = 0, p.de = z;
+			if (p.s >= 0) { p.s += dt / .19; const u = min(1, p.s); z = entre(p.de, 0, u * u * (3 - 2 * u)), y = .09 * sin(PI * u); if (u >= 1) p.s = -1, p.wx = aPe.x + q * lado / ESCALA, p.wz = aPe.z - s * lado / ESCALA; }
+		}
+		z = entre(z, gz, W), y = entre(y, gy, W); let gira = gg * W; if (K.ar > .01) { const cai = suave(2, -4, aPe.vy * ESCALA); z = entre(z, (i ? -.2 : .2) * (1 - .5 * cai) + .08 * cai, K.ar), y = entre(y, entre(i ? .1 : .27, .02, cai), K.ar), gira = entre(gira, entre(.5, .12, cai), K.ar); }
+		const [A, B_, C_] = SOLA.map((d) => em(lado, z + d)), dh = limita(max(B_, (A + C_) / 2), .6), ic = limita(Math.atan2(C_ - A, SOLA[2] - SOLA[0]), .7), lp = l(aPe.ar ? 60 : 26); p.dh += (dh - p.dh) * lp, p.inc += (ic - p.inc) * lp;
+		if (dt && !sw && !aPe.ar) pisou(i, aPe.x + (q * lado + s * (z + .08)) / ESCALA, aPe.z + (q * (z + .08) - s * lado) / ESCALA, molha.t, a > .35 && p.f - f > .5); p.f = f;
+		const solo = p.dh * chao_ + K.ar * max(p.dh, -9) * (aPe.ar ? 0 : 1); baixa = min(baixa, solo * entre(1, .3, W * (1 - firme))); return { z, y: y + solo, gira, inc: p.inc * chao_, piso: p.dh };
+	});
+	K.baixa += (baixa * chao_ - K.baixa) * l(15);
+	const bate = entre(-cos(4 * PI * f0), -cos(4 * PI * (f0 - .17)), c), respira = sin(t * 2.1) * (1 - a), alto = entre(entre(.765 + .005 * respira, entre(.712 + .024 * bate, .7 + .06 * bate, c) - .05 * sobe - .035 * desce_, W), .74, K.ar) + K.baixa + aga * (1 - sentado), H_ = entre(max(.4, alto), ASSENTO + .24, sentado);
+	const bal = (i) => sentado * .2 * sin(t * 1.9 + i * 2.5) * suave(-.3, .5, sin(t * .23 + 1)); g.pernas.forEach((par, i) => { const p = pes[i], y = K.ar > .01 && aPe.ar ? max(p.y, p.piso) : p.y; dobraPerna(par, p.z, y, p.gira, p.inc, H_, { w: sentado, x: entre(-1.42, -1.36, rec), j: entre(1.02 + bal(i), .16, rec), pe: entre(.12 + .5 * bal(i), -.15 + .5 * bal(i), rec) }); par[0].rotation.z = (i ? -1 : 1) * .1 * sentado; });
+	// tronco: balança para o pé de apoio e gira contra as pernas
+	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
+	const mar = G === "mar" ? ges : 0, cha = G === "chapeu" ? ges * suave(0, .22, u) * (1 - suave(.78, 1, u)) : 0, puxao = cha * sin(PI * suave(.38, .62, u)), olha = mar * (K.mar || 0) + sentado * .3 * sin(t * .21) * suave(.9, 1, sw);
+	g.quadril.position.set(0, H_ - .08, 0), g.quadril.rotation.set(0, -.07 * vem, 0);
+	g.pernas.forEach((par) => { par[0].rotation.y = .07 * vem; });
+	g.tronco.position.set((.034 * vai * (1 - .5 * c) + .02 * peso), 0, .05 * sobe - .02 * desce_), g.tronco.rotation.set(inc * (1 - sentado) - entre(.1, .6, rec) * sentado - .06 * mar, (.11 + .07 * c) * vem + .3 * olha * (1 - sentado), -.045 * vai - .02 * peso + tom), g.tronco.scale.set(1 - est * .5, 1 + .012 * respira * (1 + sentado * .6) + est, 1 - est * .5);
+	g.cabeca.rotation.set(-inc * .72 * (1 - sentado) - .02 * a + .02 * sin(t * .9) + .06 * puxao - .05 * mar + .42 * rec, -(.1 + .06 * c) * vem + limita(K.vira * .07, .3) * a + .16 * sin(t * .37) * (1 - a) * (1 - mar) + .72 * olha, -tom * .6 + .02 * vai + .34 * cha - .06 * puxao);
+	// braços: soltos, contra as pernas; abrem na descida e no ar
+	g.bracos.forEach((par, i) => {
+		const e = i ? -1 : 1, f = 2 * PI * (f0 + i * .5 - .03), x = cos(f) * a * chao_; par[0].rotation.set((.44 + .42 * c + .2 * sobe) * x + .03 * sin(t * 1.7 + i) + .1 * c * a - inc * .5 - .55 * K.ar, 0, e * (.14 + .05 * a + .34 * desce_ + .95 * K.ar + .012 * respira)), par[1].rotation.set(-.16 - a * (.2 + 1.05 * c + .5 * sobe) - .14 * a * cos(f) - .45 * K.ar, 0, 0);
+		if (mar) levaMao(par, V3(e * .5, .34, .1), V3(e, .1, -.75), mar); if (cha && i) levaMao(par, V3(-.62, 1.47 + .05 * puxao, .26 + .05 * puxao), V3(-1, -.5, .1), cha);
+		if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
+	});
+	g.raiz.position.set(aPe.x, aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(1 / ESCALA);
+}
+// chegou no chão depois de um pulo ou queda: amassa conforme a pancada
+function pousa(v) { corpo.agacha.v -= min(4.2, v * .42), corpo.estica.v -= min(1.5, v * .15); corpo.pes.forEach((p, i) => { const e = i ? -LADO : LADO; pisou(i, aPe.x + cos(aPe.giro) * e / ESCALA, aPe.z - sin(aPe.giro) * e / ESCALA, molha.t, true); }); }
+
+// ======================================================== sentar: em banco, cadeira ou qualquer assento da ilha (nunca no chão)
+// Quem desenha marca o assento no próprio desenho: m.assento(x, y, z, folga), com y no topo da tábua, a frente para +z e "folga" para os lados. R.chaoAPe.assentos guarda todos.
+// Um assento solto (a futura cadeira de mochila) é só mais um na lista: { x, y, z, giro, folga }.
+const ASSENTO = .75, SENTAR = { alcance: 2.6, sobe: .72, desce: .55 };
+// cabe em pé aqui, sem encostar em nada?
+function cabe(M, x, z, y, r = k(JEITO.raio)) { for (let i = floor((x - r - M.x0) / CELULA); i <= (x + r - M.x0) / CELULA; i++) for (let j = floor((z - r - M.z0) / CELULA); j <= (z + r - M.z0) / CELULA; j++) { if (i < 0 || j < 0 || i >= M.nx || j >= M.nz) return false; const q = i * M.nz + j; if (!(M.tipo[q] & 1 || M.tipo[q] & 2 && M.chao[q] > y + k(JEITO.degrau))) continue; const cx = M.x0 + i * CELULA, cz = M.z0 + j * CELULA; if (Math.hypot(x - min(cx + CELULA, max(cx, x)), z - min(cz + CELULA, max(cz, z))) < r) return false; } return true; }
+// o assento que dá para usar daqui: na frente dele, com lugar para ficar em pé e caminho livre até lá
+function assentoPerto() {
+	const M = aPe.mapa; let melhor = null, md = k(SENTAR.alcance); if (aPe.senta || aPe.ar) return null;
+	for (const A of aPe.regiao.chaoAPe.assentos || []) {
+		if (Math.hypot(A.x - aPe.x, A.z - aPe.z) > md + 1.5) continue; const s = sin(A.giro), q = cos(A.giro), lado = min(A.folga[1], max(A.folga[0], (aPe.x - A.x) * q - (aPe.z - A.z) * s)), x = A.x + q * lado, z = A.z - s * lado;
+		// lugar para ficar em pé antes de subir: reto na frente ou um pouco para o lado, quando o espaço é apertado
+		for (const d_ of [0, .2, -.2, .4, -.4, .6, -.6]) for (let f = k(.9); f < k(2.3); f += .05) {
+			const fx = x + s * f + q * d_, fz = z + q * f - s * d_, d = Math.hypot(fx - aPe.x, fz - aPe.z) + abs(d_) * .3; if (d > md) continue; const y = M.alturaEm(fx, fz); if (A.y - y > k(1.25) || A.y - y < k(.3) || !cabe(M, fx, fz, y)) continue;
+			let livre = true; for (let u = .1; u < .95 && livre; u += .1) livre = cabe(M, entre(aPe.x, fx, u), entre(aPe.z, fz, u), aPe.y, k(JEITO.raio) * .82); if (livre) md = d, melhor = { A, x, z, fx, fz, giro: A.giro }; break; }
+	}
+	return melhor;
+}
+function senta(P) { if (!P || aPe.senta || aPe.ar) return; aPe.senta = { ...P, fase: "vai", t: 0, w: 0, quieto: 0 }; }
+function levanta() { const S = aPe.senta; if (!S) return; if (S.fase === "vai" || S.fase === "vira") aPe.senta = null; else if (S.fase === "fica") S.fase = "desce", S.t = 0; }
+// de que lado a câmera mostra ele e a vista ao mesmo tempo, sem parede no meio
+function vistaDoBanco(S) { let melhor = S.giro + PI, m = 0; const p = V3(S.x, S.A.y + k(1.2), S.z), cheio = k(JEITO.cam.dist); for (const d of [...(S.A.vista ? [S.A.vista] : []), .5, -.5, .85, -.85, 1.2, -1.2, 0, 1.6, -1.6]) { const l = livreAte(p, S.giro + PI + d, .13, cheio); if (l > m + .15) m = l, melhor = S.giro + PI + d; } return melhor; }
+function mexeSenta(c, dt) {
+	const S = aPe.senta, forca = Math.hypot(c.x, c.y), mexeu_ = c.ox || c.oy || forca > .05 || c.pula; S.t += dt; S.quieto = mexeu_ || S.fase !== "fica" ? 0 : S.quieto + dt;
+	if (S.fase === "vai") { const x = S.fx - aPe.x, z = S.fz - aPe.z, d = Math.hypot(x, z); if (forca > .4 || c.pula || S.t > 3.5) { aPe.senta = null; return; } if (d < .05) S.fase = "vira", S.t = 0; else { const v = min(1, .25 + d * 2.2) / d; caminha(x * v, z * v, false, dt); } return; }
+	if (S.fase === "vira") { if (forca > .4) { aPe.senta = null; return; } const d = volteia(S.giro - aPe.giro); aPe.giro = volteia(aPe.giro + limita(d * (1 - exp(-dt * 9)), dt * 7)); caminha(0, 0, false, dt); aPe.x += (S.fx - aPe.x) * (1 - exp(-dt * 10)), aPe.z += (S.fz - aPe.z) * (1 - exp(-dt * 10)); if (abs(d) < .06 && aPe.ritmo < .1 && S.t > .25) S.fase = "sobe", S.t = 0, S.y0 = aPe.y, S.az = vistaDoBanco(S); return; }
+	const alto = S.A.y - k(ASSENTO), sobe = S.fase === "sobe", u = S.fase === "fica" ? 1 : min(1, S.t / (sobe ? SENTAR.sobe : SENTAR.desce)), w = S.w = sobe ? suave(.18, 1, u) : S.fase === "fica" ? 1 : 1 - suave(.05, .9, u);
+	aPe.prepara = sobe && u < .2 ? 1 : 0, aPe.vx = aPe.vz = 0, aPe.ritmo = aPe.corre = 0; const v = suave(.1, .8, w); aPe.x = entre(S.fx, S.x, v), aPe.z = entre(S.fz, S.z, v), aPe.giro = S.giro, aPe.y = entre(S.y0, alto, w) + k(.2) * sin(PI * w);
+	if (S.az !== null) { if (c.ox || c.oy) S.az = null; else if (!S.solta) aPe.az = volteia(aPe.az + volteia(S.az - aPe.az) * (1 - exp(-dt * 2.4))), aPe.el += (.13 - aPe.el) * (1 - exp(-dt * 2.4)); }
+	if (sobe && u >= 1) S.fase = "fica", S.t = 0, corpo.estica.v -= .5; else if (S.fase === "fica" && (forca > .4 || c.pula)) levanta(); else if (S.fase === "desce" && u >= 1) aPe.y = S.y0, aPe.senta = null, aPe.hAntes = undefined, pousa(3);
+	if (S.fase === "fica" && S.quieto > 8 && S.az !== null) S.solta = true, aPe.az = volteia(aPe.az + .03 * sin((S.quieto - 8) * .1) * dt); // parado há um tempo: a vista passeia bem devagar
+}
+
 // ======================================================== a pé: o pescador sai do barco e anda na ilha
 // Teste de andar. O corpo é provisório (a cabeça é a do jogo); o personagem definitivo entra no lugar de criaPescador().
 // Tudo aqui conta nas medidas da ilha, antes da ESCALA: k(x) passa de metros do pescador para elas.
 const k = (metros) => metros / ESCALA;
-const JEITO = { andar: 3.3, correr: 6.8, raio: .55, alto: PESCADOR.alto, degrau: .46, pisa: .32, cam: { dist: 8.6, el: .2, fov: 48, alvo: 2.7, menor: 2.4 }, mouse: .0024 };
-const aPe = { ligado: false, regiao: null, mapa: null, gente: null, x: 0, y: 0, z: 0, vx: 0, vz: 0, giro: 0, passo: 0, ritmo: 0, corre: 0, az: 0, el: JEITO.cam.el, dist: 99, parado: 9, pivo: V3(), baixa: 0, pes: [{ dh: 0, inc: 0 }, { dh: 0, inc: 0 }] };
+const JEITO = { andar: 3.3, correr: 6.8, raio: .55, alto: PESCADOR.alto, degrau: .46, pisa: .32, cam: { dist: 8.6, el: .2, fov: 48, alvo: 2.7, menor: 2.4 }, mouse: .0024, pulo: 7.1, peso: 25, prepara: .07 };
+const aPe = { ligado: false, regiao: null, mapa: null, gente: null, x: 0, y: 0, z: 0, vx: 0, vz: 0, giro: 0, passo: 0, ritmo: 0, corre: 0, az: 0, el: JEITO.cam.el, dist: 99, parado: 9, pivo: V3(), ar: false, vy: 0, prepara: 0, querPular: 0, senta: null, perto: null };
 
 // ---------- mapa de onde dá para pisar, tirado do próprio desenho da ilha: serve para qualquer ilha que preencha R.chaoAPe
 const CELULA = .1;
 function mapaDeAndar(R) {
 	const { terra, pisos, troncos, volumes, caixa: [x0, x1, z0, z1] } = R.chaoAPe, nx = Math.ceil((x1 - x0) / CELULA), nz = Math.ceil((z1 - z0) / CELULA), chao = new Float32Array(nx * nz), tipo = new Uint8Array(nx * nz); // tipo: 1 = parede, 2 = piso feito à mão (tem degrau)
-	const alto = k(JEITO.alto + .05), pisa = k(JEITO.pisa), sobre = new Float32Array(nx * nz), ladeira = new Float32Array(nx * nz).fill(1), coberto = new Uint8Array(nx * nz), VX = VENTO_CHUVA[0] / VENTO_CHUVA[1], VZ = VENTO_CHUVA[2] / VENTO_CHUVA[1], altoDoPiso = (x, z) => { let y = -9; for (const p of pisos) { const u = x - p.x, v = z - p.z, c = cos(p.giro), s = sin(p.giro), h = p.y(c * u - s * v, s * u + c * v); if (h > y) y = h; } return y; };
+	const alto = k(JEITO.alto + .05), pisa = k(JEITO.pisa), sobre = new Float32Array(nx * nz), ladeira = new Float32Array(nx * nz).fill(1), coberto = new Uint8Array(nx * nz), teto = new Float32Array(nx * nz).fill(99), VX = VENTO_CHUVA[0] / VENTO_CHUVA[1], VZ = VENTO_CHUVA[2] / VENTO_CHUVA[1], altoDoPiso = (x, z) => { let y = -9; for (const p of pisos) { const u = x - p.x, v = z - p.z, c = cos(p.giro), s = sin(p.giro), h = p.y(c * u - s * v, s * u + c * v); if (h > y) y = h; } return y; };
 	for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = x0 + (i + .5) * CELULA, z = z0 + (j + .5) * CELULA, q = i * nz + j, h = terra.chaoEm(x, z), p = altoDoPiso(x, z); chao[q] = max(h, p); if (p > h) tipo[q] = 2; else ladeira[q] = Math.hypot(1, (terra.chaoEm(x + .15, z) - terra.chaoEm(x - .15, z)) / .3, (terra.chaoEm(x, z + .15) - terra.chaoEm(x, z - .15)) / .3); if (p <= h && terra.aguaEm(x, z) < -.45) tipo[q] = 1; }
 	const tapa = (x, y, z) => { const i = floor((x - x0) / CELULA), j = floor((z - z0) / CELULA); if (i < 0 || j < 0 || i >= nx || j >= nz) return; const q = i * nz + j, h = y - chao[q], sobe = pisa * ladeira[q] + (ladeira[q] - 1) * .12; // na ladeira, a mesma pedra fica mais alta na vertical
 		if (h > sobe && h < alto) tipo[q] |= 1; else if (h > .02 && h <= sobe && h > sobre[q]) sobre[q] = h; // baixinho: ele pisa em cima; o resto, até a altura dele, é parede
+		if (h >= alto && y < teto[q]) teto[q] = y; // o que está em cima da cabeça, para o pulo não atravessar
 		if (h > alto * .8) { const u = floor((x - VX * h - x0) / CELULA), v = floor((z - VZ * h - z0) / CELULA); if (u >= 0 && v >= 0 && u < nx && v < nz) coberto[u * nz + v] = 1; } }; // aqui embaixo não chove
 	for (const [P, I] of R.chaoAPe.pecas) for (let t = 0; t < I.length; t += 3) { // risca cada peça do desenho no mapa
 		const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, ax = P[a], ay = P[a + 1], az = P[a + 2], ux = P[b] - ax, uy = P[b + 1] - ay, uz = P[b + 2] - az, vx = P[c] - ax, vy = P[c + 1] - ay, vz = P[c + 2] - az, n = Math.ceil(max(Math.hypot(ux, uy, uz), Math.hypot(vx, vy, vz), Math.hypot(ux - vx, uy - vy, uz - vz)) / (CELULA * .8)) || 1;
@@ -14316,15 +14437,15 @@ function mapaDeAndar(R) {
 	// pedras e miúdos em cima do chão, sem degrau entre uma casa e outra do mapa
 	const sobreEm = (x, z) => { const u = (x - x0) / CELULA - .5, v = (z - z0) / CELULA - .5, i = floor(u), j = floor(v); if (i < 0 || j < 0 || i >= nx - 1 || j >= nz - 1) return 0; const s = u - i, t = v - j, q = i * nz + j; return (sobre[q] * (1 - t) + sobre[q + 1] * t) * (1 - s) + (sobre[q + nz] * (1 - t) + sobre[q + nz + 1] * t) * s; };
 	const lisoEm = (x, z) => max(terra.chaoEm(x, z), altoDoPiso(x, z)), cobertoEm = (x, z) => { const i = floor((x - x0) / CELULA), j = floor((z - z0) / CELULA); return i >= 0 && j >= 0 && i < nx && j < nz && coberto[i * nz + j] ? 1 : 0; };
-	return { x0, z0, nx, nz, chao, tipo, sobre, coberto, volumes, terra, altoDoPiso, sobreEm, lisoEm, cobertoEm, alturaEm: (x, z) => lisoEm(x, z) + sobreEm(x, z) };
+	return { x0, z0, nx, nz, chao, tipo, sobre, coberto, teto, volumes, terra, altoDoPiso, sobreEm, lisoEm, cobertoEm, alturaEm: (x, z) => lisoEm(x, z) + sobreEm(x, z) };
 }
 // empurra para fora do que é sólido, sem grudar: escorrega pela parede
 function desvia(M) {
-	const r = k(JEITO.raio), deg = k(JEITO.degrau);
+	const r = k(JEITO.raio), deg = k(JEITO.degrau), alto_ = k(JEITO.alto) - .02;
 	for (let vez = 0; vez < 4; vez++) {
 		let pior = 0, px = 0, pz = 0; const i0 = floor((aPe.x - r - M.x0) / CELULA), i1 = floor((aPe.x + r - M.x0) / CELULA), j0 = floor((aPe.z - r - M.z0) / CELULA), j1 = floor((aPe.z + r - M.z0) / CELULA);
 		for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
-			const q = i * M.nz + j, fora = i < 0 || j < 0 || i >= M.nx || j >= M.nz; if (!fora && !(M.tipo[q] & 1) && !(M.tipo[q] & 2 && M.chao[q] > aPe.y + deg)) continue;
+			const q = i * M.nz + j, fora = i < 0 || j < 0 || i >= M.nx || j >= M.nz; if (!fora && !(M.tipo[q] & 1) && !(M.tipo[q] & 2 && M.chao[q] > aPe.y + deg) && !(aPe.ar && M.teto[q] < aPe.y + alto_)) continue;
 			const cx = M.x0 + i * CELULA, cz = M.z0 + j * CELULA, dx = aPe.x - min(cx + CELULA, max(cx, aPe.x)), dz = aPe.z - min(cz + CELULA, max(cz, aPe.z)), d = Math.hypot(dx, dz), f = r - d; if (f > pior && d > 1e-6) pior = f, px = dx / d * f, pz = dz / d * f;
 		}
 		if (pior < 1e-4) return true; aPe.x += px, aPe.z += pz;
@@ -14349,61 +14470,63 @@ function criaPescador() {
 	const bracos = [braco(1), braco(-1)], pernas = [perna(1), perna(-1)]; vesteMolhado(tronco, 1.3), vesteMolhado(cabeca, 9, .75), pernas.forEach((p) => { vesteMolhado(p[0], .8), vesteMolhado(p[1], .44), vesteMolhado(p.pe, .14); });
 	return { raiz, quadril, tronco, cabeca, bracos, pernas };
 }
-// cada pé procura o próprio chão: sobe na pedra, acompanha a ladeira, e o quadril desce o que o pé mais baixo precisar
-const SOLA = [-.16, .08, .34];
-function pisaNoChao(passos, dt) {
-	const M = aPe.mapa, g = aPe.gente, s = sin(aPe.giro), q = cos(aPe.giro), l = dt ? 1 - exp(-dt * 24) : 1; let baixa = 0;
-	const em = (lado, frente) => (M.alturaEm(aPe.x + (q * lado + s * frente) / ESCALA, aPe.z + (q * frente - s * lado) / ESCALA) - aPe.y) * ESCALA, lim = (v, m) => max(-m, min(m, v));
-	const alvo = passos.map(([x, j, f], i) => { const lado = i ? -.21 : .21, z = -(PERNA * sin(x) + CANELA * sin(x + j)), [a, b, c] = SOLA.map((d) => em(lado, z + d)), P = aPe.pes[i], dh = lim(max(b, (a + c) / 2), .42), inc = lim(Math.atan2(c - a, SOLA[2] - SOLA[0]), .55); P.dh += (dh - P.dh) * l, P.inc += (inc - P.inc) * l; const firme = 1 - aPe.ritmo * suave(-.2, .5, cos(f)); baixa = min(baixa, P.dh * entre(.35, 1, firme)); return z; });
-	aPe.baixa += (baixa - aPe.baixa) * l;
-	g.pernas.forEach((par, i) => { const [x, j] = passos[i], P = aPe.pes[i], desce_ = PERNA * cos(x) + CANELA * cos(x + j) - P.dh + aPe.baixa, tras = -alvo[i], d = min(PERNA + CANELA - .004, max(.3, Math.hypot(desce_, tras)));
-		const J2 = Math.acos(lim((d * d - PERNA * PERNA - CANELA * CANELA) / (2 * PERNA * CANELA), 1)), X = Math.atan2(tras, max(.05, desce_)) - Math.atan2(CANELA * sin(J2), PERNA + CANELA * cos(J2)); par[0].rotation.x = X, par[1].rotation.x = J2;
-		{ const lado = i ? -.21 : .21, z = SOLA[1] + alvo[i], f = roda(passos[i][2], 2 * PI), P_ = aPe.pes[i], tocou = P_.f !== undefined && aPe.ritmo > .35 && P_.f < PI * .56 && f >= PI * .56 && f < PI; P_.f = f; if (dt) pisou(i, aPe.x + (q * lado + s * z) / ESCALA, aPe.z + (q * z - s * lado) / ESCALA, molha.t, tocou); }
-		par.pe.rotation.x = lim(x + j - X - J2 - P.inc, .8); }); // o pé mantém o jeito do passo e só acompanha a inclinação do chão
-}
-// caminhada: o quadril sobe e desce pelo pé que está no chão, então o pé não afunda nem flutua
-const PERNA = .36, CANELA = .43;
-function mexeCorpo(t, dt) {
-	const g = aPe.gente, a = aPe.ritmo, c = aPe.corre, p = aPe.passo, amp = (.5 + .28 * c) * a; let maior = 0;
-	const passos = g.pernas.map((_, i) => { const f = p + i * PI, x = -amp * sin(f) - .1 * c * a, j = .06 + a * (.62 + .75 * c) * max(0, cos(f)) ** 1.4 + .12 * c * a; maior = max(maior, PERNA * cos(x) + CANELA * cos(x + j)); return [x, j, f]; });
-	pisaNoChao(passos, dt);
-	g.bracos.forEach(([cima, baixo], i) => { const f = p + i * PI; cima.rotation.x = (.42 + .4 * c) * a * sin(f) + .03 * sin(t * 1.7 + i), baixo.rotation.x = -.16 - a * (.2 + 1.05 * c) - .12 * a * sin(f); });
-	const pulo = .13 * c * a * abs(cos(p)), ar = 1 + .012 * sin(t * 2.1) * (1 - a);
-	g.quadril.position.y = maior - .08 + pulo + aPe.baixa, g.tronco.rotation.set(.05 * a + .15 * c * a, -.1 * a * sin(p), .035 * a * cos(p)), g.tronco.scale.set(1, ar, 1), g.cabeca.rotation.set(-.04 * a - .1 * c * a + .02 * sin(t * .9), .1 * a * sin(p) + .16 * sin(t * .37) * (1 - a), 0);
-	g.raiz.position.set(aPe.x, aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(1 / ESCALA);
-}
-
 // ---------- comandos: teclado, mouse e controle entram pela mesma porta
-const olhar = { x: 0, y: 0 }; let botaoAntes = false;
+const olhar = { x: 0, y: 0 }; let botaoAntes = false, puloAntes = false;
 function comandos(dt) {
-	const t = (...l) => l.some((x) => teclas.has(x)) ? 1 : 0; let x = t("d", "arrowright") - t("a", "arrowleft"), y = t("w", "arrowup") - t("s", "arrowdown"), corre = !!t("shift"), ox = olhar.x, oy = olhar.y; olhar.x = olhar.y = 0; let botao = false;
-	for (const c of navigator.getGamepads?.() || []) if (c?.connected && c.mapping === "standard") { const morto = (a, b) => { const m = Math.hypot(a, b), q = m < .18 ? 0 : min(1, (m - .18) / .77) / m; return [a * q, b * q]; }, [a, b] = morto(c.axes[0], c.axes[1]), [e, f] = morto(c.axes[2], c.axes[3]); x += a, y -= b, ox += e * abs(e) ** .5 * 2.7 * dt, oy += f * abs(f) ** .5 * 1.7 * dt, corre ||= c.buttons[0].pressed || c.buttons[7].pressed || c.buttons[10].pressed, botao ||= c.buttons[3].pressed; }
-	if (botao && !botaoAntes) trocaDeModo(); botaoAntes = botao;
-	const m = Math.hypot(x, y); if (m > 1) x /= m, y /= m; return { x, y, corre, ox, oy };
+	const t = (...l) => l.some((x) => teclas.has(x)) ? 1 : 0; let x = t("d", "arrowright") - t("a", "arrowleft"), y = t("w", "arrowup") - t("s", "arrowdown"), corre = !!t("shift"), ox = olhar.x, oy = olhar.y; olhar.x = olhar.y = 0; let botao = false, pulo = !!t(" ");
+	for (const c of navigator.getGamepads?.() || []) if (c?.connected && c.mapping === "standard") { const morto = (a, b) => { const m = Math.hypot(a, b), q = m < .18 ? 0 : min(1, (m - .18) / .77) / m; return [a * q, b * q]; }, [a, b] = morto(c.axes[0], c.axes[1]), [e, f] = morto(c.axes[2], c.axes[3]); x += a, y -= b, ox += e * abs(e) ** .5 * 2.7 * dt, oy += f * abs(f) ** .5 * 1.7 * dt, pulo ||= c.buttons[0].pressed, corre ||= c.buttons[1].pressed || c.buttons[7].pressed || c.buttons[10].pressed, botao ||= c.buttons[3].pressed; }
+	if (botao && !botaoAntes) acao(); botaoAntes = botao; const pula = pulo && !puloAntes; puloAntes = pulo;
+	const m = Math.hypot(x, y); if (m > 1) x /= m, y /= m; return { x, y, corre, ox, oy, pula };
 }
 const chaoDele = (M) => { const a = k(.24), s = sin(aPe.giro) * a, q = cos(aPe.giro) * a; return M.lisoEm(aPe.x, aPe.z) + (M.sobreEm(aPe.x, aPe.z) * 2 + M.sobreEm(aPe.x + s, aPe.z + q) + M.sobreEm(aPe.x - s, aPe.z - q)) / 4; };
 const volteia = (a) => roda(a + PI, 2 * PI) - PI;
 function andar(t, dt) {
-	const c = comandos(dt), M = aPe.mapa; if (!aPe.ligado) return; aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, max(-.12, aPe.el + c.oy)); aPe.parado = c.ox || c.oy ? 0 : aPe.parado + dt;
-	const forca = Math.hypot(c.x, c.y), s = sin(aPe.az), q = cos(aPe.az), dx = -s * c.y + q * c.x, dz = -q * c.y - s * c.x;
-	// subida forte cansa um pouco
-	const e = .35, sobe = forca > .05 ? (M.alturaEm(aPe.x + dx / forca * e, aPe.z + dz / forca * e) - M.alturaEm(aPe.x, aPe.z)) / e : 0, v = (aPe.ladeira = sobe, 1) * k(c.corre ? JEITO.correr : JEITO.andar) * (1 - .4 * min(1, max(0, sobe))), liso = 1 - exp(-dt * 11);
-	aPe.vx += (dx * v - aPe.vx) * liso, aPe.vz += (dz * v - aPe.vz) * liso; if (forca > .05) aPe.giro = volteia(aPe.giro + volteia(Math.atan2(dx, dz) - aPe.giro) * (1 - exp(-dt * 12)));
+	const c = comandos(dt); if (!aPe.ligado) return; aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, max(-.12, aPe.el + c.oy)); aPe.parado = c.ox || c.oy ? 0 : aPe.parado + dt;
+	if (aPe.senta) mexeSenta(c, dt); else {
+		const s = sin(aPe.az), q = cos(aPe.az), forca = Math.hypot(c.x, c.y); aPe.querPular = c.pula ? .14 : max(0, aPe.querPular - dt); caminha(-s * c.y + q * c.x, -q * c.y - s * c.x, c.corre, dt);
+		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
+		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
+	}
+	mexeCorpo(t, dt); if (dt) convida(assentoPerto());
+}
+// anda, corre, pula e cai. (dx, dz) = para onde, de 0 a 1 de força
+function caminha(dx, dz, corre, dt) {
+	const M = aPe.mapa, forca = Math.hypot(dx, dz), e = .35, sobe = forca > .05 && !aPe.ar ? (M.lisoEm(aPe.x + dx / forca * e, aPe.z + dz / forca * e) - M.lisoEm(aPe.x, aPe.z)) / e : 0; aPe.ladeira = sobe;
+	// subida forte cansa um pouco, descida segura o passo; no ar quase não dá para mudar de direção
+	const v = k(corre ? JEITO.correr : JEITO.andar) * (1 - .4 * min(1, max(0, sobe))) * (1 - .25 * min(1, max(0, -sobe))), liso = 1 - exp(-dt * (aPe.ar ? 3.2 : forca > .05 ? 11 : 9));
+	if (forca > .05 && !aPe.ar && aPe.ritmo < .06) aPe.passo = 2 * PI * .68; // arranca com um pé já saindo do chão
+	aPe.vx += (dx * v - aPe.vx) * liso, aPe.vz += (dz * v - aPe.vz) * liso; if (forca > .05) aPe.giro = volteia(aPe.giro + volteia(Math.atan2(dx, dz) - aPe.giro) * (1 - exp(-dt * (aPe.ar ? 5 : 12))));
 	const ax = aPe.x, az = aPe.z, n = max(1, Math.ceil(Math.hypot(aPe.vx, aPe.vz) * dt / (CELULA * .7))); let bom = [ax, az];
 	for (let i = 0; i < n; i++) { aPe.x += aPe.vx * dt / n, aPe.z += aPe.vz * dt / n; if (desvia(M)) bom = [aPe.x, aPe.z]; else { [aPe.x, aPe.z] = bom; break; } }
-	const andou = Math.hypot(aPe.x - ax, aPe.z - az) * ESCALA, vel = dt ? andou / dt : 0, h = chaoDele(M); if (dt) aPe.vx = (aPe.x - ax) / dt, aPe.vz = (aPe.z - az) / dt;
-	aPe.y += (h - aPe.y) * (1 - exp(-dt * (h > aPe.y ? 16 : 11))); if (h - aPe.y > k(.3)) aPe.y = h - k(.3);
-	aPe.ritmo += (min(1, vel / (JEITO.andar * .8)) - aPe.ritmo) * (1 - exp(-dt * 10)), aPe.corre += (suave(JEITO.andar * 1.1, JEITO.correr * .92, vel) - aPe.corre) * (1 - exp(-dt * 8)), aPe.passo = roda(aPe.passo + andou / entre(1.75, 3.3, aPe.corre) * 2 * PI, 2 * PI);
-	// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
-	if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
-	mexeCorpo(t, dt);
+	const andou = Math.hypot(aPe.x - ax, aPe.z - az) * ESCALA, vel = dt ? andou / dt : 0, h = chaoDele(M), antes = aPe.hAntes ?? h; if (dt) aPe.vx = (aPe.x - ax) / dt, aPe.vz = (aPe.z - az) / dt;
+	if (!aPe.ar) {
+		if (antes - h > k(.36) || aPe.y - h > k(.42)) aPe.ar = true, aPe.vy = 0; // passou da beirada: cai
+		else { const d = h - antes; if (abs(d) < andou / ESCALA * 1.7 + 1e-4) aPe.y += d; aPe.y += (h - aPe.y) * (1 - exp(-dt * (h > aPe.y ? 17 : 13))); if (h - aPe.y > k(.3)) aPe.y = h - k(.3); }
+		if (!aPe.ar && aPe.prepara <= 0 && aPe.querPular > 0) aPe.prepara = JEITO.prepara, aPe.querPular = 0;
+		if (!aPe.ar && aPe.prepara > 0 && (aPe.prepara -= dt) <= 0) aPe.ar = true, aPe.vx *= 1 - .3 * min(1, max(0, -sobe)), aPe.vz *= 1 - .3 * min(1, max(0, -sobe)), aPe.vy = k(JEITO.pulo), corpo.estica.v += .9, molha.roupa < .45 && sente("feliz", .9);
+	}
+	if (aPe.ar) {
+		aPe.prepara = 0; const y0 = aPe.y, g = k(JEITO.peso) * (aPe.vy < 0 ? 1.7 : 1); aPe.noAr = (aPe.noAr || 0) + dt, aPe.noAr > .75 && cara.pedido !== "surpreso" && sente("surpreso", .6); aPe.y += aPe.vy * dt - g * dt * dt / 2, aPe.vy -= g * dt; const te = tetoEm(M) - k(JEITO.alto); if (aPe.y > te && te > h - .3) aPe.y = max(h, te), aPe.vy = min(0, aPe.vy);
+		if (aPe.y <= h) { if (aPe.vy <= 0) { const v_ = -aPe.vy * ESCALA; aPe.ar = false, aPe.vy = 0; aPe.y = max(aPe.y, y0 >= h - .02 ? h : h - k(.3)); pousa(v_); } else aPe.y = h; }
+	}
+	if (!aPe.ar) aPe.noAr = 0; aPe.hAntes = h; const l = 1 - exp(-dt * 10);
+	if (!aPe.ar) aPe.ritmo += (min(1, vel / (JEITO.andar * .8)) - aPe.ritmo) * l, aPe.corre += (suave(JEITO.andar * 1.1, JEITO.correr * .92, vel) - aPe.corre) * (1 - exp(-dt * 8)), aPe.passo = roda(aPe.passo + andou / cicloDe(aPe.corre, corpo.rampa) * 2 * PI, 2 * PI);
 }
+const tetoEm = (M) => { const r = k(JEITO.raio) * .8; let y = 99; for (let i = floor((aPe.x - r - M.x0) / CELULA); i <= (aPe.x + r - M.x0) / CELULA; i++) for (let j = floor((aPe.z - r - M.z0) / CELULA); j <= (aPe.z + r - M.z0) / CELULA; j++) if (i >= 0 && j >= 0 && i < M.nx && j < M.nz) y = min(y, M.teto[i * M.nz + j]); return y; };
+// tecla E: levanta, senta no banco mais perto ou volta para o barco
+function acao() { if (!aPe.ligado) return trocaDeModo(); if (trocando) return; if (aPe.senta) levanta(); else if (aPe.perto) senta(aPe.perto); else trocaDeModo(); }
+function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && S.t < 5 ? "Levantar" : "" : P ? "Sentar" : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
-function cameraAPe(dt) {
-	const de = $("rosto").hidden || aPe.ritmo > .2 ? 0 : 1; aPe.retrato = dt >= 1 ? de : entre(aPe.retrato || 0, de, 1 - exp(-dt * 7)); const C = { ...JEITO.cam, dist: entre(JEITO.cam.dist, 4.3, aPe.retrato), alvo: entre(JEITO.cam.alvo, 2.3, aPe.retrato) }, M = aPe.mapa, p = aPe.pivo, alvoY = aPe.y + k(C.alvo); if (dt >= 1) p.set(aPe.x, alvoY, aPe.z); else p.x = aPe.x, p.z = aPe.z, p.y += (alvoY - p.y) * (1 - exp(-dt * 9));
-	const ce = cos(aPe.el), d = [sin(aPe.az) * ce, sin(aPe.el), cos(aPe.az) * ce], cheio = k(C.dist), folga = k(.45); let livre = cheio;
+// até onde a câmera pode ir nesta direção sem entrar em parede ou morro
+function livreAte(p, az, el, cheio) {
+	const M = aPe.mapa, folga = k(.45), ce = cos(el), d = [sin(az) * ce, sin(el), cos(az) * ce];
 	const bate = (x, y, z) => { if (y < M.alturaEm(x, z) + folga && y < M.terra.chaoEm(x, z) + folga + 2.2 || y < k(.6)) return true; for (const v of M.volumes) { const u = x - v.x, w = z - v.z; if (y > v.y1 + folga || y < v.y0) continue; if (v.r) { if (Math.hypot(u, w) < v.r + folga) return true; continue; } const c = cos(v.giro), s = sin(v.giro); if (abs(c * u - s * w) < v.w + folga && abs(s * u + c * w) < v.d + folga) return true; } return false; };
-	for (let q = k(.6); q <= cheio; q += .08) if (bate(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q)) { livre = max(k(C.menor), q - .08); break; }
+	for (let q = k(.6); q <= cheio; q += .08) if (bate(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q)) return max(k(JEITO.cam.menor), q - .08); return cheio;
+}
+function cameraAPe(dt) {
+	const de = $("rosto").hidden || aPe.ritmo > .2 ? 0 : 1; aPe.retrato = dt >= 1 ? de : entre(aPe.retrato || 0, de, 1 - exp(-dt * 7)); const C = { ...JEITO.cam, dist: entre(JEITO.cam.dist, 4.3, aPe.retrato), alvo: entre(JEITO.cam.alvo, 2.3, aPe.retrato) }, M = aPe.mapa, p = aPe.pivo, alvoY = aPe.y + k(C.alvo); if (dt >= 1) p.set(aPe.x, alvoY, aPe.z); else p.x = aPe.x, p.z = aPe.z, p.y += (alvoY - p.y) * (1 - exp(-dt * (aPe.ar ? 3.5 : 9)));
+	const ce = cos(aPe.el), d = [sin(aPe.az) * ce, sin(aPe.el), cos(aPe.az) * ce], cheio = k(C.dist); let livre = cheio;
+	livre = livreAte(p, aPe.az, aPe.el, cheio);
 	aPe.dist = livre < aPe.dist ? entre(aPe.dist, livre, 1 - exp(-dt * 22)) : entre(aPe.dist, livre, 1 - exp(-dt * 3)); if (dt >= 1) aPe.dist = livre;
 	const G = aPe.regiao.modelo.matrixWorld, q = aPe.dist, cam3 = V3(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q); cam3.y = max(cam3.y, M.alturaEm(cam3.x, cam3.z) + k(.4), k(.5)); cam3.applyMatrix4(G);
 	const olho = V3(p.x, p.y + k(.35), p.z).applyMatrix4(G); camera.position.copy(cam3), camera.lookAt(olho), camera.updateMatrixWorld(), U.uCam.value.copy(cam3), U.uDono.value.set(aPe.x, aPe.y + k(1.7), aPe.z).applyMatrix4(G);
@@ -14419,18 +14542,18 @@ const pescadorDoBarco = (v) => { const c = barco.boat.getObjectByName("fisher-he
 const podeDescer = () => viagem.etapa === "pesca" && !!regiaoAgora.chaoAPe;
 function desce(x, z, giro) {
 	if (aPe.ligado || !podeDescer()) return; const R = aPe.regiao = regiaoAgora, C = R.chaoAPe; if (!R.deperto) montaDePerto(R), C.pecas.push([C.mais.P, C.mais.I]); aPe.mapa = C.mapa ??= mapaDeAndar(R), C.pecas = [], C.mais = null; mostraDePerto(R, true); aPe.gente ??= criaPescador(); R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true;
-	aPe.x = x ?? C.partida[0], aPe.z = z ?? C.partida[1], aPe.giro = giro ?? C.partida[2], aPe.y = chaoDele(aPe.mapa), aPe.vx = aPe.vz = aPe.ritmo = aPe.corre = 0, aPe.az = volteia(aPe.giro + PI), aPe.el = JEITO.cam.el, aPe.ligado = true, comecaSeco();
+	aPe.x = x ?? C.partida[0], aPe.z = z ?? C.partida[1], aPe.giro = giro ?? C.partida[2], aPe.y = chaoDele(aPe.mapa), aPe.vx = aPe.vz = aPe.ritmo = aPe.corre = aPe.vy = aPe.prepara = aPe.querPular = 0, aPe.ar = false, aPe.senta = null, aPe.hAntes = undefined, aPe.az = volteia(aPe.giro + PI), aPe.el = JEITO.cam.el, aPe.ligado = true, comecaSeco();
 	desvia(aPe.mapa), pescadorDoBarco(false), U.uAPe.value = 1, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), mexeCorpo(0, 0), cameraAPe(1); document.body.classList.add("aterra"), avisa(); abre();
 }
 function embarca() {
-	if (!aPe.ligado) return; aPe.ligado = false, aPe.gente.raiz.visible = false, mostraDePerto(aPe.regiao, false), pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
+	if (!aPe.ligado) return; aPe.ligado = false, aPe.senta = null, convida(null), aPe.gente.raiz.visible = false, mostraDePerto(aPe.regiao, false), pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
 }
 let trocando = false;
 function trocaDeModo() { // escurece, troca e clareia
 	if (trocando || !aPe.ligado && !podeDescer()) return; trocando = true; const v = document.getElementById("veu"); v.classList.add("fechado"); document.activeElement?.blur?.(); if (!aPe.ligado) prendeMouse();
 	setTimeout(() => { aPe.ligado ? embarca() : desce(); setTimeout(() => { v.classList.remove("fechado"), trocando = false; }, 90); }, 280);
 }
-let avisoFim; function avisa() { const d = document.querySelector(".dica"); d.textContent = aPe.ligado ? "WASD anda · Shift corre · mouse gira a câmera · E volta para o barco · Esc solta o mouse" : "Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar"; d.classList.toggle("vista", aPe.ligado); clearTimeout(avisoFim); if (aPe.ligado) avisoFim = setTimeout(() => d.classList.remove("vista"), 9000); document.getElementById("bPe").textContent = aPe.ligado ? "Voltar ao barco" : "Andar na ilha"; }
+let avisoFim; function avisa() { const d = document.querySelector(".dica"); d.textContent = aPe.ligado ? "WASD anda · Shift corre · Espaço pula · mouse gira a câmera · E senta no banco ou volta para o barco" : "Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar"; d.classList.toggle("vista", aPe.ligado); clearTimeout(avisoFim); if (aPe.ligado) avisoFim = setTimeout(() => d.classList.remove("vista"), 9000); document.getElementById("bPe").textContent = aPe.ligado ? "Voltar ao barco" : "Andar na ilha"; }
 function prendeMouse() { if (matchMedia("(pointer:fine)").matches) try { tela.requestPointerLock?.()?.catch?.(() => {}); } catch { } }
 document.addEventListener("pointermove", (e) => { if (!aPe.ligado || document.pointerLockElement !== tela) return; const l = (v) => max(-90, min(90, v)); olhar.x += l(e.movementX) * JEITO.mouse, olhar.y += l(e.movementY) * JEITO.mouse * .8; });
 
@@ -14514,11 +14637,11 @@ addEventListener("keydown", (e) => {
 	const k = e.key.toLowerCase(); teclas.add(k);
 	if (k.startsWith("arrow")) e.preventDefault();
 	if (e.repeat) return;
-	if (k === "e") return trocaDeModo(); if (aPe.ligado && "vgbm".includes(k)) return;
+	if (k === " " && aPe.ligado) e.preventDefault(), document.activeElement?.blur?.(); if (k === "e") return acao(); if (aPe.ligado && "vgbm".includes(k)) return;
 	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "f" && filtraOuNao(), k === "escape" && abre();
 });
 addEventListener("keyup", (e) => teclas.delete(e.key.toLowerCase())), addEventListener("blur", () => teclas.clear());
-document.getElementById("bPe").onclick = trocaDeModo, document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
+document.getElementById("bPe").onclick = trocaDeModo, document.getElementById("bAcao").onclick = (e) => { e.currentTarget.blur(), acao(); }, document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
 document.getElementById("bBarco").onclick = () => trocaBarco(qual + 1), document.getElementById("bTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
 
 let camVel = 0, primeiro = true;
@@ -14632,7 +14755,7 @@ if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)), navega(PARTIDA + .01); for (let i = 0; i < 200; i++) navega(num("indo", 5) / 200), flutua(1 / 60); camVel = viagem.vel; }
 }
-if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U }; } // ?ape=x,z,giro,câmera para testar num ponto certo
+if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 if (pedido.has("retrato")) $("rosto").hidden = false, aPe.ligado && cameraAPe(1);
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;
