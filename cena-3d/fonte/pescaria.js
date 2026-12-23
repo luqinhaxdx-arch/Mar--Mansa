@@ -44,7 +44,7 @@ function lanca(sozinho) {
 }
 function fisga(nota) { const p = pescaria; if (p.e !== "morde") return; voa(anotaNota(nota), nota, boia.position); p.info = sorteiaPescado(nota), p.peixe = peixeDoTipo(corpoDoPeixe(p.info)); p.perto = 0; jogaGotas(boia.position), passaPesca("puxa", (1.55 + .5 * Math.random()) * (1 + .7 * p.peixe.peso)), sente("esforco", 1); }
 function acorda() { const p = pescaria; if (p.e === "espera" || p.e === "lanca" && p.t > .9 || p.e === "morde") passaPesca("recolhe", RECOLHE); } // quis navegar com a linha na água
-function trocaAuto() { const p = pescaria; if (bordo.rota || viagem.etapa !== "pesca") return; p.auto = !p.auto, p.espera = 0, recado(p.auto ? "Pesca automática ligada" : "Pesca automática desligada"), rotulos(); }
+function trocaAuto() { const p = pescaria; if (aPe.ligado || bordo.rota || viagem.etapa !== "pesca") return; p.auto = !p.auto, p.espera = 0, recado(p.auto ? "Pesca automática ligada" : "Pesca automática desligada"), rotulos(); }
 function mexePescaria(dt) {
 	const p = pescaria; uGotaT.value += aPe.ligado ? 0 : dt; if (!noLeme()) { if (p.e !== "livre") p.e = "livre"; if (p.peixe) p.peixe.g.visible = false; return; } p.t += dt; const u = p.dur ? p.t / p.dur : 0;
 	if (p.e === "lanca" && u >= 1) passaPesca("espera", 3.6 + 6.4 * Math.random()), jogaGotas(boia.position);
@@ -83,6 +83,6 @@ let recadoFim, cartaoFim; function recado(txt) { const d = $("recado"); d.textCo
 function mostraPescado(i, recorde) { const d = $("cartao"); d.style.setProperty("--cor", COR_RARO[i.raro]), d.innerHTML = `<b>${i.nome}</b><span>${pesoTxt(i.kg)} · <i>${RARO[i.raro]}</i>${recorde ? " · maior até agora" : ""}</span>`, d.classList.add("vista"), clearTimeout(cartaoFim), cartaoFim = setTimeout(() => d.classList.remove("vista"), 3000); }
 const anel_ = { nota: null, visivel: false };
 function mexeAnel() { // vale para o barco e para a praia
-	const p = pescaria, V = vara, praia = aPe.ligado && V.estado === "belisca", vivo = !p.auto && (praia || p.e === "morde" && noLeme()), d = $("anel"); if (vivo !== anel_.visivel) anel_.visivel = vivo, d.hidden = !vivo, anel_.nota = null; if (!vivo) return;
+	const p = pescaria, V = vara, praia = aPe.ligado && V.estado === "belisca", vivo = praia || !p.auto && p.e === "morde" && noLeme(), d = $("anel"); if (vivo !== anel_.visivel) anel_.visivel = vivo, d.hidden = !vivo, anel_.nota = null; if (!vivo) return;
 	const r = praia ? V.t / V.prazo : p.t / p.dur, q = pontoNaTela(boia.position, .12), n = notaDe(r); if (!q) return; d.style.transform = `translate(${min(innerWidth - 60, max(60, q[0]))}px,${min(innerHeight - 236, q[1])}px)`, d.style.setProperty("--mira", max(.48, 1 + (.55 - r) * 1.35)); const chave = n + tecla("X", "X"); if (chave !== anel_.nota) anel_.nota = chave, d.dataset.nota = n, d.querySelector("b").textContent = "X", d.querySelector("em").textContent = n === 4 ? "Agora!" : r < .55 ? "Prepare-se" : "Fisgue!";
 }

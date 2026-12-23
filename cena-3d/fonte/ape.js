@@ -2,7 +2,7 @@
 // Teste de andar. O corpo é provisório (a cabeça é a do jogo); o personagem definitivo entra no lugar de criaPescador().
 // Tudo aqui conta nas medidas da ilha, antes da ESCALA: k(x) passa de metros do pescador para elas.
 const k = (metros) => metros / ESCALA;
-const JEITO = { andar: 3.3, correr: 6.8, raio: .55, alto: PESCADOR.alto, degrau: .46, pisa: .32, cam: { dist: 8.6, el: .2, fov: 48, alvo: 2.7, menor: 2.4 }, mouse: .0024, pulo: 7.1, peso: 25, prepara: .07 };
+const JEITO = { andar: 3.3, correr: 6.8, raio: .55, alto: PESCADOR.alto, degrau: .66, pisa: .32, cam: { dist: 8.6, el: .2, fov: 48, alvo: 2.7, menor: 2.4 }, mouse: .0024, pulo: 7.1, peso: 25, prepara: .07 };
 const aPe = { ligado: false, regiao: null, mapa: null, gente: null, x: 0, y: 0, z: 0, vx: 0, vz: 0, giro: 0, passo: 0, ritmo: 0, corre: 0, az: 0, el: JEITO.cam.el, dist: 99, parado: 9, pivo: V3(), ar: false, vy: 0, prepara: 0, querPular: 0, senta: null, perto: null };
 
 // ---------- mapa de onde dá para pisar, tirado do próprio desenho da ilha: serve para qualquer ilha que preencha R.chaoAPe
@@ -11,7 +11,8 @@ function* mapaDeAndar(R) {
 	const { terra, pisos, troncos, volumes, caixa: [x0, x1, z0, z1] } = R.chaoAPe, nx = Math.ceil((x1 - x0) / CELULA), nz = Math.ceil((z1 - z0) / CELULA), chao = new Float32Array(nx * nz), tipo = new Uint8Array(nx * nz); // tipo: 1 = parede, 2 = piso feito à mão (tem degrau)
 	const alto = k(JEITO.alto + .05), pisa = k(JEITO.pisa), sobre = new Float32Array(nx * nz), ladeira = new Float32Array(nx * nz).fill(1), coberto = new Uint8Array(nx * nz), teto = new Float32Array(nx * nz).fill(99), VX = VENTO_CHUVA[0] / VENTO_CHUVA[1], VZ = VENTO_CHUVA[2] / VENTO_CHUVA[1], altoDoPiso = (x, z) => { let y = -9; for (const p of pisos) { const u = x - p.x, v = z - p.z, c = cos(p.giro), s = sin(p.giro), h = p.y(c * u - s * v, s * u + c * v); if (h > y) y = h; } return y; };
 	for (let i = 0; i < nx; i++, i % 12 || (yield)) for (let j = 0; j < nz; j++) { const x = x0 + (i + .5) * CELULA, z = z0 + (j + .5) * CELULA, q = i * nz + j, h = terra.chaoEm(x, z), p = altoDoPiso(x, z); chao[q] = max(h, p); if (p > h) tipo[q] = 2; else ladeira[q] = Math.hypot(1, (terra.chaoEm(x + .15, z) - terra.chaoEm(x - .15, z)) / .3, (terra.chaoEm(x, z + .15) - terra.chaoEm(x, z - .15)) / .3); if (p <= h && terra.aguaEm(x, z) < -.45) tipo[q] = 1; }
-	const tapa = (x, y, z) => { const i = floor((x - x0) / CELULA), j = floor((z - z0) / CELULA); if (i < 0 || j < 0 || i >= nx || j >= nz) return; const q = i * nz + j, h = y - chao[q], sobe = pisa * ladeira[q] + (ladeira[q] - 1) * .12; // na ladeira, a mesma pedra fica mais alta na vertical
+	const beira = new Float32Array(nx * nz).fill(-99); for (let i = 2; i < nx - 2; i++) for (let j = 2; j < nz - 2; j++) { const q = i * nz + j; if (tipo[q] & 2) continue; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const w = q + a * nz + b; if (tipo[w] & 2 && chao[w] > beira[q]) beira[q] = chao[w]; } } yield;
+	const tapa = (x, y, z) => { const i = floor((x - x0) / CELULA), j = floor((z - z0) / CELULA); if (i < 0 || j < 0 || i >= nx || j >= nz) return; const q = i * nz + j, h = y - chao[q], sobe = pisa * ladeira[q] + (ladeira[q] - 1) * .12; if (y - beira[q] < .04 && y - beira[q] > -.24) return; // na ladeira, a mesma pedra fica mais alta na vertical; ponta de tábua que passa da beira do piso não é parede
 		if (h > sobe && h < alto) tipo[q] |= 1; else if (h > .02 && h <= sobe && h > sobre[q]) sobre[q] = h; // baixinho: ele pisa em cima; o resto, até a altura dele, é parede
 		if (h >= alto && y < teto[q]) teto[q] = y; // o que está em cima da cabeça, para o pulo não atravessar
 		if (h > alto * .8) { const u = floor((x - VX * h - x0) / CELULA), v = floor((z - VZ * h - z0) / CELULA); if (u >= 0 && v >= 0 && u < nx && v < nz) coberto[u * nz + v] = 1; } }; // aqui embaixo não chove
@@ -66,7 +67,7 @@ function andar(t, dt, c) { aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, m
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
 		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
 	}
-	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { const P = varaOcupa() || cata.A ? null : assentoPerto(), C = achadoPerto(); convida(C && (!P || C.d < k(1)) ? C : P || barcoPerto()), olhaAgua(dt), convidaVara(), varaSozinha(c, dt); }
+	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { const P = varaOcupa() || cata.A ? null : assentoPerto(), C = achadoPerto(); convida(C && (!P || C.d < k(1)) ? C : P || barcoPerto()), olhaAgua(dt), convidaVara(); }
 }
 // anda, corre, pula e cai. (dx, dz) = para onde, de 0 a 1 de força
 function caminha(dx, dz, corre, dt) {

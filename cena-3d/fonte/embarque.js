@@ -2,7 +2,7 @@
 // Entrar: anda até a beira do cais, vira, pula para o barco, senta e pega a vara (aqui o pescador da ilha dá lugar ao do barco, na mesma pose); depois o barco navega até o ponto de pesca.
 // Sair: recolhe a linha, navega até o cais, dá a volta, encosta, guarda a vara, levanta e pula para o cais.
 // Serve para qualquer ilha que preencha R.chaoAPe.vaga (cais) e para qualquer barco que tenha "bordo" em BARCOS.
-const bordo = { fase: null, t: 0, piso: null, casa: 0, tam: 1, cam: 0, rota: null, s: 0, v: 0, vel: 0, x: 0, z: 0, g: -.22, desl: 0, cais: 999, pressa: 1, rastro: 0, desce: mola(), rola: mola(), de: V3(), giro0: 0, perto: false, camNova: false };
+const bordo = { fase: null, t: 0, piso: null, casa: 0, tam: 1, cam: 0, rota: null, s: 0, v: 0, vel: 0, x: 0, z: 0, g: -.22, desl: 0, cais: 999, pressa: 1, rastro: 0, desce: mola(), rola: mola(), de: V3(), giro0: 0, pose: null, perto: false, camNova: false };
 const RUMO_PESCA = -.22, SAI = 4.4, RAIO_VOLTA = 7.5, BANCO = ASSENTO; // rumo do barco parado, quanto ele se afasta de lado, raio da volta (unidades do mundo)
 
 // ---------- a ilha é preparada aos poucos enquanto ele pesca, para nada engasgar quando for descer
@@ -81,7 +81,7 @@ function saiDoBarco() { // de onde o barco estiver até o cais
 	Object.assign(bordo, { rota, fase: linha_ ? "recolhe" : "navega", t: 0, s: 0, v: max(0, leme.v), desl: 0, cam: 0, pressa: 1, camNova: true }), poeNaRota(), document.body.classList.add("aterra");
 }
 function pisaNaIlha() { // o barco encostou: volta a ser o pescador da ilha, ainda sentado com a vara na mão
-	const b = bordo, R = aPe.regiao, V = vara; viagem.etapa = "pesca"; Object.assign(b, { rota: null, fase: "solta", t: 0, v: 0, vel: 0, x: 0, z: 0, casa: 1, tam: B.bordo.tam, pressa: 1 });
+	const b = bordo, R = aPe.regiao, V = vara; viagem.etapa = "pesca"; Object.assign(b, { rota: null, pose: null, empurra: false, fase: "solta", t: 0, v: 0, vel: 0, x: 0, z: 0, casa: 1, tam: B.bordo.tam, pressa: 1 });
 	R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true, Object.assign(aPe, { ligado: true, vx: 0, vz: 0, ritmo: 0, corre: 0, vy: 0, prepara: 0, querPular: 0, ar: false, hAntes: undefined, az: volteia(cam.az + RUMO), el: cam.el, senta: { A: {}, w: 1, fase: "bordo", t: 0, quieto: 0 } }), comecaSeco(), limpaMaos();
 	V.estado = "segura", V.tira = 1, V.v.abre = V.abre = 1, U.uAPe.value = 1, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), mostraDePerto(R, true), convida(null), avisa();
 }
@@ -96,16 +96,27 @@ function mexeBordo(c, dt) {
 	b.t += dt, aPe.querPular = 0; if (b.fase === "anda") { const x = px - aPe.x, z = pz - aPe.z, d = Math.hypot(x, z); if (quer_ && b.t > .25 || b.t > 4) { b.fase = null; return; } if (d < .06) b.fase = "vira", b.t = 0; else { const v = min(1, .3 + d * 2.2) / d; caminha(x * v, z * v, false, dt); } return; }
 	if (b.fase === "vira") { if (quer_) { b.fase = null; return; } const ok = vira_(V.giro, 11); caminha(0, 0, false, dt); if (ok && aPe.ritmo < .15 && b.t > .18) b.fase = "pula", b.t = 0, b.de.set(aPe.x, aPe.y, aPe.z), b.giro0 = aPe.giro; return; }
 	aPe.vx = aPe.vz = 0, aPe.ritmo = aPe.corre = 0; const S = aPe.senta, T = b.tam / ESCALA, [dx, dy, dz] = Q_.deque, [sx, sy, sz] = Q_.banco, deque = doBarco(dx, dy, dz), banco = doBarco(sx, sy, sz); banco.y -= BANCO * T;
+	const pisa = doBarco(sx + .56 * Q_.tam, dy, dz); // onde os pés ficam: logo na frente do banco
 	const salta = (de, ate, gd, ga, TT, alto, tam0, tam1) => { const u = b.t / TT, w = min(1, max(0, (u - .18) / .82)); aPe.prepara = w > 0 ? 0 : 1; aPe.x = entre(de.x, ate.x, w), aPe.z = entre(de.z, ate.z, w), aPe.y = entre(de.y, ate.y, w) + k(alto) * 4 * w * (1 - w), aPe.vy = (ate.y - de.y + k(alto) * 4 * (1 - 2 * w)) / (TT * .82), aPe.ar = w > 0 && w < 1, aPe.giro = volteia(gd + volteia(ga - gd) * suave(.3, 1, w)), b.tam = entre(tam0, tam1, w); return w; };
 	const vaiSenta = (w) => { S.w = w; const v = suave(.05, .85, w); aPe.x = entre(deque.x, banco.x, v), aPe.z = entre(deque.z, banco.z, v), aPe.y = entre(deque.y, banco.y, w) + k(.12) * sin(PI * w), aPe.giro = proa, noBarco(entre(deque.y, banco.y, w)); };
-	if (b.fase === "pula") { const w = salta(b.de, deque, b.giro0, proa, .95, .8, 1, Q_.tam); if (w > .45) noBarco(deque.y); if (w >= 1) b.fase = "firma", b.t = 0, aPe.y = deque.y, aPe.vy = 0, pousa(4.6), b.desce.v = -.75 * Q_.peso, b.rola.v = -.42 * Q_.peso, sente("feliz", 1.4); }
-	else if (b.fase === "firma") { aPe.x = deque.x, aPe.z = deque.z, aPe.y = deque.y, aPe.giro = proa, noBarco(deque.y); if (b.t > .3) b.fase = "senta", b.t = 0, aPe.senta = { A: {}, w: 0, fase: "bordo", t: 0, quieto: 0 }; }
-	else if (b.fase === "senta") { vaiSenta(suave(.08, 1, b.t / .78)); if (b.t > .78) b.fase = "casa", b.t = 0, corpo.estica.v -= .5, b.desce.v -= .12, vara.estado !== "segura" && muda("pega"); }
+	// levantar e sentar num movimento só: os pés ficam apoiados, o tronco vai para a frente e o quadril sobe (ou desce) por cima deles; a virada é dada em dois passinhos
+	const sentaOuLevanta = (u, sai) => {
+		const tam = Q_.tam, baixo = (sy - dy) / tam + .24, em_pe = .765, f = sai ? suave(.12, .6, u) : 1 - suave(.34, .84, u), h = sai ? suave(.24, .74, u) : 1 - suave(.4, .88, u), solto = sai ? suave(0, .14, u) : 1 - suave(.86, 1, u);
+		const [p1, p2] = sai ? [[.42, .66], [.66, .92]] : [[.02, .24], [.24, .46]], passo = [suave(...p1, u), suave(...p2, u)], ergue = [p1, p2].map(([a, b_]) => sin(PI * min(1, max(0, (u - a) / (b_ - a))))), gira_ = (passo[0] + passo[1]) / 2;
+		const fora = V.giro + PI, chega = V.giro + PI / 2 * .5; aPe.giro = sai ? volteia(proa + volteia(fora - proa) * .8 * gira_) : volteia(chega + volteia(proa - chega) * gira_);
+		const onde = doBarco(entre(sx, sx + .56 * tam, f), dy, entre(sz, dz, f)), frente_ = .56 * (1 - f), vira = cos(volteia(aPe.giro - proa)), lean = sai ? .52 * suave(.02, .3, u) * (1 - suave(.42, .86, u)) : .6 * suave(.26, .56, u) * (1 - suave(.7, .98, u));
+		S.w = sai ? 1 - suave(0, .5, u) : suave(.5, 1, u), aPe.x = onde.x, aPe.z = onde.z, aPe.y = entre(entre(deque.y, banco.y, 1 - f), deque.y, h), noBarco(aPe.y);
+		b.pose = { senta: 1 - solto, y: deque.y, h: entre(baixo, em_pe, h) - .05 * sin(PI * gira_) * (sai ? 1 : .6), inclina: lean + .08 * solto * (1 - f), vira: sai ? .34 * suave(.3, .5, u) * (1 - suave(.62, .92, u)) : -.2 * suave(.04, .2, u) * (1 - suave(.3, .5, u)), olha: sai ? .75 * suave(.05, .3, u) * (1 - suave(.5, .92, u)) : -.5 * suave(.2, .4, u) * (1 - suave(.52, .76, u)),
+			pes: [0, 1].map((i) => { const w = 1 - f, e = ergue[i]; return { z: max(-.3, w * entre(.56, .47, 1 - solto) / .56 * .56 * vira) + (sai ? -.1 : .08) * e * (1 - w), y: .13 * e, gira: .3 * e }; }),
+			/* a mão direita leva a vara do colo para as costas e de volta (S.w) enquanto a esquerda apoia */ mao: sai ? 1 - suave(.4, .6, u) : suave(.34, .56, u), apoia: sai ? suave(0, .16, u) : suave(.34, .5, u) * (1 - suave(.84, 1, u)), abre: sai ? suave(.42, .62, u) * (1 - suave(.86, 1, u) * .6) : suave(0, .14, u) * (1 - suave(.36, .56, u)) * .7, braco: sai ? 1 : 0 };
+	};
+	if (b.fase === "pula") { const w = salta(b.de, pisa, b.giro0, V.giro + PI / 2 * .5, .95, .8, 1, Q_.tam); if (w > .45) noBarco(deque.y); if (w >= 1) b.fase = "firma", b.t = 0, aPe.y = deque.y, aPe.vy = 0, pousa(4.6), b.desce.v = -.75 * Q_.peso, b.rola.v = -.42 * Q_.peso, sente("feliz", 1.4); }
+	else if (b.fase === "firma") { aPe.x = pisa.x, aPe.z = pisa.z, aPe.y = deque.y, noBarco(deque.y); if (b.t > .26) b.fase = "senta", b.t = 0, aPe.senta = { A: {}, w: 0, fase: "bordo", t: 0, quieto: 0 }; }
+	else if (b.fase === "senta") { sentaOuLevanta(b.t / 1.3, false); if (b.t > 1.02 && !b.empurra) b.empurra = true, b.desce.v -= .16, b.rola.v += .06; if (b.t > 1.3) b.pose = null, b.empurra = false, b.fase = "casa", b.t = 0, corpo.estica.v -= .5, b.desce.v -= .12, vara.estado !== "segura" && muda("pega"); }
 	else if (b.fase === "casa") { vaiSenta(1), b.casa = suave(.1, 1, b.t); if (b.t > 1.15) return assumeBarco(); }
-	else if (b.fase === "solta") { vaiSenta(1), b.casa = 1 - suave(.1, .85, b.t); if (b.t > .2 && vara.estado === "segura") muda("guarda"); if (b.t > 1.05) b.fase = "levanta", b.t = 0; }
-	else if (b.fase === "levanta") { vaiSenta(1 - suave(.05, .95, b.t / .62)); if (b.t > .62) b.fase = "volta", b.t = 0, aPe.senta = null; }
-	else if (b.fase === "volta") { aPe.x = deque.x, aPe.z = deque.z, aPe.y = deque.y, noBarco(deque.y); if (vira_(V.giro + PI, 12) && b.t > .2) b.fase = "sobe", b.t = 0, b.giro0 = aPe.giro; }
-	else if (b.fase === "sobe") { const w = salta(deque, { x: px, y: py, z: pz }, b.giro0, V.giro + PI, 1, 1, Q_.tam, 1); if (w > 0 && !b.empurra) b.empurra = true, b.desce.v = -.6 * Q_.peso, b.rola.v = -.3 * Q_.peso; w > .55 ? b.piso = null : noBarco(deque.y); if (w >= 1) Object.assign(b, { fase: null, piso: null, empurra: false, tam: 1 }), Object.assign(aPe, { x: px, z: pz, ar: false, vy: 0, hAntes: undefined }), aPe.y = chaoDele(aPe.mapa), pousa(4.2), sente("feliz", 1.6); return; }
+	else if (b.fase === "solta") { vaiSenta(1), b.casa = 1 - suave(.1, .85, b.t); if (b.t > .2 && vara.estado === "segura") muda("guarda"); if (b.t > .95) b.fase = "levanta", b.t = 0; }
+	else if (b.fase === "levanta") { sentaOuLevanta(b.t / 1.25, true); if (b.t > .36 && !b.empurra) b.empurra = true, b.desce.v -= .2 * Q_.peso, b.rola.v -= .16 * Q_.peso; if (b.t > 1.25) b.pose = null, b.empurra = false, b.fase = "sobe", b.t = 0, b.giro0 = aPe.giro, aPe.senta = null; }
+	else if (b.fase === "sobe") { const w = salta(pisa, { x: px, y: py, z: pz }, b.giro0, V.giro + PI, 1, 1, Q_.tam, 1); if (w > 0 && !b.empurra) b.empurra = true, b.desce.v = -.6 * Q_.peso, b.rola.v = -.3 * Q_.peso; w > .55 ? b.piso = null : noBarco(deque.y); if (w >= 1) Object.assign(b, { fase: null, piso: null, empurra: false, tam: 1 }), Object.assign(aPe, { x: px, z: pz, ar: false, vy: 0, hAntes: undefined }), aPe.y = chaoDele(aPe.mapa), pousa(4.2), sente("feliz", 1.6); return; }
 	// a câmera vai para o lado do mar, para o barco sair vindo na direção dela
 	if (c.ox || c.oy) b.solta_ = true; if (b.fase === "pula" && b.t <= dt * 1.5) b.solta_ = false; if (!b.solta_ && (b.fase === "pula" || b.fase === "firma" || b.fase === "senta" || b.fase === "casa")) { const l = 1 - exp(-dt * 1.5); aPe.az = volteia(aPe.az + volteia(RUMO + .25 - aPe.az) * l), aPe.el += (.16 - aPe.el) * l; }
 }

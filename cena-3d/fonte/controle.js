@@ -45,7 +45,7 @@ function poePausa() { painelAberto() === "pausa" || pausado ? abre() : abre("pau
 
 // ---------- letras que aparecem nos botões da tela: do teclado ou do controle, o que foi usado por último
 function rotulos() {
-	convida.txt = convidaVara.txt = null; const a = $("bAuto"); if (a) a.querySelector("kbd").textContent = "B", a.querySelector("span").textContent = "Automática: " + (pescaria.auto ? "ligada" : "desligada"), a.setAttribute("aria-pressed", pescaria.auto);
+	convida.txt = convidaVara.txt = null; const a = $("bAuto"); if (a) a.querySelector("kbd").textContent = "B", a.querySelector("span").textContent = "Automática: " + (pescaria.auto ? "ligada" : "desligada"), a.setAttribute("aria-pressed", pescaria.auto), a.hidden = aPe.ligado;
 	for (const k_ of document.querySelectorAll("kbd[data-c]")) k_.textContent = tecla(k_.dataset.t, k_.dataset.c); avisa();
 }
 

@@ -112,6 +112,7 @@ function bote(m, L, casco = TOM.vermelho, faixa = TOM.cal, remos = true) {
 	for (const s of [-1, 1]) { for (const [a, b, c] of [[0, .3, TOM.ferro], [.3, .62, casco], [.62, .66, TOM.cal2], [.66, .97, faixa]]) m.pano((u, w) => q(u, a + (b - a) * w, s), 16, 3, c); m.pano((u, w) => q(u, w * .97, s, .035), 14, 4, TOM.madeiras[3]); m.tubo(Array.from({ length: 15 }, (_, i) => { const p = q(i / 14, 1, s); return [p[0], p[1], p[2]]; }), L * .012 + .012, TOM.madeiras[0], 7); for (let i = 1; i < 7; i++) m.tubo([.06, .4, .7, .95].map((u) => q(i / 7.5, u, s, .05)), .022, TOM.ripa, 5); for (let i = 0; i < 4; i++) { const p = q(.2 + i * .17, .82, s); m.em(p[0], p[1], p[2] + s * .012, () => m.bola(.026, .026, .02, TOM.latao, { n: 5 })); } }
 	const p = q(0, 1, 1), b = q(0, 0, 1); m.pano((u, w) => { const k = q(0, w, u * 2 - 1 || .01); return [k[0], k[1], abs(k[2]) * (u * 2 - 1)]; }, 6, 4, casco); m.em(p[0], p[1], 0, () => m.bloco(.07, .1, p[2] * 2 + .05, TOM.madeiras[0], .02));
 	for (const t of [.16, .45, .72]) { const k = q(t, .7, 1); m.em(k[0], k[1], 0, () => m.bloco(L * .075, .05, k[2] * 2, TOM.madeiras[1], .015)); } m.em((.5) * L + .02, L * .2, 0, () => m.bloco(.08, .16, .08, TOM.madeiras[2], .025));
+	m.pano((u, w) => { const k = q(u * .97, .1, 1); return [k[0], k[1] + .012, k[2] * (1 - w * 2)]; }, 14, 2, TOM.madeiras[1]); // assoalho
 	if (remos) for (const s of [-1, 1]) { m.vara([-.4 * L, L * .17, s * W * .3], [.3 * L, L * .185, s * W * .42], .024, TOM.madeiras[0], 6); m.em(.36 * L, L * .187, s * W * .43, () => m.bloco(L * .15, .025, .13, TOM.vermelho, .012), { ry: -s * .05 }); }
 }
 
@@ -127,12 +128,12 @@ function caisinho(m, C = 13, alt = 1.05) {
 }
 
 // passarela que liga o cais à areia: sai de lado, do vão entre as duas primeiras estacas, e desce até "fim"
-const PASSARELA = { x: 1.83, larga: 1.94, plano: 4.4, fim: 7.6 };
+const PASSARELA = { x: 1.83, larga: 1.94, plano: 4.4, fim: 7.6, postes: [3.6, 6.4] };
 function passarela(m, alt, baixo) {
 	const { x, larga, plano, fim } = PASSARELA, y = (z) => entre(alt, baixo, max(0, (z - plano) / (fim - plano))), inc = Math.atan2(alt - baixo, fim - plano);
 	for (let z = 1.2; z < fim; z += .36) m.em(x, y(z) + m.vai(-.012, .012), -z, () => m.bloco(larga, .09, .33, um_de(m, TOM.madeiras), .025, { q: .08 }), { ry: m.vai(-.025, .025), rx: z > plano ? -inc : 0 });
 	for (const s of [-1, 1]) { m.em(x + s * .7, alt - .14, -(1 + plano) / 2, () => m.bloco(.14, .18, plano - .9, TOM.ripa, .03)), m.em(x + s * .7, (alt + baixo) / 2 - .14, -(plano + fim) / 2, () => m.bloco(.14, .18, Math.hypot(fim - plano, alt - baixo), TOM.ripa, .03), { rx: -inc });
-		const topo = []; for (const z of [3.4, 5.7]) { const h = y(z) + .46; topo.push([x + s * 1.06, h - .14, -z]), m.em(x + s * 1.06, 0, -z, () => { m.torno([[.13, -2], [.13, .2]], "#5d5a50", 9), m.torno([[.13, .2], [.12, h - .05], [.09, h], [.001, h + .02]], TOM.ripa, 9), m.torno([[.145, h - .22], [.155, h - .19], [.155, h - .09], [.145, h - .06]], TOM.cal, 9); }, { rz: m.vai(-.03, .03) }); }
+		const topo = []; for (const z of PASSARELA.postes) { const h = y(z) + .46; topo.push([x + s * 1.06, h - .14, -z]), m.em(x + s * 1.06, 0, -z, () => { m.torno([[.13, -2], [.13, .2]], "#5d5a50", 9), m.torno([[.13, .2], [.12, h - .05], [.09, h], [.001, h + .02]], TOM.ripa, 9), m.torno([[.145, h - .22], [.155, h - .19], [.155, h - .09], [.145, h - .06]], TOM.cal, 9); }, { rz: m.vai(-.03, .03) }); }
 		const l = [[x + s * 1.22, alt + .32, -1.12], ...topo]; for (let i = 0; i < 2; i++) m.tubo(Array.from({ length: 9 }, (_, q) => { const t = q / 8; return [entre(l[i][0], l[i + 1][0], t), entre(l[i][1], l[i + 1][1], t) - sin(PI * t) * .2, entre(l[i][2], l[i + 1][2], t)]; }), .028, TOM.corda, 5); }
 }
 
@@ -185,7 +186,7 @@ function enseada(R, o) {
 	// construções
 	m.em(casa[0], 1.42, casa[1], () => casinha(m), { ry: casa[2] }); const fy = H(...farol); m.em(farol[0], fy - .25, farol[1], () => farolzinho(m), { ry: -.22, s: .78 });
 	const giraCais = -.98, estacas = (() => { let e; m.em(cais[0], 0, cais[1], () => { e = caisinho(m); }, { ry: giraCais }); return e; })(), noCais = (x, z) => [cais[0] + cos(giraCais) * x + sin(giraCais) * z, cais[1] - sin(giraCais) * x + cos(giraCais) * z];
-	{ const [x, z] = noCais(10.35, 2.5); m.em(x, -.12, z, () => bote(m, 3.2, TOM.porta, TOM.cal), { ry: giraCais + .1 }); const a = noCais(10.95, 1.2); m.tubo([[a[0], 1.1, a[1]], [(a[0] + x) / 2 + .5, .55, (a[1] + z) / 2 + .8], [x + .8, .45, z + 1.3]], .02, TOM.corda, 5); }
+	{ const [x, z] = noCais(10.35, 2.5); m.em(x, -.12, z, () => bote(m, 3.2, TOM.porta, TOM.cal), { ry: giraCais + .1 }); R.bote = new J.Matrix4().makeRotationY(giraCais + .1).setPosition(x, -.12, z).scale(V3(3.2, 3.2, 3.2)); const a = noCais(10.95, 1.2); m.tubo([[a[0], 1.1, a[1]], [(a[0] + x) / 2 + .5, .55, (a[1] + z) / 2 + .8], [x + .8, .45, z + 1.3]], .02, TOM.corda, 5); }
 	m.em(33.5, H(33.5, -95.8) + .02, -95.8, () => bote(m, 3.1, TOM.vermelho, TOM.cal), { ry: .35, rx: .16 }); m.em(doVaral[0], H(...doVaral), doVaral[1], () => varal(m), { ry: .12 }); m.em(41, H(41, -96.2), -96.2, () => guardaSol(m), { ry: -.25 });
 	m.em(30.4, H(30.4, -101) - .02, -101, () => { caixote(m, .75), m.em(.1, .55, 0, () => caixote(m, .55), { ry: .4 }), m.em(.85, 0, .15, () => barril(m, 0)); }); m.em(19.3, H(19.3, -100.3), -100.3, () => { m.vara([0, -.3, 0], [0, 1.5, 0], .06, TOM.ripa, 7), m.em(.1, 1.3, .06, () => m.recorte([[-.5, .17], [.42, .17], [.62, 0], [.42, -.17], [-.5, -.17]], .07, TOM.madeiras[0]), { rz: .04 }), m.em(-.08, .92, .07, () => m.recorte([[.42, .14], [-.38, .14], [-.56, 0], [-.38, -.14], [.42, -.14]], .07, TOM.madeiras[2]), { rz: -.05 }); });
 	cercaDe(m, D_, [[29.9, -105.6], [31.4, -105.2], [33.4, -106.3], [34.8, -108.2]]), cercaDe(m, D_, [[19.6, -106.2], [18.8, -108.4], [19.4, -110.6], [21.4, -111.9], [24, -112.3], [26.6, -111.9]]);
@@ -201,7 +202,7 @@ function enseada(R, o) {
 		const p = noCais(7, 0), f = [farol[0] + sin(-.22) * 2.1, farol[1] + cos(-.22) * 2.1]; m.em(casa[0] + sin(casa[2]) * 2.75, 1.84, casa[1] + cos(casa[2]) * 2.75, () => regua(m, 1.15, 2.1), { ry: casa[2] }); m.em(p[0], 1.1, p[1], () => regua(m)); m.em(35.5, H(35.5, -96), -96, () => regua(m)); m.em(f[0], fy - .25 + .95 * .78, f[1], () => regua(m, 1.15, 2.1), { ry: -.22 });
 	}
 	const finalDaRampa = H(...noCais(PASSARELA.x, -PASSARELA.fim)) + .02; m.em(cais[0], 0, cais[1], () => passarela(m, 1.05, finalDaRampa), { ry: giraCais });
-	for (const z of [3.4, 5.7]) for (const s of [-1, 1]) { const [x, y] = noCais(PASSARELA.x + s * 1.06, -z); if (D_.D(x, y) < .4) naFaixa(D_.D(x, y)) ? molhados.push([x, y, .16]) : o.beira(Array.from({ length: 20 }, (_, j) => { const [u, v] = paraRegiao(x, y); return [u + cos(j / 20 * 6.283) * .34, v + sin(j / 20 * 6.283) * .34]; }), .8, .7); }
+	for (const z of PASSARELA.postes) for (const s of [-1, 1]) { const [x, y] = noCais(PASSARELA.x + s * 1.06, -z); if (D_.D(x, y) < .4) naFaixa(D_.D(x, y)) ? molhados.push([x, y, .16]) : o.beira(Array.from({ length: 20 }, (_, j) => { const [u, v] = paraRegiao(x, y); return [u + cos(j / 20 * 6.283) * .34, v + sin(j / 20 * 6.283) * .34]; }), .8, .7); }
 	{ const a = noCais(1, 0), b = noCais(13, 0), bx = b[0] - a[0], bz = b[1] - a[1]; poeCosta(R, G, [D_, E_], { escala: ESCALA, obstaculos: molhados, abrigo: (x, z) => { const t = min(1, max(0, ((x - a[0]) * bx + (z - a[1]) * bz) / (bx * bx + bz * bz))); return entre(.38, 1, suave(3.5, 10, Math.hypot(x - a[0] - bx * t, z - a[1] - bz * t))); } }); R.costa.olho = [34, -66];
 		for (const [x, z, gx, gz] of R.costa.beirada) { const [u, v] = paraRegiao(x, z), q = gira2(gx, gz); o.emite("borrifo", u, 0, v, 7, roda(Math.atan2(q[1], q[0]), 2 * PI)); } for (const [x, z, k] of molhados) if (k < .2) { const [u, v] = paraRegiao(x, z); o.emite("espirro", u, 0, v, 2, .35); } }
 	poeM(m.geo(), peleCapricho); R.triangulosM = m.I.length / 3 + D_.triangulos + E_.triangulos;
@@ -232,7 +233,7 @@ function enseada(R, o) {
 	{ const P = PASSARELA, tab = .045, fB = fy - .25, dir = [-cos(giraCais), sin(giraCais)], ini = noCais(6.6, -.2); R.chaoAPe = { terra: D_, assentos: m.assentos, pecas: [[m.P, m.I]], caixa: [-6, 104, -134, -64], pisos: [
 		{ x: cais[0], z: cais[1], giro: giraCais, y: (u, v) => u > -.16 && u < 13.05 && abs(v) < 1.03 ? 1.05 + tab : abs(u - P.x) < P.larga / 2 && v < -1 && v > -P.fim - .15 ? entre(1.05, finalDaRampa, max(0, (-v - P.plano) / (P.fim - P.plano))) + tab : -9 },
 		{ x: casa[0], z: casa[1], giro: casa[2], y: (u, v) => abs(u) < 3.42 && v > 2.1 && v < 3.95 ? 1.83 : abs(u) < 1 && v >= 3.95 && v < 4.68 ? entre(1.83, 1.45, (v - 3.95) / .73) : -9 }],
-		troncos: [...L.pinho.map((p) => [p[0], p[2], p[3] * .15]), ...L.manso.map((p) => [p[0], p[2], p[3] * .055]), ...L.redonda.map((p) => [p[0], p[2], p[3] * .06]), ...L.arbusto.map((p) => [p[0], p[2], p[3] * .36])],
+		troncos: [...L.pinho.map((p) => [p[0], p[2], p[3] * .15]), ...L.manso.map((p) => [p[0], p[2], p[3] * .055]), ...L.redonda.map((p) => [p[0], p[2], p[3] * .06]), ...L.arbusto.map((p) => [p[0], p[2], p[3] * .36]), ...[-1, 1].flatMap((s) => Array.from({ length: 41 }, (_, i) => [...noCais(P.x + s * 1.08, -entre(P.postes[0], P.postes[1], i / 40)), .11]))], // por último, a corda da passarela: segura de poste a poste
 		copas: [...L.pinho.map((p) => [p[0], p[2], p[3] * .2]), ...L.manso.map((p) => [p[0], p[2], p[3] * .36]), ...L.redonda.map((p) => [p[0], p[2], p[3] * .28])],
 		volumes: [{ x: casa[0], z: casa[1], giro: casa[2], w: 3.4, d: 2.2, y0: 0, y1: 5.2 }, { x: casa[0] + sin(casa[2]) * 3, z: casa[1] + cos(casa[2]) * 3, giro: casa[2], w: 3.4, d: .1, y0: 9, y1: 9 }, { x: farol[0], z: farol[1], r: 1.55, y0: 0, y1: fB + 13 }],
 		partida: [...ini, Math.atan2(dir[0], dir[1])], vaga: { giro: giraCais, lado: (w, dx = 0) => noCais(6.72 - dx, 1.3 + w), porta: [...noCais(6.72, .62), 1.05 + tab] } }; }

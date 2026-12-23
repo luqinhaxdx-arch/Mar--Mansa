@@ -20,8 +20,8 @@ const ONDAS = [
 ].map(([x, z, comp, a, mais], i) => ({ x, z, k: 2 * PI / comp, a, mais, w: sqrt(9.81 * 2 * PI / comp) * .42, f: i * 1.9 }));
 const fases = ONDAS.map(() => 0), alturas = ONDAS.map((o) => o.a);
 // o barco fica sempre no meio; quem anda é o mar (dx, dz = quanto o barco já navegou)
-function acertaOndas(t, dx, dz, agitado) {
-	ONDAS.forEach((o, i) => { fases[i] = roda((o.x * dx + o.z * dz) * o.k - o.w * t + o.f, 2 * PI), alturas[i] = o.a + o.mais * agitado; });
+function acertaOndas(t, dx, dz, agitado, corre = 0) { // corre: com o barco rápido as marolinhas passariam batendo depressa demais, então baixam
+	ONDAS.forEach((o, i) => { fases[i] = roda((o.x * dx + o.z * dz) * o.k - o.w * t + o.f, 2 * PI), alturas[i] = (o.a + o.mais * agitado) * (o.k > 1 ? 1 - .7 * corre : 1); });
 }
 function altura(x, z) {
 	let h = 0;
@@ -46,7 +46,7 @@ const U = {
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
 	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
-	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 },
+	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 },
 	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
 	uEspelho: { value: 1 }, uPasso: { value: 0 }, uTexto: { value: 0 }, uRelevoOn: { value: 0 }, uOclusao: { value: 0 }, uSuave: { value: 0 }, uSombraOn: { value: 0 }, uTamSombra: { value: 1024 }, uReflexoBom: { value: 0 },
 	// ondas da praia: [fase, -, -, segundos entre ondas]; uCostaOn: 0 sem costa modelada por perto, 1 visto do barco, 2 a pé
@@ -62,6 +62,15 @@ vec2 costa(vec2 p){ vec2 u=(uMCosta*vec4(p.x,0.,p.y,1.)).xz; if(u.x<0.||u.y<0.||
 float mareta(vec2 p){ float h=0., s; // as ondas do mar aberto
 ${ONDAS.map((o, i) => `s=sin(dot(p,vec2(${n(o.x)},${n(o.z)}))*${n(o.k)}+uFase[${i}]); h+=uAlt[${i}]*(s+.22*s*s-.11);`).join("\n")}
 return h*(1.-smoothstep(60.,220.+uCentro.y,length(p-uCentro.xz))); }
+// o desenho das ondas: a crista curta só entra onde a malha da água tem pontos para ela; senão, com o barco andando, a água treme
+float malha(vec2 p){ float r=length(p-uCentro.xz), h=0., s;
+${ONDAS.map((o, i) => `s=sin(dot(p,vec2(${n(o.x)},${n(o.z)}))*${n(o.k)}+uFase[${i}]); h+=uAlt[${i}]*(s+.22*s*s-.11)*(1.-smoothstep(${n(2 * PI / o.k * 3)},${n(2 * PI / o.k * 9)},r));`).join("\n")}
+return h*(1.-smoothstep(60.,220.+uCentro.y,r))*(uCostaOn>1.5?smoothstep(14.,60.,costa(p).x):1.); }
+uniform sampler2D uDentro; uniform mat4 uMDentro,uMBote;
+// dentro do casco não tem água: a largura do barco em cada altura vem do próprio desenho dele
+bool noCasco(vec3 p){ vec3 l=(uMDentro*vec4(p,1.)).xyz; vec2 u=vec2((l.x+7.)/12.,(clamp(l.y,-.45,1.15)+.5)/1.75); if(u.x<0.||u.x>1.||abs(l.z)>1.7||l.y>1.2) return false; float w=texture2D(uDentro,u).r*2.; return w>.05&&abs(l.z)<w-.012; }
+// o mesmo para o bote parado no cais: a conta do casco de bote() em enseada.js, com o comprimento valendo 1
+bool noBote(vec3 p){ vec3 l=(uMBote*vec4(p,1.)).xyz; float t=l.x+.5; if(t<.0||t>1.||abs(l.z)>.2||l.y<-.05||l.y>.24) return false; float a=abs(t*2.-1.), w=.2*(t>.45?max(0.,1.-pow((t-.45)/.55,2.7)):1.-.3*pow((.45-t)/.45,2.)), q=max(0.,(t-.62)/.38), ke=.00625+.1*q*q, bo=.135+.05*a*a+(t>.5?.035*a*a:0.), u=(l.y-ke)/(bo-ke); return u>-.1&&u<1.&&abs(l.z)<w*pow(sin(min(1.,.1+max(u,0.))*1.5708),.62)-.004; }
 float altura(vec2 p){ return mareta(p)*(uCostaOn>1.5?smoothstep(14.,60.,costa(p).x):1.); } // que se acalmam perto da areia
 float sorte(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);

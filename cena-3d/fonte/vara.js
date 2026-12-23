@@ -77,7 +77,7 @@ function pegaOuGuarda() { if (!aPe.ligado || bordo.fase || aPe.senta || cata.A) 
 function usaVara() {
 	if (!aPe.ligado || bordo.fase || aPe.senta || aPe.ar || cata.A) return; const V = vara;
 	if (V.estado === "costas") return muda("pega"); if (V.estado === "espera" && V.t > .6) return muda("recolhe");
-	if (V.estado === "belisca") { const nota = pescaria.auto && V.sozinho ? 2 : notaDe(V.t / V.prazo); voa(anotaNota(nota), nota, boia.position), V.info = sorteiaPescado(nota, true), V.vez++; muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = peixeDoTipo(corpoDoPeixe(V.info)), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
+	if (V.estado === "belisca") { const nota = notaDe(V.t / V.prazo); voa(anotaNota(nota), nota, boia.position), V.info = sorteiaPescado(nota, true), V.vez++; muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = peixeDoTipo(corpoDoPeixe(V.info)), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
 	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5); }
 }
 function limpaMaos() { const V = vara; V.estado = "costas", V.t = V.tira = V.colo = 0, Object.assign(V.v, POSES.segura, { abre: 0 }), V.alvo = V.mira = V.agua = null; for (const p of peixesDele) if (p) p.g.visible = false; V.peixe = null, uForcaAnel.value = 0, uGotaT.value = 9; cata.A = null; for (const A of aPe.regiao?.chaoAPe.achados || []) A.g && poeNaAreia(A); convidaVara(); }
@@ -96,7 +96,7 @@ function mexeVara(t, dt) {
 	if (e === "pega" && (V.tira = min(1, V.tira + dt / DURA.pega)) >= 1) muda("segura"); else if (e === "guarda" && T_ > .22 && (V.tira = max(0, V.tira - dt / (DURA.guarda - .22))) <= 0) muda("costas");
 	else if (e === "arma" && T_ > DURA.arma && abs(volteia(V.mira - aPe.giro)) < .25) muda("lanca"), V.de.copy(V.boia), V.verga.v = -9;
 	else if (e === "lanca" && T_ > DURA.lanca) muda("espera"), jogaGotas(tonaDagua(V.alvo.x, V.alvo.z)), V.morde = 3.2 + 4.6 * acaso(floor(t * 7) + V.vez);
-	else if (e === "espera" && T_ > V.morde) muda("belisca"), V.prazo = 1.24 + 1.41 * Math.random(), V.sozinho = false, V.tarde = V.prazo * (.72 + .2 * Math.random()); else if (e === "belisca" && pescaria.auto && T_ > V.tarde) V.sozinho = true, usaVara(); else if (e === "belisca" && T_ > V.prazo) pescaria.combo = 0, voa("Escapou!", 0, boia.position), muda("recolhe"), sente("decepcionado", 2.6);
+	else if (e === "espera" && T_ > V.morde) muda("belisca"), V.prazo = 1.24 + 1.41 * Math.random(); else if (e === "belisca" && T_ > V.prazo) pescaria.combo = 0, voa("Escapou!", 0, boia.position), muda("recolhe"), sente("decepcionado", 2.6);
 	else if (e === "fisga" && T_ > DURA.fisga) muda("briga"); else if (e === "briga" && T_ > V.dura) muda("puxa"), V.de.copy(V.boia), jogaGotas(V.boia);
 	else if (e === "puxa" && T_ > DURA.puxa) muda("mostra"), mostraPescado(V.info, guardaPeixe(V.info)), V.mira = V.vista ? aPe.az - .25 : aPe.giro; else if (e === "mostra" && T_ > DURA.mostra) muda("sacola"); else if (e === "sacola" && T_ > DURA.sacola) V.peixe.g.visible = false, V.peixe = null, V.mira = null, muda("segura");
 	else if (e === "recolhe" && T_ > DURA.recolhe) V.alvo = V.mira = null, muda("segura"); if (e === "recolhe" && !T_) V.de.copy(V.boia);
@@ -134,10 +134,6 @@ function mexeVara(t, dt) {
 }
 function linhaDaVara(k_, p) { const V = vara, a = V.ponta; if (!V.tem || !boia.visible) return p.set(0, -40, k_); const e = V.estado, yb = e === "espera" || e === "belisca" || e === "fisga" ? V.boia.y + .36 : V.boia.y; return p.set(entre(a.x, V.boia.x, k_), entre(a.y, yb, k_) - V.folga * sin(PI * k_), entre(a.z, V.boia.z, k_)); }
 
-// pesca automática na praia: com a vara na mão, parado e perto da água, ele lança e fisga sozinho
-function varaSozinha(c, dt) {
-	const V = vara; if (!pescaria.auto || V.estado !== "segura" || aPe.senta || bordo.fase || cata.A || aPe.ar || !V.agua || aPe.ritmo > .1 || Math.hypot(c.x, c.y) > .05) { V.quieto = 0; return; } V.quieto = (V.quieto || 0) + dt; if (V.quieto > 1.3) V.quieto = 0, usaVara();
-}
 
 // ---------- o peixe sai da água num salto, cai na mão esquerda e ele mostra
 function mostraPeixe(t, dt, e, u) {

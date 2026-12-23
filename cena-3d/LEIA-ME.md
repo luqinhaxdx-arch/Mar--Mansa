@@ -10,7 +10,7 @@ A cena não lê nem grava o save do jogo.
 | acelerar o barco | RT | W |
 | frear; parado, dá ré | LT | S |
 | lançar a linha e fisgar na hora certa | X | X ou Espaço |
-| ligar e desligar a pesca automática | B | B |
+| ligar e desligar a pesca automática (só no barco) | B | B |
 | mochila | Y | Y ou I |
 | mapa | Select | M |
 | pausa | Start | P ou Esc |
@@ -32,7 +32,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Visual Ultra (começa ligado):** texturas e relevo feitos por conta, árvores fractais com folhas recortadas, sombras suaves,
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
-- **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A mochila guarda só o que foi pescado desde que a cena abriu.
+- **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A mochila guarda só o que foi pescado desde que a cena abriu.
 - **Não tem (é das próximas etapas):** som, loja, moedas, save, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar

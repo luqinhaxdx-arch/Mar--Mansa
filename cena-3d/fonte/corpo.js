@@ -37,7 +37,7 @@ function escolheGesto(dt, livre) {
 function ladoDoMar() { const T = aPe.mapa.terra, e = 2.5, gx = T.aguaEm(aPe.x - e, aPe.z) - T.aguaEm(aPe.x + e, aPe.z), gz = T.aguaEm(aPe.x, aPe.z - e) - T.aguaEm(aPe.x, aPe.z + e); return volteia(Math.atan2(gx, gz) - aPe.giro); }
 
 function mexeCorpo(t, dt) {
-	const g = aPe.gente, K = corpo, M = bordo.piso || aPe.mapa, a = aPe.ritmo, c = aPe.corre, s = sin(aPe.giro), q = cos(aPe.giro), l = (v) => dt ? 1 - exp(-dt * v) : 1, sw = aPe.senta ? aPe.senta.w : 0, sentado = suave(.25, .85, sw), rec = aPe.senta?.A.reclina ? sentado : 0;
+	const g = aPe.gente, K = corpo, M = bordo.piso || aPe.mapa, a = aPe.ritmo, c = aPe.corre, s = sin(aPe.giro), q = cos(aPe.giro), l = (v) => dt ? 1 - exp(-dt * v) : 1, Pz = bordo.pose, sw = Pz ? Pz.senta : aPe.senta ? aPe.senta.w : 0, sentado = Pz ? Pz.senta : suave(.25, .85, sw), rec = aPe.senta?.A.reclina ? sentado : 0;
 	// o que o corpo sente: ladeira, arrancada e curva
 	const re = .32, rampa = limita((M.lisoEm(aPe.x + s * re, aPe.z + q * re) - M.lisoEm(aPe.x - s * re, aPe.z - q * re)) / (2 * re), 1.1); K.rampa += ((aPe.ar || sw ? 0 : rampa) - K.rampa) * l(7);
 	const vf = (aPe.vx * s + aPe.vz * q) * ESCALA; if (dt) K.acel += (limita((vf - K.vf) / dt, 32) - K.acel) * l(13), K.vira += (limita(volteia(aPe.giro - K.giro) / dt, 7) - K.vira) * l(10); else K.acel = K.vira = 0; K.vf = vf, K.giro = aPe.giro;
@@ -47,7 +47,7 @@ function mexeCorpo(t, dt) {
 	const f0 = aPe.passo / (2 * PI), apoio = entre(.56, .35, c), S = cicloDe(c, K.rampa) * apoio, W = K.anda = dt ? suave(.1, .45, a) : a, em = (lado, frente) => (M.alturaEm(aPe.x + (q * lado + s * frente) / ESCALA, aPe.z + (q * frente - s * lado) / ESCALA) - aPe.y) * ESCALA; let baixa = 0;
 	const pes = K.pes.map((p, i) => {
 		const lado = i ? -LADO : LADO, f = roda(f0 + i * .5, 1), [gz, gy, gg, firme] = passada(f, S, apoio, c, K.rampa); let z = 0, y = 0;
-		if (!dt || W > .97 || aPe.ar || sw) p.s = -1, p.wx = aPe.x + (q * lado + s * gz * W) / ESCALA, p.wz = aPe.z + (q * gz * W - s * lado) / ESCALA;
+		if (!dt || W > .97 || aPe.ar || sw || Pz) p.s = -1, p.wx = aPe.x + (q * lado + s * gz * W) / ESCALA, p.wz = aPe.z + (q * gz * W - s * lado) / ESCALA;
 		else { // parando: cada pé fica onde estava e, um de cada vez, volta para debaixo dele
 			z = limita(((p.wx - aPe.x) * s + (p.wz - aPe.z) * q) * ESCALA, .6); const x_ = ((p.wx - aPe.x) * q - (p.wz - aPe.z) * s) * ESCALA - lado;
 			if (p.s < 0 && Math.hypot(z, x_) > .09 && W < .3 && K.pes[1 - i].s < 0) p.s = 0, p.de = z;
@@ -55,11 +55,11 @@ function mexeCorpo(t, dt) {
 		}
 		z = entre(z, gz, W), y = entre(y, gy, W); let gira = gg * W; if (K.ar > .01) { const cai = suave(2, -4, aPe.vy * ESCALA); z = entre(z, (i ? -.2 : .2) * (1 - .5 * cai) + .08 * cai, K.ar), y = entre(y, entre(i ? .1 : .27, .02, cai), K.ar), gira = entre(gira, entre(.5, .12, cai), K.ar); }
 		const [A, B_, C_] = SOLA.map((d) => em(lado, z + d)), dh = limita(max(B_, (A + C_) / 2), .6), ic = limita(Math.atan2(C_ - A, SOLA[2] - SOLA[0]), .7), lp = l(aPe.ar ? 60 : 26); p.dh += (dh - p.dh) * lp, p.inc += (ic - p.inc) * lp;
-		if (dt && !sw && !aPe.ar) pisou(i, aPe.x + (q * lado + s * (z + .08)) / ESCALA, aPe.z + (q * (z + .08) - s * lado) / ESCALA, molha.t, a > .35 && p.f - f > .5); p.f = f;
+		if (Pz) z = Pz.pes[i].z, y = Pz.pes[i].y, gira = Pz.pes[i].gira, p.dh = p.inc = 0; else if (dt && !sw && !aPe.ar) pisou(i, aPe.x + (q * lado + s * (z + .08)) / ESCALA, aPe.z + (q * (z + .08) - s * lado) / ESCALA, molha.t, a > .35 && p.f - f > .5); p.f = f;
 		const solo = p.dh * chao_ + K.ar * max(p.dh, -9) * (aPe.ar ? 0 : 1); baixa = min(baixa, solo * entre(1, .3, W * (1 - firme))); return { z, y: y + solo, gira, inc: p.inc * chao_, piso: p.dh };
 	});
 	K.baixa += (baixa * chao_ - K.baixa) * l(15);
-	const bate = entre(-cos(4 * PI * f0), -cos(4 * PI * (f0 - .17)), c), respira = sin(t * 2.1) * (1 - a), alto = entre(entre(.765 + .005 * respira, entre(.712 + .024 * bate, .7 + .06 * bate, c) - .05 * sobe - .035 * desce_, W), .74, K.ar) + K.baixa + aga * (1 - sentado), H_ = entre(max(.4, alto), ASSENTO + .24, sentado);
+	const bate = entre(-cos(4 * PI * f0), -cos(4 * PI * (f0 - .17)), c), respira = sin(t * 2.1) * (1 - a), alto = entre(entre(.765 + .005 * respira, entre(.712 + .024 * bate, .7 + .06 * bate, c) - .05 * sobe - .035 * desce_, W), .74, K.ar) + K.baixa + aga * (1 - sentado), H_ = Pz ? Pz.h + aga * .5 * (1 - sentado) : entre(max(.4, alto), ASSENTO + .24, sentado);
 	const bal = (i) => sentado * .2 * sin(t * 1.9 + i * 2.5) * suave(-.3, .5, sin(t * .23 + 1)); g.pernas.forEach((par, i) => { const p = pes[i], y = K.ar > .01 && aPe.ar ? max(p.y, p.piso) : p.y; dobraPerna(par, p.z, y, p.gira, p.inc, H_, { w: sentado, x: entre(-1.42, -1.36, rec), j: entre(1.02 + bal(i), .16, rec), pe: entre(.12 + .5 * bal(i), -.15 + .5 * bal(i), rec) }); par[0].rotation.z = (i ? -1 : 1) * .1 * sentado; });
 	// tronco: balança para o pé de apoio e gira contra as pernas
 	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !bordo.fase && !cata.A && vara.estado === "costas" && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
@@ -68,13 +68,15 @@ function mexeCorpo(t, dt) {
 	g.pernas.forEach((par) => { par[0].rotation.y = .07 * vem; });
 	g.tronco.position.set((.034 * vai * (1 - .5 * c) + .02 * peso), 0, .05 * sobe - .02 * desce_), g.tronco.rotation.set(inc * (1 - sentado) - entre(.1, .6, rec) * sentado - .06 * mar, (.11 + .07 * c) * vem + .3 * olha * (1 - sentado), -.045 * vai - .02 * peso + tom), g.tronco.scale.set(1 - est * .5, 1 + .012 * respira * (1 + sentado * .6) + est, 1 - est * .5);
 	g.cabeca.rotation.set(-inc * .72 * (1 - sentado) - .02 * a + .02 * sin(t * .9) + .06 * puxao - .05 * mar + .42 * rec, -(.1 + .06 * c) * vem + limita(K.vira * .07, .3) * a + .16 * sin(t * .37) * (1 - a) * (1 - mar) + .72 * olha, -tom * .6 + .02 * vai + .34 * cha - .06 * puxao);
+	if (Pz) g.tronco.rotation.x += Pz.inclina, g.tronco.rotation.y += Pz.vira, g.cabeca.rotation.x -= Pz.inclina * .62, g.cabeca.rotation.y += Pz.olha;
 	// braços: soltos, contra as pernas; abrem na descida e no ar
 	g.bracos.forEach((par, i) => {
 		const e = i ? -1 : 1, f = 2 * PI * (f0 + i * .5 - .03), x = cos(f) * a * chao_; par[0].position.set(e * .4, .84, 0), par[0].rotation.set((.44 + .42 * c + .2 * sobe) * x + .03 * sin(t * 1.7 + i) + .1 * c * a - inc * .5 - .55 * K.ar, 0, e * (.14 + .05 * a + .34 * desce_ + .95 * K.ar + .012 * respira)), par[1].rotation.set(-.16 - a * (.2 + 1.05 * c + .5 * sobe) - .14 * a * cos(f) - .45 * K.ar, 0, 0);
 		if (mar) levaMao(par, V3(e * .5, .34, .1), V3(e, .1, -.75), mar); if (cha && i) levaMao(par, V3(-.62, 1.47 + .05 * puxao, .26 + .05 * puxao), V3(-1, -.5, .1), cha);
-		if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
+		if (Pz) { par[0].rotation.x -= Pz.abre * .25, par[0].rotation.z += e * Pz.abre * (i === Pz.braco ? .75 : .45), par[1].rotation.x -= Pz.abre * .35; levaMao(par, V3(e * entre(.29, .5, Pz.apoia), entre(.27, .05, Pz.apoia), entre(.36, -.02, Pz.apoia)), V3(e, 0, -.6), Pz.mao); }
+		else if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
 	});
-	g.raiz.position.set(aPe.x, aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(bordo.tam / ESCALA); encaixaCabeca(), mexeVara(t, dt);
+	g.raiz.position.set(aPe.x, Pz ? Pz.y : aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(bordo.tam / ESCALA); encaixaCabeca(), mexeVara(t, dt);
 }
 // chegou no chão depois de um pulo ou queda: amassa conforme a pancada
 function pousa(v) { corpo.agacha.v -= min(4.2, v * .42), corpo.estica.v -= min(1.5, v * .15); corpo.pes.forEach((p, i) => { const e = i ? -LADO : LADO; pisou(i, aPe.x + cos(aPe.giro) * e / ESCALA, aPe.z - sin(aPe.giro) * e / ESCALA, molha.t, true); }); }

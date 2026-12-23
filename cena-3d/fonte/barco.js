@@ -52,7 +52,7 @@ function trocaBarco(i) {
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
 	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	if (!limpaCostura.nao) limpaCostura(); vesteDoBarco(), U.uCasco.value.set(...B.casco);
+	if (!limpaCostura.nao) limpaCostura(); vesteDoBarco(), U.uCasco.value.set(...B.casco), medeCasco();
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
 // no modelo do jogo a manga e a calça têm dois tons que se cruzam e a emenda saía rasgada: aqui viram um tom só, e a camisa entra na calça
@@ -61,6 +61,18 @@ function limpaCostura() {
 	const br = o.getObjectByName("fisher-shoulder")?.children[0], an = o.getObjectByName("fisher-forearm")?.children[0]; if (br && an) { const c = an.geometry.attributes.color, base = br.geometry.attributes.color, manga = tom(c, 150); if (abs(manga[0] - tom(base, 0)[0]) < .3) { let n = 150; while (n < c.count && mesmo(tom(c, n), manga)) n++; if (n < 230) pinta(c, 150, n, base); } }
 	const corpo_ = o.children.find((q) => q.isMesh); if (!corpo_) return; const { position: p, color: c } = corpo_.geometry.attributes, calca = tom(c, 0); for (const ini of [208, 774]) if (c.count > 2000 && !mesmo(tom(c, ini), calca) || c.count > 2000) { let n = ini; while (n < ini + 58 && c.getX(n) < c.getZ(n)) n++; pinta(c, ini, n, c); }
 	for (let i = 1132; i < min(1426, c.count); i++) if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
+}
+// meia largura do casco por comprimento e altura, tirada do desenho: a água usa para não aparecer dentro do barco
+function medeCasco() {
+	const nx = 96, ny = 22, W = Array.from({ length: nx * ny }, () => []), M = V3(), inv = new J.Matrix4(); let m; barco.boat.updateMatrixWorld(true); barco.boat.traverse((o) => { if (o.isMesh && o.geometry.attributes.position.count > (m?.geometry.attributes.position.count || 7000)) m = o; });
+	inv.copy(barco.boat.matrixWorld).invert().multiply(m.matrixWorld); const p = m.geometry.attributes.position, ix = m.geometry.index, V = new Float32Array(p.count * 3), X = (i) => (i + .5) / nx * 12 - 7, Y = (j) => (j + .5) / ny * 1.75 - .5; for (let i = 0; i < p.count; i++) M.fromBufferAttribute(p, i).applyMatrix4(inv).toArray(V, i * 3);
+	for (let t = 0, q = ix ? ix.count : p.count; t < q; t += 3) {
+		const [a, b, c] = [0, 1, 2].map((k_) => (ix ? ix.getX(t + k_) : t + k_) * 3), ax = V[a], ay = V[a + 1], bx = V[b], by = V[b + 1], cx = V[c], cy = V[c + 1], d = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (abs(d) < 1e-9 || max(V[a + 2], V[b + 2], V[c + 2]) < .02) continue;
+		const i0 = max(0, Math.ceil((min(ax, bx, cx) + 7) / 12 * nx - .5)), i1 = min(nx - 1, floor((max(ax, bx, cx) + 7) / 12 * nx - .5)), j0 = max(0, Math.ceil((min(ay, by, cy) + .5) / 1.75 * ny - .5)), j1 = min(ny - 1, floor((max(ay, by, cy) + .5) / 1.75 * ny - .5));
+		for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const x = X(i), y = Y(j), u = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / d, v = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / d; if (u < -1e-6 || v < -1e-6 || u + v > 1.000001) continue; const z = V[a + 2] + (V[b + 2] - V[a + 2]) * u + (V[c + 2] - V[a + 2]) * v; if (z > .02) W[i * ny + j].push(z); }
+	}
+	const tl = document.createElement("canvas"); tl.width = nx, tl.height = ny; const cx_ = tl.getContext("2d"), im = cx_.createImageData(nx, ny); for (let i = 0; i < nx; i++) { let w = 0; for (let j = 0; j < ny; j++) { const L = W[i * ny + j]; if (L.length) { if (!w) w = Y(j) < .5 ? min(...L) : 0; else { let bom = w, md = .13; for (const z of L) { const e = abs(z - w - .012); if (e < md) md = e, bom = z; } w = bom; } } im.data[(j * nx + i) * 4] = w * 127.5, im.data[(j * nx + i) * 4 + 3] = 255; } }
+	U.uDentro.value?.dispose(); cx_.putImageData(im, 0, 0); const T = new J.Texture(tl); T.generateMipmaps = false, T.minFilter = T.magFilter = 1006, T.flipY = false, T.needsUpdate = true, U.uDentro.value = T;
 }
 function flutua(dt) {
 	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = bordo.g, ca = cos(g), sa = sin(g), ox = bordo.x, oz = bordo.z, vel = viagem.vel + bordo.vel;

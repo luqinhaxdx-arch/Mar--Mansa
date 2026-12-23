@@ -16,10 +16,10 @@ float praia(vec2 M,float s,float fo,out float lev,out float K,out float cara,out
 `;
 const peleOnda = material(`attribute vec3 aPraia,aCosta; varying vec3 vP,vS,vC; varying vec2 vM; ${GLSL_COSTA}
 	void main(){ vec4 p=modelMatrix*vec4(position,1.); vM=p.xz+uVi.xz; float lev,K,cara,tau; vec2 R2; float h=praia(vM,aPraia.x,aPraia.z,lev,K,cara,tau,R2), d=length(p.xz-uCam.xz), f=.02+.0004*d;
-	 p.y=max(aPraia.y+f,h+lev+altura(p.xz)+f+.02); vec2 g=normalize((mat3(modelMatrix)*vec3(aCosta.x,0.,aCosta.y)).xz+1e-5); p.xz-=g*cara*h*.8; // a crista se debruça para a areia
+	 p.y=max(aPraia.y+f,h+lev+malha(p.xz)+f+.02); vec2 g=normalize((mat3(modelMatrix)*vec3(aCosta.x,0.,aCosta.y)).xz+1e-5); p.xz-=g*cara*h*.8; // a crista se debruça para a areia
 	 vP=p.xyz; vS=aPraia; vC=vec3(aCosta.z,h,0.); gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_COSTA + `
 	uniform sampler2D uReflexo; uniform vec3 uTela,uCorAgua; uniform float uForcaAgua,uTexto; varying vec3 vP,vS,vC; varying vec2 vM;
-	void main(){ float dist=length(vP-uCam), s=vS.x, lev,K,cara,tau; vec2 M=vM, R2; float h=praia(M,s,vS.z,lev,K,cara,tau,R2), prof=h+lev-vS.y, L=uEscuro, ag=uAgitado, perto=smoothstep(170.,40.,dist);
+	void main(){ if(noCasco(vP)||noBote(vP)) discard; float dist=length(vP-uCam), s=vS.x, lev,K,cara,tau; vec2 M=vM, R2; float h=praia(M,s,vS.z,lev,K,cara,tau,R2), prof=h+lev-vS.y, L=uEscuro, ag=uAgitado, perto=smoothstep(170.,40.,dist);
 		float r1=ruido(M*.9+vec2(uT*.09,-uT*.05)), r2=ruido(M*2.4-vec2(uT*.06,0.)), renda=mix(r1*.6+r2*.4,(1.-abs(r1*2.-1.))*.55+(1.-abs(r2*2.-1.))*.45,.55); if(perto>0.) renda+=(ruido(M*7.)-.5)*.2*perto;
 		// água: quase transparente na beirada, turquesa no raso, e some dentro do mar grande
 		vec3 c=mix(${hex("#a9eedb")},${hex("#45c9bf")},smoothstep(0.,.8,prof)); c=mix(c,${hex("#12989b")},smoothstep(3.,20.,s)*.75); c=mix(c,uCorAgua*1.4,uForcaAgua*.5); c=mix(c,${hex("#86b7a2")},.22*ag*smoothstep(15.,2.,s));
@@ -63,7 +63,7 @@ function mexeCosta(t, dt, seco) {
 	const o = U.uOnda.value; o[3] = RITMO(); o[0] = pedido.has("onda") ? +pedido.get("onda") : seco ? roda(t / o[3], 64) : roda(o[0] + dt / o[3], 64);
 	let on = 0; for (const R of costas) { const perto_ = aPe.regiao === R && (aPe.ligado || bordo.perto), fina = Q.nivel !== "leve" && perto_; // do barco, a malha simples dá o mesmo desenho
 		 for (const m of R.costa.fina) m.visible = fina; for (const m of R.costa.simples) m.visible = !fina; if (R.longe || !R.grupo.visible) continue;
-		R.modelo.updateWorldMatrix(true, false), U.uCosta.value = R.costa.mapa, U.uMCosta.value.copy(R.modelo.matrixWorld).invert().premultiply(R.costa.quadro), on = perto_ ? 2 : 1;
+		R.modelo.updateWorldMatrix(true, false), U.uCosta.value = R.costa.mapa, U.uMCosta.value.copy(R.modelo.matrixWorld).invert().premultiply(R.costa.quadro), on = perto_ ? 2 : 1; if (R.bote) U.uMBote.value.copy(R.modelo.matrixWorld).multiply(R.bote).invert();
 		if (on === 2) U.uCentro.value.set(R.costa.olho[0], 0, R.costa.olho[1]).applyMatrix4(R.modelo.matrixWorld), U.uCentro.value.y = 90; }
 	if (on < 2) U.uCentro.value.set(0, 0, 0); U.uCostaOn.value = on;
 }
