@@ -24,6 +24,7 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 .lugar b { font: 400 27px/1.1 Paytone, Nunito, sans-serif; display: block; text-transform: uppercase; letter-spacing: .5px }
 .lugar span { display: block; font-weight: 800; font-size: 16px; margin-top: 3px } .lugar #dica { font-size: 14px; opacity: .92 }
 .painel { position: fixed; right: 24px; top: 132px; width: 390px; max-width: calc(100vw - 32px); background: #0d2f4bf0; border: 1.5px solid #e2d3a0; border-radius: 16px 9px; padding: 14px 16px 16px }
+#rosto { right: auto; left: 24px }
 .painel[hidden] { display: none } .painel h2 { font: 400 18px/1.2 Paytone, Nunito, sans-serif; margin-bottom: 8px } .painel h2:not(:first-child) { margin-top: 14px }
 .painel button { padding: 8px 12px; font-size: 14px } .linha { display: flex; flex-wrap: wrap; gap: 8px }
 #rota { position: relative; height: 390px; border-radius: 12px; background: radial-gradient(ellipse at center, #1c7f93 0 30%, #12586f 62%, #0d3f58) } #rota::before { content: ""; position: absolute; inset: 21% 23%; border: 2px dashed #ffe39b88; border-radius: 50% }
@@ -49,6 +50,7 @@ button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBar
 <section class="painel" id="clima" aria-label="Hora e clima" hidden><h2>Hora do dia</h2><div class="linha"><button type="button" data-hora="amanhecer">Amanhecer</button><button type="button" data-hora="dia">Manhã</button><button type="button" data-hora="tarde">Tarde</button><button type="button" data-hora="entardecer">Entardecer</button><button type="button" data-hora="noite">Noite</button><button type="button" id="bRapido">Tempo acelerado</button></div>
 <h2>Clima</h2><div class="linha"><button type="button" data-tempo="auto">Automático</button><button type="button" data-tempo="limpo">Céu limpo</button><button type="button" data-tempo="agitado">Mar agitado</button><button type="button" data-tempo="tempestade">Tempestade</button><button type="button" data-tempo="neblina">Neblina</button></div></section>
 <section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Qualidade</h2><div class="linha" id="niveis"></div><p>Leve para notebook simples, Ultra para placa de vídeo forte.</p><h2>Ajustes finos</h2><div id="opcoes"></div></section>
+<section class="painel" id="rosto" aria-label="Expressões do rosto" hidden><h2>Que cara ele faz?</h2><div class="linha" id="rostos"></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
 <div id="veu"></div>
 <div class="barra">
@@ -56,6 +58,7 @@ button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBar
 <button id="bMapa" type="button" aria-expanded="false">Mapa</button>
 <button id="bClima" type="button" aria-expanded="false">Hora e clima</button>
 <button id="bGraficos" type="button" aria-expanded="false">Gráficos</button>
+<button id="bRosto" type="button" aria-expanded="false">Rosto</button>
 <button id="bNormal" type="button">Vista normal</button>
 <button id="bGirar" type="button" aria-pressed="false">Girar sozinho</button>
 <button id="bBarco" type="button">Barco: <span></span></button>

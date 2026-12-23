@@ -40,7 +40,7 @@ const fisica = { y: 0, vy: 0, pitch: 0, vp: 0, roll: 0, vr: 0 };
 function trocaBarco(i) {
 	qual = i % BARCOS.length, B = BARCOS[qual];
 	if (barco) boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
-	barco = J.criarBarco(B.tipo), boiando.add(barco.boat);
+	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), criaRosto(barco.boat.getObjectByName("fisher-head"));
 	lampiao = null;
 	if (!qual) { // lampião de vidro pendurado no mastro, como no desenho de hoje
 		lampiao = J.grupo(barco.boat); const g = J.grupo(lampiao);

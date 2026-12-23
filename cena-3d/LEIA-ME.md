@@ -46,6 +46,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `chuva.js` | mapa de onde a chuva bate, pingos e chão molhado |
 | `capricho.js` | oficina das regiões modeladas à mão: peças de beirada arredondada, terreno macio, chão pintado, plantas em massa e sombra fina |
 | `molhado.js` | roupa e bota que molham e secam, pegadas e respingo do pé |
+| `rosto.js` | expressões do pescador, quando cada uma aparece e o painel de teste |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
@@ -102,6 +103,8 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 **Chuva (`chuva.js`):** a ilha é vista de cima, na direção da chuva, e o mapa guarda onde a gota bate. Dele saem a gota que para no telhado, o pingo no chão e nos objetos, e o que fica seco embaixo de abrigo. Vale para qualquer ilha com `R.chaoAPe`; peça que só existe de perto precisa da camada 6.
 
 **Molhar e secar (`molhado.js`):** roupa, bota, pegadas e respingo do pé. Os tempos ficam em `TEMPO`. `?roupa=1` e `?molhado=1`, junto com `?parado`, mostram a roupa e o chão molhados sem esperar a chuva.
+
+**Rosto (`rosto.js`):** olhos, sobrancelhas, bigode e bochechas são recortados da própria cabeça do modelo; a boca é nova e muda de forma. As oito expressões ficam em `ROSTOS`; `humor()` escolhe qual aparece. Outra parte do jogo pode pedir uma com `sente("feliz", 2)` (nome e segundos). `?rosto=feliz` prende uma expressão e `?retrato` abre com a câmera na frente dele.
 
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 
