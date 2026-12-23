@@ -7,7 +7,7 @@ let girar = pedido.has("girar"), mexeu = -99;
 const LIM = { el: [.035, 1.36], dist: [7, 60] };
 const prende = () => { quer.el = min(LIM.el[1], max(LIM.el[0], quer.el)), quer.dist = min(LIM.dist[1], max(LIM.dist[0], quer.dist)); };
 const dedos = new Map();
-tela.addEventListener("pointerdown", (e) => { if (aPe.ligado && e.pointerType === "mouse") { if (document.pointerLockElement === tela) return; prendeMouse(); } try { tela.setPointerCapture(e.pointerId); } catch { } dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
+tela.addEventListener("pointerdown", (e) => { if (aPe.ligado && e.pointerType === "mouse") { if (document.pointerLockElement === tela) { if (e.button === 0) usaVara(); return; } prendeMouse(); } try { tela.setPointerCapture(e.pointerId); } catch { } dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
 tela.addEventListener("pointermove", (e) => {
 	const d = dedos.get(e.pointerId); if (!d) return;
 	const antes = dedos.size === 2 ? Math.hypot(...[0, 1].map((k) => [...dedos.values()][0][k] - [...dedos.values()][1][k])) : 0;
@@ -27,11 +27,11 @@ addEventListener("keydown", (e) => {
 	const k = e.key.toLowerCase(); teclas.add(k);
 	if (k.startsWith("arrow")) e.preventDefault();
 	if (e.repeat) return;
-	if (k === " " && aPe.ligado) e.preventDefault(), document.activeElement?.blur?.(); if (k === "e") return acao(); if (aPe.ligado && "vgbm".includes(k)) return;
+	if (k === " " && aPe.ligado) e.preventDefault(), document.activeElement?.blur?.(); if (k === "e") return acao(); if (aPe.ligado && k === "v") return pegaOuGuarda(); if (aPe.ligado && "gbm".includes(k)) return;
 	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "f" && filtraOuNao(), k === "escape" && abre();
 });
 addEventListener("keyup", (e) => teclas.delete(e.key.toLowerCase())), addEventListener("blur", () => teclas.clear());
-document.getElementById("bPe").onclick = trocaDeModo, document.getElementById("bAcao").onclick = (e) => { e.currentTarget.blur(), acao(); }, document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
+document.getElementById("bPe").onclick = trocaDeModo, document.getElementById("bAcao").onclick = (e) => { e.currentTarget.blur(), acao(); }, document.getElementById("bVara").onclick = (e) => { e.currentTarget.blur(), convidaVara.txt === "Guardar a vara" ? pegaOuGuarda() : usaVara(); }, document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
 document.getElementById("bBarco").onclick = () => trocaBarco(qual + 1), document.getElementById("bTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
 
 let camVel = 0, primeiro = true;
@@ -90,7 +90,7 @@ function quadro(t, dt, seco) {
 	mexeChuva(), respingo.visible = v > .02;
 	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size) comandos(dt); mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : posicionaCamera(dt);
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
-	linhaAr((k, p) => aPe.ligado ? p.set(0, -40, k) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
+	linhaAr((k, p) => aPe.ligado ? linhaDaVara(k, p) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
 	const L = U.uLuz.value; camSombra.position.set(B.centro + L.x * 14, 1.4 + L.y * 14, L.z * 14), camSombra.lookAt(B.centro, 1.4, 0);
 	if (aPe.ligado) { const p = U.uDono.value; camSombra.position.copy(L).multiplyScalar(14).add(p), camSombra.lookAt(p); } // a pé, a sombra viva acompanha o pescador
@@ -145,7 +145,7 @@ if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)), navega(PARTIDA + .01); for (let i = 0; i < 200; i++) navega(num("indo", 5) / 200), flutua(1 / 60); camVel = viagem.vel; }
 }
-if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U }; } // ?ape=x,z,giro,câmera para testar num ponto certo
+if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U, vara, cata, usaVara, pegaOuGuarda, achaAgua, achadoPerto, cataIsso, varaOcupa, boia, muda }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 if (pedido.has("retrato")) $("rosto").hidden = false, aPe.ligado && cameraAPe(1);
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;

@@ -18,8 +18,8 @@ function dobraPerna(par, z, y, gira, inc, altoQ, sentado) {
 	const w = sentado.w; par[0].rotation.set(entre(X, sentado.x, w), 0, 0), par[1].rotation.x = entre(J2, sentado.j, w), par.pe.rotation.x = entre(pe, sentado.pe, w);
 }
 // leva a mão até um ponto do tronco, dobrando o cotovelo para o lado do "polo"
-function levaMao(par, alvo, polo, w) {
-	if (w < .002) return; const U0 = par[1].position, L1 = U0.length(), H0 = V3(0, -.34, .01), L2 = H0.length(), d = alvo.clone().sub(par[0].position), D = min(L1 + L2 - .004, max(.12, d.length())), n = d.normalize(), p = polo.clone().addScaledVector(n, -polo.dot(n)).normalize(), c = limita((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), 1);
+function levaMao(par, alvo, polo, w, ombro = 0) { // ombro: quanto ele pode ir junto quando o braço não alcança
+	if (w < .002) return; if (ombro) { const f = alvo.clone().sub(par[0].position), c = f.length(), falta_ = c - .685; if (falta_ > 0) par[0].position.addScaledVector(f, min(ombro, falta_) * w / c); } const U0 = par[1].position, L1 = U0.length(), H0 = V3(0, -.34, .01), L2 = H0.length(), d = alvo.clone().sub(par[0].position), D = min(L1 + L2 - .004, max(.12, d.length())), n = d.normalize(), p = polo.clone().addScaledVector(n, -polo.dot(n)).normalize(), c = limita((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), 1);
 	const E = n.clone().multiplyScalar(L1 * c).addScaledVector(p, L1 * sqrt(1 - c * c)), q1 = par[0].quaternion.clone().setFromUnitVectors(U0.clone().normalize(), E.clone().normalize()), F = n.multiplyScalar(D).sub(E).normalize().applyQuaternion(q1.clone().invert()), q2 = q1.clone().setFromUnitVectors(H0.normalize(), F);
 	par[0].quaternion.slerp(q1, w), par[1].quaternion.slerp(q2, w);
 }
@@ -42,7 +42,7 @@ function mexeCorpo(t, dt) {
 	const re = .32, rampa = limita((M.lisoEm(aPe.x + s * re, aPe.z + q * re) - M.lisoEm(aPe.x - s * re, aPe.z - q * re)) / (2 * re), 1.1); K.rampa += ((aPe.ar || sw ? 0 : rampa) - K.rampa) * l(7);
 	const vf = (aPe.vx * s + aPe.vz * q) * ESCALA; if (dt) K.acel += (limita((vf - K.vf) / dt, 32) - K.acel) * l(13), K.vira += (limita(volteia(aPe.giro - K.giro) / dt, 7) - K.vira) * l(10); else K.acel = K.vira = 0; K.vf = vf, K.giro = aPe.giro;
 	K.ar += ((aPe.ar ? 1 : 0) - K.ar) * l(aPe.ar ? 22 : 26); const sobe = max(0, K.rampa) * a, desce_ = max(0, -K.rampa) * a, chao_ = 1 - K.ar;
-	const inc = molaVai(K.inclina, (.05 * a + .17 * c * a + .4 * sobe - .24 * desce_ + limita(K.acel * .011, .17)) * chao_ + K.ar * limita(aPe.vy * ESCALA * .02, .12), 2.6, .5, dt), tom = molaVai(K.tomba, -limita(K.vira * .055 * (.35 + c) * a, .26), 2.8, .6, dt), aga = molaVai(K.agacha, aPe.prepara > 0 ? -.2 : 0, aPe.prepara > 0 ? 6 : 3.4, .55, dt), est = molaVai(K.estica, 0, 3.8, .42, dt);
+	const inc = molaVai(K.inclina, (.05 * a + .17 * c * a + .4 * sobe - .24 * desce_ + limita(K.acel * .011, .17)) * chao_ + K.ar * limita(aPe.vy * ESCALA * .02, .12), 2.6, .5, dt), tom = molaVai(K.tomba, -limita(K.vira * .055 * (.35 + c) * a, .26), 2.8, .6, dt), aga = molaVai(K.agacha, aPe.prepara > 0 ? -.2 : (vara.baixa || 0) + cata.baixa, aPe.prepara > 0 || cata.baixa ? 6 : 3.4, .55, dt), est = molaVai(K.estica, 0, 3.8, .42, dt);
 	// pés
 	const f0 = aPe.passo / (2 * PI), apoio = entre(.56, .35, c), S = cicloDe(c, K.rampa) * apoio, W = K.anda = dt ? suave(.1, .45, a) : a, em = (lado, frente) => (M.alturaEm(aPe.x + (q * lado + s * frente) / ESCALA, aPe.z + (q * frente - s * lado) / ESCALA) - aPe.y) * ESCALA; let baixa = 0;
 	const pes = K.pes.map((p, i) => {
@@ -62,7 +62,7 @@ function mexeCorpo(t, dt) {
 	const bate = entre(-cos(4 * PI * f0), -cos(4 * PI * (f0 - .17)), c), respira = sin(t * 2.1) * (1 - a), alto = entre(entre(.765 + .005 * respira, entre(.712 + .024 * bate, .7 + .06 * bate, c) - .05 * sobe - .035 * desce_, W), .74, K.ar) + K.baixa + aga * (1 - sentado), H_ = entre(max(.4, alto), ASSENTO + .24, sentado);
 	const bal = (i) => sentado * .2 * sin(t * 1.9 + i * 2.5) * suave(-.3, .5, sin(t * .23 + 1)); g.pernas.forEach((par, i) => { const p = pes[i], y = K.ar > .01 && aPe.ar ? max(p.y, p.piso) : p.y; dobraPerna(par, p.z, y, p.gira, p.inc, H_, { w: sentado, x: entre(-1.42, -1.36, rec), j: entre(1.02 + bal(i), .16, rec), pe: entre(.12 + .5 * bal(i), -.15 + .5 * bal(i), rec) }); par[0].rotation.z = (i ? -1 : 1) * .1 * sentado; });
 	// tronco: balança para o pé de apoio e gira contra as pernas
-	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
+	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !cata.A && vara.estado === "costas" && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
 	const mar = G === "mar" ? ges : 0, cha = G === "chapeu" ? ges * suave(0, .22, u) * (1 - suave(.78, 1, u)) : 0, puxao = cha * sin(PI * suave(.38, .62, u)), olha = mar * (K.mar || 0) + sentado * .3 * sin(t * .21) * suave(.9, 1, sw);
 	g.quadril.position.set(0, H_ - .08, 0), g.quadril.rotation.set(0, -.07 * vem, 0);
 	g.pernas.forEach((par) => { par[0].rotation.y = .07 * vem; });
@@ -70,11 +70,11 @@ function mexeCorpo(t, dt) {
 	g.cabeca.rotation.set(-inc * .72 * (1 - sentado) - .02 * a + .02 * sin(t * .9) + .06 * puxao - .05 * mar + .42 * rec, -(.1 + .06 * c) * vem + limita(K.vira * .07, .3) * a + .16 * sin(t * .37) * (1 - a) * (1 - mar) + .72 * olha, -tom * .6 + .02 * vai + .34 * cha - .06 * puxao);
 	// braços: soltos, contra as pernas; abrem na descida e no ar
 	g.bracos.forEach((par, i) => {
-		const e = i ? -1 : 1, f = 2 * PI * (f0 + i * .5 - .03), x = cos(f) * a * chao_; par[0].rotation.set((.44 + .42 * c + .2 * sobe) * x + .03 * sin(t * 1.7 + i) + .1 * c * a - inc * .5 - .55 * K.ar, 0, e * (.14 + .05 * a + .34 * desce_ + .95 * K.ar + .012 * respira)), par[1].rotation.set(-.16 - a * (.2 + 1.05 * c + .5 * sobe) - .14 * a * cos(f) - .45 * K.ar, 0, 0);
+		const e = i ? -1 : 1, f = 2 * PI * (f0 + i * .5 - .03), x = cos(f) * a * chao_; par[0].position.set(e * .4, .84, 0), par[0].rotation.set((.44 + .42 * c + .2 * sobe) * x + .03 * sin(t * 1.7 + i) + .1 * c * a - inc * .5 - .55 * K.ar, 0, e * (.14 + .05 * a + .34 * desce_ + .95 * K.ar + .012 * respira)), par[1].rotation.set(-.16 - a * (.2 + 1.05 * c + .5 * sobe) - .14 * a * cos(f) - .45 * K.ar, 0, 0);
 		if (mar) levaMao(par, V3(e * .5, .34, .1), V3(e, .1, -.75), mar); if (cha && i) levaMao(par, V3(-.62, 1.47 + .05 * puxao, .26 + .05 * puxao), V3(-1, -.5, .1), cha);
 		if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
 	});
-	g.raiz.position.set(aPe.x, aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(1 / ESCALA);
+	g.raiz.position.set(aPe.x, aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(1 / ESCALA); mexeVara(t, dt);
 }
 // chegou no chão depois de um pulo ou queda: amassa conforme a pancada
 function pousa(v) { corpo.agacha.v -= min(4.2, v * .42), corpo.estica.v -= min(1.5, v * .15); corpo.pes.forEach((p, i) => { const e = i ? -LADO : LADO; pisou(i, aPe.x + cos(aPe.giro) * e / ESCALA, aPe.z - sin(aPe.giro) * e / ESCALA, molha.t, true); }); }

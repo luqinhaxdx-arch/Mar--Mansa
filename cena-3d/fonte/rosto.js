@@ -1,19 +1,20 @@
 // ======================================================== rosto: expressões do pescador
-// O modelo é o de sempre. Aqui as peças do rosto são recortadas da malha da cabeça e passam a se mexer sozinhas; só a boca é nova, porque muda de forma.
+// O modelo é o de sempre. Aqui as peças do rosto são recortadas da malha da cabeça e passam a se mexer sozinhas; a boca nova está desligada (veja BOCA).
 // Para usar em outra parte do jogo: sente("feliz", 2) mostra a expressão por 2 segundos. Sem ninguém pedir, humor() escolhe pelo que está acontecendo.
 // olho: abertura; arco: 1 = olho fechado sorrindo, -1 = fechado dormindo; sob: altura da sobrancelha; bravo: ponta de dentro para baixo (negativo = para cima);
-// larg, abre, curva: boca; dente e lingua: quanto aparece; big: bigode sobe; ponta: ponta do bigode sobe; boch: bochecha; treme: tremor; cx, cz: cabeça para a frente e para o lado
-const CALMO = { olho: 1, arco: 0, sob: .006, bravo: .11, torta: 0, larg: .078, abre: .014, curva: .75, dente: 0, lingua: 0, lado: 0, big: 0, ponta: 0, boch: 1, treme: 0, cx: 0, cz: 0 };
+// larga: bigode mais largo ou mais juntinho; larg, abre, curva: boca (desligada em BOCA); dente e lingua: quanto aparece; big: bigode sobe; ponta: ponta do bigode sobe; boch: bochecha; treme: tremor; cx, cz: cabeça para a frente e para o lado
+const CALMO = { olho: 1, arco: 0, sob: .006, bravo: .11, torta: 0, larg: .078, abre: .014, curva: .75, dente: 0, lingua: 0, lado: 0, big: 0, ponta: 0, boch: 1, treme: 0, cx: 0, cz: 0, larga: 1 };
 const ROSTOS = {
 	tranquilo: {},
-	feliz: { arco: 1, sob: .035, bravo: -.1, larg: .15, abre: .125, curva: 1.1, dente: .3, lingua: .45, big: .034, ponta: .16, boch: 1.28, cx: -.07, cz: .05 },
-	surpreso: { olho: 1.42, sob: .085, bravo: -.16, larg: .068, abre: .15, curva: 0, lingua: .3, big: .03, ponta: -.04, cx: -.1 },
-	esforco: { olho: .5, sob: -.045, bravo: .42, larg: .12, abre: .062, curva: -.35, dente: .94, big: .012, ponta: .05, boch: 1.2, treme: .22, cx: .1 },
-	concentrado: { olho: .74, sob: -.022, bravo: .24, torta: .03, larg: .05, abre: .013, curva: -.2, lado: .035, big: .004, ponta: -.03, cx: .06, cz: -.05 },
-	decepcionado: { olho: .72, sob: .012, bravo: -.46, larg: .088, abre: .014, curva: -1.25, big: -.014, ponta: -.17, boch: .92, cx: .2, cz: .04 },
-	frio: { olho: .6, sob: .004, bravo: -.34, larg: .105, abre: .05, curva: -.3, dente: .94, big: .006, ponta: -.06, boch: 1.12, treme: 1, cx: .14 },
-	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.008, ponta: -.09, cx: .24, cz: .1 }
+	feliz: { arco: 1, sob: .035, bravo: -.1, larg: .15, abre: .125, curva: 1.1, dente: .3, lingua: .45, big: .024, ponta: .27, larga: 1.04, boch: 1.36, cx: -.07, cz: .05 },
+	surpreso: { olho: 1.42, sob: .085, bravo: -.16, larg: .068, abre: .15, curva: 0, lingua: .3, big: .056, ponta: -.1, larga: .86, cx: -.1 },
+	esforco: { olho: .5, sob: -.045, bravo: .42, larg: .12, abre: .062, curva: -.35, dente: .94, big: .04, ponta: .1, larga: .95, boch: 1.26, treme: .3, cx: .1 },
+	concentrado: { olho: .74, sob: -.022, bravo: .24, torta: .03, larg: .05, abre: .013, curva: -.2, lado: .035, big: .012, ponta: -.07, larga: .93, cx: .06, cz: -.05 },
+	decepcionado: { olho: .72, sob: .012, bravo: -.46, larg: .088, abre: .014, curva: -1.25, big: -.022, ponta: -.36, larga: .97, boch: .9, cx: .2, cz: .04 },
+	frio: { olho: .6, sob: .004, bravo: -.34, larg: .105, abre: .05, curva: -.3, dente: .94, big: .018, ponta: -.12, larga: .9, boch: 1.16, treme: 1.5, cx: .14 },
+	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.014, ponta: -.2, cx: .24, cz: .1 }
 };
+const BOCA = false; // o dono preferiu sem boca: a emoção vem do bigode, dos olhos e das sobrancelhas. Para voltar com ela, troque por true
 const NOME_ROSTO = { tranquilo: "Tranquilo", feliz: "Feliz", surpreso: "Surpreso", esforco: "Esforço", concentrado: "Concentrado", decepcionado: "Decepcionado", frio: "Com frio", sono: "Com sono" };
 const cara = { v: { ...CALMO }, agora: "tranquilo", manual: pedido.get("rosto") in ROSTOS ? pedido.get("rosto") : null, pedido: null, ate: 0, t: 0, parado: 0, correndo: 0, subindo: 0, pesca: 0, raio: false, susto: -99, seco: true, desde: 0 };
 const sente = (nome, seg = 1.5) => { cara.pedido = nome, cara.ate = cara.t + seg; };
@@ -47,7 +48,7 @@ function moldaBoca(m, v, t) {
 }
 function criaRosto(c) { // c = a cabeça do jogo ("fisher-head")
 	const [malha, olhos, sobras] = c.children, F = c.userData.rosto = { lados: [] }; if (!malha?.isMesh || !olhos || !sobras) return c;
-	recorta(malha, naBola(0, -.312, .638, .081, .055, .022), c, [0, 0, 0])?.removeFromParent(); F.boca = bocaNova(c);
+	recorta(malha, naBola(0, -.312, .638, .081, .055, .022), c, [0, 0, 0])?.removeFromParent(); if (BOCA) F.boca = bocaNova(c);
 	for (const e of [-1, 1]) {
 		const L = { e }; L.bigode = recorta(malha, naBola(e * .174, -.21, .599, .245, .116, .133, -e * .32), c, [e * .03, -.19, .6]); L.bochecha = recorta(malha, naBola(e * .34, -.083, .49, .112, .058, .048, 0, e * .48), c, [e * .34, -.083, .49]);
 		L.olho = recorta(olhos.children[0], (x) => x * e > .05, c, [e * .239, 0, 0], false), L.sob = recorta(sobras.children[0], (x) => x * e > .05, c, [e * .24, .165, .548], false);
@@ -63,7 +64,7 @@ function humor(t, dt) {
 	const noite = tempo.noite > .5, bom = tempo.temporal < .3 && tempo.chuva < .1 && tempo.nevoa < .4;
 	if (aPe.ligado) {
 		const agua = max(...molha.agua), anda_ = aPe.ritmo > .25; c.parado = anda_ ? 0 : c.parado + dt, c.correndo = aPe.corre > .6 ? c.correndo + dt : max(0, c.correndo - dt * .7), c.subindo = entre(c.subindo, anda_ ? aPe.ladeira || 0 : 0, 1 - exp(-dt * 4));
-		if (agua > .08 && c.seco) { c.seco = false; sente("surpreso", 1.1); return "surpreso"; } if (agua < -.3) c.seco = true;
+		if (agua > .08 && c.seco) { c.seco = false; sente("surpreso", 1.1); return "surpreso"; } if (agua < -.3) c.seco = true; { const h_ = cata.A ? null : humorDaVara(); if (h_) return h_; }
 		if (c.subindo > (c.agora === "esforco" ? .08 : .24) || c.correndo > 6 || c.agora === "esforco" && t - c.desde < 1.3) return "esforco"; if (molha.roupa > .45) return "frio";
 		if (aPe.senta?.fase === "fica") return c.parado > (noite ? 60 : 150) ? "sono" : roda(c.parado, 18) > 6 && bom ? "feliz" : "tranquilo"; // apreciando a vista
 		if (c.parado > (noite ? 22 : 55)) return "sono"; if (c.parado > 5 && bom && !noite && roda(c.parado - 5, 16) < 4.5) return "feliz"; return "tranquilo";
@@ -77,7 +78,7 @@ function mexeRosto(t, dt, seco) {
 	const c = cara, v = c.v; c.t = t; const nome = humor(t, dt); if (nome !== c.agora) c.agora = nome, c.desde = t; const alvo_ = ROSTOS[nome], l = seco ? 1 : 1 - exp(-dt * (nome === "surpreso" ? 24 : nome === "sono" ? 3 : 10)); for (const k_ in CALMO) v[k_] += ((alvo_[k_] ?? CALMO[k_]) - v[k_]) * l;
 	const w = { ...v }, tr = v.treme;
 	// bocejo quando está com sono, dente batendo quando está com frio
-	const boc = seco ? 0 : max(0, -v.arco) * suave(0, .8, roda(t - c.desde, 9) - 3) * (1 - suave(2, 2.7, roda(t - c.desde, 9) - 3)); w.abre += .13 * boc, w.larg += .022 * boc, w.sob += .03 * boc, w.big += .02 * boc; if (nome === "frio") w.abre *= .7 + .45 * abs(sin(t * 27)); 
+	const boc = seco ? 0 : max(0, -v.arco) * suave(0, .8, roda(t - c.desde, 9) - 3) * (1 - suave(2, 2.7, roda(t - c.desde, 9) - 3)); w.abre += .13 * boc, w.larg += .022 * boc, w.sob += .03 * boc, w.big += .05 * boc, w.larga -= .08 * boc; if (nome === "frio") w.abre *= .7 + .45 * abs(sin(t * 27)); 
 	// olhar passeia, piscada, bigode que mexe de vez em quando
 	const k_ = floor(t / 1.9), passo = suave(0, .12, t / 1.9 - k_), vivo = seco ? 0 : 1 - .6 * abs(v.arco), ox = vivo * entre(acaso(k_ - 1) - .5, acaso(k_) - .5, passo) * (acaso(k_ + 40) < .45 ? .3 : 1) * .055, oy = vivo * entre(acaso(k_ + 8) - .5, acaso(k_ + 9) - .5, passo) * .026;
 	const ciclo = t + .28 * sin(t * .7), pisca = seco ? 0 : max(0, 1 - abs(roda(ciclo, 3.9) - 1.6) * 11, acaso(floor(ciclo / 3.9)) < .3 ? 1 - abs(roda(ciclo, 3.9) - 1.95) * 11 : 0), fung = seco ? 0 : max(0, 1 - abs(roda(t, 7.3) - 4) * 3) * sin(t * 26) * .05;
@@ -87,10 +88,10 @@ function mexeRosto(t, dt, seco) {
 		const x = e * .239 + ox, y = .037 + oy, zz = frenteDoRosto(x, y) + .007; olho.position.set(x, y, zz); const ab = max(.09, v.olho * (1 - .94 * suave(0, .7, pisca))) * (1 - fechado); olho.visible = fechado < .97; olho.scale.set(entre(1, 1.12, suave(1, 1.4, v.olho)) * (ab < .3 ? 1.12 : 1), max(.02, ab), 1);
 		arco.visible = fechado > .03; arco.position.set(x, .03 + (v.arco < 0 ? -.012 : 0), frenteDoRosto(x, .04) + .012); arco.scale.set(1, v.arco < 0 ? -.62 : 1, 1).multiplyScalar(max(.01, fechado)); arco.rotation.y = e * .32;
 		const sy = w.sob + (e > 0 ? w.torta : -w.torta * .4) + .02 * max(0, v.olho - 1) - pisca * .008; sob.position.set(e * (.24 - .02 * abs(w.bravo)), .165 + sy, frenteDoRosto(e * .24, .165 + sy) + .015); sob.rotation.z = e * w.bravo;
-		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo, bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e));
+		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo, bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e)), bigode.scale.x = w.larga;
 		bochecha.scale.set(w.boch, w.boch * entre(1, 1.12, max(0, v.arco)), w.boch), bochecha.position.y = -.083 + (w.boch - 1) * .11;
 	}
-	moldaBoca(F.boca, w, t);
+	if (F.boca) moldaBoca(F.boca, w, t);
 	if (aPe.ligado) { const g = aPe.gente; g.cabeca.rotation.x += v.cx, g.cabeca.rotation.z += v.cz + tr * .012 * sin(t * 33), g.tronco.rotation.z += tr * .008 * sin(t * 29); if (!seco && v.arco < -.5) g.cabeca.rotation.x += .1 * max(0, sin(t * .9)); }
 }
 

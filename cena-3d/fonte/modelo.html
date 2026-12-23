@@ -34,8 +34,8 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 #niveis button { flex: 1; font-size: 15px } .op { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 1.5px 0 } .op span { font-size: 14px } .op div { display: flex; gap: 4px } .op button { padding: 4px 9px; font-size: 13px; border-radius: 9px 5px; box-shadow: none }
 #barquinho { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #e8401f; border: 2.5px solid #fff8e2; pointer-events: none }
 .dica { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #0d2f4be0; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 9px 16px; pointer-events: none; transition: opacity .6s; text-align: center; max-width: calc(100vw - 32px); width: max-content }
-#bAcao { position: fixed; left: 50%; bottom: 142px; transform: translateX(-50%) } #bAcao kbd { font: inherit; background: #fff8e2; color: #14324a; border-radius: 6px; padding: 1px 8px; margin-right: 5px }
-.topo, .lugar, .barra, #bAcao { transition: opacity .8s } .admira .topo, .admira .lugar, .admira .barra, .admira #bAcao, .limpo #bAcao { opacity: 0 }
+#acoes { position: fixed; left: 50%; bottom: 142px; transform: translateX(-50%); display: flex; gap: 10px; white-space: nowrap } #bVara.ja { background: #c8413b } #acoes kbd { font: inherit; background: #fff8e2; color: #14324a; border-radius: 6px; padding: 1px 8px; margin-right: 5px }
+.topo, .lugar, .barra, #acoes { transition: opacity .8s } .admira .topo, .admira .lugar, .admira .barra, .admira #acoes, .limpo #acoes { opacity: 0 }
 #veu { position: fixed; inset: 0; background: #0a3a4a; opacity: 0; pointer-events: none; transition: opacity .26s } #veu.fechado { opacity: 1 }
 button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: none } .aterra .dica { opacity: 0 } .aterra .dica.vista { opacity: 1 }
 #graficos h2:not(:first-child) { margin-top: 8px } #graficos p { margin-top: 6px } .painel:not([hidden]) ~ .dica { opacity: 0 }
@@ -54,7 +54,7 @@ button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBar
 <section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Qualidade</h2><div class="linha" id="niveis"></div><p>Leve para notebook simples, Ultra para placa de vídeo forte.</p><h2>Ajustes finos</h2><div id="opcoes"></div></section>
 <section class="painel" id="rosto" aria-label="Expressões do rosto" hidden><h2>Que cara ele faz?</h2><div class="linha" id="rostos"></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
-<button id="bAcao" type="button" hidden><kbd>E</kbd> <span></span></button>
+<div id="acoes"><button id="bVara" type="button" hidden><kbd>V</kbd> <span></span></button><button id="bAcao" type="button" hidden><kbd>E</kbd> <span></span></button></div>
 <div id="veu"></div>
 <div class="barra">
 <button id="bPe" type="button" title="Tecla E">Andar na ilha</button>

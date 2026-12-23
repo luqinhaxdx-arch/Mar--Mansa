@@ -49,8 +49,15 @@ function trocaBarco(i) {
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
 	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	vesteDoBarco(), U.uCasco.value.set(...B.casco);
+	if (!limpaCostura.nao) limpaCostura(); vesteDoBarco(), U.uCasco.value.set(...B.casco);
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
+}
+// no modelo do jogo a manga e a calça têm dois tons que se cruzam e a emenda saía rasgada: aqui viram um tom só, e a camisa entra na calça
+function limpaCostura() {
+	const s = barco.boat.getObjectByName("fisher-head"), o = s?.parent; if (!o) return; const tom = (c, i) => [Math.atan2(c.getY(i), c.getX(i)), Math.atan2(c.getZ(i), c.getX(i))], mesmo = (a, b) => abs(a[0] - b[0]) < .06 && abs(a[1] - b[1]) < .06, luz_ = (c, i) => Math.hypot(c.getX(i), c.getY(i), c.getZ(i)), pinta = (c, de, ate, m) => { const l = luz_(m, 0), q = [m.getX(0) / l, m.getY(0) / l, m.getZ(0) / l], L_ = luz_(c, de); for (let i = de; i < ate; i++) { const v = l * luz_(c, i) / L_; c.setXYZ(i, q[0] * v, q[1] * v, q[2] * v); } c.needsUpdate = true; };
+	const br = o.getObjectByName("fisher-shoulder")?.children[0], an = o.getObjectByName("fisher-forearm")?.children[0]; if (br && an) { const c = an.geometry.attributes.color, base = br.geometry.attributes.color, manga = tom(c, 150); if (abs(manga[0] - tom(base, 0)[0]) < .3) { let n = 150; while (n < c.count && mesmo(tom(c, n), manga)) n++; if (n < 230) pinta(c, 150, n, base); } }
+	const corpo_ = o.children.find((q) => q.isMesh); if (!corpo_) return; const { position: p, color: c } = corpo_.geometry.attributes, calca = tom(c, 0); for (const ini of [208, 774]) if (c.count > 2000 && !mesmo(tom(c, ini), calca) || c.count > 2000) { let n = ini; while (n < ini + 58 && c.getX(n) < c.getZ(n)) n++; pinta(c, ini, n, c); }
+	for (let i = 1132; i < min(1426, c.count); i++) if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
 }
 function flutua(dt) {
 	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = -.22, ca = cos(g), sa = sin(g);

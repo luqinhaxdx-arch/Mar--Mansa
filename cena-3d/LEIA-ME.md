@@ -49,6 +49,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `rosto.js` | expressões do pescador, quando cada uma aparece e o painel de teste |
 | `corpo.js` | andar, correr, morro, gestos parado, pose no ar e sentado |
 | `sentar.js` | bancos e cadeiras: achar, sentar, levantar e a câmera da vista |
+| `vara.js` | vara, pesca da praia, peixe na mão e pegar conchas e estrelas |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
@@ -114,7 +115,15 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Sentar (`sentar.js`):** quem desenha o banco marca o lugar com `m.assento(x, y, z, folga)`, com y no topo da tábua e a frente para +z. `{ reclina: 1 }` recosta e `{ vista: ângulo }` escolhe o lado da câmera. Bancos das próximas ilhas devem ser marcados do mesmo jeito. Precisa haver na frente um lugar livre onde ele caiba em pé.
 
-**Teclas a pé:** WASD anda, Shift corre, Espaço pula, E senta, levanta ou volta para o barco. No controle: A pula, B ou gatilho direito corre, Y faz o mesmo que o E.
+**Mãos e vara (`vara.js`):** cada momento da pesca é uma pose em `POSES` (lugar da mão, inclinação da vara, tronco) e um tempo em `DURA`. A vara encolhe nas costas e no colo. Só há movimento: o peixe é de enfeite e nada é guardado. Quando a pesca de verdade entrar, troque `sorteiaPeixe()` e avise o resultado no momento "mostra".
+
+**Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Eles voltam para a praia quando ele desce do barco de novo.
+
+**Boca:** desligada a pedido do dono. Para voltar, `BOCA = true` em `rosto.js`.
+
+**Entrar no barco (futuro):** reaproveitar os passos de `mexeSenta()` (vai, vira, sobe, fica, desce).
+
+**Teclas a pé:** WASD anda, Shift corre, Espaço pula, E senta, levanta, pega do chão ou volta para o barco, V tira e guarda a vara, clique lança, fisga ou recolhe. No controle: X usa a vara, LB guarda, A pula, B ou gatilho direito corre, Y faz o mesmo que o E.
 
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 

@@ -34,8 +34,8 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 #niveis button { flex: 1; font-size: 15px } .op { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 1.5px 0 } .op span { font-size: 14px } .op div { display: flex; gap: 4px } .op button { padding: 4px 9px; font-size: 13px; border-radius: 9px 5px; box-shadow: none }
 #barquinho { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #e8401f; border: 2.5px solid #fff8e2; pointer-events: none }
 .dica { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #0d2f4be0; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 9px 16px; pointer-events: none; transition: opacity .6s; text-align: center; max-width: calc(100vw - 32px); width: max-content }
-#bAcao { position: fixed; left: 50%; bottom: 142px; transform: translateX(-50%) } #bAcao kbd { font: inherit; background: #fff8e2; color: #14324a; border-radius: 6px; padding: 1px 8px; margin-right: 5px }
-.topo, .lugar, .barra, #bAcao { transition: opacity .8s } .admira .topo, .admira .lugar, .admira .barra, .admira #bAcao, .limpo #bAcao { opacity: 0 }
+#acoes { position: fixed; left: 50%; bottom: 142px; transform: translateX(-50%); display: flex; gap: 10px; white-space: nowrap } #bVara.ja { background: #c8413b } #acoes kbd { font: inherit; background: #fff8e2; color: #14324a; border-radius: 6px; padding: 1px 8px; margin-right: 5px }
+.topo, .lugar, .barra, #acoes { transition: opacity .8s } .admira .topo, .admira .lugar, .admira .barra, .admira #acoes, .limpo #acoes { opacity: 0 }
 #veu { position: fixed; inset: 0; background: #0a3a4a; opacity: 0; pointer-events: none; transition: opacity .26s } #veu.fechado { opacity: 1 }
 button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: none } .aterra .dica { opacity: 0 } .aterra .dica.vista { opacity: 1 }
 #graficos h2:not(:first-child) { margin-top: 8px } #graficos p { margin-top: 6px } .painel:not([hidden]) ~ .dica { opacity: 0 }
@@ -54,7 +54,7 @@ button[hidden], .aterra #bMapa, .aterra #bNormal, .aterra #bGirar, .aterra #bBar
 <section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Qualidade</h2><div class="linha" id="niveis"></div><p>Leve para notebook simples, Ultra para placa de vídeo forte.</p><h2>Ajustes finos</h2><div id="opcoes"></div></section>
 <section class="painel" id="rosto" aria-label="Expressões do rosto" hidden><h2>Que cara ele faz?</h2><div class="linha" id="rostos"></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
-<button id="bAcao" type="button" hidden><kbd>E</kbd> <span></span></button>
+<div id="acoes"><button id="bVara" type="button" hidden><kbd>V</kbd> <span></span></button><button id="bAcao" type="button" hidden><kbd>E</kbd> <span></span></button></div>
 <div id="veu"></div>
 <div class="barra">
 <button id="bPe" type="button" title="Tecla E">Andar na ilha</button>
@@ -13512,6 +13512,9 @@ function montaDePerto(R) { // chamado na primeira vez que ele desce
 	m.em(farol[0] + .9, H(farol[0] + .9, farol[1] + 2.75) - .02, farol[1] + 2.75, () => { m.assento(0, .49, .07, [-.42, .42]); for (let i = 0; i < 3; i++) m.em(0, .46, i * .14 - .14, () => m.bloco(1.5, .06, .125, TOM.madeiras[0], .02)); for (let i = 0; i < 2; i++) m.em(0, .7 + i * .18, -.28, () => m.bloco(1.5, .14, .05, TOM.madeiras[1], .02), { rx: -.12 }); for (const s of [-1, 1]) m.em(s * .62, .2, .08, () => m.bloco(.1, .52, .1, TOM.ripa, .02)), m.em(s * .62, .42, -.26, () => m.bloco(.1, .96, .08, TOM.ripa, .02)); }, { ry: -.1 });
 	m.em(farol[0] - 1.5, H(farol[0] - 1.5, farol[1] + 2), farol[1] + 2, () => rolo(m, .3));
 	{ const q = poe(m.geo(), peleCapricho, 2.5, g); q.layers.enable(2), q.layers.enable(3), q.layers.enable(6); } R.chaoAPe.mais = m; R.chaoAPe.assentos.push(...m.assentos);
+	// conchas, búzios e estrelas que ele pode pegar: espalhados na beira, sempre nos mesmos lugares
+	{ const A = R.chaoAPe.achados = [], q = J.sorteio(515), cores = { estrela: ["#e8876a", "#f2b04c", "#e56f63"], concha: ["#f0a48c", "#e8b765", "#d98fa0"], buzio: ["#e2a56c", "#c98a72", "#dfb07a"] }, tipos = ["estrela", "concha", "buzio"];
+		for (let i = 0; i < 900 && A.length < 15; i++) { const x = entre(23, 57, q()), z = entre(-101, -86, q()), d = D.aguaEm(x, z); if (d < .9 || d > 3.4 || cheio(x, z, .6) || Math.hypot(x - 41, z + 96.2) < 2.3 || Math.hypot(x - 33.5, z + 95.8) < 2.4 || A.some((b) => Math.hypot(b.x - x, b.z - z) < 2.3)) continue; const tipo = tipos[A.length % 3]; A.push(criaAchado({ x, z, y: H(x, z), tipo, cor: cores[tipo][floor(A.length / 3) % 3] }, g)); } }
 }
 function mostraDePerto(R, v) { if (!R.deperto) return; R.deperto.visible = v; if (v) for (const q of R.mato) q.geometry.instanceCount = Math.ceil(q.total * FRACAO[Q.nivel]); }
 
@@ -13708,7 +13711,7 @@ function enseada(R, o) {
 	cercaDe(m, D_, [[29.9, -105.6], [31.4, -105.2], [33.4, -106.3], [34.8, -108.2]]), cercaDe(m, D_, [[19.6, -106.2], [18.8, -108.4], [19.4, -110.6], [21.4, -111.9], [24, -112.3], [26.6, -111.9]]);
 	// degraus de pedra subindo para o farol e pedras do caminho
 	for (const t of D_ && [[[25, -99.2], [22, -97], [17, -98.5], [12, -100.6]], [[27.5, -99.6], [32, -101], [36, -107], [38, -112], [43.4, -115.6]]]) for (let i = 0; i + 1 < t.length; i++) { const novo = t[i][0] === 17 ? noCais(PASSARELA.x, -PASSARELA.fim - .3) : t[i + 1]; const L = Math.hypot(t[i + 1][0] - t[i][0], t[i + 1][1] - t[i][1]), n = Math.round(L / .95); for (let k = 0; k < n; k++) { const x = entre(t[i][0], novo[0], k / n) + vai(-.2, .2), z = entre(t[i][1], novo[1], k / n) + vai(-.2, .2); const giro = r() * 6; m.em(x, H(x, z) + .02, z, () => m.em(0, 0, 0, () => m.bola(vai(.3, .42), .1, vai(.24, .34), um_de(m, TOM.pedras), { n: 7, onde: (d) => 1 + .1 * sin(d[0] * 5 + d[2] * 4 + k) }), { ry: giro }), { rx: Math.atan((H(x, z - .3) - H(x, z + .3)) / .6), rz: Math.atan((H(x + .3, z) - H(x - .3, z)) / .6) }); } }
-	for (const [x, z, s, c] of [[37, -94.5, .22, "#e8876a"], [28, -95.4, .18, TOM.amarelo], [47, -95, .2, "#f2a08a"]]) m.em(x, H(x, z), z, () => estrela(m, s, c), { ry: x }); for (let i = 0; i < 40; i++) { const x = vai(6, 60), z = vai(-104, -86), d = D_.D(x, z); if (d > .3 && d < 5) m.em(x, H(x, z) + .01, z, () => m.bola(vai(.05, .12), .05, vai(.05, .1), um_de(m, ["#fff3dc", "#e9d3ae", "#c9cdbf", "#f3c9ae"]), { n: 5 })); }
+	for (const [x, z, s, c] of [[37, -94.5, .22, "#e8876a"], [28, -95.4, .18, TOM.amarelo], [47, -95, .2, "#f2a08a"]]) m.finge(() => m.em(x, H(x, z), z, () => estrela(m, s, c), { ry: x })); for (let i = 0; i < 40; i++) { const x = vai(6, 60), z = vai(-104, -86), d = D_.D(x, z); if (d > .3 && d < 5) m.em(x, H(x, z) + .01, z, () => m.bola(vai(.05, .12), .05, vai(.05, .1), um_de(m, ["#fff3dc", "#e9d3ae", "#c9cdbf", "#f3c9ae"]), { n: 5 })); }
 
 	// pedras em grupinhos, na beira e na água
 	const grupo = (x, z, s, n) => { for (let i = 0; i < n; i++) { const a = i * 2.1 + r() * 2, q = i ? s * vai(.8, 1.5) : 0, k = i ? s * vai(.3, .6) : s, px = x + cos(a) * q, pz = z + sin(a) * q * .8, d = T(px, pz).D(px, pz), y = max(-.25, H(px, pz)); m.em(px, y + k * .16, pz, () => m.pedra(k * vai(1, 1.35), k * vai(.62, .85), k, um_de(m, TOM.pedras), i ? 9 : 13), { ry: r() * 6 }); if (d < k * .8 && naFaixa(d)) molhados.push([px, pz, k * 1.02]); else if (d < k * .8) { const [u, v] = paraRegiao(px, pz); o.beira(Array.from({ length: 26 }, (_, j) => [u + cos(j / 26 * 6.283) * k * 1.12 * ESCALA, v + sin(j / 26 * 6.283) * k * ESCALA]), 2.2, .8); } if (!i && s > 1.1 && d < 1.5) { const [u, v] = paraRegiao(px, pz); o.emite("espirro", u, 0, v, 3, k * 1.25 * ESCALA); } } };
@@ -13997,8 +14000,15 @@ function trocaBarco(i) {
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
 	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	vesteDoBarco(), U.uCasco.value.set(...B.casco);
+	if (!limpaCostura.nao) limpaCostura(); vesteDoBarco(), U.uCasco.value.set(...B.casco);
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
+}
+// no modelo do jogo a manga e a calça têm dois tons que se cruzam e a emenda saía rasgada: aqui viram um tom só, e a camisa entra na calça
+function limpaCostura() {
+	const s = barco.boat.getObjectByName("fisher-head"), o = s?.parent; if (!o) return; const tom = (c, i) => [Math.atan2(c.getY(i), c.getX(i)), Math.atan2(c.getZ(i), c.getX(i))], mesmo = (a, b) => abs(a[0] - b[0]) < .06 && abs(a[1] - b[1]) < .06, luz_ = (c, i) => Math.hypot(c.getX(i), c.getY(i), c.getZ(i)), pinta = (c, de, ate, m) => { const l = luz_(m, 0), q = [m.getX(0) / l, m.getY(0) / l, m.getZ(0) / l], L_ = luz_(c, de); for (let i = de; i < ate; i++) { const v = l * luz_(c, i) / L_; c.setXYZ(i, q[0] * v, q[1] * v, q[2] * v); } c.needsUpdate = true; };
+	const br = o.getObjectByName("fisher-shoulder")?.children[0], an = o.getObjectByName("fisher-forearm")?.children[0]; if (br && an) { const c = an.geometry.attributes.color, base = br.geometry.attributes.color, manga = tom(c, 150); if (abs(manga[0] - tom(base, 0)[0]) < .3) { let n = 150; while (n < c.count && mesmo(tom(c, n), manga)) n++; if (n < 230) pinta(c, 150, n, base); } }
+	const corpo_ = o.children.find((q) => q.isMesh); if (!corpo_) return; const { position: p, color: c } = corpo_.geometry.attributes, calca = tom(c, 0); for (const ini of [208, 774]) if (c.count > 2000 && !mesmo(tom(c, ini), calca) || c.count > 2000) { let n = ini; while (n < ini + 58 && c.getX(n) < c.getZ(n)) n++; pinta(c, ini, n, c); }
+	for (let i = 1132; i < min(1426, c.count); i++) if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
 }
 function flutua(dt) {
 	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = -.22, ca = cos(g), sa = sin(g);
@@ -14194,21 +14204,22 @@ function pisou(i, x, z, t, tocou) {
 function comecaSeco() { pegadas.l = []; for (const m of [pegadas.malha, chapinha.malha]) { aPe.regiao.modelo.add(m), m.visible = false; for (const k_ in m.dados) m.dados[k_].array.fill(-99), m.dados[k_].needsUpdate = true; } }
 
 // ======================================================== rosto: expressões do pescador
-// O modelo é o de sempre. Aqui as peças do rosto são recortadas da malha da cabeça e passam a se mexer sozinhas; só a boca é nova, porque muda de forma.
+// O modelo é o de sempre. Aqui as peças do rosto são recortadas da malha da cabeça e passam a se mexer sozinhas; a boca nova está desligada (veja BOCA).
 // Para usar em outra parte do jogo: sente("feliz", 2) mostra a expressão por 2 segundos. Sem ninguém pedir, humor() escolhe pelo que está acontecendo.
 // olho: abertura; arco: 1 = olho fechado sorrindo, -1 = fechado dormindo; sob: altura da sobrancelha; bravo: ponta de dentro para baixo (negativo = para cima);
-// larg, abre, curva: boca; dente e lingua: quanto aparece; big: bigode sobe; ponta: ponta do bigode sobe; boch: bochecha; treme: tremor; cx, cz: cabeça para a frente e para o lado
-const CALMO = { olho: 1, arco: 0, sob: .006, bravo: .11, torta: 0, larg: .078, abre: .014, curva: .75, dente: 0, lingua: 0, lado: 0, big: 0, ponta: 0, boch: 1, treme: 0, cx: 0, cz: 0 };
+// larga: bigode mais largo ou mais juntinho; larg, abre, curva: boca (desligada em BOCA); dente e lingua: quanto aparece; big: bigode sobe; ponta: ponta do bigode sobe; boch: bochecha; treme: tremor; cx, cz: cabeça para a frente e para o lado
+const CALMO = { olho: 1, arco: 0, sob: .006, bravo: .11, torta: 0, larg: .078, abre: .014, curva: .75, dente: 0, lingua: 0, lado: 0, big: 0, ponta: 0, boch: 1, treme: 0, cx: 0, cz: 0, larga: 1 };
 const ROSTOS = {
 	tranquilo: {},
-	feliz: { arco: 1, sob: .035, bravo: -.1, larg: .15, abre: .125, curva: 1.1, dente: .3, lingua: .45, big: .034, ponta: .16, boch: 1.28, cx: -.07, cz: .05 },
-	surpreso: { olho: 1.42, sob: .085, bravo: -.16, larg: .068, abre: .15, curva: 0, lingua: .3, big: .03, ponta: -.04, cx: -.1 },
-	esforco: { olho: .5, sob: -.045, bravo: .42, larg: .12, abre: .062, curva: -.35, dente: .94, big: .012, ponta: .05, boch: 1.2, treme: .22, cx: .1 },
-	concentrado: { olho: .74, sob: -.022, bravo: .24, torta: .03, larg: .05, abre: .013, curva: -.2, lado: .035, big: .004, ponta: -.03, cx: .06, cz: -.05 },
-	decepcionado: { olho: .72, sob: .012, bravo: -.46, larg: .088, abre: .014, curva: -1.25, big: -.014, ponta: -.17, boch: .92, cx: .2, cz: .04 },
-	frio: { olho: .6, sob: .004, bravo: -.34, larg: .105, abre: .05, curva: -.3, dente: .94, big: .006, ponta: -.06, boch: 1.12, treme: 1, cx: .14 },
-	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.008, ponta: -.09, cx: .24, cz: .1 }
+	feliz: { arco: 1, sob: .035, bravo: -.1, larg: .15, abre: .125, curva: 1.1, dente: .3, lingua: .45, big: .024, ponta: .27, larga: 1.04, boch: 1.36, cx: -.07, cz: .05 },
+	surpreso: { olho: 1.42, sob: .085, bravo: -.16, larg: .068, abre: .15, curva: 0, lingua: .3, big: .056, ponta: -.1, larga: .86, cx: -.1 },
+	esforco: { olho: .5, sob: -.045, bravo: .42, larg: .12, abre: .062, curva: -.35, dente: .94, big: .04, ponta: .1, larga: .95, boch: 1.26, treme: .3, cx: .1 },
+	concentrado: { olho: .74, sob: -.022, bravo: .24, torta: .03, larg: .05, abre: .013, curva: -.2, lado: .035, big: .012, ponta: -.07, larga: .93, cx: .06, cz: -.05 },
+	decepcionado: { olho: .72, sob: .012, bravo: -.46, larg: .088, abre: .014, curva: -1.25, big: -.022, ponta: -.36, larga: .97, boch: .9, cx: .2, cz: .04 },
+	frio: { olho: .6, sob: .004, bravo: -.34, larg: .105, abre: .05, curva: -.3, dente: .94, big: .018, ponta: -.12, larga: .9, boch: 1.16, treme: 1.5, cx: .14 },
+	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.014, ponta: -.2, cx: .24, cz: .1 }
 };
+const BOCA = false; // o dono preferiu sem boca: a emoção vem do bigode, dos olhos e das sobrancelhas. Para voltar com ela, troque por true
 const NOME_ROSTO = { tranquilo: "Tranquilo", feliz: "Feliz", surpreso: "Surpreso", esforco: "Esforço", concentrado: "Concentrado", decepcionado: "Decepcionado", frio: "Com frio", sono: "Com sono" };
 const cara = { v: { ...CALMO }, agora: "tranquilo", manual: pedido.get("rosto") in ROSTOS ? pedido.get("rosto") : null, pedido: null, ate: 0, t: 0, parado: 0, correndo: 0, subindo: 0, pesca: 0, raio: false, susto: -99, seco: true, desde: 0 };
 const sente = (nome, seg = 1.5) => { cara.pedido = nome, cara.ate = cara.t + seg; };
@@ -14242,7 +14253,7 @@ function moldaBoca(m, v, t) {
 }
 function criaRosto(c) { // c = a cabeça do jogo ("fisher-head")
 	const [malha, olhos, sobras] = c.children, F = c.userData.rosto = { lados: [] }; if (!malha?.isMesh || !olhos || !sobras) return c;
-	recorta(malha, naBola(0, -.312, .638, .081, .055, .022), c, [0, 0, 0])?.removeFromParent(); F.boca = bocaNova(c);
+	recorta(malha, naBola(0, -.312, .638, .081, .055, .022), c, [0, 0, 0])?.removeFromParent(); if (BOCA) F.boca = bocaNova(c);
 	for (const e of [-1, 1]) {
 		const L = { e }; L.bigode = recorta(malha, naBola(e * .174, -.21, .599, .245, .116, .133, -e * .32), c, [e * .03, -.19, .6]); L.bochecha = recorta(malha, naBola(e * .34, -.083, .49, .112, .058, .048, 0, e * .48), c, [e * .34, -.083, .49]);
 		L.olho = recorta(olhos.children[0], (x) => x * e > .05, c, [e * .239, 0, 0], false), L.sob = recorta(sobras.children[0], (x) => x * e > .05, c, [e * .24, .165, .548], false);
@@ -14258,7 +14269,7 @@ function humor(t, dt) {
 	const noite = tempo.noite > .5, bom = tempo.temporal < .3 && tempo.chuva < .1 && tempo.nevoa < .4;
 	if (aPe.ligado) {
 		const agua = max(...molha.agua), anda_ = aPe.ritmo > .25; c.parado = anda_ ? 0 : c.parado + dt, c.correndo = aPe.corre > .6 ? c.correndo + dt : max(0, c.correndo - dt * .7), c.subindo = entre(c.subindo, anda_ ? aPe.ladeira || 0 : 0, 1 - exp(-dt * 4));
-		if (agua > .08 && c.seco) { c.seco = false; sente("surpreso", 1.1); return "surpreso"; } if (agua < -.3) c.seco = true;
+		if (agua > .08 && c.seco) { c.seco = false; sente("surpreso", 1.1); return "surpreso"; } if (agua < -.3) c.seco = true; { const h_ = cata.A ? null : humorDaVara(); if (h_) return h_; }
 		if (c.subindo > (c.agora === "esforco" ? .08 : .24) || c.correndo > 6 || c.agora === "esforco" && t - c.desde < 1.3) return "esforco"; if (molha.roupa > .45) return "frio";
 		if (aPe.senta?.fase === "fica") return c.parado > (noite ? 60 : 150) ? "sono" : roda(c.parado, 18) > 6 && bom ? "feliz" : "tranquilo"; // apreciando a vista
 		if (c.parado > (noite ? 22 : 55)) return "sono"; if (c.parado > 5 && bom && !noite && roda(c.parado - 5, 16) < 4.5) return "feliz"; return "tranquilo";
@@ -14272,7 +14283,7 @@ function mexeRosto(t, dt, seco) {
 	const c = cara, v = c.v; c.t = t; const nome = humor(t, dt); if (nome !== c.agora) c.agora = nome, c.desde = t; const alvo_ = ROSTOS[nome], l = seco ? 1 : 1 - exp(-dt * (nome === "surpreso" ? 24 : nome === "sono" ? 3 : 10)); for (const k_ in CALMO) v[k_] += ((alvo_[k_] ?? CALMO[k_]) - v[k_]) * l;
 	const w = { ...v }, tr = v.treme;
 	// bocejo quando está com sono, dente batendo quando está com frio
-	const boc = seco ? 0 : max(0, -v.arco) * suave(0, .8, roda(t - c.desde, 9) - 3) * (1 - suave(2, 2.7, roda(t - c.desde, 9) - 3)); w.abre += .13 * boc, w.larg += .022 * boc, w.sob += .03 * boc, w.big += .02 * boc; if (nome === "frio") w.abre *= .7 + .45 * abs(sin(t * 27)); 
+	const boc = seco ? 0 : max(0, -v.arco) * suave(0, .8, roda(t - c.desde, 9) - 3) * (1 - suave(2, 2.7, roda(t - c.desde, 9) - 3)); w.abre += .13 * boc, w.larg += .022 * boc, w.sob += .03 * boc, w.big += .05 * boc, w.larga -= .08 * boc; if (nome === "frio") w.abre *= .7 + .45 * abs(sin(t * 27)); 
 	// olhar passeia, piscada, bigode que mexe de vez em quando
 	const k_ = floor(t / 1.9), passo = suave(0, .12, t / 1.9 - k_), vivo = seco ? 0 : 1 - .6 * abs(v.arco), ox = vivo * entre(acaso(k_ - 1) - .5, acaso(k_) - .5, passo) * (acaso(k_ + 40) < .45 ? .3 : 1) * .055, oy = vivo * entre(acaso(k_ + 8) - .5, acaso(k_ + 9) - .5, passo) * .026;
 	const ciclo = t + .28 * sin(t * .7), pisca = seco ? 0 : max(0, 1 - abs(roda(ciclo, 3.9) - 1.6) * 11, acaso(floor(ciclo / 3.9)) < .3 ? 1 - abs(roda(ciclo, 3.9) - 1.95) * 11 : 0), fung = seco ? 0 : max(0, 1 - abs(roda(t, 7.3) - 4) * 3) * sin(t * 26) * .05;
@@ -14282,10 +14293,10 @@ function mexeRosto(t, dt, seco) {
 		const x = e * .239 + ox, y = .037 + oy, zz = frenteDoRosto(x, y) + .007; olho.position.set(x, y, zz); const ab = max(.09, v.olho * (1 - .94 * suave(0, .7, pisca))) * (1 - fechado); olho.visible = fechado < .97; olho.scale.set(entre(1, 1.12, suave(1, 1.4, v.olho)) * (ab < .3 ? 1.12 : 1), max(.02, ab), 1);
 		arco.visible = fechado > .03; arco.position.set(x, .03 + (v.arco < 0 ? -.012 : 0), frenteDoRosto(x, .04) + .012); arco.scale.set(1, v.arco < 0 ? -.62 : 1, 1).multiplyScalar(max(.01, fechado)); arco.rotation.y = e * .32;
 		const sy = w.sob + (e > 0 ? w.torta : -w.torta * .4) + .02 * max(0, v.olho - 1) - pisca * .008; sob.position.set(e * (.24 - .02 * abs(w.bravo)), .165 + sy, frenteDoRosto(e * .24, .165 + sy) + .015); sob.rotation.z = e * w.bravo;
-		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo, bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e));
+		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo, bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e)), bigode.scale.x = w.larga;
 		bochecha.scale.set(w.boch, w.boch * entre(1, 1.12, max(0, v.arco)), w.boch), bochecha.position.y = -.083 + (w.boch - 1) * .11;
 	}
-	moldaBoca(F.boca, w, t);
+	if (F.boca) moldaBoca(F.boca, w, t);
 	if (aPe.ligado) { const g = aPe.gente; g.cabeca.rotation.x += v.cx, g.cabeca.rotation.z += v.cz + tr * .012 * sin(t * 33), g.tronco.rotation.z += tr * .008 * sin(t * 29); if (!seco && v.arco < -.5) g.cabeca.rotation.x += .1 * max(0, sin(t * .9)); }
 }
 
@@ -14316,8 +14327,8 @@ function dobraPerna(par, z, y, gira, inc, altoQ, sentado) {
 	const w = sentado.w; par[0].rotation.set(entre(X, sentado.x, w), 0, 0), par[1].rotation.x = entre(J2, sentado.j, w), par.pe.rotation.x = entre(pe, sentado.pe, w);
 }
 // leva a mão até um ponto do tronco, dobrando o cotovelo para o lado do "polo"
-function levaMao(par, alvo, polo, w) {
-	if (w < .002) return; const U0 = par[1].position, L1 = U0.length(), H0 = V3(0, -.34, .01), L2 = H0.length(), d = alvo.clone().sub(par[0].position), D = min(L1 + L2 - .004, max(.12, d.length())), n = d.normalize(), p = polo.clone().addScaledVector(n, -polo.dot(n)).normalize(), c = limita((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), 1);
+function levaMao(par, alvo, polo, w, ombro = 0) { // ombro: quanto ele pode ir junto quando o braço não alcança
+	if (w < .002) return; if (ombro) { const f = alvo.clone().sub(par[0].position), c = f.length(), falta_ = c - .685; if (falta_ > 0) par[0].position.addScaledVector(f, min(ombro, falta_) * w / c); } const U0 = par[1].position, L1 = U0.length(), H0 = V3(0, -.34, .01), L2 = H0.length(), d = alvo.clone().sub(par[0].position), D = min(L1 + L2 - .004, max(.12, d.length())), n = d.normalize(), p = polo.clone().addScaledVector(n, -polo.dot(n)).normalize(), c = limita((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), 1);
 	const E = n.clone().multiplyScalar(L1 * c).addScaledVector(p, L1 * sqrt(1 - c * c)), q1 = par[0].quaternion.clone().setFromUnitVectors(U0.clone().normalize(), E.clone().normalize()), F = n.multiplyScalar(D).sub(E).normalize().applyQuaternion(q1.clone().invert()), q2 = q1.clone().setFromUnitVectors(H0.normalize(), F);
 	par[0].quaternion.slerp(q1, w), par[1].quaternion.slerp(q2, w);
 }
@@ -14340,7 +14351,7 @@ function mexeCorpo(t, dt) {
 	const re = .32, rampa = limita((M.lisoEm(aPe.x + s * re, aPe.z + q * re) - M.lisoEm(aPe.x - s * re, aPe.z - q * re)) / (2 * re), 1.1); K.rampa += ((aPe.ar || sw ? 0 : rampa) - K.rampa) * l(7);
 	const vf = (aPe.vx * s + aPe.vz * q) * ESCALA; if (dt) K.acel += (limita((vf - K.vf) / dt, 32) - K.acel) * l(13), K.vira += (limita(volteia(aPe.giro - K.giro) / dt, 7) - K.vira) * l(10); else K.acel = K.vira = 0; K.vf = vf, K.giro = aPe.giro;
 	K.ar += ((aPe.ar ? 1 : 0) - K.ar) * l(aPe.ar ? 22 : 26); const sobe = max(0, K.rampa) * a, desce_ = max(0, -K.rampa) * a, chao_ = 1 - K.ar;
-	const inc = molaVai(K.inclina, (.05 * a + .17 * c * a + .4 * sobe - .24 * desce_ + limita(K.acel * .011, .17)) * chao_ + K.ar * limita(aPe.vy * ESCALA * .02, .12), 2.6, .5, dt), tom = molaVai(K.tomba, -limita(K.vira * .055 * (.35 + c) * a, .26), 2.8, .6, dt), aga = molaVai(K.agacha, aPe.prepara > 0 ? -.2 : 0, aPe.prepara > 0 ? 6 : 3.4, .55, dt), est = molaVai(K.estica, 0, 3.8, .42, dt);
+	const inc = molaVai(K.inclina, (.05 * a + .17 * c * a + .4 * sobe - .24 * desce_ + limita(K.acel * .011, .17)) * chao_ + K.ar * limita(aPe.vy * ESCALA * .02, .12), 2.6, .5, dt), tom = molaVai(K.tomba, -limita(K.vira * .055 * (.35 + c) * a, .26), 2.8, .6, dt), aga = molaVai(K.agacha, aPe.prepara > 0 ? -.2 : (vara.baixa || 0) + cata.baixa, aPe.prepara > 0 || cata.baixa ? 6 : 3.4, .55, dt), est = molaVai(K.estica, 0, 3.8, .42, dt);
 	// pés
 	const f0 = aPe.passo / (2 * PI), apoio = entre(.56, .35, c), S = cicloDe(c, K.rampa) * apoio, W = K.anda = dt ? suave(.1, .45, a) : a, em = (lado, frente) => (M.alturaEm(aPe.x + (q * lado + s * frente) / ESCALA, aPe.z + (q * frente - s * lado) / ESCALA) - aPe.y) * ESCALA; let baixa = 0;
 	const pes = K.pes.map((p, i) => {
@@ -14360,7 +14371,7 @@ function mexeCorpo(t, dt) {
 	const bate = entre(-cos(4 * PI * f0), -cos(4 * PI * (f0 - .17)), c), respira = sin(t * 2.1) * (1 - a), alto = entre(entre(.765 + .005 * respira, entre(.712 + .024 * bate, .7 + .06 * bate, c) - .05 * sobe - .035 * desce_, W), .74, K.ar) + K.baixa + aga * (1 - sentado), H_ = entre(max(.4, alto), ASSENTO + .24, sentado);
 	const bal = (i) => sentado * .2 * sin(t * 1.9 + i * 2.5) * suave(-.3, .5, sin(t * .23 + 1)); g.pernas.forEach((par, i) => { const p = pes[i], y = K.ar > .01 && aPe.ar ? max(p.y, p.piso) : p.y; dobraPerna(par, p.z, y, p.gira, p.inc, H_, { w: sentado, x: entre(-1.42, -1.36, rec), j: entre(1.02 + bal(i), .16, rec), pe: entre(.12 + .5 * bal(i), -.15 + .5 * bal(i), rec) }); par[0].rotation.z = (i ? -1 : 1) * .1 * sentado; });
 	// tronco: balança para o pé de apoio e gira contra as pernas
-	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
+	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !cata.A && vara.estado === "costas" && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
 	const mar = G === "mar" ? ges : 0, cha = G === "chapeu" ? ges * suave(0, .22, u) * (1 - suave(.78, 1, u)) : 0, puxao = cha * sin(PI * suave(.38, .62, u)), olha = mar * (K.mar || 0) + sentado * .3 * sin(t * .21) * suave(.9, 1, sw);
 	g.quadril.position.set(0, H_ - .08, 0), g.quadril.rotation.set(0, -.07 * vem, 0);
 	g.pernas.forEach((par) => { par[0].rotation.y = .07 * vem; });
@@ -14368,11 +14379,11 @@ function mexeCorpo(t, dt) {
 	g.cabeca.rotation.set(-inc * .72 * (1 - sentado) - .02 * a + .02 * sin(t * .9) + .06 * puxao - .05 * mar + .42 * rec, -(.1 + .06 * c) * vem + limita(K.vira * .07, .3) * a + .16 * sin(t * .37) * (1 - a) * (1 - mar) + .72 * olha, -tom * .6 + .02 * vai + .34 * cha - .06 * puxao);
 	// braços: soltos, contra as pernas; abrem na descida e no ar
 	g.bracos.forEach((par, i) => {
-		const e = i ? -1 : 1, f = 2 * PI * (f0 + i * .5 - .03), x = cos(f) * a * chao_; par[0].rotation.set((.44 + .42 * c + .2 * sobe) * x + .03 * sin(t * 1.7 + i) + .1 * c * a - inc * .5 - .55 * K.ar, 0, e * (.14 + .05 * a + .34 * desce_ + .95 * K.ar + .012 * respira)), par[1].rotation.set(-.16 - a * (.2 + 1.05 * c + .5 * sobe) - .14 * a * cos(f) - .45 * K.ar, 0, 0);
+		const e = i ? -1 : 1, f = 2 * PI * (f0 + i * .5 - .03), x = cos(f) * a * chao_; par[0].position.set(e * .4, .84, 0), par[0].rotation.set((.44 + .42 * c + .2 * sobe) * x + .03 * sin(t * 1.7 + i) + .1 * c * a - inc * .5 - .55 * K.ar, 0, e * (.14 + .05 * a + .34 * desce_ + .95 * K.ar + .012 * respira)), par[1].rotation.set(-.16 - a * (.2 + 1.05 * c + .5 * sobe) - .14 * a * cos(f) - .45 * K.ar, 0, 0);
 		if (mar) levaMao(par, V3(e * .5, .34, .1), V3(e, .1, -.75), mar); if (cha && i) levaMao(par, V3(-.62, 1.47 + .05 * puxao, .26 + .05 * puxao), V3(-1, -.5, .1), cha);
 		if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
 	});
-	g.raiz.position.set(aPe.x, aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(1 / ESCALA);
+	g.raiz.position.set(aPe.x, aPe.y, aPe.z), g.raiz.rotation.y = aPe.giro, g.raiz.scale.setScalar(1 / ESCALA); mexeVara(t, dt);
 }
 // chegou no chão depois de um pulo ou queda: amassa conforme a pancada
 function pousa(v) { corpo.agacha.v -= min(4.2, v * .42), corpo.estica.v -= min(1.5, v * .15); corpo.pes.forEach((p, i) => { const e = i ? -LADO : LADO; pisou(i, aPe.x + cos(aPe.giro) * e / ESCALA, aPe.z - sin(aPe.giro) * e / ESCALA, molha.t, true); }); }
@@ -14409,6 +14420,176 @@ function mexeSenta(c, dt) {
 	if (sobe && u >= 1) S.fase = "fica", S.t = 0, corpo.estica.v -= .5; else if (S.fase === "fica" && (forca > .4 || c.pula)) levanta(); else if (S.fase === "desce" && u >= 1) aPe.y = S.y0, aPe.senta = null, aPe.hAntes = undefined, pousa(3);
 	if (S.fase === "fica" && S.quieto > 8 && S.az !== null) S.solta = true, aPe.az = volteia(aPe.az + .03 * sin((S.quieto - 8) * .1) * dt); // parado há um tempo: a vista passeia bem devagar
 }
+
+// ======================================================== mãos: vara de pescar, pesca da praia e pegar coisas do chão
+// A vara encolhe como telescópio: curta nas costas e no colo, comprida na hora de pescar. Tudo é pose calculada; nada é vídeo gravado.
+// Aqui só há movimento: o peixe é de enfeite, não conta para o jogo. Quando a pesca de verdade entrar, basta trocar sorteiaPeixe() e avisar o resultado em "mostra".
+// Medidas em metros do pescador, no espaço do tronco dele: +x = esquerda, +z = frente.
+const GOMOS = 6, GOMO = .42, CABO = .34;
+const POSES = { // px, py, pz: a mão direita; rx: vara deitada para a frente; rz: aberta para o lado; abre: telescópio; esq: mão esquerda na carretilha; lean, gira: tronco; baixa: joelhos
+	segura: { px: -.52, py: .4, pz: .34, rx: .72, ry: 0, rz: .16, abre: 1, esq: 0, lean: 0, gira: 0, baixa: 0, r: 8 },
+	arma: { px: -.72, py: 1.06, pz: .06, rx: -.95, ry: 0, rz: .2, abre: 1, esq: 0, lean: -.16, gira: -.34, baixa: -.05, r: 8 },
+	lanca: { px: -.26, py: .8, pz: .6, rx: 1.2, ry: 0, rz: .02, abre: 1, esq: 0, lean: .2, gira: .2, baixa: -.03, r: 17 },
+	espera: { px: -.13, py: .5, pz: .47, rx: 1.02, ry: 0, rz: -.04, abre: 1, esq: 1, lean: -.02, gira: -.12, baixa: 0, r: 5 },
+	fisga: { px: -.14, py: .78, pz: .4, rx: .12, ry: 0, rz: 0, abre: 1, esq: 1, lean: -.3, gira: -.1, baixa: -.09, r: 20 },
+	briga: { px: -.13, py: .58, pz: .47, rx: .42, ry: 0, rz: 0, abre: 1, esq: 1, lean: -.22, gira: -.12, baixa: -.08, r: 7 },
+	puxa: { px: -.3, py: .86, pz: .34, rx: -.12, ry: 0, rz: .1, abre: 1, esq: 0, lean: -.16, gira: 0, baixa: 0, r: 12 },
+	mostra: { px: -.56, py: .38, pz: .26, rx: .3, ry: 0, rz: .24, abre: .3, esq: 0, lean: -.06, gira: 0, baixa: 0, r: 8 }
+};
+const DURA = { pega: .62, guarda: .75, arma: .46, lanca: .95, belisca: 1.7, fisga: .38, puxa: .72, mostra: 3.4, sacola: .45, recolhe: .8 };
+const vara = { estado: "costas", t: 0, tira: 0, colo: 0, v: { ...POSES.segura, abre: 0 }, verga: mola(), g: null, gomos: [], ponta: V3(), boia: V3(), bv: V3(), de: V3(), alvo: null, mira: null, morde: 0, dura: 3, peixe: null, mao: [0, 0], manivela: 0, vista: null, folga: 0, agua: null, vez: 0 };
+const varaOcupa = () => vara.estado !== "costas" && vara.estado !== "segura" && vara.estado !== "pega" && vara.estado !== "guarda";
+const muda = (e) => { vara.estado = e, vara.t = 0, vara.olha = 0; };
+const ANTES = J.grupo(), giroDe = (x, y, z) => { ANTES.rotation.set(x, y, z); return ANTES.quaternion.clone(); };
+
+// ---------- modelos: vara, três peixes e os achados da praia
+const solta = (pai, m) => { const q = poe(m.geo(), J.pele.material, 5, pai); q.layers.enable(1); return q; };
+function criaVara(tronco) {
+	const g = vara.g = J.grupo(tronco), m = massa(77), OURO = "#dba03c", PRETO = "#23404e";
+	m.tubo([[0, -.2, 0], [0, -.17, 0], [0, .1, 0], [0, .12, 0]], (t) => t < .1 ? .036 : .044, "#c79a63", 9), m.em(0, -.2, 0, () => m.bola(.05, .035, .05, PRETO, { n: 7 })), m.vara([0, .1, 0], [0, CABO + .06, 0], .034, "#7a3f30", 9);
+	for (const y of [.12, .29]) m.em(0, y, 0, () => m.aro(.036, .014, OURO, { n: 12, lados: 6 }), { rx: PI / 2 });
+	m.vara([0, .2, .02], [0, .2, .1], .02, PRETO, 6), m.em(0, .2, .14, () => { m.torno([[.001, -.055], [.09, -.055], [.095, -.04], [.055, -.03], [.055, .03], [.095, .04], [.09, .055], [.001, .055]], PRETO, 16), m.em(0, .056, 0, () => m.aro(.07, .012, OURO, { n: 14, lados: 5 }), { rx: PI / 2 }); }, { rz: PI / 2 }); solta(g, m);
+	const mv = vara.mv = J.grupo(g); mv.position.set(.07, .2, .14); { const q = massa(78); q.vara([0, 0, 0], [.035, 0, 0], .014, OURO, 5), q.vara([.03, 0, 0], [.03, .075, 0], .012, OURO, 5), q.em(.055, .075, 0, () => q.bola(.032, .024, .024, "#c8413b", { n: 6 })); solta(mv, q); }
+	let pai = g; vara.gomos = Array.from({ length: GOMOS }, (_, i) => { const s = J.grupo(pai), q = massa(80 + i), a = .037 - .0046 * i; q.tubo([[0, 0, 0], [0, GOMO, 0]], (t) => a - .003 * t, i % 2 ? PRETO : "#c8413b", 7); q.em(0, GOMO - .015, 0, () => q.aro(a - .001, .008, OURO, { n: 9, lados: 5 }), { rx: PI / 2 }); q.em(0, GOMO - .015, a + .026 - .002 * i, () => q.aro(.026 - .002 * i, .006, OURO, { n: 9, lados: 4 }), { rx: PI / 2 }); solta(s, q); return pai = s; });
+	vara.fim = J.grupo(pai), vara.fim.position.y = GOMO;
+}
+const PEIXES = [["#3f8fb0", "#2f7394", 1], ["#eda63f", "#d0812c", .92], ["#df6150", "#b9453c", 1.12]], peixesDele = [];
+function criaPeixe(i) { // nadando para +x, com 60 cm
+	const [c, c2, s] = PEIXES[i], m = massa(90 + i), g = J.grupo(), cx = J.grupo(g); m.em(0, 0, 0, () => {
+		m.bola(.27, .135, .085, c, { n: 12, q: 0, onde: (d) => 1 - .18 * max(0, -d[0]) }), m.em(.03, -.028, 0, () => m.bola(.225, .112, .08, "#f6ead2", { n: 11, q: 0 })); m.em(.18, .035, 0, () => { for (const e of [-1, 1]) m.em(0, 0, e * .054, () => { m.bola(.036, .036, .02, "#fffaf0", { n: 7, q: 0 }), m.em(.006, 0, e * .012, () => m.bola(.02, .022, .014, "#20313a", { n: 6, q: 0 })); }); });
+		for (let k = 0; k < 3; k++) m.em(-.02 - k * .075, .02, 0, () => m.bola(.016, .085 - .014 * k, .086 - .014 * k, c2, { n: 7, q: 0 })); m.recorte([[.1, .1], [.02, .21], [-.1, .19], [-.15, .08]], .022, c2), m.recorte([[.02, -.1], [-.05, -.18], [-.09, -.09]], .02, c2); for (const e of [-1, 1]) m.em(.05, -.03, e * .085, () => m.recorte([[.03, .02], [-.1, .05], [-.12, -.03], [0, -.03]], .014, c2), { ry: -e * .5 });
+	}, { s }); solta(cx, m);
+	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); solta(cauda, q); return { g, cx, cauda, s };
+}
+const sorteiaPeixe = () => { const i = vara.vez++ % PEIXES.length; return peixesDele[i] ??= criaPeixe(i); };
+// achados: { x, z, tipo, cor } em R.chaoAPe.achados. Voltam para a praia na próxima vez que ele descer do barco
+const ACHADOS = {
+	estrela(m, c) { for (let i = 0; i < 5; i++) m.em(0, .035, 0, () => { m.em(.12, 0, 0, () => m.bola(.135, .042, .058, c, { n: 7, q: 0 })); for (let j = 0; j < 3; j++) m.em(.06 + j * .065, .036 - j * .006, 0, () => m.bola(.013, .01, .013, "#fff0d4", { n: 4, q: 0 })); }, { ry: i * 1.2566 }); m.em(0, .04, 0, () => m.bola(.075, .045, .075, c, { n: 8, q: 0 })); },
+	concha(m, c) { m.em(0, .02, -.07, () => { for (let i = 0; i < 9; i++) { const a = (i - 4) * .3, l = .235 - .012 * abs(i - 4); m.tubo([[0, .012, 0], [sin(a) * l * .5, .062 - .004 * abs(i - 4), cos(a) * l * .5], [sin(a) * l, .012, cos(a) * l]], (t) => .013 + .027 * t, i % 2 ? c : "#fff1de", 6, { q: 0 }); } m.bola(.06, .03, .035, c, { n: 7, q: 0 }); }); },
+	buzio(m, c) { m.em(0, .065, 0, () => { for (let i = 0; i < 6; i++) m.em(0, .13 - i * .05 + .012 * i * i * .4 - .06, 0, () => m.bola(.026 + .0165 * i, .034 + .004 * i, .026 + .0165 * i, i % 2 ? "#fff1de" : c, { n: 9, q: 0 })); m.em(.045, -.1, .045, () => m.bola(.036, .062, .03, "#e58f7d", { n: 7, q: 0 })); }, { rz: 1.35 }); }
+};
+function criaAchado(A, pai) { const g = J.grupo(pai), m = massa(60 + (A.x * 7 | 0)); ACHADOS[A.tipo](m, A.cor); solta(g, m); g.scale.setScalar(1 / ESCALA); A.g = g, A.pai = pai, poeNaAreia(A); return A; }
+const poeNaAreia = (A) => { A.pai.add(A.g), A.g.position.set(A.x, A.y, A.z), A.g.rotation.set(0, A.x * 5, 0), A.g.scale.setScalar(1 / ESCALA), A.g.visible = true, A.foi = false; };
+
+// ---------- água mexida: anéis em volta da boia e gotas quando algo bate na água
+const uGota = { value: V3() }, uGotaT = { value: 9 }, uAnel = { value: V3() }, efeitoAgua = {};
+function criaRespingo() {
+	const P = [], D_ = [], I = [], r = J.sorteio(31); for (let i = 0; i < 22; i++) { const a = r() * 6.283, v = .5 + 1.1 * r(), s = .015 + .03 * r(), sobe = 2 + 1.9 * r(), b = P.length / 3; for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) P.push(x * s, y * s, s), D_.push(cos(a) * v, sobe, sin(a) * v); I.push(b, b + 1, b + 2, b, b + 2, b + 3); }
+	efeitoAgua.gotas = poe(geometria(P, I, { aSai: [D_, 3] }), material(`attribute vec3 aSai; uniform vec3 uGota; uniform float uGotaT; varying vec2 vU; void main(){ float t=uGotaT; vec3 o=uGota+aSai*t-vec3(0.,4.9*t*t,0.); vU=position.xy/position.z; vec4 e=viewMatrix*vec4(o,1.); e.xy+=position.xy*(1.-smoothstep(.4,.95,t)); gl_Position=o.y<uGota.y-.06||t>1.?vec4(2.,2.,2.,1.):projectionMatrix*e; }`,
+		`varying vec2 vU; void main(){ if(length(vU)>1.) discard; gl_FragColor=vec4(mix(${hex("#f4fff8")},${hex("#7d9db6")},uEscuro),.92);${FIM}}`, { depthWrite: false }, { uGota, uGotaT }), 6.4);
+	efeitoAgua.anel = poe(geometria([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], [0, 2, 1, 0, 3, 2]), material(`uniform vec3 uGota,uAnel; varying vec2 vU; void main(){ vU=position.xz*1.5; gl_Position=projectionMatrix*viewMatrix*vec4(uAnel.x+vU.x,uAnel.y,uAnel.z+vU.y,1.); }`,
+		`uniform float uForcaAnel; varying vec2 vU; void main(){ float r=length(vU), k=0.; for(int i=0;i<3;i++){ float a=fract(uT*.5+float(i)/3.); k=max(k,(1.-a)*(1.-smoothstep(.014,.045,abs(r-.12-a*1.1)))); } k*=uForcaAnel; if(k<.02) discard; gl_FragColor=vec4(mix(${hex("#f5ffec")},${hex("#86aeca")},uEscuro*.8),k*.85);${FIM}}`, { depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }, { uAnel, uForcaAnel }), 6.3);
+}
+const uForcaAnel = { value: 0 }, jogaGotas = (p) => { uGota.value.copy(p), uGotaT.value = 0; };
+const noMundo = (x, y, z) => V3(x, y, z).applyMatrix4(aPe.regiao.modelo.matrixWorld);
+const tonaDagua = (x, z) => { const w = noMundo(x, 0, z), a = aguaEmCima(x, z, 0); w.y = altura(w.x, w.z) + max(0, a); return w; };
+
+// ---------- onde dá para lançar: para onde a câmera olha, depois para os lados
+function achaAgua() {
+	const M = aPe.mapa, T = M.terra, b = U.uBarco.value; if (aPe.y > k(3.6) || !T) return null;
+	for (const base of [aPe.az + PI, aPe.giro]) for (const o of [0, .22, -.22, .45, -.45, .75, -.75]) {
+		const a = base + o, s = sin(a), q = cos(a), livre = livreAte(V3(aPe.x, aPe.y + k(2.3), aPe.z), a, 0, k(8.6)) * ESCALA;
+		for (const d of [8.6, 7.8, 7, 6.2, 5.4, 4.6]) { if (d > livre + .3) continue; const x = aPe.x + s * k(d), z = aPe.z + q * k(d); if (T.aguaEm(x, z) > -.7 || M.altoDoPiso(x, z) > -1 || M.altoDoPiso(x + .4, z) > -1 || M.altoDoPiso(x - .4, z) > -1 || M.altoDoPiso(x, z + .4) > -1 || M.altoDoPiso(x, z - .4) > -1) continue; const w = noMundo(x, 0, z); if (Math.hypot(w.x - b.x, w.z - b.y) < B.meia[0] + 1) continue;
+			let u = d; while (u > 1.7 && T.aguaEm(aPe.x + s * k(u - .3), aPe.z + q * k(u - .3)) < -.25 && M.altoDoPiso(aPe.x + s * k(u - .5), aPe.z + q * k(u - .5)) < -1) u -= .3; return { x, z, giro: volteia(a), d, bx: aPe.x + s * k(u), bz: aPe.z + q * k(u) }; }
+	}
+	return null;
+}
+// tecla V: tira das costas ou guarda. Clique (ou o botão da tela): lança, recolhe, fisga
+function pegaOuGuarda() { if (!aPe.ligado || aPe.senta || cata.A) return; if (vara.estado === "costas") muda("pega"); else if (vara.estado === "segura") muda("guarda"); else if (vara.estado === "espera") muda("recolhe"); }
+function usaVara() {
+	if (!aPe.ligado || aPe.senta || aPe.ar || cata.A) return; const V = vara;
+	if (V.estado === "costas") return muda("pega"); if (V.estado === "espera") return muda("recolhe");
+	if (V.estado === "belisca") { muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = sorteiaPeixe(), V.dura = 2.4 + 1.5 * acaso(V.vez + 3); return; }
+	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5); }
+}
+function limpaMaos() { const V = vara; V.estado = "costas", V.t = V.tira = V.colo = 0, Object.assign(V.v, POSES.segura, { abre: 0 }), V.alvo = V.mira = V.agua = null; for (const p of peixesDele) if (p) p.g.visible = false; V.peixe = null, uForcaAnel.value = 0, uGotaT.value = 9; cata.A = null; for (const A of aPe.regiao?.chaoAPe.achados || []) A.g && poeNaAreia(A); convidaVara(); }
+const humorDaVara = () => ({ arma: "concentrado", lanca: "esforco", belisca: "surpreso", fisga: "esforco", briga: "esforco", puxa: "surpreso", mostra: "feliz" })[vara.estado] || (vara.estado === "espera" ? roda(vara.t, 13) < 8 ? "concentrado" : "tranquilo" : null);
+
+// ---------- quem manda nos pés durante a pesca: ele fica plantado e vira para o lado certo
+function pescando(c, dt) {
+	const V = vara, forca = Math.hypot(c.x, c.y); if (V.estado === "espera" && (forca > .5 || c.pula)) muda("recolhe"); aPe.querPular = 0; caminha(0, 0, false, dt);
+	if (V.mira !== null) aPe.giro = volteia(aPe.giro + limita(volteia(V.mira - aPe.giro) * (1 - exp(-dt * 9)), dt * 8));
+	if (c.ox || c.oy) V.vista = null; else if (V.vista && V.estado !== "mostra" && V.estado !== "sacola") aPe.az = volteia(aPe.az + volteia(V.mira + PI + .42 - aPe.az) * (1 - exp(-dt * 1.7))), aPe.el += (.17 - aPe.el) * (1 - exp(-dt * 1.7));
+}
+
+function mexeVara(t, dt) {
+	const V = vara, G = aPe.gente, S = aPe.senta; if (!V.g) criaVara(G.tronco), criaRespingo(); V.t += dt; uGotaT.value += dt; let e = V.estado; const T_ = V.t;
+	// passagem de um momento para o outro
+	if (e === "pega" && (V.tira = min(1, V.tira + dt / DURA.pega)) >= 1) muda("segura"); else if (e === "guarda" && T_ > .22 && (V.tira = max(0, V.tira - dt / (DURA.guarda - .22))) <= 0) muda("costas");
+	else if (e === "arma" && T_ > DURA.arma && abs(volteia(V.mira - aPe.giro)) < .25) muda("lanca"), V.de.copy(V.boia), V.verga.v = -9;
+	else if (e === "lanca" && T_ > DURA.lanca) muda("espera"), jogaGotas(tonaDagua(V.alvo.x, V.alvo.z)), V.morde = 3.2 + 4.6 * acaso(floor(t * 7) + V.vez);
+	else if (e === "espera" && T_ > V.morde) muda("belisca"); else if (e === "belisca" && T_ > DURA.belisca) muda("recolhe"), sente("decepcionado", 2.6);
+	else if (e === "fisga" && T_ > DURA.fisga) muda("briga"); else if (e === "briga" && T_ > V.dura) muda("puxa"), V.de.copy(V.boia), jogaGotas(V.boia);
+	else if (e === "puxa" && T_ > DURA.puxa) muda("mostra"), V.mira = V.vista ? aPe.az - .25 : aPe.giro; else if (e === "mostra" && T_ > DURA.mostra) muda("sacola"); else if (e === "sacola" && T_ > DURA.sacola) V.peixe.g.visible = false, V.peixe = null, V.mira = null, muda("segura");
+	else if (e === "recolhe" && T_ > DURA.recolhe) V.alvo = V.mira = null, muda("segura"); if (e === "recolhe" && !T_) V.de.copy(V.boia);
+	e = V.estado; const u = V.t, briga = e === "briga" ? 1 : 0, puxao = briga * (.5 + .5 * sin(u * 5.1)) * (.6 + .4 * sin(u * 13));
+	// a pose da frente vai atrás da pose do momento
+	const P = POSES[e === "sacola" ? "mostra" : e === "recolhe" || e === "belisca" ? "espera" : POSES[e] ? e : "segura"], v = V.v, corre_ = aPe.ar ? 1 : suave(.2, .7, aPe.ritmo), l = dt ? 1 - exp(-dt * (e === "lanca" && u > .3 ? 6 : P.r)) : 1; for (const k_ in P) if (k_ !== "r") v[k_] += (P[k_] - v[k_]) * l;
+	const abre = (e === "pega" || e === "guarda" || e === "costas" ? 0 : 1) * entre(v.abre, .42, e === "segura" ? corre_ : 0) * (1 - suave(.02, .3, V.colo)); V.abre = dt ? entre(V.abre || 0, abre, 1 - exp(-dt * 13)) : abre;
+	V.colo = S ? S.w : 0; const colo = suave(.1, .85, V.colo), tira = suave(0, 1, V.tira), passo_ = sin(aPe.passo * 2) * aPe.ritmo;
+	let p = V3(v.px, v.py + .02 * passo_ + .012 * sin(t * 1.7), v.pz), q = giroDe(v.rx + .05 * passo_ + .015 * sin(t * 1.3) + .09 * puxao + (e === "lanca" ? -.0 : 0), v.ry + briga * .28 * sin(u * 2.2), v.rz + (e === "lanca" ? .3 * sin(PI * min(1, u / .3)) : 0));
+	const desloca = (A, qa, w, meio) => { if (w <= 0) return; if (w >= 1) { p = A, q = qa; return; } const a = (1 - w) ** 2, b = 2 * w * (1 - w), c = w * w; p = V3(p.x * a + meio.x * b + A.x * c, p.y * a + meio.y * b + A.y * c, p.z * a + meio.z * b + A.z * c), q = q.slerp(qa, w); };
+	desloca(V3(-.37, .4, -.47), giroDe(0, PI, 1.02), 1 - tira, V3(-1.0, .62, -.05)); desloca(V3(-.29, .31, .42), giroDe(0, 0, -PI / 2), colo, V3(tira > .5 ? -.6 : -1.15, .5, tira > .5 ? .5 : 0));
+	V.g.position.copy(p), V.g.quaternion.copy(q);
+	// a vara verga com o peso na ponta e chicoteia no lançamento
+	const verga = molaVai(V.verga, e === "fisga" ? 1.2 : briga ? .95 + .4 * puxao : e === "puxa" ? .5 : e === "belisca" ? .2 + .3 * max(0, sin(u * 17)) : e === "arma" ? -.1 : .07 * V.abre, 3.1, .3, dt); V.gomos.forEach((s, i) => { s.position.y = i ? entre(.045, GOMO - .02, V.abre) : CABO; s.rotation.x = verga * V.abre * (.35 + i * .26) / 6; });
+	if (briga || e === "recolhe") V.manivela += dt * (e === "recolhe" ? 17 : 11 * (1 - .8 * puxao)); V.mv.rotation.x = V.manivela;
+	// tronco acompanha; as mãos agarram
+	const fora = V.tira * (1 - colo), lean = v.lean * fora, gira = v.gira * fora; G.tronco.rotation.x += lean, G.tronco.rotation.y += gira, G.cabeca.rotation.x -= lean * .7, G.cabeca.rotation.y -= gira * .8; V.baixa = v.baixa * fora - .05 * puxao;
+	if (e === "espera" || e === "belisca" || briga) G.cabeca.rotation.x += .1;
+	const naMao = e === "pega" ? suave(0, .3, V.tira) + 0 : e === "guarda" ? suave(0, .25, V.tira) : e === "costas" ? 0 : 1, dir = max(naMao, sin(PI * colo) * (V.colo > 0 && V.colo < 1 ? 1 : 0)), esq = v.esq * V.tira * (1 - colo);
+	if (dir > 0) levaMao(G.bracos[1], p, V3(-1, -.35, -.55), dir, .22);
+	if (esq > .01) { const m_ = V3(.125, .2, .14); m_.y += .075 * cos(V.manivela), m_.z += .075 * sin(V.manivela); levaMao(G.bracos[0], m_.applyQuaternion(q).add(p), V3(1, -.5, -.4), esq, .26); }
+	mostraPeixe(t, dt, e, u), mexeCata(t, dt);
+	// ponta da vara, linha e boia (contas no mundo)
+	const linha = V.tira >= 1 && V.colo < .05; boia.visible = linha && V.abre > .25; if (!linha) { V.tem = false, uForcaAnel.value = 0; return; }
+	G.raiz.updateWorldMatrix(true, true); V.fim.getWorldPosition(V.ponta); const solto = V3(0, -.2 - .32 * V.abre, 0).add(V.ponta); if (!V.tem) V.boia.copy(solto), V.bv.set(0, 0, 0), V.tem = true;
+	let anel = 0; const balanca = () => { if (!dt) { V.boia.copy(solto); return; } for (let i = 0, n = Math.ceil(dt / .012), h = dt / n; i < n; i++) { V.bv.y -= 9 * h, V.bv.multiplyScalar(1 - 1.8 * h), V.boia.addScaledVector(V.bv, h); const d = V.boia.clone().sub(V.ponta), L_ = .2 + .32 * V.abre, c = d.length(); if (c > L_) { const n_ = d.multiplyScalar(1 / c); V.boia.copy(V.ponta).addScaledVector(n_, L_); const r = V.bv.dot(n_); if (r > 0) V.bv.addScaledVector(n_, -r); } } };
+	if (e === "lanca") { const k_ = suave(0, 1, (u - .16) / (DURA.lanca - .16)); if (u < .16) balanca(), V.de.copy(V.boia); else { const a = tonaDagua(V.alvo.x, V.alvo.z), w = min(1, (u - .16) / (DURA.lanca - .16)); V.boia.set(entre(V.de.x, a.x, w), entre(V.de.y, a.y, w * w) + 1.5 * sin(PI * w), entre(V.de.z, a.z, w)); } }
+	else if (e === "espera" || e === "belisca" || e === "fisga") { const a = tonaDagua(V.alvo.x, V.alvo.z), f = e === "belisca" ? .13 + .1 * abs(sin(u * 11)) : e === "fisga" ? .2 : 0, toque = e === "espera" ? .05 * suave(.97, 1, sin(u * 1.9 + V.vez)) : 0; V.boia.copy(a); V.boia.y += .045 - f - toque + .015 * sin(t * 2.6); V.bv.set(0, 0, 0); anel = e === "espera" ? .55 + 6 * toque : 1; if (e === "belisca" && roda(u, .55) < dt) jogaGotas(a); }
+	else if (briga) { const w = suave(0, 1, u / V.dura), A = V.alvo, s = sin(A.giro), c = cos(A.giro), z_ = (.75 * sin(u * 2.2) + .25 * sin(u * 5.3)) * (1 - .6 * w), a = tonaDagua(entre(A.x, A.bx, w) + c * k(z_), entre(A.z, A.bz, w) - s * k(z_)); V.boia.copy(a), V.boia.y -= .1 - .06 * puxao; anel = 1; if (roda(u, .62) < dt) jogaGotas(a); }
+	else if (e === "recolhe") { const w = suave(0, 1, u / DURA.recolhe); V.boia.set(entre(V.de.x, solto.x, w), entre(V.de.y, solto.y, w) + .5 * sin(PI * w), entre(V.de.z, solto.z, w)); V.bv.set(0, 0, 0); }
+	else if (e === "puxa") V.boia.copy(V.noPeixe); else balanca();
+	if (anel) uAnel.value.set(V.boia.x, tonaDagua(V.alvo.x, V.alvo.z).y + .03, V.boia.z); uForcaAnel.value = dt ? entre(uForcaAnel.value, anel, 1 - exp(-dt * 6)) : anel;
+	V.folga = e === "lanca" ? .5 : e === "espera" ? .45 : e === "belisca" ? .2 : e === "recolhe" ? .2 : 0; boia.position.copy(V.boia); boia.position.y -= anel ? 0 : .34 * boia.scale.y; boia.rotation.set(.1 * sin(t * 1.7), 0, .1 * sin(t * 2.3)); { const z = anel || e === "lanca" && u > .16 ? 1.12 : .62; boia.scale.setScalar(dt ? entre(boia.scale.x, z, 1 - exp(-dt * 9)) : z); }
+}
+function linhaDaVara(k_, p) { const V = vara, a = V.ponta; if (!V.tem || !boia.visible) return p.set(0, -40, k_); const e = V.estado, yb = e === "espera" || e === "belisca" || e === "fisga" ? V.boia.y + .36 : V.boia.y; return p.set(entre(a.x, V.boia.x, k_), entre(a.y, yb, k_) - V.folga * sin(PI * k_), entre(a.z, V.boia.z, k_)); }
+
+// ---------- o peixe sai da água num salto, cai na mão esquerda e ele mostra
+function mostraPeixe(t, dt, e, u) {
+	const V = vara, X = V.peixe, G = aPe.gente; V.noPeixe ??= V3(); if (!X || e !== "puxa" && e !== "mostra" && e !== "sacola") return; if (X.g.parent !== G.raiz) G.raiz.add(X.g); X.g.visible = true;
+	const ergue = e === "puxa" ? 0 : e === "mostra" ? suave(0, .5, u) : 1, vai = e === "sacola" ? suave(0, 1, u / DURA.sacola) : 0, mao = V3(entre(entre(.36, .7, ergue), .2, vai), entre(entre(.72, 1.0, ergue) + .03 * sin(t * 3) * ergue, .5, vai), entre(entre(.55, .52, ergue), .42, vai)), w = e === "puxa" ? suave(.3, .9, u / DURA.puxa) : 1; levaMao(G.bracos[0], mao, V3(1, -.7, -.3), w, .2);
+	G.raiz.updateWorldMatrix(true, true); const alvo_ = G.tronco.localToWorld(mao.clone().add(V3(.03, .12, .04))); G.raiz.worldToLocal(alvo_);
+	if (e === "puxa") { const w_ = min(1, u / DURA.puxa), de = G.raiz.worldToLocal(V.de.clone()); X.g.position.set(entre(de.x, alvo_.x, w_), entre(de.y, alvo_.y, w_) + 1.5 * sin(PI * w_), entre(de.z, alvo_.z, w_)), X.g.rotation.set(0, -.5 * (1 - w_), 1.5 - 1.5 * w_ * w_ + .3 * sin(u * 30) * (1 - w_)); }
+	else X.g.position.copy(alvo_), X.g.rotation.set(0, .18 * sin(t * 1.2), .1 + .09 * sin(t * 11) * (1 - suave(.8, 2.6, u)) - vai);
+	X.g.scale.setScalar((e === "puxa" ? 1 : 1.12 + .34 * ergue) * (1 - vai * .97)); const mexe = e === "puxa" ? 1 : 1 - .75 * suave(.6, 2.4, u); X.cauda.rotation.y = .55 * mexe * sin(t * 21), X.cx.rotation.y = .12 * mexe * sin(t * 21 - 1); G.raiz.localToWorld(V.noPeixe.copy(X.g.position)); if (e === "puxa") V.noPeixe.y += .1;
+}
+
+// ---------- pegar do chão: chega perto, agacha, pega, levanta para ver e guarda no bolso
+const cata = { A: null, t: 0, fase: "", baixa: 0, lean: 0 };
+function achadoPerto() { let melhor = null, md = k(1.75); if (aPe.senta || aPe.ar || varaOcupa() || cata.A) return null; for (const A of aPe.regiao.chaoAPe.achados || []) { if (A.foi) continue; const d = Math.hypot(A.x - aPe.x, A.z - aPe.z); if (d < md && abs(A.y - aPe.y) < k(.8)) md = d, melhor = { achado: A, d }; } return melhor; }
+function cataIsso(P) { if (!P || cata.A || aPe.senta || aPe.ar || varaOcupa()) return; cata.A = P.achado, cata.fase = "vai", cata.t = 0; }
+const LONGE = .78; // distância entre os pés e o objeto na hora de pegar
+function catando(c, dt) { // no lugar do andar, enquanto pega
+	const C = cata, A = C.A, dx = A.x - aPe.x, dz = A.z - aPe.z, d = Math.hypot(dx, dz) * ESCALA, a = Math.atan2(dx, dz), forca = Math.hypot(c.x, c.y); aPe.querPular = 0;
+	if (C.fase === "vai") { if (forca > .5 || c.pula || C.t > 2.5) { C.A = null; return; } const falta = d - LONGE; caminha(0, 0, false, dt); if (d > .05) aPe.giro = volteia(aPe.giro + limita(volteia(a - aPe.giro) * (1 - exp(-dt * 11)), dt * 9)); if (abs(falta) > .07) { const v = limita(falta * 5, 2.2) / JEITO.andar, g = aPe.giro; caminha(sin(a) * v, cos(a) * v, false, dt), aPe.giro = g; } else if (abs(volteia(a - aPe.giro)) < .12) C.fase = "pega", C.t = 0; return; }
+	caminha(0, 0, false, dt);
+}
+function mexeCata(t, dt) {
+	const C = cata, A = C.A, G = aPe.gente; C.t += dt; if (!A) { C.baixa = C.lean = 0; return; } if (C.fase === "vai") return; const u = C.t, desce_ = suave(0, .42, u) * (1 - suave(.62, 1.02, u)), ver = suave(.7, 1.15, u) * (1 - suave(2.15, 2.5, u)), guarda = suave(2.15, 2.6, u);
+	C.baixa = -.34 * desce_; G.tronco.rotation.x += .86 * desce_ - .05 * ver, G.cabeca.rotation.x -= .3 * desce_ + .1 * ver, G.cabeca.rotation.y += .3 * ver;
+	G.raiz.updateWorldMatrix(true, true); const chao_ = G.tronco.worldToLocal(noMundo(A.x, A.y + k(.09), A.z)), alto_ = V3(.8, 1.24, .4), bolso = V3(.26, .42, .42), w1 = suave(.6, 1.1, u), mao = u < .6 ? chao_ : V3(entre(entre(chao_.x, alto_.x, w1), bolso.x, guarda), entre(entre(chao_.y, alto_.y, w1), bolso.y, guarda), entre(entre(chao_.z, alto_.z, w1), bolso.z, guarda) + .18 * sin(PI * w1) * (1 - guarda));
+	levaMao(G.bracos[0], mao, V3(1, -.4, -.5), suave(.05, .4, u) * (1 - suave(2.6, 2.85, u)), .3);
+	if (u > .56 && !A.foi) A.foi = true, G.raiz.add(A.g); if (A.foi && u <= 2.7) { G.raiz.updateWorldMatrix(true, true); const m = G.raiz.worldToLocal(G.bracos[0][1].localToWorld(V3(0, -.36, .13))); A.g.position.copy(m), A.g.rotation.set(entre(0, 1.1, w1), entre(A.x * 5, .4 + .5 * sin(t * 1.6), w1), 0), A.g.scale.setScalar(max(.01, entre(1, 1.7, ver) * (1 - suave(.55, 1, guarda)))); }
+	if (u > 1 && u - dt <= 1) sente("feliz", 1.5); if (u > 2.85) A.g.visible = false, C.A = null;
+}
+
+// ---------- o botão da vara na tela
+function convidaVara() {
+	const V = vara, e = V.estado, b = $("bVara"); if (!b) return; let tecla = "", txt = ""; if (aPe.ligado && !aPe.senta && !aPe.ar && !cata.A) { if (e === "costas") V.agua && ([tecla, txt] = ["V", "Pegar a vara"]); else if (e === "segura") [tecla, txt] = V.agua ? ["Clique", "Lançar"] : ["V", "Guardar a vara"]; else if (e === "espera") [tecla, txt] = ["Clique", "Recolher"]; else if (e === "belisca") [tecla, txt] = ["Clique", "Fisgar!"]; }
+	if (txt === convidaVara.txt) return; convidaVara.txt = txt, b.hidden = !txt; if (txt) b.querySelector("kbd").textContent = tecla, b.querySelector("span").textContent = txt; b.classList.toggle("ja", e === "belisca");
+}
+function olhaAgua(dt) { const V = vara; V.olha = (V.olha || 0) - dt; if (V.olha > 0) return; V.olha = .2; V.agua = V.estado === "costas" || V.estado === "segura" ? achaAgua() : null; }
 
 // ======================================================== a pé: o pescador sai do barco e anda na ilha
 // Teste de andar. O corpo é provisório (a cabeça é a do jogo); o personagem definitivo entra no lugar de criaPescador().
@@ -14473,21 +14654,21 @@ function criaPescador() {
 // ---------- comandos: teclado, mouse e controle entram pela mesma porta
 const olhar = { x: 0, y: 0 }; let botaoAntes = false, puloAntes = false;
 function comandos(dt) {
-	const t = (...l) => l.some((x) => teclas.has(x)) ? 1 : 0; let x = t("d", "arrowright") - t("a", "arrowleft"), y = t("w", "arrowup") - t("s", "arrowdown"), corre = !!t("shift"), ox = olhar.x, oy = olhar.y; olhar.x = olhar.y = 0; let botao = false, pulo = !!t(" ");
-	for (const c of navigator.getGamepads?.() || []) if (c?.connected && c.mapping === "standard") { const morto = (a, b) => { const m = Math.hypot(a, b), q = m < .18 ? 0 : min(1, (m - .18) / .77) / m; return [a * q, b * q]; }, [a, b] = morto(c.axes[0], c.axes[1]), [e, f] = morto(c.axes[2], c.axes[3]); x += a, y -= b, ox += e * abs(e) ** .5 * 2.7 * dt, oy += f * abs(f) ** .5 * 1.7 * dt, pulo ||= c.buttons[0].pressed, corre ||= c.buttons[1].pressed || c.buttons[7].pressed || c.buttons[10].pressed, botao ||= c.buttons[3].pressed; }
-	if (botao && !botaoAntes) acao(); botaoAntes = botao; const pula = pulo && !puloAntes; puloAntes = pulo;
+	const t = (...l) => l.some((x) => teclas.has(x)) ? 1 : 0; let x = t("d", "arrowright") - t("a", "arrowleft"), y = t("w", "arrowup") - t("s", "arrowdown"), corre = !!t("shift"), ox = olhar.x, oy = olhar.y; olhar.x = olhar.y = 0; let botao = false, usa = false, guarda = false, pulo = !!t(" ");
+	for (const c of navigator.getGamepads?.() || []) if (c?.connected && c.mapping === "standard") { const morto = (a, b) => { const m = Math.hypot(a, b), q = m < .18 ? 0 : min(1, (m - .18) / .77) / m; return [a * q, b * q]; }, [a, b] = morto(c.axes[0], c.axes[1]), [e, f] = morto(c.axes[2], c.axes[3]); x += a, y -= b, ox += e * abs(e) ** .5 * 2.7 * dt, oy += f * abs(f) ** .5 * 1.7 * dt, pulo ||= c.buttons[0].pressed, corre ||= c.buttons[1].pressed || c.buttons[7].pressed || c.buttons[10].pressed, botao ||= c.buttons[3].pressed, usa ||= c.buttons[2].pressed, guarda ||= c.buttons[4].pressed; }
+	if (botao && !botaoAntes) acao(); botaoAntes = botao; if (usa && !comandos.usa) usaVara(); comandos.usa = usa; if (guarda && !comandos.guarda) pegaOuGuarda(); comandos.guarda = guarda; const pula = pulo && !puloAntes; puloAntes = pulo;
 	const m = Math.hypot(x, y); if (m > 1) x /= m, y /= m; return { x, y, corre, ox, oy, pula };
 }
 const chaoDele = (M) => { const a = k(.24), s = sin(aPe.giro) * a, q = cos(aPe.giro) * a; return M.lisoEm(aPe.x, aPe.z) + (M.sobreEm(aPe.x, aPe.z) * 2 + M.sobreEm(aPe.x + s, aPe.z + q) + M.sobreEm(aPe.x - s, aPe.z - q)) / 4; };
 const volteia = (a) => roda(a + PI, 2 * PI) - PI;
 function andar(t, dt) {
 	const c = comandos(dt); if (!aPe.ligado) return; aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, max(-.12, aPe.el + c.oy)); aPe.parado = c.ox || c.oy ? 0 : aPe.parado + dt;
-	if (aPe.senta) mexeSenta(c, dt); else {
+	if (aPe.senta) mexeSenta(c, dt); else if (cata.A) catando(c, dt); else if (varaOcupa()) pescando(c, dt); else {
 		const s = sin(aPe.az), q = cos(aPe.az), forca = Math.hypot(c.x, c.y); aPe.querPular = c.pula ? .14 : max(0, aPe.querPular - dt); caminha(-s * c.y + q * c.x, -q * c.y - s * c.x, c.corre, dt);
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
 		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
 	}
-	mexeCorpo(t, dt); if (dt) convida(assentoPerto());
+	mexeCorpo(t, dt); if (dt) { const P = varaOcupa() || cata.A ? null : assentoPerto(), C = achadoPerto(); convida(C && (!P || C.d < k(1)) ? C : P), olhaAgua(dt), convidaVara(); }
 }
 // anda, corre, pula e cai. (dx, dz) = para onde, de 0 a 1 de força
 function caminha(dx, dz, corre, dt) {
@@ -14514,8 +14695,8 @@ function caminha(dx, dz, corre, dt) {
 }
 const tetoEm = (M) => { const r = k(JEITO.raio) * .8; let y = 99; for (let i = floor((aPe.x - r - M.x0) / CELULA); i <= (aPe.x + r - M.x0) / CELULA; i++) for (let j = floor((aPe.z - r - M.z0) / CELULA); j <= (aPe.z + r - M.z0) / CELULA; j++) if (i >= 0 && j >= 0 && i < M.nx && j < M.nz) y = min(y, M.teto[i * M.nz + j]); return y; };
 // tecla E: levanta, senta no banco mais perto ou volta para o barco
-function acao() { if (!aPe.ligado) return trocaDeModo(); if (trocando) return; if (aPe.senta) levanta(); else if (aPe.perto) senta(aPe.perto); else trocaDeModo(); }
-function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && S.t < 5 ? "Levantar" : "" : P ? "Sentar" : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
+function acao() { if (!aPe.ligado) return trocaDeModo(); if (trocando) return; if (cata.A) return; if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto) senta(aPe.perto); else trocaDeModo(); }
+function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && S.t < 5 ? "Levantar" : "" : P ? P.achado ? "Pegar" : "Sentar" : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
 function livreAte(p, az, el, cheio) {
@@ -14542,18 +14723,18 @@ const pescadorDoBarco = (v) => { const c = barco.boat.getObjectByName("fisher-he
 const podeDescer = () => viagem.etapa === "pesca" && !!regiaoAgora.chaoAPe;
 function desce(x, z, giro) {
 	if (aPe.ligado || !podeDescer()) return; const R = aPe.regiao = regiaoAgora, C = R.chaoAPe; if (!R.deperto) montaDePerto(R), C.pecas.push([C.mais.P, C.mais.I]); aPe.mapa = C.mapa ??= mapaDeAndar(R), C.pecas = [], C.mais = null; mostraDePerto(R, true); aPe.gente ??= criaPescador(); R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true;
-	aPe.x = x ?? C.partida[0], aPe.z = z ?? C.partida[1], aPe.giro = giro ?? C.partida[2], aPe.y = chaoDele(aPe.mapa), aPe.vx = aPe.vz = aPe.ritmo = aPe.corre = aPe.vy = aPe.prepara = aPe.querPular = 0, aPe.ar = false, aPe.senta = null, aPe.hAntes = undefined, aPe.az = volteia(aPe.giro + PI), aPe.el = JEITO.cam.el, aPe.ligado = true, comecaSeco();
+	aPe.x = x ?? C.partida[0], aPe.z = z ?? C.partida[1], aPe.giro = giro ?? C.partida[2], aPe.y = chaoDele(aPe.mapa), aPe.vx = aPe.vz = aPe.ritmo = aPe.corre = aPe.vy = aPe.prepara = aPe.querPular = 0, aPe.ar = false, aPe.senta = null, aPe.hAntes = undefined, aPe.az = volteia(aPe.giro + PI), aPe.el = JEITO.cam.el, aPe.ligado = true, comecaSeco(), limpaMaos();
 	desvia(aPe.mapa), pescadorDoBarco(false), U.uAPe.value = 1, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), mexeCorpo(0, 0), cameraAPe(1); document.body.classList.add("aterra"), avisa(); abre();
 }
 function embarca() {
-	if (!aPe.ligado) return; aPe.ligado = false, aPe.senta = null, convida(null), aPe.gente.raiz.visible = false, mostraDePerto(aPe.regiao, false), pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
+	if (!aPe.ligado) return; aPe.ligado = false, aPe.senta = null, convida(null), limpaMaos(), boia.scale.setScalar(1), aPe.gente.raiz.visible = false, mostraDePerto(aPe.regiao, false), pescadorDoBarco(true), U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
 }
 let trocando = false;
 function trocaDeModo() { // escurece, troca e clareia
 	if (trocando || !aPe.ligado && !podeDescer()) return; trocando = true; const v = document.getElementById("veu"); v.classList.add("fechado"); document.activeElement?.blur?.(); if (!aPe.ligado) prendeMouse();
 	setTimeout(() => { aPe.ligado ? embarca() : desce(); setTimeout(() => { v.classList.remove("fechado"), trocando = false; }, 90); }, 280);
 }
-let avisoFim; function avisa() { const d = document.querySelector(".dica"); d.textContent = aPe.ligado ? "WASD anda · Shift corre · Espaço pula · mouse gira a câmera · E senta no banco ou volta para o barco" : "Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar"; d.classList.toggle("vista", aPe.ligado); clearTimeout(avisoFim); if (aPe.ligado) avisoFim = setTimeout(() => d.classList.remove("vista"), 9000); document.getElementById("bPe").textContent = aPe.ligado ? "Voltar ao barco" : "Andar na ilha"; }
+let avisoFim; function avisa() { const d = document.querySelector(".dica"); d.textContent = aPe.ligado ? "WASD anda · Shift corre · Espaço pula · V pega a vara, clique lança · E senta, pega ou volta para o barco" : "Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar"; d.classList.toggle("vista", aPe.ligado); clearTimeout(avisoFim); if (aPe.ligado) avisoFim = setTimeout(() => d.classList.remove("vista"), 9000); document.getElementById("bPe").textContent = aPe.ligado ? "Voltar ao barco" : "Andar na ilha"; }
 function prendeMouse() { if (matchMedia("(pointer:fine)").matches) try { tela.requestPointerLock?.()?.catch?.(() => {}); } catch { } }
 document.addEventListener("pointermove", (e) => { if (!aPe.ligado || document.pointerLockElement !== tela) return; const l = (v) => max(-90, min(90, v)); olhar.x += l(e.movementX) * JEITO.mouse, olhar.y += l(e.movementY) * JEITO.mouse * .8; });
 
@@ -14617,7 +14798,7 @@ let girar = pedido.has("girar"), mexeu = -99;
 const LIM = { el: [.035, 1.36], dist: [7, 60] };
 const prende = () => { quer.el = min(LIM.el[1], max(LIM.el[0], quer.el)), quer.dist = min(LIM.dist[1], max(LIM.dist[0], quer.dist)); };
 const dedos = new Map();
-tela.addEventListener("pointerdown", (e) => { if (aPe.ligado && e.pointerType === "mouse") { if (document.pointerLockElement === tela) return; prendeMouse(); } try { tela.setPointerCapture(e.pointerId); } catch { } dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
+tela.addEventListener("pointerdown", (e) => { if (aPe.ligado && e.pointerType === "mouse") { if (document.pointerLockElement === tela) { if (e.button === 0) usaVara(); return; } prendeMouse(); } try { tela.setPointerCapture(e.pointerId); } catch { } dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
 tela.addEventListener("pointermove", (e) => {
 	const d = dedos.get(e.pointerId); if (!d) return;
 	const antes = dedos.size === 2 ? Math.hypot(...[0, 1].map((k) => [...dedos.values()][0][k] - [...dedos.values()][1][k])) : 0;
@@ -14637,11 +14818,11 @@ addEventListener("keydown", (e) => {
 	const k = e.key.toLowerCase(); teclas.add(k);
 	if (k.startsWith("arrow")) e.preventDefault();
 	if (e.repeat) return;
-	if (k === " " && aPe.ligado) e.preventDefault(), document.activeElement?.blur?.(); if (k === "e") return acao(); if (aPe.ligado && "vgbm".includes(k)) return;
+	if (k === " " && aPe.ligado) e.preventDefault(), document.activeElement?.blur?.(); if (k === "e") return acao(); if (aPe.ligado && k === "v") return pegaOuGuarda(); if (aPe.ligado && "gbm".includes(k)) return;
 	k === "v" && volta(), k === "g" && liga(!girar), k === "b" && trocaBarco(qual + 1), k === "h" && document.body.classList.toggle("limpo"), k === "m" && abre("mapa"), k === "c" && abre("clima"), k === "f" && filtraOuNao(), k === "escape" && abre();
 });
 addEventListener("keyup", (e) => teclas.delete(e.key.toLowerCase())), addEventListener("blur", () => teclas.clear());
-document.getElementById("bPe").onclick = trocaDeModo, document.getElementById("bAcao").onclick = (e) => { e.currentTarget.blur(), acao(); }, document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
+document.getElementById("bPe").onclick = trocaDeModo, document.getElementById("bAcao").onclick = (e) => { e.currentTarget.blur(), acao(); }, document.getElementById("bVara").onclick = (e) => { e.currentTarget.blur(), convidaVara.txt === "Guardar a vara" ? pegaOuGuarda() : usaVara(); }, document.getElementById("bNormal").onclick = volta, document.getElementById("bGirar").onclick = () => liga(!girar);
 document.getElementById("bBarco").onclick = () => trocaBarco(qual + 1), document.getElementById("bTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
 
 let camVel = 0, primeiro = true;
@@ -14700,7 +14881,7 @@ function quadro(t, dt, seco) {
 	mexeChuva(), respingo.visible = v > .02;
 	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size) comandos(dt); mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : posicionaCamera(dt);
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
-	linhaAr((k, p) => aPe.ligado ? p.set(0, -40, k) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
+	linhaAr((k, p) => aPe.ligado ? linhaDaVara(k, p) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
 	const L = U.uLuz.value; camSombra.position.set(B.centro + L.x * 14, 1.4 + L.y * 14, L.z * 14), camSombra.lookAt(B.centro, 1.4, 0);
 	if (aPe.ligado) { const p = U.uDono.value; camSombra.position.copy(L).multiplyScalar(14).add(p), camSombra.lookAt(p); } // a pé, a sombra viva acompanha o pescador
@@ -14755,7 +14936,7 @@ if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)), navega(PARTIDA + .01); for (let i = 0; i < 200; i++) navega(num("indo", 5) / 200), flutua(1 / 60); camVel = viagem.vel; }
 }
-if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U }; } // ?ape=x,z,giro,câmera para testar num ponto certo
+if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U, vara, cata, usaVara, pegaOuGuarda, achaAgua, achadoPerto, cataIsso, varaOcupa, boia, muda }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 if (pedido.has("retrato")) $("rosto").hidden = false, aPe.ligado && cameraAPe(1);
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;
