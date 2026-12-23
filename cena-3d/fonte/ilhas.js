@@ -223,6 +223,10 @@ vec4 tres(sampler2D t,vec3 p,vec3 w){ return texture2D(t,p.zy)*w.x+texture2D(t,p
 vec3 pesos(vec3 n){ vec3 w=pow(abs(n),vec3(4.)); return w/(w.x+w.y+w.z); }
 // inclina a superfície conforme a altura da textura, para cada pedrinha pegar luz do seu lado
 vec3 saliencia(vec3 N,vec3 P,float h){ vec3 a=dFdx(P),b=dFdy(P),r1=cross(b,N),r2=cross(N,a); float d=dot(a,r1); vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2); return normalize(max(abs(d),1e-6)*N-g); }
+vec3 saliencia2(vec3 N,vec3 P,vec2 dh){ vec3 a=dFdx(P),b=dFdy(P),r1=cross(b,N),r2=cross(N,a); float d=dot(a,r1); return normalize(max(abs(d),1e-6)*N-sign(d)*(dh.x*r1+dh.y*r2)); }
+// de perto, a altura da pedra é lida de novo um ponto ao lado: sem isso as rachaduras saem em degraus de dois em dois pontos
+float altPedra(vec3 p,vec3 w,vec3 a,vec3 b){ return textureGrad(uTexPedra,p.zy,a.zy,b.zy).a*w.x+textureGrad(uTexPedra,p.xz,a.xz,b.xz).a*w.y+textureGrad(uTexPedra,p.xy,a.xy,b.xy).a*w.z; }
+vec2 degrau(vec3 p,vec3 w,vec3 a,vec3 b,float h){ return vec2(altPedra(p+a,w,a,b),altPedra(p+b,w,a,b))-h; }
 `;
 const peleIlha = material(`attribute vec3 aMais; uniform float uEspelho; varying vec3 vP,vN,vCor,vL,vNL; varying vec3 vM;
 	void main(){ vec3 q=position; vec4 p=modelMatrix*vec4(q,1.); vM=aMais; vL=q; vNL=normal; float so=1.+uAgitado*1.6+uHora.z*1.4;
@@ -236,7 +240,7 @@ const peleIlha = material(`attribute vec3 aMais; uniform float uEspelho; varying
 		vec3 cor=vCor; float h=0.;
 		if(uTexto>.5&&vM.x<.5){ vec3 n=normalize(vNL), T=abs(n.y)>.92?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x)), S=abs(n.y)>.92?vec3(0.,0.,1.):cross(n,T); vec2 u=vec2(dot(vL,T),dot(vL,S)); float m=vM.z; vec4 t=vec4(.5);
 			if(m<.5) t=texture2D(uTexMato,vL.xz/11.); else if(m<1.5) t=tres(uTexPedra,vL/9.,pesos(n)); else if(m<2.5) t=texture2D(uTexAreia,vL.xz/12.); else if(m>3.5&&m<4.5) t=texture2D(uTexReboco,u/8.); else if(m>4.5&&m<5.5) t=texture2D(uTexMadeira,u/5.5); else if(m>5.5&&m<6.5) t=texture2D(uTexTelha,u/6.5);
-			cor*=t.rgb*2.; h=t.a*.16; N=mix(N,saliencia(N,vP,h),smoothstep(420.,120.,dist)*.8); }
+			cor*=t.rgb*2.; h=t.a*.16; vec3 pa=dFdx(vL)/9., pb=dFdy(vL)/9.; vec2 dh=vec2(dFdx(h),dFdy(h)); if(dist<150.&&m>.5&&m<1.5) dh=degrau(vL/9.,pesos(n),pa,pb,t.a)*.16; N=mix(N,saliencia2(N,vP,dh),smoothstep(420.,120.,dist)*.8); }
 		float ao=oclusao(), sol=sombraIlha(vP+N*.5);
 		vec3 c=ilumina(cor,N,vP,pincel(vL),sol,ao,0.);
 		c*=mix(1.,.62,smoothstep(1.,.1,vP.y)*step(-.5,vP.y)*(1.-step(.5,vM.x))); // molhado na beira
@@ -266,7 +270,7 @@ const peleFina = material(`attribute vec4 aFeito; attribute float aRelevo; unifo
 			vec4 a=vec4(tg.a+.05,tp.a+.12,ta.a*.6+.1,.62)*step(.02,f)*1.+f*1.5; float m=max(max(a.x,a.y),max(a.z,a.w))-.28; vec4 q=max(a-m,0.)*step(.02,f); q/=q.x+q.y+q.z+q.w+1e-4;
 			// onde a pedra vence no meio do capim, a tinta puxa para pedra
 			vec3 pe=mix(cor,${hex("#8a8f80")}*dot(cor,vec3(.3,.6,.1))*3.2,.6*clamp(vF.x*q.y,0.,1.)); cor=pe*2.*(tp.rgb*q.y+tg.rgb*q.x+ta.rgb*q.z+vec3(.5)*q.w+vec3(.5)*(1.-q.x-q.y-q.z-q.w));
-			h=tp.a*q.y*.75+tg.a*q.x*.42+ta.a*q.z*.12; N=mix(N,saliencia(N,vP,h),smoothstep(620.,160.,dist)); N=normalize(N); }
+			h=tp.a*q.y*.75+tg.a*q.x*.42+ta.a*q.z*.12; float hr=tg.a*q.x*.42+ta.a*q.z*.12; vec3 pa=dFdx(vL)/19., pb=dFdy(vL)/19.; vec2 dh=vec2(dFdx(h),dFdy(h)), dr=vec2(dFdx(hr),dFdy(hr)); if(dist<150.&&q.y>.02) dh=mix(dh,degrau(vL/19.,w,pa,pb,tp.a)*q.y*.75+dr,smoothstep(150.,110.,dist)); N=mix(N,saliencia2(N,vP,dh),smoothstep(620.,160.,dist)); N=normalize(N); }
 		float ao=oclusao(), sol=sombraIlha(vP+N*.6);
 		vec3 c=ilumina(cor,N,vP,mix(pincel(vL),.5,uTexto*.6),sol,ao,0.);
 		c*=mix(1.,.58,smoothstep(1.3,.1,vP.y+.5*ruido(vL.xz*.4))*(1.-f.z*.5)); // molhado na beira

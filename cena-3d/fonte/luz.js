@@ -39,8 +39,8 @@ function sombreiaIlhas() {
 	if (Q.sombras === "nao" && Q.volume === "nao") return;
 	const T = ultra() ? 3072 : 2048;
 	if (apoio.ilha?.width !== T) apoio.ilha?.dispose(), apoio.ilha = new J.WebGLRenderTarget(T, T, { type: 1015, format: 1030, minFilter: 1008, magFilter: 1006, generateMipmaps: true }), U.uSombraIlha.value = apoio.ilha.texture, apoio.sujo = true;
-	if (!apoio.sujo && apoio.S === viagem.S) return;
-	apoio.S = viagem.S, apoio.sujo = false, U.uPasso.value = 1, U.uSombraIlha.value = null;
+	if (!apoio.sujo && apoio.S === viagem.S && apoio.L === viagem.L) return;
+	apoio.S = viagem.S, apoio.L = viagem.L, apoio.sujo = false, U.uPasso.value = 1, U.uSombraIlha.value = null;
 	motor.setClearColor(0xffffff, 1), motor.setRenderTarget(apoio.ilha), motor.clear(), motor.render(cena, camIlha), U.uPasso.value = 0, U.uSombraIlha.value = apoio.ilha.texture;
 }
 

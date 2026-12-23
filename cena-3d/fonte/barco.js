@@ -40,7 +40,7 @@ let barco, qual, B, lampiao;
 const luzLamp = brilho("#ffb14e", "uForcaLamp"), halo = poe(quadrado, luzLamp, 6.2); halo.scale.setScalar(2.1);
 const fisica = { y: 0, vy: 0, pitch: 0, vp: 0, roll: 0, vr: 0 };
 function trocaBarco(i) {
-	if (bordo.fase) return;
+	if (bordo.fase) return; pescaria.e = "livre";
 	qual = i % BARCOS.length, B = BARCOS[qual];
 	if (barco) boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
 	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), criaRosto(barco.boat.getObjectByName("fisher-head")), barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
@@ -63,10 +63,10 @@ function limpaCostura() {
 	for (let i = 1132; i < min(1426, c.count); i++) if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
 }
 function flutua(dt) {
-	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = bordo.rota ? bordo.g : RUMO_PESCA, ca = cos(g), sa = sin(g), ox = bordo.x, oz = bordo.z, vel = viagem.vel + bordo.vel;
+	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = bordo.g, ca = cos(g), sa = sin(g), ox = bordo.x, oz = bordo.z, vel = viagem.vel + bordo.vel;
 	const h = (x, z) => altura(ox + ca * x + sa * z, oz - sa * x + ca * z);
 	const f = h(l, 0), a = h(-l, 0), e = h(0, w), d = h(0, -w), m = h(0, 0);
-	const alvo = [.24 * (f + a) + .3 * m + .11 * (e + d) + .1 * vel, (f - a) / (2 * l) * (1 - .35 * vel) + .062 * vel, (d - e) / (2 * w) * .8];
+	const alvo = [.24 * (f + a) + .3 * m + .11 * (e + d) + .1 * vel, (f - a) / (2 * l) * (1 - .35 * vel) + .062 * vel, (d - e) / (2 * w) * .8 - .2 * limita(leme.w, .8) * vel];
 	for (let i = max(1, min(8, Math.ceil(dt * 120))), s = dt / i; i--;) {
 		fisica.vy += ((alvo[0] - fisica.y) * 52 - fisica.vy * 9) * s, fisica.y += fisica.vy * s;
 		fisica.vp += ((alvo[1] - fisica.pitch) * 38 - fisica.vp * 7.5) * s, fisica.pitch += fisica.vp * s;

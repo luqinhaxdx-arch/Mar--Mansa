@@ -2,7 +2,7 @@
 // Entrar: anda até a beira do cais, vira, pula para o barco, senta e pega a vara (aqui o pescador da ilha dá lugar ao do barco, na mesma pose); depois o barco navega até o ponto de pesca.
 // Sair: recolhe a linha, navega até o cais, dá a volta, encosta, guarda a vara, levanta e pula para o cais.
 // Serve para qualquer ilha que preencha R.chaoAPe.vaga (cais) e para qualquer barco que tenha "bordo" em BARCOS.
-const bordo = { fase: null, t: 0, piso: null, casa: 0, tam: 1, cam: 0, rota: null, s: 0, v: 0, vel: 0, x: 0, z: 0, g: 0, desl: 0, cais: 999, pressa: 1, rastro: 0, desce: mola(), rola: mola(), de: V3(), giro0: 0, perto: false, camNova: false };
+const bordo = { fase: null, t: 0, piso: null, casa: 0, tam: 1, cam: 0, rota: null, s: 0, v: 0, vel: 0, x: 0, z: 0, g: -.22, desl: 0, cais: 999, pressa: 1, rastro: 0, desce: mola(), rola: mola(), de: V3(), giro0: 0, perto: false, camNova: false };
 const RUMO_PESCA = -.22, SAI = 4.4, RAIO_VOLTA = 7.5, BANCO = ASSENTO; // rumo do barco parado, quanto ele se afasta de lado, raio da volta (unidades do mundo)
 
 // ---------- a ilha é preparada aos poucos enquanto ele pesca, para nada engasgar quando for descer
@@ -18,14 +18,20 @@ function aqueceIlha(R) {
 }
 
 // ---------- onde o barco fica amarrado e por onde ele vai e volta
-function berco() { const A = aPe.regiao.chaoAPe.vaga, w = A.lado(k(B.meia[1] + .3), k(B.bordo.deque[0])), p = V3(w[0], 0, w[1]).applyMatrix4(aPe.regiao.modelo.matrixWorld); return { x: p.x, z: p.z, g: A.giro - RUMO }; }
-function tracaRota(ida) {
-	const V = berco(), F = [cos(V.g), -sin(V.g)], S = [sin(V.g), cos(V.g)], E = [cos(RUMO_PESCA), -sin(RUMO_PESCA)], a = [V.x + S[0] * SAI, V.z + S[1] * SAI], P = [];
+function berco() { const A = aPe.regiao.chaoAPe.vaga, w = A.lado(k(B.meia[1] + .3), k(B.bordo.deque[0])); aPe.regiao.modelo.updateWorldMatrix(true, false); const p = V3(w[0], 0, w[1]).applyMatrix4(aPe.regiao.modelo.matrixWorld); return { x: p.x, z: p.z, g: A.giro - RUMO }; }
+function tracaRota(ida, puxa = 110) { // ida: sai de lado, anda um pouco para a frente e entrega o leme. Volta: do lugar e do rumo em que o barco está até encostar
+	const V = berco(), F = frente(V.g), S = lado_(V.g), E = frente(bordo.g), a = [V.x + S[0] * SAI, V.z + S[1] * SAI], P = [];
 	const curva = (p, t, q, u, n) => { for (let i = 0; i <= n; i++) { const w = i / n, w2 = w * w, w3 = w2 * w, h = [2 * w3 - 3 * w2 + 1, w3 - 2 * w2 + w, 3 * w2 - 2 * w3, w3 - w2]; P.push([0, 1].map((j) => p[j] * h[0] + t[j] * h[1] + q[j] * h[2] + u[j] * h[3])); } }, vezes = (v, m) => [v[0] * m, v[1] * m];
-	if (ida) curva(a, vezes(F, 70), [0, 0], vezes(E, 90), 150);
-	else { curva([0, 0], vezes(E, 110), [a[0] + S[0] * 2 * RAIO_VOLTA, a[1] + S[1] * 2 * RAIO_VOLTA], vezes(F, -90), 150); for (let i = 1; i <= 40; i++) { const o = i / 40 * PI; P.push([0, 1].map((j) => a[j] + S[j] * RAIO_VOLTA * (1 + cos(o)) - F[j] * RAIO_VOLTA * sin(o))); } }
+	if (ida) curva(a, [0, 1].map((j) => F[j] * 9 + S[j] * 5), [0, 1].map((j) => a[j] + F[j] * 34 + S[j] * 34), vezes([0, 1].map((j) => F[j] + S[j]), 32), 90);
+	else { curva([0, 0], vezes(E, puxa), [a[0] + S[0] * 2 * RAIO_VOLTA, a[1] + S[1] * 2 * RAIO_VOLTA], vezes(F, -puxa * .82), 150); for (let i = 1; i <= 40; i++) { const o = i / 40 * PI; P.push([0, 1].map((j) => a[j] + S[j] * RAIO_VOLTA * (1 + cos(o)) - F[j] * RAIO_VOLTA * sin(o))); } }
 	const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
 	return { ida, P, L, S, V, total: L[L.length - 1], arco: ida ? 0 : PI * RAIO_VOLTA };
+}
+// caminho livre até o cais, de onde o barco está agora: experimenta curvas largas e fechadas e fica com a primeira que não encosta em nada
+function achaRota(R) {
+	aPe.regiao = R; const V = berco(), d = Math.hypot(V.x, V.z); let bom = null, nota = 1e9; for (const m of [1, .7, 1.4, .45, 2, .25, 2.8]) {
+		const r = tracaRota(false, max(12, d * m)); let ok = true, aperto = 0; const fim_ = r.total - r.arco - 1; for (let s = 4; s < fim_ && ok; s += 2.5) { const [x, z, g] = pontoDaRota(r, s), [, , g2] = pontoDaRota(r, s + 2.5), c = abs(volteia(g2 - g)) / 2.5; if (c > .2) ok = false; aperto = max(aperto, c); ok &&= cabeAqui(x, z, g, .15); }
+		const n = r.total + aperto * 900; if (ok && n < nota) nota = n, bom = r; } return bom;
 }
 function pontoDaRota({ P, L, total }, s) {
 	s = min(total, max(0, s)); let i = 1; while (i < L.length - 1 && L[i] < s) i++; const rumoEm = (j) => { const a = P[max(0, j - 1)], b = P[min(P.length - 1, j + 1)]; return Math.atan2(-(b[1] - a[1]), b[0] - a[0]); };
@@ -35,35 +41,44 @@ function pontoDaRota({ P, L, total }, s) {
 // ---------- a viagem curta entre o cais e o ponto de pesca
 const apressa = () => { if (bordo.rota) bordo.pressa = 3; };
 function navegaBordo(dt) {
-	const b = bordo, R = b.rota; molaVai(b.desce, 0, 1.1, .26, dt), molaVai(b.rola, 0, .9, .2, dt); if (!R) return; const d = dt * b.pressa, resta = R.total - b.s; b.t += d;
+	const b = bordo, R = b.rota; if (dt && !R) vigiaCais(dt); molaVai(b.desce, 0, 1.1, .26, dt), molaVai(b.rola, 0, .9, .2, dt); if (!R) return; const d = dt * b.pressa, resta = R.total - b.s; b.t += d;
 	if (b.fase === "recolhe") { if (b.t > PARTIDA) b.fase = "navega", b.t = 0; }
 	else if (b.fase === "navega") {
-		const alvo_ = R.ida ? b.t < 1.5 ? .4 : min(30, sqrt(18 * resta) + .5) : min(30, resta > R.arco ? 7.5 + sqrt(18 * (resta - R.arco)) : min(7.5, sqrt(4 * resta) + .4));
+		const alvo_ = R.ida ? b.t < 1.5 ? .4 : 13 : min(30, resta > R.arco ? 7.5 + sqrt(18 * (resta - R.arco)) : min(7.5, sqrt(4 * resta) + .4));
 		b.v += limita(alvo_ - b.v, (alvo_ > b.v ? 11 : 26) * d), b.s += b.v * d, b.rastro += b.v * d; if (R.ida) b.desl = 1 - suave(0, 2.1, b.t);
-		if (R.total - b.s < .15) { if (R.ida) return chegouNaPesca(); b.fase = "encosta", b.t = 0; }
+		if (R.ida && b.t > 3.7 && (b.s > 34 || pediuLeme.sim)) return entregaLeme(); if (R.total - b.s < .15) { if (R.ida) return entregaLeme(); b.fase = "encosta", b.t = 0; }
 	} else if (b.fase === "encosta") { b.v *= exp(-4 * d), b.desl = suave(0, 2.2, b.t); if (b.t > 2.3) return pisaNaIlha(); }
 	poeNaRota(); if (b.perto !== b.cais < 95) b.perto = !b.perto, mostraDePerto(aPe.regiao, b.perto), U.uAPe.value = b.perto ? 1 : 0; // perto do cais valem as regras de quem está a pé: nada se desfaz na frente da câmera
 	b.cam = R.ida ? 1 - suave(.3, 3.6, b.t) : b.fase === "encosta" ? 1 : 1 - suave(3, R.arco + 16, R.total - b.s);
 }
-function poeNaRota() { const b = bordo, R = b.rota, [x, z, g] = pontoDaRota(R, b.s); b.x = x - R.S[0] * SAI * b.desl, b.z = z - R.S[1] * SAI * b.desl, b.g = g - .07 * sin(PI * b.desl), b.vel = min(1, max(0, b.v - .5) / 26), b.cais = Math.hypot(b.x - R.V.x, b.z - R.V.z); }
+function poeNaRota() { const b = bordo, R = b.rota, [x, z, g] = pontoDaRota(R, b.s); b.x = x - R.S[0] * SAI * b.desl, b.z = z - R.S[1] * SAI * b.desl, b.g = volteia((R.ida ? R.V.g + volteia(g - R.V.g) * suave(0, 7, b.s) : g) - .07 * sin(PI * b.desl)), b.vel = min(1, max(0, b.v - .5) / 26), leme.v = b.v, b.cais = Math.hypot(b.x - R.V.x, b.z - R.V.z); }
 const alturaNoCais = (t) => -.14 + .05 * sin(t * 1.1) + (.12 + .22 * tempo.agitado) * sin(U.uOnda.value[0] * 2 * PI);
-function poeBarco(t) { // na viagem curta; amarrado no cais quem cuida é amarra()
-	const b = bordo, g = barco.boat.rotation.y, preso = 1 - suave(5, 34, b.cais), solto = suave(0, 24, Math.hypot(b.x, b.z)), ry = volteia(b.g - RUMO_PESCA) + (RUMO_PESCA - g) * solto;
-	boiando.position.set(b.x, entre(fisica.y - .17 + .05 * b.vel, alturaNoCais(t), preso) + b.desce.x, b.z), boiando.rotation.set(preso * .05 * tempo.agitado * sin(U.uOnda.value[0] * 2 * PI + 1) + b.rola.x, ry, 0), U.uBarco.value.set(b.x, b.z, g + ry), U.uBoia.value.z = 0;
+function poeBarco(t, dt) { // na viagem curta; amarrado no cais quem cuida é amarra()
+	const b = bordo, g = barco.boat.rotation.y, preso = b.rota ? 1 - suave(5, 34, b.cais) : 0, balanca = b.balanca = entre(b.balanca ?? 1, b.rota || abs(leme.v) > .4 ? 0 : 1, 1 - exp(-dt * 1.2)), ry = volteia(b.g - RUMO_PESCA) + (RUMO_PESCA - g) * (1 - balanca), vel = b.rota ? b.vel : viagem.vel;
+	boiando.position.set(b.x, entre(fisica.y - .17 + .05 * vel, alturaNoCais(t), preso) + b.desce.x, b.z), boiando.rotation.set(preso * .05 * tempo.agitado * sin(U.uOnda.value[0] * 2 * PI + 1) + b.rola.x, ry, 0), U.uBarco.value.set(b.x, b.z, g + ry);
 	const c = cos(ry), s = sin(ry); for (const p of [ponta, boia.position]) p.set(c * p.x + s * p.z + b.x, p.y, c * p.z - s * p.x + b.z);
+	U.uBoia.value.set(boia.position.x, boia.position.z, b.rota ? 0 : U.uBoia.value.z);
 }
 
 // ---------- trocas entre o pescador da ilha e o do barco (as duas acontecem com os dois na mesma pose)
 function assumeBarco() { // ele acabou de sentar e pegar a vara: agora é o do barco, e a viagem começa
 	const b = bordo; aPe.ligado = false, aPe.senta = null, b.piso = null, b.casa = 0, vara.estado = "costas", vara.t = vara.tira = vara.colo = 0, vara.agua = null, uForcaAnel.value = 0, convidaVara(); aPe.gente.raiz.visible = false, pescadorDoBarco(true), boia.visible = true, boia.scale.setScalar(1), document.pointerLockElement && document.exitPointerLock();
-	Object.assign(b, { rota: tracaRota(true), fase: "navega", t: 0, s: 0, v: 0, desl: 1, cam: 1, pressa: 1, perto: true, camNova: false }), viagem.etapa = "manobra", viagem.alvo = regiaoAgora.id; cam.az = quer.az = volteia(aPe.az - RUMO), cam.el = quer.el = max(LIM.el[0], aPe.el), cam.dist = quer.dist = NORMAL.dist, mexeu = -9999, poeNaRota();
+	Object.assign(b, { rota: tracaRota(true), fase: "navega", t: 0, s: 0, v: 0, desl: 1, cam: 1, pressa: 1, perto: true, camNova: false }), viagem.etapa = "manobra", viagem.alvo = regiaoAgora.id; leme.seg = 0, cam.az = quer.az = volteia(aPe.az - RUMO), cam.el = quer.el = max(LIM.el[0], aPe.el), cam.dist = quer.dist = NORMAL.dist, olhou.ha = 99, poeNaRota();
 }
-function chegouNaPesca() {
-	Object.assign(bordo, { rota: null, fase: null, v: 0, vel: 0, x: 0, z: 0, cam: 0, cais: 999, pressa: 1, perto: false }), limpaMaos(), mostraDePerto(aPe.regiao, false), U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), camera.fov = 26, camera.updateProjectionMatrix(), viagem.etapa = "lanca", viagem.t = 0, document.body.classList.remove("aterra"), convida(null), avisa();
+function saiDaVaga() { rebase(), bordo.cais = 999, leme.wx = leme.wz = leme.w = leme.v = 0, pescaria.e = "livre", viagem.etapa = "pesca"; const V = berco(), S = lado_(V.g); bordo.g = V.g, deslizaMundo(V.x + S[0] * SAI, V.z + S[1] * SAI), mexeRegioes(U.uT.value), cam.az = quer.az = volteia(V.g - PI / 2); } // atalho "Voltar ao barco": aparece ao lado do cais
+const pediuLeme = { sim: false };
+function entregaLeme() { // saiu do cais: daqui para a frente quem dirige é o jogador
+	const b = bordo, v = b.v, [fx, fz] = frente(b.g); rebase(), Object.assign(b, { rota: null, fase: null, v: 0, vel: 0, cam: 0, pressa: 1 }), Object.assign(leme, { wx: fx * v, wz: fz * v, v, w: 0, dentro: 0, parado: 0 }), limpaMaos(), camera.fov = fovDoBarco(), camera.updateProjectionMatrix(), viagem.etapa = "pesca", viagem.t = 0, pescaria.e = "livre", mexeRegioes(U.uT.value), document.body.classList.remove("aterra"), convida(null), avisa(), rotulos();
 }
-function saiDoBarco() { // do ponto de pesca para o cais
-	if (bordo.fase || aPe.ligado || !podeDescer()) return; const R = aPe.regiao = regiaoAgora; prontaIlha(R, Infinity), aPe.mapa = R.chaoAPe.mapa; viagem.etapa = "manobra", viagem.alvo = R.id, abre(), liga(false), prendeMouse(), document.activeElement?.blur?.();
-	Object.assign(bordo, { rota: tracaRota(false), fase: "recolhe", t: 0, s: 0, v: 0, desl: 0, cam: 0, pressa: 1, perto: false, camNova: true }), poeNaRota(), document.body.classList.add("aterra");
+let rotaAchada = null, olhouCais = 0;
+function vigiaCais(dt) { // navegando: perto do cais liga os detalhes da praia e convida para descer
+	const b = bordo; if (aPe.ligado || b.fase) return; const R = REGIOES.find((r) => r.chaoAPe?.pronta && abs(ladoDe(r)) < 420), d = R ? (aPe.regiao = R, b.cais = Math.hypot(berco().x, berco().z)) : b.cais = 999, perto = d < (b.perto ? 105 : 95); if (perto !== b.perto) b.perto = perto, mostraDePerto(aPe.regiao, perto), U.uAPe.value = perto ? 1 : 0;
+	if ((olhouCais -= dt) > 0) return; olhouCais = .35; const pode = R && d < 150 && noLeme() && pescaria.e !== "puxa" && R === regiaoAgora; rotaAchada = pode ? achaRota(R) : null; convida(rotaAchada ? { txt: "Descer no cais", cais: true } : null);
+}
+function saiDoBarco() { // de onde o barco estiver até o cais
+	if (bordo.fase || aPe.ligado || !podeDescer()) return; const R = regiaoAgora; prontaIlha(R, Infinity), trabalhaRaso(Infinity); const rota = achaRota(R); if (!rota) return recado("Chegue mais perto do cais");
+	aPe.mapa = R.chaoAPe.mapa; const linha_ = linhaFora(); viagem.etapa = "manobra", viagem.alvo = R.id, pescaria.e = "livre", abre(), liga(false), prendeMouse(), document.activeElement?.blur?.(), convida(null);
+	Object.assign(bordo, { rota, fase: linha_ ? "recolhe" : "navega", t: 0, s: 0, v: max(0, leme.v), desl: 0, cam: 0, pressa: 1, camNova: true }), poeNaRota(), document.body.classList.add("aterra");
 }
 function pisaNaIlha() { // o barco encostou: volta a ser o pescador da ilha, ainda sentado com a vara na mão
 	const b = bordo, R = aPe.regiao, V = vara; viagem.etapa = "pesca"; Object.assign(b, { rota: null, fase: "solta", t: 0, v: 0, vel: 0, x: 0, z: 0, casa: 1, tam: B.bordo.tam, pressa: 1 });
@@ -109,8 +124,8 @@ function varaDoBarco() { // onde está a vara do pescador do barco, no espaço d
 
 // ---------- câmera da viagem: mistura a de quem anda na ilha com a do barco, sempre olhando do mesmo lado
 function cameraDeBordo(dt) {
-	const b = bordo; if (olhar.x || olhar.y) quer.az -= olhar.x, quer.el += olhar.y, olhar.x = olhar.y = 0, mexeu = performance.now(); if (!dedos.size && performance.now() - mexeu > 2500) { const l = 1 - exp(-dt * .9); quer.az += volteia(-quer.az) * l, quer.el += (NORMAL.el + .03 - quer.el) * l; }
-	posicionaCamera(dt); const w = b.cam; barco.boat.localToWorld(U.uDono.value.set(B.bordo.banco[0], B.bordo.banco[1] + .9, 0)); camera.fov = entre(26, JEITO.cam.fov, w);
+	const b = bordo; if (!dedos.size && olhou.ha > 2.5) { const l = 1 - exp(-dt * .9); quer.az += volteia(-quer.az) * l, quer.el += (NORMAL.el + .03 - quer.el) * l; }
+	posicionaCamera(dt); const w = b.cam; barco.boat.localToWorld(U.uDono.value.set(B.bordo.banco[0], B.bordo.banco[1] + .9, 0)); camera.fov = entre(fovDoBarco(), JEITO.cam.fov, w);
 	if (w > 0) {
 		const p1 = camera.position.clone(), m1 = camera.getWorldDirection(V3()).multiplyScalar(cam.dist).add(p1), [sx, sy, sz] = B.bordo.banco, a = doBarco(sx, sy, sz); aPe.x = a.x, aPe.y = a.y - k(BANCO * B.bordo.tam), aPe.z = a.z, aPe.az = volteia(cam.az + RUMO), aPe.el = cam.el; cameraAPe(b.camNova ? 1 : dt), b.camNova = false;
 		const m2 = camera.getWorldDirection(V3()).multiplyScalar(aPe.dist * ESCALA).add(camera.position); camera.position.lerp(p1, 1 - w), camera.lookAt(m2.lerp(m1, 1 - w));

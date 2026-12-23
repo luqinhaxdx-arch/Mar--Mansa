@@ -3,30 +3,37 @@
 **Para testar:** dois cliques em `ABRIR-CENA-3D.html` (Chrome ou Edge). Não precisa de internet nem de instalar nada.
 A cena não lê nem grava o save do jogo.
 
-| Para | Faça |
-|---|---|
-| viajar para outra região | botão "Mapa" (tecla M) e clique no nome |
-| trocar a hora e o clima | botão "Hora e clima" (tecla C) |
-| escolher a qualidade (Leve, Médio, Alto, Ultra) ou ligar e desligar cada efeito | botão "Gráficos"; a tecla F tira e põe o brilho e o granulado para comparar |
-| girar a câmera | arraste com o mouse, ou setas do teclado |
-| ver de cima | arraste para baixo |
-| aproximar e afastar | roda do mouse |
-| sair do barco e andar na ilha (só nas Ilhas do Norte) | botão "Andar na ilha" ou tecla E: o barco vai até o cais e ele pula para fora; E de novo acelera a viagem; WASD anda, Shift corre, mouse gira a câmera, Esc solta o mouse, perto do barco, E entra nele; de longe, o botão "Voltar ao barco" é um atalho |
-| andar com controle | analógico esquerdo anda, direito gira a câmera, A ou gatilho direito corre, Y sai e volta ao barco |
-| voltar à vista normal | botão "Vista normal", tecla V ou dois cliques |
-| girar sozinho / trocar barco / esconder botões | teclas G, B e H |
+| Para | Controle | Teclado e mouse |
+|---|---|---|
+| andar na ilha / virar o barco | analógico esquerdo | WASD |
+| girar a câmera | analógico direito | arrastar o mouse ou setas |
+| acelerar o barco | RT | W |
+| frear; parado, dá ré | LT | S |
+| lançar a linha e fisgar na hora certa | X | X ou Espaço |
+| ligar e desligar a pesca automática | B | B |
+| mochila | Y | Y ou I |
+| mapa | Select | M |
+| pausa | Start | P ou Esc |
+| ação que aparece na tela (descer no cais, entrar no barco, sentar, pegar) | A | E |
+| pular | A | Espaço |
+| correr | RT ou L3 | Shift |
+| pegar ou guardar a vara a pé | LB | V |
+
+Nos menus, o analógico ou o direcional escolhe, A confirma e B volta. Trocar de barco, hora e clima, gráficos, tela cheia e o painel do rosto ficam na **Pausa**.
+A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões. Só as Ilhas do Norte têm cais para descer.
 
 ## O que tem
 
 - **12 regiões em 3D**, com os nomes e a ordem do jogo, numa volta que se fecha. Cada uma tem cor de água e paisagem próprias.
 - **Dia inteiro a cada 1 hora**, como no jogo, com as mesmas cores de céu, serras e água. "Tempo acelerado" passa rápido.
 - **Clima** automático (a mesma conta do jogo) ou escolhido: céu limpo, mar agitado, tempestade e neblina.
-- **Viagem:** recolhe a linha, navega com rastro e respingos, chega e lança. Trecho longo passa por um banco de neblina que encurta o caminho.
+- **Barco livre:** acelera, freia, dá ré, vira e encosta nas ilhas sem atravessar. **Viagem pelo mapa:** recolhe a linha, navega com rastro e respingos, chega e lança. Trecho longo passa por um banco de neblina que encurta o caminho.
 - **Filtro por cima da imagem:** brilho nos reflexos da água, no sol e nas luzes da noite (desligado, suave ou forte) e o granulado do jogo de hoje, um pouco mais forte.
 - **Visual Ultra (começa ligado):** texturas e relevo feitos por conta, árvores fractais com folhas recortadas, sombras suaves,
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
-- **Não tem (é das próximas etapas):** pesca de verdade, loja, moedas, save, pets, bichos visitantes e lendas.
+- **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A mochila guarda só o que foi pescado desde que a cena abriu.
+- **Não tem (é das próximas etapas):** som, loja, moedas, save, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
 
@@ -53,6 +60,10 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `embarque.js` | entrar e sair do barco com movimento, viagem curta até o cais e preparo da ilha aos poucos |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
+| `raso.js` | mapa do que é sólido em cada região, para o barco não atravessar |
+| `leme.js` | motor, direção, batida e piloto da viagem |
+| `pescaria.js` | pesca no barco, manual e automática, hora certa e mochila |
+| `controle.js` | botões do controle, menus pelo controle e pausa |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
 | `vida.js` | gaivotas, chuva e respingos |
 | `particulas.js` | fumaça, respingos, cachoeira, folhas, vaga-lumes, faíscas e poeira de luz |
@@ -116,7 +127,7 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Sentar (`sentar.js`):** quem desenha o banco marca o lugar com `m.assento(x, y, z, folga)`, com y no topo da tábua e a frente para +z. `{ reclina: 1 }` recosta e `{ vista: ângulo }` escolhe o lado da câmera. Bancos das próximas ilhas devem ser marcados do mesmo jeito. Precisa haver na frente um lugar livre onde ele caiba em pé.
 
-**Mãos e vara (`vara.js`):** cada momento da pesca é uma pose em `POSES` (lugar da mão, inclinação da vara, tronco) e um tempo em `DURA`. A vara encolhe nas costas e no colo. Só há movimento: o peixe é de enfeite e nada é guardado. Quando a pesca de verdade entrar, troque `sorteiaPeixe()` e avise o resultado no momento "mostra".
+**Mãos e vara (`vara.js`):** cada momento da pesca é uma pose em `POSES` (lugar da mão, inclinação da vara, tronco) e um tempo em `DURA`. A vara encolhe nas costas e no colo. Os peixes e a hora certa vêm de `pescaria.js`.
 
 **Entrar e sair do barco (`embarque.js`):** `bordo.fase` diz o momento (anda, vira, pula, firma, senta, casa; na volta: recolhe, navega, encosta, solta, levanta, volta, sobe). Ele e o pescador do barco são dois bonecos; a troca acontece com os dois na mesma pose (`bordo.casa`). Barco novo precisa de `bordo` em `BARCOS` (onde ele pisa, onde senta, tamanho e peso). Ilha nova precisa de `R.chaoAPe.vaga` com `lado` e `porta`, e água funda no caminho de `tracaRota()`. A ilha é preparada em pedaços por `prontaIlha()` e `aqueceIlha()` enquanto ele pesca, para não travar na chegada.
 
@@ -126,7 +137,11 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Entrar no barco (futuro):** reaproveitar os passos de `mexeSenta()` (vai, vira, sobe, fica, desce).
 
-**Teclas a pé:** WASD anda, Shift corre, Espaço pula, E senta, levanta, pega do chão ou volta para o barco, V tira e guarda a vara, clique lança, fisga ou recolhe. No controle: X usa a vara, LB guarda, A pula, B ou gatilho direito corre, Y faz o mesmo que o E.
+**Barco livre (`leme.js`):** `LEME` guarda força, freio, ré e velocidade máxima. `viagem.S` é o lugar na volta, `viagem.L` é o quanto saiu da rota para o lado e `bordo.g` é o rumo. O casco é medido por círculos (`circulos`) contra o mapa de `raso.js`, feito aos poucos com o desenho das ilhas; ilha nova entra sozinha.
+
+**Botões (`controle.js`):** os números ficam em `BOTOES`, com o jeito padrão (Xbox) e o genérico. Os botões principais foram escolhidos pelo dono: não trocar sem perguntar.
+
+**Pesca (`pescaria.js`):** a hora certa está em `notaDe()`, com as mesmas contas do jogo de hoje. Peixes por região em `CARDUME`.
 
 As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
 

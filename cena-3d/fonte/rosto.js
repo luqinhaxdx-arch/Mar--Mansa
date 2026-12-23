@@ -69,7 +69,7 @@ function humor(t, dt) {
 		if (aPe.senta?.fase === "fica") return c.parado > (noite ? 60 : 150) ? "sono" : roda(c.parado, 18) > 6 && bom ? "feliz" : "tranquilo"; // apreciando a vista
 		if (c.parado > (noite ? 22 : 55)) return "sono"; if (c.parado > 5 && bom && !noite && roda(c.parado - 5, 16) < 4.5) return "feliz"; return "tranquilo";
 	}
-	c.parado = 0; const e = bordo.rota ? "navega" : viagem.etapa; if (e === "lanca") return viagem.t < CHEGADA * .5 ? "esforco" : "concentrado"; if (e === "recolhe") return "concentrado";
+	c.parado = 0; const p = pescaria.e, e = bordo.rota || leme.dentro > .3 ? "navega" : viagem.etapa === "pesca" ? p : viagem.etapa; if (p === "puxa") return "esforco"; if (p === "mostra") return "feliz"; if (p === "morde") return "surpreso"; if (e === "lanca") return pescaria.t < CHEGADA * .5 ? "esforco" : "concentrado"; if (e === "recolhe") return "concentrado";
 	if (e === "navega") { c.pesca = 0; return bom ? "feliz" : molha.roupa > .45 ? "frio" : "concentrado"; }
 	c.pesca += dt; if (molha.roupa > .45) return "frio"; if (tempo.temporal > .5) return "concentrado"; if (noite && c.pesca > 30) return "sono"; const q = roda(c.pesca, 26); return q < 9 ? "concentrado" : q > 20 && bom && !noite ? "feliz" : "tranquilo";
 }

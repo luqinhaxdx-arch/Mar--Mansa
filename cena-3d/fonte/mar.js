@@ -12,7 +12,7 @@
 	const g = new J.BufferGeometry();
 	g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), g.setIndex(id);
 	poe(g, material(`varying vec3 vP; void main(){ vP=position; vP.xz+=uCentro.xz; vP.y=altura(vP.xz); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`, `
-	${GLSL_SOMBRA} uniform sampler2D uReflexo; uniform float uReflexoBom; uniform vec3 uBarco,uCasco,uBoia,uAstro,uCorAstro,uCorAgua; uniform float uForcaAgua; varying vec3 vP;
+	${GLSL_SOMBRA} uniform sampler2D uReflexo; uniform float uReflexoBom; uniform vec3 uBarco,uCasco,uBoia,uAstro,uCorAstro,uCorAgua; uniform float uForcaAgua; uniform vec2 uTrilha[16]; varying vec3 vP;
 	// linhas claras das cristas, como as faixas desenhadas do jogo, mas presas na água (não giram com a câmera)
 	float relevo(vec2 p,float esc){
 		vec2 q=p/esc; q+=.55*vec2(ruido(q*.7+uT*.05),ruido(q*.7+7.3-uT*.04));
@@ -70,11 +70,11 @@
 		c=mix(c,${hex("#edfff6")},.9*(1.-smoothstep(.0,.035,dc-.2*es*es+.02))*smoothstep(.3,.42,es));
 		c=mix(c,${hex("#c8fff1")},.5*smoothstep(.055,.0,abs(dc-.36-.22*es-.05*sin(uT*1.3)))*step(.45,es));
 		// rastro: duas ondas em V e a espuma do motor, enquanto o barco navega
-		if(uVel>.01){ float at=-q.x-uCasco.y, V=uVel; vec2 r=vec2(q.x+uVi.y,q.y); float bruma=ruido(r*vec2(.45,1.5))*.42+ruido(r*vec2(1.3,3.7))*.33+ruido(r*vec2(3.4,8.5))*.25;
-			if(at>-uCasco.y*1.7){ float lado=abs(q.y), k=max(0.,at+uCasco.y*1.55), ab=uCasco.z*.55+k*.235, fim=exp(-k*.026);
-				float fio=exp(-pow((lado-ab-.35*(bruma-.5)*min(k,4.))/(.1+k*.021),2.)); c=mix(c,mix(${hex("#effff8")},${hex("#8fc0d4")},uEscuro),smoothstep(.0,.05,bruma*.75+fio*.62-.72+.2*fim)*smoothstep(.03,.15,fio)*.9*V);
+		if(uVel>.01){ float kt=clamp(-q.x/4.5,0.,14.99); int it=int(kt); vec2 ta=uTrilha[it], tb=uTrilha[it+1]; float reto=(tb.x-ta.x)/4.5; q.y=(q.y-mix(ta.x,tb.x,smoothstep(0.,1.,fract(kt))))/sqrt(1.+reto*reto); float vale=mix(ta.y,tb.y,fract(kt)); /* o rastro segue por onde o barco passou */ float at=-q.x-uCasco.y, V=uVel; vec2 r=vec2(q.x+uVi.y,q.y); float bruma=ruido(r*vec2(.45,1.5))*.42+ruido(r*vec2(1.3,3.7))*.33+ruido(r*vec2(3.4,8.5))*.25;
+			if(at>-uCasco.y*1.7){ float lado=abs(q.y), k=max(0.,at+uCasco.y*1.55), ab=uCasco.z*.55+k*.235, fim=exp(-k*.026)*vale;
+				float fio=exp(-pow((lado-ab-.35*(bruma-.5)*min(k,4.))/(.1+k*.021),2.)); c=mix(c,mix(${hex("#effff8")},${hex("#8fc0d4")},uEscuro),smoothstep(.0,.05,bruma*.75+fio*.62-.72+.2*fim)*smoothstep(.03,.15,fio)*.9*V*vale);
 				c+=${hex("#2fb7b0")}*.35*(1.-.7*uEscuro)*exp(-pow((lado-ab*.8)/(.4+k*.06),2.))*fim*V;
-				if(at>0.){ float mei=uCasco.z*.5+at*.045, dn=1.-smoothstep(mei*.5,mei,lado); c=mix(c,${hex("#8ff0e2")}*(1.-.75*uEscuro),dn*.4*exp(-at*.03)*V);
+				if(at>0.){ float mei=uCasco.z*.5+at*.045, dn=(1.-smoothstep(mei*.5,mei,lado))*vale; c=mix(c,${hex("#8ff0e2")}*(1.-.75*uEscuro),dn*.4*exp(-at*.03)*V);
 					c=mix(c,mix(${hex("#f4fffb")},${hex("#9cc6d8")},uEscuro),smoothstep(.0,.06,dn*.5*(.35+fim*.65)+.22*exp(-at*.12)+bruma*.8-.8)*step(.001,dn)*.92*V); } }
 			c=mix(c,mix(${hex("#ffffff")},${hex("#a9cfdf")},uEscuro),V*smoothstep(.5,.0,dc)*smoothstep(-.2,.9,fx)*smoothstep(.3,.5,bruma)); }
 		float rb=length(vP.xz-uBoia.xy); for(int k=0;k<3;k++){ float a=fract(uT*.42+float(k)/3.); 
@@ -120,7 +120,7 @@ const peixes = [];
 		// só aparecem através da superfície: somem na vista rasante e quanto mais fundo, mais fracos
 		vec3 R=vP-uCam; float fundo=max(0.,-vP.y), a=smoothstep(.07,.34,-R.y/length(R))*.7*exp(-fundo*.17);
 		if(vP.y>altura(vP.xz)||a<.01) discard;
-		gl_FragColor=vec4(mix(${hex("#03384a")},${hex("#022538")},smoothstep(2.,8.,fundo))*(1.-.7*uEscuro),a*(1.-uVel)*(1.-uNevoa*.5));${FIM}}`;
+		gl_FragColor=vec4(mix(${hex("#03384a")},${hex("#022538")},smoothstep(2.,8.,fundo))*(1.-.7*uEscuro),a*max(0.,1.-uVel*5.)*(1.-uNevoa*.5));${FIM}}`;
 	const cria = (g, tam, o) => {
 		const m = material(vs, fs, { depthTest: false, depthWrite: false, stencilWrite: true, stencilFunc: 517, stencilRef: peixes.length + 1, stencilZPass: 7681, stencilFail: 7680, stencilZFail: 7680 });
 		m.uniforms = { ...U, uNado: { value: new J.Vector3(0, .13, 0) } };
@@ -137,7 +137,7 @@ function nada(t) {
 	for (const p of peixes) {
 		const a = p.fase + p.vel * t, raio = p.raio + .5 * sin(t * .21 + p.seed), s = Math.sign(p.vel);
 		p.malha.position.set(cos(a) * raio, -p.fundo + p.alto * sin(t * .5 + p.seed), sin(a) * raio * .85);
-		p.malha.rotation.y = -a - s * PI / 2 + .12 * sin(t * .7 + p.seed);
+		p.malha.visible = lonjura(p.malha.position.x, p.malha.position.z) > 2 + p.tam * .5, p.malha.rotation.y = -a - s * PI / 2 + .12 * sin(t * .7 + p.seed);
 		p.nado.set(t * (2.2 + 3.4 / sqrt(p.tam)) + p.seed, .15, 0);
 	}
 }
