@@ -7,7 +7,7 @@ let girar = pedido.has("girar"), mexeu = -99;
 const LIM = { el: [.035, 1.36], dist: [7, 60] };
 const prende = () => { quer.el = min(LIM.el[1], max(LIM.el[0], quer.el)), quer.dist = min(LIM.dist[1], max(LIM.dist[0], quer.dist)); };
 const dedos = new Map();
-tela.addEventListener("pointerdown", (e) => { if (aPe.ligado && e.pointerType === "mouse") { if (document.pointerLockElement === tela) { if (e.button === 0) usaVara(); return; } prendeMouse(); } try { tela.setPointerCapture(e.pointerId); } catch { } dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
+tela.addEventListener("pointerdown", (e) => { if (bordo.rota && document.pointerLockElement === tela) return; if (aPe.ligado && e.pointerType === "mouse") { if (document.pointerLockElement === tela) { if (e.button === 0) usaVara(); return; } prendeMouse(); } try { tela.setPointerCapture(e.pointerId); } catch { } dedos.set(e.pointerId, [e.clientX, e.clientY]), tela.classList.add("pegou"), document.body.classList.add("mexeu"); });
 tela.addEventListener("pointermove", (e) => {
 	const d = dedos.get(e.pointerId); if (!d) return;
 	const antes = dedos.size === 2 ? Math.hypot(...[0, 1].map((k) => [...dedos.values()][0][k] - [...dedos.values()][1][k])) : 0;
@@ -46,9 +46,9 @@ function posicionaCamera(dt) {
 	const s = 1 - exp(-dt * 9); for (const k in cam) cam[k] += (quer[k] - cam[k]) * s;
 	const perto = suave(26, 9, cam.dist), alto = suave(.15, .6, cam.el), estreita = min(1, camera.aspect / 1.5);
 	const D = cam.dist * (B.meia[0] > 5 ? 1.22 : 1) * (1 + .16 * camVel) / max(.55, estreita), ay = entre(entre(1.25, B.olho, perto), .6, alto), ax = entre(1.1 + B.centro, .3 + B.centro, perto) * (1 - alto);
-	const c = camera.position.set(ax + sin(cam.az) * cos(cam.el) * D, ay + sin(cam.el) * D, cos(cam.az) * cos(cam.el) * D);
+	const c = camera.position.set(bordo.x + ax + sin(cam.az) * cos(cam.el) * D, ay + sin(cam.el) * D, bordo.z + cos(cam.az) * cos(cam.el) * D);
 	c.y = max(c.y, altura(c.x, c.z) + .45 + .25 * tempo.agitado);
-	camera.lookAt(ax, ay, 0);
+	camera.lookAt(bordo.x + ax, ay, bordo.z);
 	if (pedido.has("luneta")) { const a = (num("luneta") - quer.az / GRAU) * GRAU; camera.fov = num("fov", 9), camera.updateProjectionMatrix(), camera.lookAt(c.x + sin(a) * 100, c.y + num("sobe", 2), c.z - cos(a) * 100); } // ?luneta=-18 olha as ilhas de perto, para conferir detalhe
 	camera.updateMatrixWorld();
 	U.uCam.value.copy(c);
@@ -66,17 +66,18 @@ function mede() {
 const ponta = V3(), luzB = V3();
 // em que pé está a linha: 0 = recolhida na ponta da vara, 1 = na água
 function pesca(t) {
-	const { etapa, t: s } = viagem;
+	const { etapa, t: s } = viagem, b = bordo;
+	if (b.fase) return b.fase === "recolhe" ? ["hold", min(1, b.t / PARTIDA), 1 - suave(.1, .8, b.t / PARTIDA)] : qual ? ["hold", 1, 0] : ["travel", b.rota ? min(1, b.s / b.rota.total) : 0, 0]; // nos barcos de cabine, "travel" o levaria para dentro dela: neste trecho curto ele fica no banco
 	if (etapa === "recolhe") return ["hold", min(1, s / PARTIDA), 1 - suave(.1, .8, s / PARTIDA)];
 	if (etapa === "navega") return ["travel", min(1, s / viagem.dur), 0];
 	if (etapa === "lanca") return ["cast", min(1, s / CHEGADA), suave(.3, .85, s / CHEGADA)];
 	return ["wait", (t * .1) % 1, 1];
 }
 function quadro(t, dt, seco) {
-	trabalha(primeiro || seco || viagem.etapa === "recolhe" && viagem.t > PARTIDA - .1 && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false;
-	U.uT.value = t, mede(), navega(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), molhaTudo(t, dt, seco), mexeCosta(t, dt, seco), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), flutua(dt), mexeCeu(t);
-	const v = viagem.vel, [etapa, passo1, naAgua] = pesca(t); U.uVel.value = v;
-	boiando.position.set(0, fisica.y - .17 + .05 * v, 0);
+	trabalha(primeiro || seco || viagem.etapa === "recolhe" && viagem.t > PARTIDA - .1 && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false; if (t > 14 && viagem.etapa === "pesca" && !aPe.ligado && regiaoAgora.modelo) prontaIlha(regiaoAgora, 3);
+	U.uT.value = t, mede(), navega(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), navegaBordo(seco ? 0 : dt), U.uVi.value.y += bordo.rastro, molhaTudo(t, dt, seco), mexeCosta(t, dt, seco), aqueceIlha(regiaoAgora), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), flutua(dt), mexeCeu(t);
+	const v = viagem.vel + bordo.vel, [etapa, passo1, naAgua] = pesca(t); U.uVel.value = v;
+	boiando.position.set(0, fisica.y - .17 + .05 * v, 0), boiando.rotation.set(0, 0, 0);
 	const vento = { power: .25 + .55 * tempo.temporal + .35 * v };
 	ponta.copy(barco.update(t, etapa === "wait" ? 1 : naAgua, .05 * sin(t * 2.1), v, { weather: { sea: tempo.agitado, storm: tempo.temporal, night: tempo.noite, light: tempo.escuro }, pitch: fisica.pitch, roll: fisica.roll, dp: fisica.vp, dy: fisica.vy }, etapa, passo1, 0, 9));
 	const g = barco.boat.rotation.y, bx = B.linha + .18 * sin(t * 1.29), bz = .35 + .15 * sin(t * .4), ny = altura(bx, bz) + .05 + .02 * sin(t * 3.1), pend = .55, arco = sin(PI * naAgua) * 1.5 * (etapa === "lanca" || etapa === "cast" ? 1 : .25);
@@ -84,17 +85,18 @@ function quadro(t, dt, seco) {
 	boia.position.set(entre(px, bx, naAgua), entre(ponta.y - pend - .34, ny, naAgua) + arco, entre(pz, bz, naAgua)), boia.rotation.set(.12 * sin(t * 1.7), 0, -.14 * sin(3 * t) - v * .5);
 	U.uBarco.value.set(0, 0, g), U.uBoia.value.set(bx, bz, suave(.97, 1, naAgua));
 	if (lampiao) lampiao.rotation.set(0, 0, .12 * sin(3 * t) - .34 * fisica.pitch + .2 * v);
-	if (aPe.ligado) amarra(t);
+	if (aPe.ligado) amarra(t); else if (bordo.rota) poeBarco(t);
 	boiando.updateMatrixWorld(true), barco.boat.localToWorld(luzB.set(...B.luz)), U.uLamp.value.copy(luzB), halo.position.copy(luzB), halo.visible = U.uForcaLamp.value > .01;
 	const lc = barco.boat.getObjectByName("chalana-lamp"); if (lc) lc.children[1].visible = !(lc.children[2].visible = halo.visible);
 	mexeChuva(), respingo.visible = v > .02;
-	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size) comandos(dt); mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : posicionaCamera(dt);
+	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt); else if (!dedos.size && comandos(dt).pula) apressa(); if (bordo.rota) convida({ txt: bordo.pressa > 1 ? "" : "Ir mais rápido" }); mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : bordo.rota ? cameraDeBordo(dt) : posicionaCamera(dt);
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
 	linhaAr((k, p) => aPe.ligado ? linhaDaVara(k, p) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
-	const L = U.uLuz.value; camSombra.position.set(B.centro + L.x * 14, 1.4 + L.y * 14, L.z * 14), camSombra.lookAt(B.centro, 1.4, 0);
+	{ const c = cabecaDele(); if (c) c.updateWorldMatrix(true, false), U.uCabeca.value.copy(c.matrixWorld).invert(); }
+	const L = U.uLuz.value; camSombra.position.set(bordo.x + B.centro + L.x * 14, 1.4 + L.y * 14, bordo.z + L.z * 14), camSombra.lookAt(bordo.x + B.centro, 1.4, bordo.z);
 	if (aPe.ligado) { const p = U.uDono.value; camSombra.position.copy(L).multiplyScalar(14).add(p), camSombra.lookAt(p); } // a pé, a sombra viva acompanha o pescador
-	const m = aPe.ligado ? 4 : B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
+	const m = aPe.ligado && !bordo.fase ? 4 : B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
 	cena.overrideMaterial = null, mapeiaChuva(), mexeParticulas(), modoFolha(false), sombreiaPerto(), preparaApoio();
@@ -145,7 +147,7 @@ if (pedido.has("r")) viagem.S = +pedido.get("r") * PASSO;
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)), navega(PARTIDA + .01); for (let i = 0; i < 200; i++) navega(num("indo", 5) / 200), flutua(1 / 60); camVel = viagem.vel; }
 }
-if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U, vara, cata, usaVara, pegaOuGuarda, achaAgua, achadoPerto, cataIsso, varaOcupa, boia, muda }; } // ?ape=x,z,giro,câmera para testar num ponto certo
+if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U, vara, cata, usaVara, pegaOuGuarda, achaAgua, achadoPerto, cataIsso, varaOcupa, boia, muda, bordo, barcoPerto, entraNoBarco, saiDoBarco, quadro, viagem, tracaRota, pontoDaRota, berco, apressa, boiando, barco: () => barco, cam, quer }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 if (pedido.has("retrato")) $("rosto").hidden = false, aPe.ligado && cameraAPe(1);
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;

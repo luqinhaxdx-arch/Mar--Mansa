@@ -69,11 +69,12 @@ function humor(t, dt) {
 		if (aPe.senta?.fase === "fica") return c.parado > (noite ? 60 : 150) ? "sono" : roda(c.parado, 18) > 6 && bom ? "feliz" : "tranquilo"; // apreciando a vista
 		if (c.parado > (noite ? 22 : 55)) return "sono"; if (c.parado > 5 && bom && !noite && roda(c.parado - 5, 16) < 4.5) return "feliz"; return "tranquilo";
 	}
-	c.parado = 0; const e = viagem.etapa; if (e === "lanca") return viagem.t < CHEGADA * .5 ? "esforco" : "concentrado"; if (e === "recolhe") return "concentrado";
+	c.parado = 0; const e = bordo.rota ? "navega" : viagem.etapa; if (e === "lanca") return viagem.t < CHEGADA * .5 ? "esforco" : "concentrado"; if (e === "recolhe") return "concentrado";
 	if (e === "navega") { c.pesca = 0; return bom ? "feliz" : molha.roupa > .45 ? "frio" : "concentrado"; }
 	c.pesca += dt; if (molha.roupa > .45) return "frio"; if (tempo.temporal > .5) return "concentrado"; if (noite && c.pesca > 30) return "sono"; const q = roda(c.pesca, 26); return q < 9 ? "concentrado" : q > 20 && bom && !noite ? "feliz" : "tranquilo";
 }
 const acaso = (k_) => { const x = sin(k_ * 127.1 + 11.7) * 43758.5; return x - floor(x); };
+const cabecaDele = () => aPe.ligado ? aPe.gente?.cabeca.children[0] : barco.boat.getObjectByName("fisher-head");
 function mexeRosto(t, dt, seco) {
 	const c = cara, v = c.v; c.t = t; const nome = humor(t, dt); if (nome !== c.agora) c.agora = nome, c.desde = t; const alvo_ = ROSTOS[nome], l = seco ? 1 : 1 - exp(-dt * (nome === "surpreso" ? 24 : nome === "sono" ? 3 : 10)); for (const k_ in CALMO) v[k_] += ((alvo_[k_] ?? CALMO[k_]) - v[k_]) * l;
 	const w = { ...v }, tr = v.treme;
@@ -82,7 +83,7 @@ function mexeRosto(t, dt, seco) {
 	// olhar passeia, piscada, bigode que mexe de vez em quando
 	const k_ = floor(t / 1.9), passo = suave(0, .12, t / 1.9 - k_), vivo = seco ? 0 : 1 - .6 * abs(v.arco), ox = vivo * entre(acaso(k_ - 1) - .5, acaso(k_) - .5, passo) * (acaso(k_ + 40) < .45 ? .3 : 1) * .055, oy = vivo * entre(acaso(k_ + 8) - .5, acaso(k_ + 9) - .5, passo) * .026;
 	const ciclo = t + .28 * sin(t * .7), pisca = seco ? 0 : max(0, 1 - abs(roda(ciclo, 3.9) - 1.6) * 11, acaso(floor(ciclo / 3.9)) < .3 ? 1 - abs(roda(ciclo, 3.9) - 1.95) * 11 : 0), fung = seco ? 0 : max(0, 1 - abs(roda(t, 7.3) - 4) * 3) * sin(t * 26) * .05;
-	const F = (aPe.ligado ? aPe.gente?.cabeca.children[0] : barco.boat.getObjectByName("fisher-head"))?.userData.rosto; if (!F?.ok) return;
+	const F = cabecaDele()?.userData.rosto; if (!F?.ok) return;
 	const fechado = suave(.35, .75, abs(v.arco));
 	for (const { e, bigode, bochecha, olho, sob, arco } of F.lados) {
 		const x = e * .239 + ox, y = .037 + oy, zz = frenteDoRosto(x, y) + .007; olho.position.set(x, y, zz); const ab = max(.09, v.olho * (1 - .94 * suave(0, .7, pisca))) * (1 - fechado); olho.visible = fechado < .97; olho.scale.set(entre(1, 1.12, suave(1, 1.4, v.olho)) * (ab < .3 ? 1.12 : 1), max(.02, ab), 1);

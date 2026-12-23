@@ -71,6 +71,7 @@ function molhaTudo(t, dt, seco) {
 }
 // um pé tocou o chão, ou está parado na água. pos = [x, z] de cada pé, nas medidas da ilha
 function pisou(i, x, z, t, tocou) {
+	if (bordo.piso) { molha.agua[i] = -9; return; }
 	const y = aPe.mapa.alturaEm(x, z), f = aguaEmCima(x, z, y); molha.agua[i] = f;
 	if (f > .025) { if (tocou) respinga(x, y + (f + .03) / ESCALA, z, t, .32 + .2 * aPe.corre + min(.15, f * .4), .5 + .5 * aPe.corre); molha.bota = 1, molha.linha = min(1.1, max(molha.linha, f + .06)); }
 	else if (tocou) marcaPegada(i, x, z, t, f);

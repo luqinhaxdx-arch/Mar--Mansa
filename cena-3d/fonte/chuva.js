@@ -31,7 +31,7 @@ function mapeiaChuva() {
 		}
 		U.uTeto.value = teto.alvo.texture, U.uMTeto.value.copy(teto.clip).premultiply(VIES), U.uTetoOn.value.set(1, TETO_Y[1] * ESCALA, (TETO_Y[1] - TETO_Y[0]) * ESCALA);
 	}
-	const F = U.uFoco.value; aPe.ligado ? F.copy(U.uDono.value) : F.set(B.centro, 1.2, 0); if (tempo.chuva < .02) return;
+	const F = U.uFoco.value; aPe.ligado ? F.copy(U.uDono.value) : F.set(B.centro + bordo.x, 1.2, bordo.z); if (tempo.chuva < .02) return;
 	const l = aPe.ligado ? 3 : B.meia[0] + 1.6; teto.vivo ??= new J.WebGLRenderTarget(256, 256, { type: 1015, minFilter: 1003, magFilter: 1003, generateMipmaps: false });
 	olhaDeCima(teto.clip, F.x - INCLINA[0] * F.y, F.z - INCLINA[1] * F.y, l, l, F.y - 4, F.y + 9, INCLINA), U.uTetoVivo.value = null;
 	cena.overrideMaterial = matSombra, pinta(teto.vivo, 1), cena.overrideMaterial = null, U.uTetoVivo.value = teto.vivo.texture, U.uMTetoVivo.value.copy(teto.clip).premultiply(VIES), U.uTetoY.value.set(F.y + 9, 13, 1);

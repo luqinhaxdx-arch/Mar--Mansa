@@ -7,11 +7,13 @@ const camSombra = new J.OrthographicCamera(-6, 6, 6, -6, .1, 30);
 camSombra.layers.set(1);
 const VS_PELE = `uniform float uEspelho; varying vec3 vP,vN,vCor; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`;
 J.pele.material = material(VS_PELE, `
-	${GLSL_SOMBRA} uniform vec3 uLuz; uniform float uMolhado; varying vec3 vP,vN,vCor;
+	${GLSL_SOMBRA} uniform vec3 uLuz; uniform float uMolhado; uniform mat4 uCabeca; varying vec3 vP,vN,vCor;
 	void main(){
 		if(uEspelho<0.&&vP.y<.02) discard;
 		vec3 N=normalize(vN), V=normalize(uCam-vP); if(dot(N,V)<0.) N=-N;
 		vec4 s=uMSombra*vec4(vP+N*.035,1.); float so=sombraBarco(s.xyz,.0022), ao=oclusao();
+		// no rosto, a borda da sombra do chapéu riscava a testa: ali ela vira um sombreado macio, que nasce embaixo da aba e some antes dos olhos
+		{ vec3 h=(uCabeca*vec4(vP,1.)).xyz; vec3 e=(h-vec3(0.,0.,.04))/vec3(.62,.595,.57); float r=(1.-smoothstep(1.2,1.3,dot(e,e)))*smoothstep(-.05,.2,h.z)*smoothstep(-.16,-.04,h.y)*(1.-smoothstep(.4,.46,h.y)); so=mix(so,smoothstep(.46,.1,h.y),r); }
 		// mesma receita de luz do jogo de hoje; a segunda luz é o sol do horizonte, para o barco ficar bonito também por trás
 		vec3 L2=normalize(vec3(uSol.x,.62,uSol.z)); float t=dot(N,uLuz), t2=dot(N,L2);
 		float k=clamp(.36+.17*N.y+max(.62*max(t,0.)*mix(.35,1.,so),.5*max(t2,0.))+.08*t,.19,1.25)*mix(.45,1.,ao);
@@ -29,18 +31,19 @@ const matSombra = material(`varying float vZ; void main(){ gl_Position=projectio
 	`varying float vZ; void main(){ gl_FragColor=vec4(vZ,0.,0.,1.); }`, { transparent: false });
 
 const BARCOS = [
-	{ nome: "Clássico", tipo: {}, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, luz: [-2.797, 2.035, -.42] },
-	{ nome: "Farol", tipo: { cabin: true }, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 7, olho: 1.9, luz: [.402, 4.3, -.64] },
-	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, casco: [-.9, 4.7, 1.35], meia: [6, 1.9], centro: -.9, linha: 7, olho: 1.9, luz: [.34, 2.78, .8] }
-];
+	{ nome: "Clássico", tipo: {}, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, luz: [-2.797, 2.035, -.42], bordo: { deque: [.72, .62, .05], banco: [.03, 1, .05], tam: 1, peso: 1 } },
+	{ nome: "Farol", tipo: { cabin: true }, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 7, olho: 1.9, luz: [.402, 4.3, -.64], bordo: { deque: [2.12, 1.15, 0], banco: [1.4, 1.5, .01], tam: .81, peso: .6 } },
+	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, casco: [-.9, 4.7, 1.35], meia: [6, 1.9], centro: -.9, linha: 7, olho: 1.9, luz: [.34, 2.78, .8], bordo: { deque: [2.12, 1.1, 0], banco: [1.4, 1.5, .01], tam: .81, peso: .4 } }
+]; // bordo: onde ele pisa e senta (medidas do barco), o tamanho dele ali e quanto o barco sente o pulo
 const boiando = J.grupo(); cena.add(boiando);
 let barco, qual, B, lampiao;
 const luzLamp = brilho("#ffb14e", "uForcaLamp"), halo = poe(quadrado, luzLamp, 6.2); halo.scale.setScalar(2.1);
 const fisica = { y: 0, vy: 0, pitch: 0, vp: 0, roll: 0, vr: 0 };
 function trocaBarco(i) {
+	if (bordo.fase) return;
 	qual = i % BARCOS.length, B = BARCOS[qual];
 	if (barco) boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
-	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), criaRosto(barco.boat.getObjectByName("fisher-head"));
+	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), criaRosto(barco.boat.getObjectByName("fisher-head")), barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
 	lampiao = null;
 	if (!qual) { // lampião de vidro pendurado no mastro, como no desenho de hoje
 		lampiao = J.grupo(barco.boat); const g = J.grupo(lampiao);
@@ -60,10 +63,10 @@ function limpaCostura() {
 	for (let i = 1132; i < min(1426, c.count); i++) if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
 }
 function flutua(dt) {
-	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = -.22, ca = cos(g), sa = sin(g);
-	const h = (x, z) => altura(ca * x + sa * z, -sa * x + ca * z);
+	const [L] = B.meia, l = L * .72, w = B.meia[1] * .75, g = bordo.rota ? bordo.g : RUMO_PESCA, ca = cos(g), sa = sin(g), ox = bordo.x, oz = bordo.z, vel = viagem.vel + bordo.vel;
+	const h = (x, z) => altura(ox + ca * x + sa * z, oz - sa * x + ca * z);
 	const f = h(l, 0), a = h(-l, 0), e = h(0, w), d = h(0, -w), m = h(0, 0);
-	const alvo = [.24 * (f + a) + .3 * m + .11 * (e + d) + .1 * viagem.vel, (f - a) / (2 * l) * (1 - .35 * viagem.vel) + .062 * viagem.vel, (d - e) / (2 * w) * .8];
+	const alvo = [.24 * (f + a) + .3 * m + .11 * (e + d) + .1 * vel, (f - a) / (2 * l) * (1 - .35 * vel) + .062 * vel, (d - e) / (2 * w) * .8];
 	for (let i = max(1, min(8, Math.ceil(dt * 120))), s = dt / i; i--;) {
 		fisica.vy += ((alvo[0] - fisica.y) * 52 - fisica.vy * 9) * s, fisica.y += fisica.vy * s;
 		fisica.vp += ((alvo[1] - fisica.pitch) * 38 - fisica.vp * 7.5) * s, fisica.pitch += fisica.vp * s;

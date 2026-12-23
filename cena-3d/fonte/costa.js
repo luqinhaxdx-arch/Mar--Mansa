@@ -61,9 +61,9 @@ function poeCosta(R, G, terrenos, { escala, abrigo, obstaculos }) {
 const costas = [], RITMO = () => entre(6.6, 5, tempo.agitado) - .7 * tempo.temporal; // segundos entre uma onda e outra
 function mexeCosta(t, dt, seco) {
 	const o = U.uOnda.value; o[3] = RITMO(); o[0] = pedido.has("onda") ? +pedido.get("onda") : seco ? roda(t / o[3], 64) : roda(o[0] + dt / o[3], 64);
-	let on = 0; for (const R of costas) { const fina = Q.nivel !== "leve" && aPe.ligado && aPe.regiao === R; // do barco, a malha simples dá o mesmo desenho
+	let on = 0; for (const R of costas) { const perto_ = aPe.regiao === R && (aPe.ligado || bordo.perto && !!bordo.rota), fina = Q.nivel !== "leve" && perto_; // do barco, a malha simples dá o mesmo desenho
 		 for (const m of R.costa.fina) m.visible = fina; for (const m of R.costa.simples) m.visible = !fina; if (R.longe || !R.grupo.visible) continue;
-		R.modelo.updateWorldMatrix(true, false), U.uCosta.value = R.costa.mapa, U.uMCosta.value.copy(R.modelo.matrixWorld).invert().premultiply(R.costa.quadro), on = aPe.ligado && aPe.regiao === R ? 2 : 1;
+		R.modelo.updateWorldMatrix(true, false), U.uCosta.value = R.costa.mapa, U.uMCosta.value.copy(R.modelo.matrixWorld).invert().premultiply(R.costa.quadro), on = perto_ ? 2 : 1;
 		if (on === 2) U.uCentro.value.set(R.costa.olho[0], 0, R.costa.olho[1]).applyMatrix4(R.modelo.matrixWorld), U.uCentro.value.y = 90; }
 	if (on < 2) U.uCentro.value.set(0, 0, 0); U.uCostaOn.value = on;
 }

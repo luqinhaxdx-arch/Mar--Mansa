@@ -11,7 +11,7 @@ A cena não lê nem grava o save do jogo.
 | girar a câmera | arraste com o mouse, ou setas do teclado |
 | ver de cima | arraste para baixo |
 | aproximar e afastar | roda do mouse |
-| sair do barco e andar na ilha (só nas Ilhas do Norte) | botão "Andar na ilha" ou tecla E; WASD anda, Shift corre, mouse gira a câmera, Esc solta o mouse, E volta ao barco |
+| sair do barco e andar na ilha (só nas Ilhas do Norte) | botão "Andar na ilha" ou tecla E: o barco vai até o cais e ele pula para fora; E de novo acelera a viagem; WASD anda, Shift corre, mouse gira a câmera, Esc solta o mouse, perto do barco, E entra nele; de longe, o botão "Voltar ao barco" é um atalho |
 | andar com controle | analógico esquerdo anda, direito gira a câmera, A ou gatilho direito corre, Y sai e volta ao barco |
 | voltar à vista normal | botão "Vista normal", tecla V ou dois cliques |
 | girar sozinho / trocar barco / esconder botões | teclas G, B e H |
@@ -50,6 +50,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `corpo.js` | andar, correr, morro, gestos parado, pose no ar e sentado |
 | `sentar.js` | bancos e cadeiras: achar, sentar, levantar e a câmera da vista |
 | `vara.js` | vara, pesca da praia, peixe na mão e pegar conchas e estrelas |
+| `embarque.js` | entrar e sair do barco com movimento, viagem curta até o cais e preparo da ilha aos poucos |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
@@ -116,6 +117,8 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 **Sentar (`sentar.js`):** quem desenha o banco marca o lugar com `m.assento(x, y, z, folga)`, com y no topo da tábua e a frente para +z. `{ reclina: 1 }` recosta e `{ vista: ângulo }` escolhe o lado da câmera. Bancos das próximas ilhas devem ser marcados do mesmo jeito. Precisa haver na frente um lugar livre onde ele caiba em pé.
 
 **Mãos e vara (`vara.js`):** cada momento da pesca é uma pose em `POSES` (lugar da mão, inclinação da vara, tronco) e um tempo em `DURA`. A vara encolhe nas costas e no colo. Só há movimento: o peixe é de enfeite e nada é guardado. Quando a pesca de verdade entrar, troque `sorteiaPeixe()` e avise o resultado no momento "mostra".
+
+**Entrar e sair do barco (`embarque.js`):** `bordo.fase` diz o momento (anda, vira, pula, firma, senta, casa; na volta: recolhe, navega, encosta, solta, levanta, volta, sobe). Ele e o pescador do barco são dois bonecos; a troca acontece com os dois na mesma pose (`bordo.casa`). Barco novo precisa de `bordo` em `BARCOS` (onde ele pisa, onde senta, tamanho e peso). Ilha nova precisa de `R.chaoAPe.vaga` com `lado` e `porta`, e água funda no caminho de `tracaRota()`. A ilha é preparada em pedaços por `prontaIlha()` e `aqueceIlha()` enquanto ele pesca, para não travar na chegada.
 
 **Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Eles voltam para a praia quando ele desce do barco de novo.
 

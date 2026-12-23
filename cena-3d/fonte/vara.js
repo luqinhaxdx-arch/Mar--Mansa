@@ -30,13 +30,14 @@ function criaVara(tronco) {
 	let pai = g; vara.gomos = Array.from({ length: GOMOS }, (_, i) => { const s = J.grupo(pai), q = massa(80 + i), a = .037 - .0046 * i; q.tubo([[0, 0, 0], [0, GOMO, 0]], (t) => a - .003 * t, i % 2 ? PRETO : "#c8413b", 7); q.em(0, GOMO - .015, 0, () => q.aro(a - .001, .008, OURO, { n: 9, lados: 5 }), { rx: PI / 2 }); q.em(0, GOMO - .015, a + .026 - .002 * i, () => q.aro(.026 - .002 * i, .006, OURO, { n: 9, lados: 4 }), { rx: PI / 2 }); solta(s, q); return pai = s; });
 	vara.fim = J.grupo(pai), vara.fim.position.y = GOMO;
 }
-const PEIXES = [["#3f8fb0", "#2f7394", 1], ["#eda63f", "#d0812c", .92], ["#df6150", "#b9453c", 1.12]], peixesDele = [];
+// cor, cor das listras, tamanho e peso: 0 = comum, 1 = enorme (ele se joga para trás, treme e demora mais)
+const PEIXES = [["#3f8fb0", "#2f7394", 1, 0], ["#eda63f", "#d0812c", .92, 0], ["#df6150", "#b9453c", 1.12, 0], ["#4f7f8c", "#355f70", 1.6, 1]], peixesDele = [];
 function criaPeixe(i) { // nadando para +x, com 60 cm
-	const [c, c2, s] = PEIXES[i], m = massa(90 + i), g = J.grupo(), cx = J.grupo(g); m.em(0, 0, 0, () => {
+	const [c, c2, s, peso] = PEIXES[i], m = massa(90 + i), g = J.grupo(), cx = J.grupo(g); m.em(0, 0, 0, () => {
 		m.bola(.27, .135, .085, c, { n: 12, q: 0, onde: (d) => 1 - .18 * max(0, -d[0]) }), m.em(.03, -.028, 0, () => m.bola(.225, .112, .08, "#f6ead2", { n: 11, q: 0 })); m.em(.18, .035, 0, () => { for (const e of [-1, 1]) m.em(0, 0, e * .054, () => { m.bola(.036, .036, .02, "#fffaf0", { n: 7, q: 0 }), m.em(.006, 0, e * .012, () => m.bola(.02, .022, .014, "#20313a", { n: 6, q: 0 })); }); });
 		for (let k = 0; k < 3; k++) m.em(-.02 - k * .075, .02, 0, () => m.bola(.016, .085 - .014 * k, .086 - .014 * k, c2, { n: 7, q: 0 })); m.recorte([[.1, .1], [.02, .21], [-.1, .19], [-.15, .08]], .022, c2), m.recorte([[.02, -.1], [-.05, -.18], [-.09, -.09]], .02, c2); for (const e of [-1, 1]) m.em(.05, -.03, e * .085, () => m.recorte([[.03, .02], [-.1, .05], [-.12, -.03], [0, -.03]], .014, c2), { ry: -e * .5 });
 	}, { s }); solta(cx, m);
-	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); solta(cauda, q); return { g, cx, cauda, s };
+	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); solta(cauda, q); return { g, cx, cauda, s, peso };
 }
 const sorteiaPeixe = () => { const i = vara.vez++ % PEIXES.length; return peixesDele[i] ??= criaPeixe(i); };
 // achados: { x, z, tipo, cor } em R.chaoAPe.achados. Voltam para a praia na próxima vez que ele descer do barco
@@ -72,11 +73,11 @@ function achaAgua() {
 	return null;
 }
 // tecla V: tira das costas ou guarda. Clique (ou o botão da tela): lança, recolhe, fisga
-function pegaOuGuarda() { if (!aPe.ligado || aPe.senta || cata.A) return; if (vara.estado === "costas") muda("pega"); else if (vara.estado === "segura") muda("guarda"); else if (vara.estado === "espera") muda("recolhe"); }
+function pegaOuGuarda() { if (!aPe.ligado || bordo.fase || aPe.senta || cata.A) return; if (vara.estado === "costas") muda("pega"); else if (vara.estado === "segura") muda("guarda"); else if (vara.estado === "espera") muda("recolhe"); }
 function usaVara() {
-	if (!aPe.ligado || aPe.senta || aPe.ar || cata.A) return; const V = vara;
+	if (!aPe.ligado || bordo.fase || aPe.senta || aPe.ar || cata.A) return; const V = vara;
 	if (V.estado === "costas") return muda("pega"); if (V.estado === "espera") return muda("recolhe");
-	if (V.estado === "belisca") { muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = sorteiaPeixe(), V.dura = 2.4 + 1.5 * acaso(V.vez + 3); return; }
+	if (V.estado === "belisca") { muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = sorteiaPeixe(), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
 	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5); }
 }
 function limpaMaos() { const V = vara; V.estado = "costas", V.t = V.tira = V.colo = 0, Object.assign(V.v, POSES.segura, { abre: 0 }), V.alvo = V.mira = V.agua = null; for (const p of peixesDele) if (p) p.g.visible = false; V.peixe = null, uForcaAnel.value = 0, uGotaT.value = 9; cata.A = null; for (const A of aPe.regiao?.chaoAPe.achados || []) A.g && poeNaAreia(A); convidaVara(); }
@@ -99,22 +100,23 @@ function mexeVara(t, dt) {
 	else if (e === "fisga" && T_ > DURA.fisga) muda("briga"); else if (e === "briga" && T_ > V.dura) muda("puxa"), V.de.copy(V.boia), jogaGotas(V.boia);
 	else if (e === "puxa" && T_ > DURA.puxa) muda("mostra"), V.mira = V.vista ? aPe.az - .25 : aPe.giro; else if (e === "mostra" && T_ > DURA.mostra) muda("sacola"); else if (e === "sacola" && T_ > DURA.sacola) V.peixe.g.visible = false, V.peixe = null, V.mira = null, muda("segura");
 	else if (e === "recolhe" && T_ > DURA.recolhe) V.alvo = V.mira = null, muda("segura"); if (e === "recolhe" && !T_) V.de.copy(V.boia);
-	e = V.estado; const u = V.t, briga = e === "briga" ? 1 : 0, puxao = briga * (.5 + .5 * sin(u * 5.1)) * (.6 + .4 * sin(u * 13));
+	e = V.estado; const u = V.t, briga = e === "briga" ? 1 : 0, puxao = briga * (.5 + .5 * sin(u * 5.1)) * (.6 + .4 * sin(u * 13)), pesa = V.pesa = entre(V.pesa || 0, (V.peixe?.peso || 0) * ({ fisga: 1, briga: 1, puxa: .7, mostra: .45 }[e] || 0), dt ? 1 - exp(-dt * 6) : 1), treme = pesa * (briga ? .016 : .004) * sin(t * 41);
 	// a pose da frente vai atrás da pose do momento
 	const P = POSES[e === "sacola" ? "mostra" : e === "recolhe" || e === "belisca" ? "espera" : POSES[e] ? e : "segura"], v = V.v, corre_ = aPe.ar ? 1 : suave(.2, .7, aPe.ritmo), l = dt ? 1 - exp(-dt * (e === "lanca" && u > .3 ? 6 : P.r)) : 1; for (const k_ in P) if (k_ !== "r") v[k_] += (P[k_] - v[k_]) * l;
 	const abre = (e === "pega" || e === "guarda" || e === "costas" ? 0 : 1) * entre(v.abre, .42, e === "segura" ? corre_ : 0) * (1 - suave(.02, .3, V.colo)); V.abre = dt ? entre(V.abre || 0, abre, 1 - exp(-dt * 13)) : abre;
-	V.colo = S ? S.w : 0; const colo = suave(.1, .85, V.colo), tira = suave(0, 1, V.tira), passo_ = sin(aPe.passo * 2) * aPe.ritmo;
-	let p = V3(v.px, v.py + .02 * passo_ + .012 * sin(t * 1.7), v.pz), q = giroDe(v.rx + .05 * passo_ + .015 * sin(t * 1.3) + .09 * puxao + (e === "lanca" ? -.0 : 0), v.ry + briga * .28 * sin(u * 2.2), v.rz + (e === "lanca" ? .3 * sin(PI * min(1, u / .3)) : 0));
+	V.colo = S ? S.w * (1 - bordo.casa) : 0; const colo = suave(.1, .85, V.colo), tira = suave(0, 1, V.tira), passo_ = sin(aPe.passo * 2) * aPe.ritmo;
+	let p = V3(v.px + treme, v.py + .02 * passo_ + .012 * sin(t * 1.7) + treme * .7 - .06 * pesa * briga, v.pz), q = giroDe(v.rx + .05 * passo_ + .015 * sin(t * 1.3) + .09 * puxao + (e === "lanca" ? -.0 : 0), v.ry + briga * .28 * sin(u * 2.2), v.rz + (e === "lanca" ? .3 * sin(PI * min(1, u / .3)) : 0));
 	const desloca = (A, qa, w, meio) => { if (w <= 0) return; if (w >= 1) { p = A, q = qa; return; } const a = (1 - w) ** 2, b = 2 * w * (1 - w), c = w * w; p = V3(p.x * a + meio.x * b + A.x * c, p.y * a + meio.y * b + A.y * c, p.z * a + meio.z * b + A.z * c), q = q.slerp(qa, w); };
 	desloca(V3(-.37, .4, -.47), giroDe(0, PI, 1.02), 1 - tira, V3(-1.0, .62, -.05)); desloca(V3(-.29, .31, .42), giroDe(0, 0, -PI / 2), colo, V3(tira > .5 ? -.6 : -1.15, .5, tira > .5 ? .5 : 0));
+	if (bordo.casa > 0) { const [pb, qb] = varaDoBarco(); desloca(pb, qb, bordo.casa, V3(-.75, .75, .55)); } V.g.scale.setScalar(1 + .22 * bordo.casa);
 	V.g.position.copy(p), V.g.quaternion.copy(q);
 	// a vara verga com o peso na ponta e chicoteia no lançamento
-	const verga = molaVai(V.verga, e === "fisga" ? 1.2 : briga ? .95 + .4 * puxao : e === "puxa" ? .5 : e === "belisca" ? .2 + .3 * max(0, sin(u * 17)) : e === "arma" ? -.1 : .07 * V.abre, 3.1, .3, dt); V.gomos.forEach((s, i) => { s.position.y = i ? entre(.045, GOMO - .02, V.abre) : CABO; s.rotation.x = verga * V.abre * (.35 + i * .26) / 6; });
-	if (briga || e === "recolhe") V.manivela += dt * (e === "recolhe" ? 17 : 11 * (1 - .8 * puxao)); V.mv.rotation.x = V.manivela;
+	const verga = molaVai(V.verga, e === "fisga" ? 1.2 : briga ? .95 + .4 * puxao + .5 * pesa : e === "puxa" ? .5 : e === "belisca" ? .2 + .3 * max(0, sin(u * 17)) : e === "arma" ? -.1 : .07 * V.abre + .75 * bordo.casa, 3.1, .3, dt); V.gomos.forEach((s, i) => { s.position.y = i ? entre(.045, GOMO - .02, V.abre) : CABO; s.rotation.x = verga * V.abre * (.35 + i * .26) / 6; });
+	if (briga || e === "recolhe") V.manivela += dt * (e === "recolhe" ? 17 : 11 * (1 - .8 * puxao) * (1 - .55 * pesa)); V.mv.rotation.x = V.manivela;
 	// tronco acompanha; as mãos agarram
-	const fora = V.tira * (1 - colo), lean = v.lean * fora, gira = v.gira * fora; G.tronco.rotation.x += lean, G.tronco.rotation.y += gira, G.cabeca.rotation.x -= lean * .7, G.cabeca.rotation.y -= gira * .8; V.baixa = v.baixa * fora - .05 * puxao;
+	const fora = V.tira * (1 - colo), lean = (v.lean - pesa * (briga ? .2 + .1 * puxao : .08)) * fora, gira = v.gira * fora; G.tronco.rotation.x += lean, G.tronco.rotation.y += gira, G.cabeca.rotation.x -= lean * .7, G.cabeca.rotation.y -= gira * .8; V.baixa = v.baixa * fora - .05 * puxao - pesa * (briga ? .1 : .04);
 	if (e === "espera" || e === "belisca" || briga) G.cabeca.rotation.x += .1;
-	const naMao = e === "pega" ? suave(0, .3, V.tira) + 0 : e === "guarda" ? suave(0, .25, V.tira) : e === "costas" ? 0 : 1, dir = max(naMao, sin(PI * colo) * (V.colo > 0 && V.colo < 1 ? 1 : 0)), esq = v.esq * V.tira * (1 - colo);
+	const naMao = e === "pega" ? suave(0, .3, V.tira) + 0 : e === "guarda" ? suave(0, .25, V.tira) : e === "costas" ? 0 : 1, dir = max(naMao, sin(PI * colo) * (V.colo > 0 && V.colo < 1 ? 1 : 0)), esq = max(v.esq * (1 - colo), suave(.4, 1, bordo.casa)) * V.tira;
 	if (dir > 0) levaMao(G.bracos[1], p, V3(-1, -.35, -.55), dir, .22);
 	if (esq > .01) { const m_ = V3(.125, .2, .14); m_.y += .075 * cos(V.manivela), m_.z += .075 * sin(V.manivela); levaMao(G.bracos[0], m_.applyQuaternion(q).add(p), V3(1, -.5, -.4), esq, .26); }
 	mostraPeixe(t, dt, e, u), mexeCata(t, dt);
@@ -163,7 +165,7 @@ function mexeCata(t, dt) {
 
 // ---------- o botão da vara na tela
 function convidaVara() {
-	const V = vara, e = V.estado, b = $("bVara"); if (!b) return; let tecla = "", txt = ""; if (aPe.ligado && !aPe.senta && !aPe.ar && !cata.A) { if (e === "costas") V.agua && ([tecla, txt] = ["V", "Pegar a vara"]); else if (e === "segura") [tecla, txt] = V.agua ? ["Clique", "Lançar"] : ["V", "Guardar a vara"]; else if (e === "espera") [tecla, txt] = ["Clique", "Recolher"]; else if (e === "belisca") [tecla, txt] = ["Clique", "Fisgar!"]; }
+	const V = vara, e = V.estado, b = $("bVara"); if (!b) return; let tecla = "", txt = ""; if (aPe.ligado && !bordo.fase && !aPe.senta && !aPe.ar && !cata.A) { if (e === "costas") V.agua && ([tecla, txt] = ["V", "Pegar a vara"]); else if (e === "segura") [tecla, txt] = V.agua ? ["Clique", "Lançar"] : ["V", "Guardar a vara"]; else if (e === "espera") [tecla, txt] = ["Clique", "Recolher"]; else if (e === "belisca") [tecla, txt] = ["Clique", "Fisgar!"]; }
 	if (txt === convidaVara.txt) return; convidaVara.txt = txt, b.hidden = !txt; if (txt) b.querySelector("kbd").textContent = tecla, b.querySelector("span").textContent = txt; b.classList.toggle("ja", e === "belisca");
 }
 function olhaAgua(dt) { const V = vara; V.olha = (V.olha || 0) - dt; if (V.olha > 0) return; V.olha = .2; V.agua = V.estado === "costas" || V.estado === "segura" ? achaAgua() : null; }
