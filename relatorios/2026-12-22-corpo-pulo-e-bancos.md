@@ -29,7 +29,7 @@
 | Ultra | 5,49 / 5,47 ms | 6,18 / 6,18 ms |
 
 ## Pendências
-- O sentar é por trás do E; ainda não há botão de pulo para tela de toque.
+- Ainda não há botão de pulo para tela de toque; o de sentar já funciona com toque ou clique.
 - Saltando de um barranco alto ele cai sem se machucar, só faz cara de surpresa.
 - A borda serrilhada da manga dele no barco continua.
 - Não testado num PC fraco de verdade, no Edge, no celular nem com controle físico.
