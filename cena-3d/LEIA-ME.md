@@ -40,7 +40,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Computador do porão:** abre a Loja do Porto, com melhorias, varas, barcos e cores de barco. As varas compradas ficam na parede, onde ele troca de vara. Os barcos comprados ficam amarrados na enseada, e o escolhido vai para a vaga dourada.
 - **Só fora de casa:** a vara some ao entrar e volta ao sair; a cadeira de mochila só abre do lado de fora.
 - **Versão de teste:** moedas infinitas e nada exige peixes pescados. Em Pausa, "Moedas: infinitas" troca para contar de verdade. **No lançamento:** trocar `VERSAO_DE_TESTE` para `false` em `fonte/moedas.js` e montar de novo. Os botões de teste somem e todos começam do zero, mesmo quem tiver progresso salvo do teste. "Testar barco" troca o barco sem comprar.
-- **Não tem (é das próximas etapas):** som, laguinho de treino, troféus, pets, bichos visitantes e lendas.
+- **Não tem (é das próximas etapas):** som, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
 
@@ -84,11 +84,13 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `moveisporao.js` | móveis e enfeites do porão |
 | `aquario.js` | o tanque, os peixes nadando, o viveiro do barco e o painel |
 | `icones.js` | desenhos da loja e do baú |
-| `moedas.js` | moedas, quanto cada peixe rende e todos os preços (`PRECOS`; os provisórios têm a palavra "teste") |
+| `moedas.js` | moedas, quanto cada peixe rende e todos os preços (`PRECOS`, aprovados pelo dono) |
 | `baus.js` | os dois baús e o que está guardado |
 | `limpeza.js` | o aquário que suja e a limpeza |
 | `frota.js` | barcos amarrados na enseada e as fotos deles na loja |
 | `computador.js` | o computador, a loja e a parede das varas |
+| `trofeus.js` | as dez famílias de troféus, a estante do porão e a prateleira da sala (metas em `FAMILIAS`) |
+| `laguinho.js` | o laguinho perto da casa e o treino da fisgada (lugar e tamanho em `LAGO`) |
 | `chama.js` | botão da ação em cima do objeto e as bolinhas do que está perto |
 | `guarda.js` | salvar e lembrar |
 | `cena.js` | câmera, quadro a quadro, mapa e botões |

@@ -1,6 +1,6 @@
 // ======================================================== moedas: o que cada peixe paga, a carteira, a moedinha em 3D e a tabela de preços
 // O ganho segue as contas do jogo original: raridade × fisgada × sequência de perfeitas × caixa de gelo × barco. Peixe comum sempre paga pelo menos 1.
-// PRECOS é o único lugar com preços. "do jogo" = igual ao jogo original; "teste" = provisório, esperando o sim do dono.
+// PRECOS é o único lugar com preços. "do jogo" = igual ao jogo original; "aprovado" = novo, aprovado pelo dono em 24/12/2026.
 // NO LANÇAMENTO: trocar para false. Some o dinheiro infinito e os botões de teste, e tudo o que foi salvo na versão de teste é ignorado: todos começam do zero.
 const VERSAO_DE_TESTE = true;
 const PRECOS = {
@@ -9,10 +9,10 @@ const PRECOS = {
 	linha: [[25, 150], [150, 500], [350, 1500], [700, 4000], [1200, 10000]], // do jogo
 	molinete: [[20, 120], [120, 400], [300, 1200], [600, 3500], [1000, 9000]], // do jogo
 	gelo: Array.from({ length: 150 }, (_, i) => [500, Math.round(300 * 1.18 ** i)]), // do jogo
-	limpar: [30, 70], // teste: aquário pequeno e grande
-	aquario: [0, 500], // teste: o que custa chegar a cada tamanho
-	varas: [0, 150, 400, 1000], // teste: Tradicional, Bambu, Coral, Estelar
-	cascos: [0, 250, 250, 250, 400, 600] // teste: Clássico, Oceano, Cereja, Menta, Pôr do sol, Meia-noite
+	limpar: [30, 70], // aprovado: aquário pequeno e grande
+	aquario: [0, 500], // aprovado: o que custa chegar a cada tamanho
+	varas: [0, 150, 400, 1000], // aprovado: Tradicional, Bambu, Coral, Estelar
+	cascos: [0, 250, 250, 250, 400, 600] // aprovado: Clássico, Oceano, Cereja, Menta, Pôr do sol, Meia-noite
 };
 const VALE_PEIXE = [.8, 1.6, 5, 14], VALE_NOVA = [5, 8, 15, 30], VALE_BARCO = [1, 1.5, 1.75];
 const bolsa = { moedas: 0, sobra: 0, barcos: [true, false, false], varas: [true, false, false, false], vara: 0, cascos: [true, false, false, false, false, false], casco: 0, nivel: { isca: 0, linha: 0, molinete: 0, gelo: 0 }, infinito: !location.search.includes("moedas=contar") }; // infinito: só vale na versão de teste; compra sem gastar e sem exigir peixes pescados
