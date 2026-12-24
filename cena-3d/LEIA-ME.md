@@ -149,6 +149,10 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças. A câmera (`cameraLar()`) nunca sai da casa: encolhe antes das paredes (`DIVISAS`) e dos móveis altos (`ALTOS`) desliza para o lado mais aberto (`desvioLivre()`) e sobe quando falta espaço. O tamanho da casa está em `LAR.meio`, `LAR.alto`, `caixa` e `DIVISAS`. Mudou uma parede ou um móvel alto de lugar, mude também nessas listas. Outro cenário com carregamento usa `trocaCenario(texto, faz)`.
 `?casa=x,z,giro,câmera,altura` abre lá dentro (`?casa` sozinho abre na porta).
 
+**Móveis (`moveis.js`):** `moveisDaCasa()` tem o que fica no chão e `paredesDaCasa()` o que fica pendurado. Peça baixa vira obstáculo sozinha. Deixe livre a frente do que abre.
+
+**Casa viva (`larvivo.js`):** as janelas são desenhadas com a cena de fora, por `pintaJanela()`, cada uma no recorte exato de quem olha; `TAM_VISTA` tem o tamanho e o ritmo por qualidade. A televisão usa `previsao()`, com a mesma conta do clima. As conchas mudam em `LUGARES`. A foto do recorde sai de `tiraFoto()`; o quadro, a prateleira e o relógio têm o lugar em `LAR`. A foto é guardada à parte, com `-foto` no nome.
+
 **Salvar (`guarda.js`):** grava sozinho a cada 10 segundos, ao pescar, ao pegar concha, ao trocar de cenário e ao fechar. Com qualquer coisa no endereço nada é lido nem gravado, para os testes saírem iguais; `?salvar=nome` usa um guardado à parte. Guardado estragado é ignorado. A escolha dos gráficos ainda não é guardada.
 
 **Boca:** desligada a pedido do dono. Para voltar, `BOCA = true` em `rosto.js`.

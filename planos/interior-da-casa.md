@@ -1,6 +1,6 @@
 # Plano: interior da casa e porão do aquário
 
-Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. O lote 1 foi construído em 24/12/2026. Depois do teste do dono: câmera sempre dentro da casa, sem portas no quarto e no banheiro, móveis de abrir sempre com a frente livre, cômodos e teto maiores com os mesmos móveis. No lote 2 entra também mais detalhe nas formas dos móveis.
+Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. O lote 1 foi construído em 24/12/2026. Depois do teste do dono: câmera sempre dentro da casa, sem portas no quarto e no banheiro, móveis de abrir sempre com a frente livre, cômodos e teto maiores com os mesmos móveis. O lote 2 foi construído em 24/12/2026, com mais detalhe nas formas dos móveis; o quadro do maior peixe ficou na parede da televisão. Falta o teste do dono.
 
 ## O que o dono definiu
 - A casa é um cenário separado. Perto da porta aparece "Entrar na casa", o botão A abre e a tela de carregamento leva para dentro. Descer para o porão tem outro carregamento.

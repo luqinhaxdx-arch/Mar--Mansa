@@ -19,14 +19,14 @@ const CARDUME = [ // por região: nome, raridade, menor e maior peso em quilos. 
 const notaDe = (r) => { const d = abs(r - .55); return r < 0 || r >= 1 ? 0 : d <= .1 ? 4 : d <= .24 ? 3 : 2; }, FALA = { 4: "Fisgada perfeita!", 3: "Boa fisgada!", 2: "Fisgou!" };
 const pescaria = { e: "livre", t: 0, dur: 0, auto: false, combo: 0, peixe: null, info: null, espera: 0, erros: 0, ponta: V3(), de: V3(), perto: 0 };
 const linhaFora = () => pescaria.e === "lanca" || pescaria.e === "espera" || pescaria.e === "morde" || pescaria.e === "puxa" || pescaria.e === "recolhe", podeGuiar = () => pescaria.e === "livre" || pescaria.e === "mostra", passaPesca = (e, dur = 0) => { pescaria.e = e, pescaria.t = 0, pescaria.dur = dur; };
-const mochila = { peixes: new Map(), conchas: { estrela: 0, concha: 0, buzio: 0 }, total: 0, perfeitas: 0 };
+const mochila = { peixes: new Map(), conchas: { estrela: 0, concha: 0, buzio: 0 }, total: 0, perfeitas: 0, maior: null }; // maior: { nome, kg, raro, dia, foto }, para o quadro da casa
 // que peixe veio: fisgada melhor e sequência de perfeitas puxam a sorte para os raros e os pesados
 function sorteiaPescado(nota, praia) {
 	const f = nota === 4 ? 2 * (1 + .1 * min(10, max(0, pescaria.combo - 1))) : nota === 3 ? 1.5 : 1, P = [100, 26 * f, 6 * f, 2 * f], L = CARDUME[regiaoAgora.id].filter((p) => !praia || p.de < 1.5 && p.raro < 3), n = [0, 0, 0, 0]; for (const p of L) n[p.raro]++;
 	let s = Math.random() * L.reduce((a, p) => a + P[p.raro] / n[p.raro], 0); const p = L.find((q) => (s -= P[q.raro] / n[q.raro]) < 0) || L[0], teto = min(p.ate, max(p.de * 3, praia ? 9 : 45)); return { ...p, kg: p.de + (teto - p.de) * Math.random() ** (nota === 4 ? 1.05 : 1.6) };
 }
 const pesoTxt = (kg) => kg < 1 ? `${Math.max(1, Math.round(kg * 1000))} g` : `${kg.toFixed(kg < 10 ? 2 : 1).replace(".", ",")} kg`;
-function guardaPeixe(p) { const m = mochila.peixes.get(p.nome) || { ...p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++; mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
+function guardaPeixe(p) { const m = mochila.peixes.get(p.nome) || { ...p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p); mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
 const COR_PEIXE = (nome) => { let h = 7; for (const c of nome) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
 const corpoDoPeixe = (p) => p.kg > 9 ? 3 : [0, 1, 2, 4, 5, 6][COR_PEIXE(p.nome) % 6]; // modelo de enfeite: a cor é sempre a mesma para cada espécie
 const anotaNota = (nota) => { nota === 4 ? (pescaria.combo++, mochila.perfeitas++) : pescaria.combo = 0; return FALA[nota] + (nota === 4 && pescaria.combo > 1 ? ` ×${pescaria.combo}` : ""); };
