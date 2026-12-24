@@ -116,15 +116,17 @@ const peixes = [];
 		const g = new J.BufferGeometry(); g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), g.setIndex(id); return g;
 	};
 	const comum = molde(1, .62), alto = molde(1.35, .5), grande = molde(.88, .8, true);
-	const vs = `uniform vec3 uNado; varying vec3 vP; void main(){ vec3 p=position; float f=.5-p.x; p.z+=sin(uNado.x-f*4.5)*uNado.y*f*f; vP=(modelMatrix*vec4(p,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
+	const vs = `uniform vec3 uNado; varying vec3 vP; void main(){ vec3 p=position; float f=.5-p.x; p.z+=sin(uNado.x-f*4.5)*uNado.y*f*f; vP=(modelMatrix*vec4(p,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
+		// vale a distância do ponto da água por onde ele é visto: cais, barco e gente na frente tampam o peixe, a água não
+		vec3 R=vP-uCam; if(R.y<-.01&&uCam.y>.6){ float k=clamp((uCam.y-.55)/-R.y,0.,1.); vec4 s=projectionMatrix*viewMatrix*vec4(uCam+R*k*.985,1.); gl_Position.z=s.z/s.w*gl_Position.w; } }`;
 	const fs = `uniform vec3 uNado; varying vec3 vP; void main(){
 		// só aparecem através da superfície: somem na vista rasante e quanto mais fundo, mais fracos
 		vec3 R=vP-uCam; float fundo=max(0.,-vP.y), a=smoothstep(.07,.34,-R.y/length(R))*.7*exp(-fundo*.17);
 		if(vP.y>altura(vP.xz)||a<.01) discard;
-		gl_FragColor=vec4(mix(${hex("#03384a")},${hex("#022538")},smoothstep(2.,8.,fundo))*(1.-.7*uEscuro),a*max(0.,1.-uVel*5.)*(1.-uNevoa*.5));${FIM}}`;
+		gl_FragColor=vec4(mix(${hex("#03384a")},${hex("#022538")},smoothstep(2.,8.,fundo))*(1.-.7*uEscuro),a*max(0.,1.-uVel*5.)*(1.-uNevoa*.5)*uNado.z);${FIM}}`;
 	const cria = (g, tam, o) => {
-		const m = material(vs, fs, { depthTest: false, depthWrite: false, stencilWrite: true, stencilFunc: 517, stencilRef: peixes.length + 1, stencilZPass: 7681, stencilFail: 7680, stencilZFail: 7680 });
-		m.uniforms = { ...U, uNado: { value: new J.Vector3(0, .13, 0) } };
+		const m = material(vs, fs, { depthTest: true, depthWrite: false, stencilWrite: true, stencilFunc: 517, stencilRef: peixes.length + 1, stencilZPass: 7681, stencilFail: 7680, stencilZFail: 7680 });
+		m.uniforms = { ...U, uNado: { value: new J.Vector3(0, .13, 1) } };
 		const malha = poe(g, m, 4); malha.scale.setScalar(tam); peixes.push({ malha, nado: m.uniforms.uNado.value, tam, ...o });
 	};
 	const r = J.sorteio(903);
@@ -138,8 +140,9 @@ function nada(t) {
 	for (const p of peixes) {
 		const a = p.fase + p.vel * t, raio = p.raio + .5 * sin(t * .21 + p.seed), s = Math.sign(p.vel);
 		p.malha.position.set(cos(a) * raio, -p.fundo + p.alto * sin(t * .5 + p.seed), sin(a) * raio * .85);
-		p.malha.visible = lonjura(p.malha.position.x, p.malha.position.z) > 2 + p.tam * .5, p.malha.rotation.y = -a - s * PI / 2 + .12 * sin(t * .7 + p.seed);
-		p.nado.set(t * (2.2 + 3.4 / sqrt(p.tam)) + p.seed, .15, 0);
+		const folga = p.tam > 2 ? 5 + p.tam * 2.6 : 2 + p.tam * 1.4, some = suave(folga, folga + 4, lonjura(p.malha.position.x, p.malha.position.z)); // no raso ele vai sumindo: tubarão só no fundo, longe da areia
+		p.malha.visible = some > .01, p.malha.rotation.y = -a - s * PI / 2 + .12 * sin(t * .7 + p.seed);
+		p.nado.set(t * (2.2 + 3.4 / sqrt(p.tam)) + p.seed, .15, some);
 	}
 }
 

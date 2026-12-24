@@ -32,5 +32,11 @@ Controle de verdade, computador fraco, Edge e celular.
 - No porão, em lugares apertados, a câmera ainda chega bem perto do pescador.
 - Se o pescador senta onde o gatinho dorme, os dois ficam bem próximos por um instante, até ele sair.
 
+## Correção depois do teste do dono
+- O tubarão e os outros peixes nadavam em volta do barco sem olhar o fundo, e com o barco no cais apareciam na beira da areia. Agora somem aos poucos ao chegar no raso, e tubarão só aparece longe da praia.
+- Um peixe podia ser desenhado por cima das tábuas do cais. Agora cais, barco e pescador tampam os peixes.
+
+O lote 3 foi aprovado em 24/12/2026.
+
 ## Falta
 Lote 4: chegada na porta num dia de chuva e dar peixinho. Lote 5: seguir o pescador e viajar no barco. O ronronar entra na etapa do som.
