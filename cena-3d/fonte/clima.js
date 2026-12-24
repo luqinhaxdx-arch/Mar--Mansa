@@ -37,7 +37,7 @@ function passaTempo(dt, seco) {
 	CORES.serra.forEach(([d, e, i], k) => linear(U.uSerra.value[k], mist(mist(d, e, E), i, L)));
 	for (const [u, k] of [["uCorAstro", "astro"], ["uCorIlha", "ilha"], ["uCorBruma", "bruma"], ["uCorNevoa", "nevoa"], ["uCorNuvem", "nuvem"]]) linear(U[u].value, cor4(CORES[k]));
 	U.uHora.value.set(N, E, T), U.uEscuro.value = L, U.uAgitado.value = tempo.agitado, U.uChuva.value = tempo.chuva;
-	U.uNevoa.value = max(tempo.nevoa, viagem.nevoa), U.uBanco.value = viagem.nevoa > 0 ? viagem.nevoa ** 3 : 0, U.uRaio.value.x = tempo.clarao;
+	U.uNevoa.value = tempo.nevoa, U.uRaio.value.x = tempo.clarao;
 	// o sol nasce à esquerda e se põe à direita da vista normal, sempre baixo como no desenho do jogo
 	const alt = sin((h - 6) / 24 * 2 * PI), dir = (v, fi, el) => v.set(sin(fi * GRAU) * cos(el * GRAU), sin(el * GRAU), -cos(fi * GRAU) * cos(el * GRAU));
 	dir(U.uSol.value, -8 + 2.2 * (h - 9.35), 2 + 5.9 * alt), dir(U.uLua.value, -13 + 1.9 * roda(h - 18, 24), 3.4 + 3.4 * max(-.5, -alt));

@@ -148,26 +148,21 @@ function trabalha(prazo) { // prazo em milésimos de segundo; Infinity termina n
 function refazObra() { obra = null; }
 
 // ======================================================== viagem
-const viagem = { S: NO_MAR[0][0], L: NO_MAR[0][1], via: null, feito: 0, pula: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, nevoa: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
+const viagem = { S: NO_MAR[0][0], L: NO_MAR[0][1], via: null, feito: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
 let regiaoAgora = REGIOES[0];
 const PARTIDA = 1.7, CHEGADA = 1.9;
 const noMeio = (i) => distancia(REGIOES[i]) < 55, longeDeTudo = () => distancia(regiaoAgora) > 470;
-// pelo mapa: o próprio barco navega até lá, em linha reta, desviando das ilhas. Trecho longo: no meio ele entra num banco de neblina e corre pelo mesmo caminho
+// pelo mapa: o próprio barco navega até lá, em linha reta, desviando das ilhas. A viagem é sempre inteira: não existe viagem rápida
 function viaja(i) {
 	const v = viagem; if (v.etapa !== "pesca" || aPe.ligado || bordo.fase || pescaria.e === "puxa" || noMeio(i)) return false;
-	const via = tracaCaminho([v.S, v.L], [REGIOES[i].mx, REGIOES[i].mz]), longa = via.total > TRILHO.direto;
-	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, via, feito: 0, resta: via.total, longa, pula: 0, meio: 6.5, dur: 8 + (longa ? 420 : via.total) / 22 }), pescaria.e = "livre"; return v.apressa = true;
+	const via = tracaCaminho([v.S, v.L], [REGIOES[i].mx, REGIOES[i].mz]);
+	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, via, feito: 0, resta: via.total, dur: 8 + via.total / 22 }), pescaria.e = "livre"; return v.apressa = true;
 }
 const passouDoPonto = (v) => { const f = v.via.P.at(-1), g = rumoDe(f[0] - v.S, f[1] - v.L); return cos(g - bordo.g) < .2; };
 function navega(dt) {
 	const v = viagem; v.t += dt; if (v.etapa === "recolhe" && v.t > PARTIDA) v.etapa = "navega", v.t = 0; if (v.etapa !== "navega") return;
-	acertaAndado(v); const m = v.meio, some = TRILHO.some;
-	if (v.longa && v.t > m && v.pula < 1) { // dentro da neblina o barco corre pelo caminho, sem sumir do mapa
-		if (!v.pula) v.de = v.feito; v.pula = min(1, max(1e-4, (v.t - m) / some)); const d = entre(v.de, v.via.total - TRILHO.chega, suave(0, 1, v.pula)), p = noCaminho(v.via, d), g = rumoDe(p.ds, p.dl), vira = volteia(g - bordo.g), q = max(8, leme.v);
-		v.S = p.s, v.L = p.l, v.feito = d, bordo.g = g, leme.w = 0, [leme.wx, leme.wz] = frente(g).map((k) => k * q), pegada_.length = 0, quer.az += vira, cam.az += vira;
-	}
-	v.nevoa = v.longa ? suave(m - 2.4, m - .1, v.t) * (1 - suave(m + some + .3, m + some + 3.4, v.t)) : 0;
-	const chegou = v.resta < 1.2 || v.resta < 9 && (abs(leme.v) < .7 || passouDoPonto(v)), perdeu = v.t > v.dur * 2 + 30; if (perdeu && !chegou) v.S = REGIOES[v.alvo].mx, v.L = REGIOES[v.alvo].mz; if (chegou || perdeu) v.etapa = "pesca", v.t = 0, v.nevoa = 0, v.via = null;
+	acertaAndado(v);
+	const chegou = v.resta < 1.2 || v.resta < 9 && (abs(leme.v) < .7 || passouDoPonto(v)), perdeu = v.t > v.dur * 2 + 30; if (chegou || perdeu) v.etapa = "pesca", v.t = 0, v.via = null;
 }
 const corDaAgua = V3();
 function mexeRegioes(t) {

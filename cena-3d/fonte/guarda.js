@@ -8,7 +8,7 @@ const horaTotal = () => tempo.dia * 24 + tempo.hora;
 function voltaAchados(R) { (R.chaoAPe.achados || []).forEach((A, i) => { const ch = R.id + ":" + i, q = levados.get(ch), falta_ = q !== undefined && horaTotal() - q < GUARDA.volta; if (!falta_) levados.delete(ch); if (A.g) falta_ ? (A.foi = true, A.g.visible = false) : poeNaAreia(A); }); }
 const levouAchado = (A) => { const R = aPe.regiao, i = R.chaoAPe.achados.indexOf(A); if (i >= 0) levados.set(R.id + ":" + i, horaTotal()); guarda(); };
 function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio do pulo, nem atracando
-	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { mapa: 2, S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
+	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca" && viagem.etapa !== "navega") return; const S = aPe.senta, o = GUARDA.lugar = { mapa: 2, S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;

@@ -1,6 +1,6 @@
 // ======================================================== caminho: o barco acha sozinho por onde passar entre as ilhas, de qualquer ponto do mar
 // O mar vira um quadriculado; cada casa sabe a distância até a pedra mais próxima (raso.js). O caminho é o mais curto que passa longe delas.
-const TRILHO = { casa: 20, folga: 14, bom: 30, direto: 640, chega: 190, some: 1.9 }; // direto = até essa distância ele navega o tempo todo; some = segundos dentro da neblina
+const TRILHO = { casa: 20, folga: 14, bom: 30 };
 const noMar = { nx: 0, nz: 0, vao: null };
 // distância até a pedra mais próxima num ponto do mapa do mar, sem depender de onde o barco está
 function vaoEm(s, l) {

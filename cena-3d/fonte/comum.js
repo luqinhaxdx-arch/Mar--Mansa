@@ -44,7 +44,7 @@ const U = {
 	uCeu: { value: Array.from({ length: 6 }, () => V3()) }, uSerra: { value: Array.from({ length: 4 }, () => V3()) },
 	uCorAstro: { value: V3() }, uCorIlha: { value: V3() }, uCorBruma: { value: V3() }, uCorNevoa: { value: V3() }, uCorNuvem: { value: V3() }, uCorAgua: { value: V3() },
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
-	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uBanco: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
+	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
 	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uMVaga: { value: new J.Matrix4() }, uVaga: { value: [4, 2, 0, 0] }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uAguaLuz: { value: [0, 0, 0, 0] }, uBrilha: { value: 0 },
 	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
@@ -56,7 +56,7 @@ const U = {
 };
 const GLSL_BASE = `
 precision highp float;
-uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uBanco,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
+uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
 uniform vec4 uOnda; uniform sampler2D uCosta; uniform mat4 uMCosta; uniform float uCostaOn; uniform vec3 uCentro;
 vec2 costa(vec2 p){ vec2 u=(uMCosta*vec4(p.x,0.,p.y,1.)).xz; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return vec2(60.,0.); vec4 t=texture2D(uCosta,u); return vec2(t.x*60.,t.y); }
 float mareta(vec2 p){ float h=0., s; // as ondas do mar aberto
@@ -86,7 +86,7 @@ vec4 vagaLuz(vec3 p){ if(uVaga.z<=0.) return vec4(0.); vec2 q=(uMVaga*vec4(p.x,0
 float fila(vec2 M){ return uOnda.x+(ruido(M*.022)-.5)*1.5+.15*sin(M.x*.09+M.y*.07); }
 float tamOnda(float n,vec2 M){ n=mod(n,64.); return mix(.5,1.,sorte(vec2(n*.37,3.)))*(.55+.75*ruido(M*.04+n*5.3)); }
 // neblina: encorpa com a distância e fica deitada na água
-vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); f=max(f*1.04,uBanco*(1.-exp(-max(0.,dist-13.)*.085))); return mix(c,uCorNevoa,clamp(f,0.,1.)); }
+vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); return mix(c,uCorNevoa,clamp(f*1.04,0.,1.)); }
 `;
 const material = (vertexShader, fragmentShader, extra = {}, mais) =>
 	new J.ShaderMaterial({ uniforms: mais ? { ...U, ...mais } : U, vertexShader: GLSL_BASE + vertexShader, fragmentShader: GLSL_BASE + fragmentShader, transparent: true, side: 2, ...extra });

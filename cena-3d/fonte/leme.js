@@ -33,16 +33,16 @@ function mexeLeme(x, gas, freio, dt, vmax = LEME.vmax) {
 }
 // quem manda no barco neste quadro: o jogador, a viagem pelo mapa ou ninguém
 function guiaBarco(c, dt) {
-	const l = leme; if (!dt) return; const solto = noLeme(), piloto = viagem.etapa === "navega" ? pilota(dt) : null;
+	const l = leme; if (!dt) return; if (viagem.etapa === "navega" && viagem.t > 1 && (c.gas > .3 || c.freio > .3 || abs(c.x) > .5)) viagem.etapa = "pesca", viagem.t = 0, viagem.via = null, recado("Você assumiu o leme"); const solto = noLeme(), piloto = viagem.etapa === "navega" ? pilota(dt) : null;
 	if (solto || piloto) { if (solto && (c.gas > .05 || c.freio > .05 || abs(c.x) > .3 && abs(l.v) > .5)) acorda(); piloto ? mexeLeme(piloto.x, piloto.gas, piloto.freio, dt, viagem.vmax) : podeGuiar() ? mexeLeme(c.x, c.gas, c.freio, dt) : mexeLeme(0, 0, abs(l.v) > .1 ? .6 : 0, dt); }
 	else if (!bordo.rota) l.wx = l.wz = l.v = l.w = 0; // recolhendo a linha antes da viagem, ou a pé
 	const anda_ = bordo.rota ? 0 : abs(l.v); l.parado = anda_ > .6 || c.gas > .05 && solto ? 0 : l.parado + dt; const quer_ = !bordo.rota && !aPe.ligado && (viagem.etapa === "navega" || l.parado < .8 && (anda_ > 1.6 || c.gas > .05)); l.dentro = min(1, max(0, l.dentro + dt * (quer_ ? 1 : -1) * (B.bordo.passo || [.62, .42])[quer_ ? 0 : 1]));
 	const seg = quer_ || !aPe.ligado && !bordo.rota && l.seg > .5 && !linhaFora() ? 1 : 0; l.seg += (seg - l.seg) * (1 - exp(-dt * 1.9)); if (seg === 1 && l.seg > .995) l.seg = 1; if (seg === 0 && l.seg < .005) l.seg = 0;
 	viagem.vel = bordo.rota || aPe.ligado ? 0 : max(0, l.v) / 26; anotaRastro();
 }
-// piloto da viagem pelo mapa: mira um pouco à frente no caminho traçado (caminho.js) e alivia nas curvas
+// piloto da viagem pelo mapa: mira um pouco à frente no caminho traçado (caminho.js) e alivia nas curvas; com pedra por perto segue o traçado mais de perto
 function pilota() {
-	const v = viagem, p = noCaminho(v.via, min(v.via.total, v.feito + 10 + leme.v * .75)), erro = volteia(rumoDe(p.s - v.S, p.l - v.L) - bordo.g), falta_ = v.resta, x = limita(-erro * 2.4 + leme.w * .6, 1), quer_ = min(v.vmax * entre(1, .3, suave(.35, 1.5, abs(erro))), sqrt(9 * max(0, falta_ - .5)) + .6);
+	const v = viagem, aperto = 1 - suave(12, 30, vaoEm(v.S, v.L)), aqui = noCaminho(v.via, v.feito), la = noCaminho(v.via, min(v.via.total, v.feito + 34)), curva = abs(volteia(rumoDe(la.ds, la.dl) - rumoDe(aqui.ds, aqui.dl))), p = noCaminho(v.via, min(v.via.total, v.feito + 10 + leme.v * entre(.75, .15, aperto))), erro = volteia(rumoDe(p.s - v.S, p.l - v.L) - bordo.g), falta_ = v.resta, x = limita(-erro * 2.4 + leme.w * .6, 1), quer_ = min(v.vmax * min(entre(1, .3, suave(.35, 1.5, abs(erro))), entre(1, .4, aperto * suave(.3, 1.2, curva))), sqrt(9 * max(0, falta_ - .5)) + .6);
 	return { x, gas: leme.v < quer_ - .3 ? (abs(erro) > 1 ? .4 : 1) : 0, freio: leme.v > quer_ + .4 ? min(1, (leme.v - quer_) * .5) : 0 };
 }
 

@@ -48,7 +48,7 @@ function mexeCarta() { // o barco anda no papel enquanto a carta está aberta
 	$("ctTempo").hidden = emCasa, $("ctTempo").innerHTML = emCasa ? "" : `${desenhoDe(DESENHO_DO_TEMPO[tempo.nome] || "sun")}<span>${tempo.nome}</span><b>${horaDaTela()}</b>`;
 	$("ctOnde").innerHTML = aPe.ligado ? `<small>Você</small><strong>${emCasa ? "Em casa" : "Na ilha"} · ${regiaoAgora.nome}</strong>` : `<small>Seu barco</small><strong>${indo ? "Rumo a " + REGIOES[v.alvo].nome : longe ? "Mar aberto, perto de " + regiaoAgora.nome : "Em " + regiaoAgora.nome}</strong>`;
 	$("ctEstado").textContent = papel.r === aqui ? "Você está aqui" : feitos.regioes.has(papel.r) ? "Você já navegou por aqui" : "Você ainda não conhece", $("ctEstado").className = papel.r === aqui ? "aqui" : "";
-	$("ctVai").disabled = !pode, $("ctVai").lastElementChild.textContent = !aPe.ligado && !indo && noMeio(papel.r) ? "Você está aqui" : "Navegar até aqui"; $("avisoMapa").textContent = emCasa ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : indo ? "O barco já está a caminho." : pescaria.e === "puxa" ? "Termine de puxar o peixe." : !pode ? "" : "O barco vai sozinho até lá.";
+	$("ctVai").disabled = !pode, $("ctVai").lastElementChild.textContent = !aPe.ligado && !indo && noMeio(papel.r) ? "Você está aqui" : "Navegar até aqui"; $("avisoMapa").textContent = emCasa ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : indo ? "O barco está a caminho. Mexa no leme para assumir." : pescaria.e === "puxa" ? "Termine de puxar o peixe." : !pode ? "" : "O barco vai sozinho até lá.";
 }
 
 // ---------- o letreiro de baixo. Dentro de casa ele só diz o cômodo: hora e clima ficam para a televisão

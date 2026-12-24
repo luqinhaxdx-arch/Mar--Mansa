@@ -12414,7 +12414,7 @@ const U = {
 	uCeu: { value: Array.from({ length: 6 }, () => V3()) }, uSerra: { value: Array.from({ length: 4 }, () => V3()) },
 	uCorAstro: { value: V3() }, uCorIlha: { value: V3() }, uCorBruma: { value: V3() }, uCorNevoa: { value: V3() }, uCorNuvem: { value: V3() }, uCorAgua: { value: V3() },
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
-	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uBanco: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
+	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
 	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uMVaga: { value: new J.Matrix4() }, uVaga: { value: [4, 2, 0, 0] }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uAguaLuz: { value: [0, 0, 0, 0] }, uBrilha: { value: 0 },
 	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
@@ -12426,7 +12426,7 @@ const U = {
 };
 const GLSL_BASE = `
 precision highp float;
-uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uBanco,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
+uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
 uniform vec4 uOnda; uniform sampler2D uCosta; uniform mat4 uMCosta; uniform float uCostaOn; uniform vec3 uCentro;
 vec2 costa(vec2 p){ vec2 u=(uMCosta*vec4(p.x,0.,p.y,1.)).xz; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return vec2(60.,0.); vec4 t=texture2D(uCosta,u); return vec2(t.x*60.,t.y); }
 float mareta(vec2 p){ float h=0., s; // as ondas do mar aberto
@@ -12456,7 +12456,7 @@ vec4 vagaLuz(vec3 p){ if(uVaga.z<=0.) return vec4(0.); vec2 q=(uMVaga*vec4(p.x,0
 float fila(vec2 M){ return uOnda.x+(ruido(M*.022)-.5)*1.5+.15*sin(M.x*.09+M.y*.07); }
 float tamOnda(float n,vec2 M){ n=mod(n,64.); return mix(.5,1.,sorte(vec2(n*.37,3.)))*(.55+.75*ruido(M*.04+n*5.3)); }
 // neblina: encorpa com a distância e fica deitada na água
-vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); f=max(f*1.04,uBanco*(1.-exp(-max(0.,dist-13.)*.085))); return mix(c,uCorNevoa,clamp(f,0.,1.)); }
+vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); return mix(c,uCorNevoa,clamp(f*1.04,0.,1.)); }
 `;
 const material = (vertexShader, fragmentShader, extra = {}, mais) =>
 	new J.ShaderMaterial({ uniforms: mais ? { ...U, ...mais } : U, vertexShader: GLSL_BASE + vertexShader, fragmentShader: GLSL_BASE + fragmentShader, transparent: true, side: 2, ...extra });
@@ -12711,7 +12711,7 @@ function passaTempo(dt, seco) {
 	CORES.serra.forEach(([d, e, i], k) => linear(U.uSerra.value[k], mist(mist(d, e, E), i, L)));
 	for (const [u, k] of [["uCorAstro", "astro"], ["uCorIlha", "ilha"], ["uCorBruma", "bruma"], ["uCorNevoa", "nevoa"], ["uCorNuvem", "nuvem"]]) linear(U[u].value, cor4(CORES[k]));
 	U.uHora.value.set(N, E, T), U.uEscuro.value = L, U.uAgitado.value = tempo.agitado, U.uChuva.value = tempo.chuva;
-	U.uNevoa.value = max(tempo.nevoa, viagem.nevoa), U.uBanco.value = viagem.nevoa > 0 ? viagem.nevoa ** 3 : 0, U.uRaio.value.x = tempo.clarao;
+	U.uNevoa.value = tempo.nevoa, U.uRaio.value.x = tempo.clarao;
 	// o sol nasce à esquerda e se põe à direita da vista normal, sempre baixo como no desenho do jogo
 	const alt = sin((h - 6) / 24 * 2 * PI), dir = (v, fi, el) => v.set(sin(fi * GRAU) * cos(el * GRAU), sin(el * GRAU), -cos(fi * GRAU) * cos(el * GRAU));
 	dir(U.uSol.value, -8 + 2.2 * (h - 9.35), 2 + 5.9 * alt), dir(U.uLua.value, -13 + 1.9 * roda(h - 18, 24), 3.4 + 3.4 * max(-.5, -alt));
@@ -12755,7 +12755,7 @@ const ceu = poe(new J.SphereGeometry(2500, 48, 32), material(
 	  vec3 cb=i==0?${hex("#5c7d94")}:i==1?${hex("#3d5674")}:${hex("#283f60")}; cb=mix(cb,${hex("#0b1a34")},smoothstep(l,l+9.,e0)); cb+=${hex("#8fb1c4")}*.05*(1.-smoothstep(0.,.5,e0-l)); cb=mix(cb,cb*vec3(.3,.36,.5),N*.75);
 	  c=mix(c,cb,m*min(1.,T*1.4)); } }
 	 float rz=exp(-pow(abs(mod(az-uRaio.y+540.,360.)-180.)/26.,2.)); c+=${hex("#b3cbff")}*uRaio.x*(.05+.3*rz)*smoothstep(-2.,3.,e0);
-	 c=mix(c,uCorNevoa,uNevoa*(1.-smoothstep(1.,13.+9.*uNevoa,e0))*.97); c=mix(c,uCorNevoa,uBanco*.98);
+	 c=mix(c,uCorNevoa,uNevoa*(1.-smoothstep(1.,13.+9.*uNevoa,e0))*.97);
 	 gl_FragColor=vec4(c,1.-uBrilha*(1.-uNevoa)*(.55*(1.-smoothstep(1.,1.3,a))*sol+.1*(1.-smoothstep(1.,1.3,b))*lua));${FIM}}`, { depthWrite: false, depthTest: false, blending: 0 }), 0);
 
 // ======================================================== nuvens e serras: os desenhos do jogo numa volta de 360 graus
@@ -14330,26 +14330,21 @@ function trabalha(prazo) { // prazo em milésimos de segundo; Infinity termina n
 function refazObra() { obra = null; }
 
 // ======================================================== viagem
-const viagem = { S: NO_MAR[0][0], L: NO_MAR[0][1], via: null, feito: 0, pula: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, nevoa: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
+const viagem = { S: NO_MAR[0][0], L: NO_MAR[0][1], via: null, feito: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
 let regiaoAgora = REGIOES[0];
 const PARTIDA = 1.7, CHEGADA = 1.9;
 const noMeio = (i) => distancia(REGIOES[i]) < 55, longeDeTudo = () => distancia(regiaoAgora) > 470;
-// pelo mapa: o próprio barco navega até lá, em linha reta, desviando das ilhas. Trecho longo: no meio ele entra num banco de neblina e corre pelo mesmo caminho
+// pelo mapa: o próprio barco navega até lá, em linha reta, desviando das ilhas. A viagem é sempre inteira: não existe viagem rápida
 function viaja(i) {
 	const v = viagem; if (v.etapa !== "pesca" || aPe.ligado || bordo.fase || pescaria.e === "puxa" || noMeio(i)) return false;
-	const via = tracaCaminho([v.S, v.L], [REGIOES[i].mx, REGIOES[i].mz]), longa = via.total > TRILHO.direto;
-	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, via, feito: 0, resta: via.total, longa, pula: 0, meio: 6.5, dur: 8 + (longa ? 420 : via.total) / 22 }), pescaria.e = "livre"; return v.apressa = true;
+	const via = tracaCaminho([v.S, v.L], [REGIOES[i].mx, REGIOES[i].mz]);
+	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, via, feito: 0, resta: via.total, dur: 8 + via.total / 22 }), pescaria.e = "livre"; return v.apressa = true;
 }
 const passouDoPonto = (v) => { const f = v.via.P.at(-1), g = rumoDe(f[0] - v.S, f[1] - v.L); return cos(g - bordo.g) < .2; };
 function navega(dt) {
 	const v = viagem; v.t += dt; if (v.etapa === "recolhe" && v.t > PARTIDA) v.etapa = "navega", v.t = 0; if (v.etapa !== "navega") return;
-	acertaAndado(v); const m = v.meio, some = TRILHO.some;
-	if (v.longa && v.t > m && v.pula < 1) { // dentro da neblina o barco corre pelo caminho, sem sumir do mapa
-		if (!v.pula) v.de = v.feito; v.pula = min(1, max(1e-4, (v.t - m) / some)); const d = entre(v.de, v.via.total - TRILHO.chega, suave(0, 1, v.pula)), p = noCaminho(v.via, d), g = rumoDe(p.ds, p.dl), vira = volteia(g - bordo.g), q = max(8, leme.v);
-		v.S = p.s, v.L = p.l, v.feito = d, bordo.g = g, leme.w = 0, [leme.wx, leme.wz] = frente(g).map((k) => k * q), pegada_.length = 0, quer.az += vira, cam.az += vira;
-	}
-	v.nevoa = v.longa ? suave(m - 2.4, m - .1, v.t) * (1 - suave(m + some + .3, m + some + 3.4, v.t)) : 0;
-	const chegou = v.resta < 1.2 || v.resta < 9 && (abs(leme.v) < .7 || passouDoPonto(v)), perdeu = v.t > v.dur * 2 + 30; if (perdeu && !chegou) v.S = REGIOES[v.alvo].mx, v.L = REGIOES[v.alvo].mz; if (chegou || perdeu) v.etapa = "pesca", v.t = 0, v.nevoa = 0, v.via = null;
+	acertaAndado(v);
+	const chegou = v.resta < 1.2 || v.resta < 9 && (abs(leme.v) < .7 || passouDoPonto(v)), perdeu = v.t > v.dur * 2 + 30; if (chegou || perdeu) v.etapa = "pesca", v.t = 0, v.via = null;
 }
 const corDaAgua = V3();
 function mexeRegioes(t) {
@@ -14407,7 +14402,7 @@ function alturaSolida(x, z) { // quão alta é a pedra ali (para a câmera); -9 
 
 // ======================================================== caminho: o barco acha sozinho por onde passar entre as ilhas, de qualquer ponto do mar
 // O mar vira um quadriculado; cada casa sabe a distância até a pedra mais próxima (raso.js). O caminho é o mais curto que passa longe delas.
-const TRILHO = { casa: 20, folga: 14, bom: 30, direto: 640, chega: 190, some: 1.9 }; // direto = até essa distância ele navega o tempo todo; some = segundos dentro da neblina
+const TRILHO = { casa: 20, folga: 14, bom: 30 };
 const noMar = { nx: 0, nz: 0, vao: null };
 // distância até a pedra mais próxima num ponto do mapa do mar, sem depender de onde o barco está
 function vaoEm(s, l) {
@@ -15370,16 +15365,16 @@ function mexeLeme(x, gas, freio, dt, vmax = LEME.vmax) {
 }
 // quem manda no barco neste quadro: o jogador, a viagem pelo mapa ou ninguém
 function guiaBarco(c, dt) {
-	const l = leme; if (!dt) return; const solto = noLeme(), piloto = viagem.etapa === "navega" ? pilota(dt) : null;
+	const l = leme; if (!dt) return; if (viagem.etapa === "navega" && viagem.t > 1 && (c.gas > .3 || c.freio > .3 || abs(c.x) > .5)) viagem.etapa = "pesca", viagem.t = 0, viagem.via = null, recado("Você assumiu o leme"); const solto = noLeme(), piloto = viagem.etapa === "navega" ? pilota(dt) : null;
 	if (solto || piloto) { if (solto && (c.gas > .05 || c.freio > .05 || abs(c.x) > .3 && abs(l.v) > .5)) acorda(); piloto ? mexeLeme(piloto.x, piloto.gas, piloto.freio, dt, viagem.vmax) : podeGuiar() ? mexeLeme(c.x, c.gas, c.freio, dt) : mexeLeme(0, 0, abs(l.v) > .1 ? .6 : 0, dt); }
 	else if (!bordo.rota) l.wx = l.wz = l.v = l.w = 0; // recolhendo a linha antes da viagem, ou a pé
 	const anda_ = bordo.rota ? 0 : abs(l.v); l.parado = anda_ > .6 || c.gas > .05 && solto ? 0 : l.parado + dt; const quer_ = !bordo.rota && !aPe.ligado && (viagem.etapa === "navega" || l.parado < .8 && (anda_ > 1.6 || c.gas > .05)); l.dentro = min(1, max(0, l.dentro + dt * (quer_ ? 1 : -1) * (B.bordo.passo || [.62, .42])[quer_ ? 0 : 1]));
 	const seg = quer_ || !aPe.ligado && !bordo.rota && l.seg > .5 && !linhaFora() ? 1 : 0; l.seg += (seg - l.seg) * (1 - exp(-dt * 1.9)); if (seg === 1 && l.seg > .995) l.seg = 1; if (seg === 0 && l.seg < .005) l.seg = 0;
 	viagem.vel = bordo.rota || aPe.ligado ? 0 : max(0, l.v) / 26; anotaRastro();
 }
-// piloto da viagem pelo mapa: mira um pouco à frente no caminho traçado (caminho.js) e alivia nas curvas
+// piloto da viagem pelo mapa: mira um pouco à frente no caminho traçado (caminho.js) e alivia nas curvas; com pedra por perto segue o traçado mais de perto
 function pilota() {
-	const v = viagem, p = noCaminho(v.via, min(v.via.total, v.feito + 10 + leme.v * .75)), erro = volteia(rumoDe(p.s - v.S, p.l - v.L) - bordo.g), falta_ = v.resta, x = limita(-erro * 2.4 + leme.w * .6, 1), quer_ = min(v.vmax * entre(1, .3, suave(.35, 1.5, abs(erro))), sqrt(9 * max(0, falta_ - .5)) + .6);
+	const v = viagem, aperto = 1 - suave(12, 30, vaoEm(v.S, v.L)), aqui = noCaminho(v.via, v.feito), la = noCaminho(v.via, min(v.via.total, v.feito + 34)), curva = abs(volteia(rumoDe(la.ds, la.dl) - rumoDe(aqui.ds, aqui.dl))), p = noCaminho(v.via, min(v.via.total, v.feito + 10 + leme.v * entre(.75, .15, aperto))), erro = volteia(rumoDe(p.s - v.S, p.l - v.L) - bordo.g), falta_ = v.resta, x = limita(-erro * 2.4 + leme.w * .6, 1), quer_ = min(v.vmax * min(entre(1, .3, suave(.35, 1.5, abs(erro))), entre(1, .4, aperto * suave(.3, 1.2, curva))), sqrt(9 * max(0, falta_ - .5)) + .6);
 	return { x, gas: leme.v < quer_ - .3 ? (abs(erro) > 1 ? .4 : 1) : 0, freio: leme.v > quer_ + .4 ? min(1, (leme.v - quer_) * .5) : 0 };
 }
 
@@ -17034,7 +17029,7 @@ function mexeCarta() { // o barco anda no papel enquanto a carta está aberta
 	$("ctTempo").hidden = emCasa, $("ctTempo").innerHTML = emCasa ? "" : `${desenhoDe(DESENHO_DO_TEMPO[tempo.nome] || "sun")}<span>${tempo.nome}</span><b>${horaDaTela()}</b>`;
 	$("ctOnde").innerHTML = aPe.ligado ? `<small>Você</small><strong>${emCasa ? "Em casa" : "Na ilha"} · ${regiaoAgora.nome}</strong>` : `<small>Seu barco</small><strong>${indo ? "Rumo a " + REGIOES[v.alvo].nome : longe ? "Mar aberto, perto de " + regiaoAgora.nome : "Em " + regiaoAgora.nome}</strong>`;
 	$("ctEstado").textContent = papel.r === aqui ? "Você está aqui" : feitos.regioes.has(papel.r) ? "Você já navegou por aqui" : "Você ainda não conhece", $("ctEstado").className = papel.r === aqui ? "aqui" : "";
-	$("ctVai").disabled = !pode, $("ctVai").lastElementChild.textContent = !aPe.ligado && !indo && noMeio(papel.r) ? "Você está aqui" : "Navegar até aqui"; $("avisoMapa").textContent = emCasa ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : indo ? "O barco já está a caminho." : pescaria.e === "puxa" ? "Termine de puxar o peixe." : !pode ? "" : "O barco vai sozinho até lá.";
+	$("ctVai").disabled = !pode, $("ctVai").lastElementChild.textContent = !aPe.ligado && !indo && noMeio(papel.r) ? "Você está aqui" : "Navegar até aqui"; $("avisoMapa").textContent = emCasa ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : indo ? "O barco está a caminho. Mexa no leme para assumir." : pescaria.e === "puxa" ? "Termine de puxar o peixe." : !pode ? "" : "O barco vai sozinho até lá.";
 }
 
 // ---------- o letreiro de baixo. Dentro de casa ele só diz o cômodo: hora e clima ficam para a televisão
@@ -17401,7 +17396,7 @@ const horaTotal = () => tempo.dia * 24 + tempo.hora;
 function voltaAchados(R) { (R.chaoAPe.achados || []).forEach((A, i) => { const ch = R.id + ":" + i, q = levados.get(ch), falta_ = q !== undefined && horaTotal() - q < GUARDA.volta; if (!falta_) levados.delete(ch); if (A.g) falta_ ? (A.foi = true, A.g.visible = false) : poeNaAreia(A); }); }
 const levouAchado = (A) => { const R = aPe.regiao, i = R.chaoAPe.achados.indexOf(A); if (i >= 0) levados.set(R.id + ":" + i, horaTotal()); guarda(); };
 function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio do pulo, nem atracando
-	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { mapa: 2, S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
+	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca" && viagem.etapa !== "navega") return; const S = aPe.senta, o = GUARDA.lugar = { mapa: 2, S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;

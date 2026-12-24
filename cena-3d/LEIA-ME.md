@@ -27,7 +27,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **12 regiões em 3D**, com os nomes e a ordem do jogo, numa volta que se fecha. Cada uma tem cor de água e paisagem próprias.
 - **Dia inteiro a cada 1 hora**, como no jogo, com as mesmas cores de céu, serras e água. "Tempo acelerado" passa rápido.
 - **Clima** automático (a mesma conta do jogo) ou escolhido: céu limpo, mar agitado, tempestade e neblina.
-- **Barco livre:** acelera, freia, dá ré, vira e encosta nas ilhas sem atravessar. **Viagem pelo mapa:** recolhe a linha e vai direto até a região, desviando das ilhas. Trecho longo passa por um banco de neblina e corre pelo mesmo caminho.
+- **Barco livre:** acelera, freia, dá ré, vira e encosta nas ilhas sem atravessar. **Viagem pelo mapa:** recolhe a linha e vai direto até a região, desviando das ilhas. A viagem é sempre inteira, sem viagem rápida; mexer no leme devolve o barco a quem joga.
 - **Filtro por cima da imagem:** brilho nos reflexos da água, no sol e nas luzes da noite (desligado, suave ou forte) e o granulado do jogo de hoje, um pouco mais forte.
 - **Visual Ultra (começa ligado):** texturas e relevo feitos por conta, árvores fractais com folhas recortadas, sombras suaves,
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
