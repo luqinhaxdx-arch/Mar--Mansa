@@ -35,7 +35,7 @@ const peleOnda = material(`attribute vec3 aPraia,aCosta; varying vec3 vP,vS,vC; 
 		float w=.1+.0016*dist, es=smoothstep(.96-K,.96-K+w,renda); vec3 br=mix(${hex("#fbfff6")},${hex("#86aeca")},L*.82); br=mix(br,uCorBruma,uHora.y*.3)*(.9+.12*renda); c=mix(c,br,es); a=max(a,es*.96);
 		// areia molhada que a onda deixou
 		float mol=max(smoothstep(-.015,.02,R2.x-vS.y)*step(.28,tau)*(1.-.45*tau),smoothstep(-.015,.02,R2.y-vS.y)*.55*(1.-tau)); vec3 cm=mix(${hex("#a87f52")},uCeu[1],.12+.3*ras)*mix(1.,.2,L);
-		c=mix(cm,c,agua); a=mix(mol*.5,a,agua); if(a<.012) discard;
+		c=mix(cm,c,agua); a=mix(mol*.5,a,agua); { vec4 vg=vagaLuz(vP); c=mix(c,vg.rgb,vg.a); a=max(a,vg.a); } if(a<.012) discard;
 		c=mix(c,uCorBruma,(1.-exp(-max(0.,dist-90.)/900.))*.8); c=nevoa(c,dist,0.); gl_FragColor=vec4(c,a);${FIM}}`, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 
 // abrigo(x, z) = 0 a 1, quanto a onda chega; obstaculos = [x, z, raio] de pedras e estacas, em medidas da peça

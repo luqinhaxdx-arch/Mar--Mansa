@@ -14,13 +14,13 @@ A cena não lê nem grava o save do jogo.
 | mochila | Y | Y ou I |
 | mapa | Select | M |
 | pausa | Start | P ou Esc |
-| ação que aparece na tela (descer no cais, entrar no barco, sentar, pegar) | A | E |
+| ação que aparece na tela (atracar, entrar no barco, sentar, pegar) | A | E |
 | pular | A | Espaço |
 | correr | RT ou L3 | Shift |
 | pegar ou guardar a vara a pé | LB | V |
 
 Nos menus, o analógico ou o direcional escolhe, A confirma e B volta. Trocar de barco, hora e clima, gráficos, tela cheia e o painel do rosto ficam na **Pausa**.
-A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões. Só as Ilhas do Norte têm cais para descer.
+A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões. Só as Ilhas do Norte têm cais para descer: pare o barco dentro do retângulo de luz, ao lado do cais, e aperte A.
 
 ## O que tem
 
@@ -57,11 +57,12 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `corpo.js` | andar, correr, morro, gestos parado, pose no ar e sentado |
 | `sentar.js` | bancos e cadeiras: achar, sentar, levantar e a câmera da vista |
 | `vara.js` | vara, pesca da praia, peixe na mão e pegar conchas e estrelas |
-| `embarque.js` | entrar e sair do barco com movimento, viagem curta até o cais e preparo da ilha aos poucos |
+| `embarque.js` | entrar e sair do barco com movimento, atracar e preparo da ilha aos poucos |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `raso.js` | mapa do que é sólido em cada região, para o barco não atravessar |
 | `leme.js` | motor, direção, batida e piloto da viagem |
+| `vaga.js` | retângulo de luz ao lado do cais, quem está dentro dele e o caminho curto de atracar e sair |
 | `pescaria.js` | pesca no barco, manual e automática, hora certa e mochila |
 | `controle.js` | botões do controle, menus pelo controle e pausa |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
@@ -130,6 +131,8 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 **Mãos e vara (`vara.js`):** cada momento da pesca é uma pose em `POSES` (lugar da mão, inclinação da vara, tronco) e um tempo em `DURA`. A vara encolhe nas costas e no colo. Os peixes e a hora certa vêm de `pescaria.js`.
 
 **Entrar e sair do barco (`embarque.js`):** `bordo.fase` diz o momento (anda, vira, pula, firma, senta, casa; na volta: recolhe, navega, encosta, solta, levanta, volta, sobe). Ele e o pescador do barco são dois bonecos; a troca acontece com os dois na mesma pose (`bordo.casa`). Barco novo precisa de `bordo` em `BARCOS` (onde ele pisa, onde senta, tamanho e peso). Ilha nova precisa de `R.chaoAPe.vaga` com `lado` e `porta`, e água funda no caminho de `tracaRota()`. A ilha é preparada em pedaços por `prontaIlha()` e `aqueceIlha()` enquanto ele pesca, para não travar na chegada.
+
+**Vaga (`vaga.js`):** a luz é pintada na água por `vagaLuz` (`comum.js`), usada em `mar.js` e `costa.js`, com uma cortina clara por cima. Lugar e giro vêm de `R.chaoAPe.vaga` e o tamanho vem do barco em uso. `bordo.lado` diz para onde a proa fica (1 mar, -1 areia). Ilha nova precisa deixar a água livre em volta da vaga e um vão na corda do cais.
 
 **Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Eles voltam para a praia quando ele desce do barco de novo.
 

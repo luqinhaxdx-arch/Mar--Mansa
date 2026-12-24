@@ -91,7 +91,7 @@
 		if(uForcaLamp>.01){ vec2 dl=vP.xz-uLamp.xz; float fl=1./(1.+dot(dl,dl)*.16), tr=smoothstep(.42,.62,ruido(vP.xz*vec2(1.6,5.)+vec2(uT*.5,uT*.3)));
 			c+=${hex("#ffa845")}*uForcaLamp*fl*(.13+.4*tr*smoothstep(.5,.1,e)); luzir+=uForcaLamp*fl*tr*.35*smoothstep(.5,.1,e); }
 		c+=${hex("#b3cbff")}*uRaio.x*.09;
-		c=mix(c,uCeu[0],.55*smoothstep(500.,2100.,dist)); c=nevoa(c,dist,0.);
+		c=mix(c,uCeu[0],.55*smoothstep(500.,2100.,dist)); { vec4 vg=vagaLuz(vP); c=mix(c,vg.rgb,vg.a); luzir+=vg.a*.55; } c=nevoa(c,dist,0.);
 		gl_FragColor=vec4(c,1.-clamp(luzir,0.,1.)*(1.-.8*uNevoa)*uBrilha);${FIM}}`, { blending: 0 }), 2);
 }
 

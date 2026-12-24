@@ -46,7 +46,7 @@ const U = {
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
 	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
-	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 },
+	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uMVaga: { value: new J.Matrix4() }, uVaga: { value: [4, 2, 0, 0] }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 },
 	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
 	uEspelho: { value: 1 }, uPasso: { value: 0 }, uTexto: { value: 0 }, uRelevoOn: { value: 0 }, uOclusao: { value: 0 }, uSuave: { value: 0 }, uSombraOn: { value: 0 }, uTamSombra: { value: 1024 }, uReflexoBom: { value: 0 },
 	// ondas da praia: [fase, -, -, segundos entre ondas]; uCostaOn: 0 sem costa modelada por perto, 1 visto do barco, 2 a pé
@@ -75,10 +75,16 @@ float altura(vec2 p){ return mareta(p)*(uCostaOn>1.5?smoothstep(14.,60.,costa(p)
 float sorte(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
  return mix(mix(sorte(i),sorte(i+vec2(1,0)),f.x),mix(sorte(i+vec2(0,1)),sorte(i+vec2(1,1)),f.x),f.y); }
+vec3 hex(float r,float g,float b){ return pow(vec3(r,g,b)/255.,vec3(2.2)); }
+// a vaga do cais pintada na água: contorno arredondado que respira e setas de luz andando para o cais. uVaga = meio comprimento, meia largura, força, barco dentro
+uniform mat4 uMVaga; uniform vec4 uVaga;
+vec4 vagaLuz(vec3 p){ if(uVaga.z<=0.) return vec4(0.); vec2 q=(uMVaga*vec4(p.x,0.,p.z,1.)).xz, d=abs(q)-uVaga.xy+.55; if(max(d.x,d.y)>2.) return vec4(0.);
+ float s=length(max(d,0.))+min(max(d.x,d.y),0.)-.55+(ruido(q*1.3+uT*.4)-.5)*.1, lg=length(p-uCam), w=.02+.0012*lg, gr=.1+.0022*max(0.,lg-20.), pulsa=.86+.14*sin(uT*2.4);
+ float linha=1.-smoothstep(gr,gr+w,abs(s+gr+.02)), brilho=exp(-abs(s+.12)*2.3)*.42, seta=fract((q.y+abs(fract(q.x*.55)-.5)*.9)*.62+uT*.42); seta=smoothstep(.0,.12,seta)*(1.-smoothstep(.2,.42,seta))*step(s,-.32)*(.2+.1*uVaga.w);
+ float dentro=step(s,0.)*(.1+.07*uVaga.w); float ld=smoothstep(20.,80.,lg)*(1.-uEscuro); vec3 c=mix(mix(${hex("#ffd873")},${hex("#ffb81c")},ld),${hex("#8dffc6")},uVaga.w); return vec4(mix(c,vec3(1.,1.,.94),linha*.45*(1.-.8*ld)),clamp(max(linha*.95,brilho+dentro+seta)*pulsa,0.,1.)*uVaga.z); }
 // ondas da praia: cada uma tem número, tamanho e pedaços mais altos ou baixos
 float fila(vec2 M){ return uOnda.x+(ruido(M*.022)-.5)*1.5+.15*sin(M.x*.09+M.y*.07); }
 float tamOnda(float n,vec2 M){ n=mod(n,64.); return mix(.5,1.,sorte(vec2(n*.37,3.)))*(.55+.75*ruido(M*.04+n*5.3)); }
-vec3 hex(float r,float g,float b){ return pow(vec3(r,g,b)/255.,vec3(2.2)); }
 // neblina: encorpa com a distância e fica deitada na água
 vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); return mix(c,uCorNevoa,clamp(f*1.04,0.,1.)); }
 `;

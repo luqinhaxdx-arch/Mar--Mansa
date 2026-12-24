@@ -32,8 +32,8 @@ const matSombra = material(`varying float vZ; void main(){ gl_Position=projectio
 
 const BARCOS = [
 	{ nome: "Clássico", tipo: {}, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, luz: [-2.797, 2.035, -.42], bordo: { deque: [.72, .62, .05], banco: [.03, 1, .05], tam: 1, peso: 1 } },
-	{ nome: "Farol", tipo: { cabin: true }, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 7, olho: 1.9, luz: [.402, 4.3, -.64], bordo: { deque: [2.12, 1.15, 0], banco: [1.4, 1.5, .01], tam: .81, peso: .6 } },
-	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, casco: [-.9, 4.7, 1.35], meia: [6, 1.9], centro: -.9, linha: 7, olho: 1.9, luz: [.34, 2.78, .8], bordo: { deque: [2.12, 1.1, 0], banco: [1.4, 1.5, .01], tam: .81, peso: .4 } }
+	{ nome: "Farol", tipo: { cabin: true }, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 7, olho: 1.9, luz: [.402, 4.3, -.64], bordo: { deque: [2.2, 1.15, 0], banco: [1.57, 1.5, .01], tam: 1, peso: .6 } },
+	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, casco: [-.9, 4.7, 1.35], meia: [6, 1.9], centro: -.9, linha: 7, olho: 1.9, luz: [.34, 2.78, .8], bordo: { deque: [2.2, 1.1, 0], banco: [1.57, 1.5, .01], tam: 1, peso: .4 } }
 ]; // bordo: onde ele pisa e senta (medidas do barco), o tamanho dele ali e quanto o barco sente o pulo
 const boiando = J.grupo(); cena.add(boiando);
 let barco, qual, B, lampiao;
@@ -52,9 +52,13 @@ function trocaBarco(i) {
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
 	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	if (!limpaCostura.nao) limpaCostura(); vesteDoBarco(), U.uCasco.value.set(...B.casco), medeCasco();
+	if (!limpaCostura.nao) limpaCostura(); mesmoCorpo(), vesteDoBarco(), U.uCasco.value.set(...B.casco), medeCasco();
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
+// no modelo do jogo ele senta com o pescoço encolhido e, nos barcos de cabine, é menor. Aqui tem sempre o corpo de quem anda na ilha: assim nada estica nem cresce quando ele sai do barco
+const IGUALA = { sobe: .15, frente: .17 };
+function mesmoCorpo() { const o = barco.boat.getObjectByName("fisher-head")?.parent; if (o && o.scale.x < .99) o.scale.setScalar(1), o.position.x += IGUALA.frente; } // um passo à frente, para o chapéu não encostar na cabine
+function igualaCorpo() { const c = barco.boat.getObjectByName("fisher-head"); if (c) c.position.y += IGUALA.sobe; } // o jogo repõe a cabeça a cada quadro
 // no modelo do jogo a manga e a calça têm dois tons que se cruzam e a emenda saía rasgada: aqui viram um tom só, e a camisa entra na calça
 function limpaCostura() {
 	const s = barco.boat.getObjectByName("fisher-head"), o = s?.parent; if (!o) return; const tom = (c, i) => [Math.atan2(c.getY(i), c.getX(i)), Math.atan2(c.getZ(i), c.getX(i))], mesmo = (a, b) => abs(a[0] - b[0]) < .06 && abs(a[1] - b[1]) < .06, luz_ = (c, i) => Math.hypot(c.getX(i), c.getY(i), c.getZ(i)), pinta = (c, de, ate, m) => { const l = luz_(m, 0), q = [m.getX(0) / l, m.getY(0) / l, m.getZ(0) / l], L_ = luz_(c, de); for (let i = de; i < ate; i++) { const v = l * luz_(c, i) / L_; c.setXYZ(i, q[0] * v, q[1] * v, q[2] * v); } c.needsUpdate = true; };
