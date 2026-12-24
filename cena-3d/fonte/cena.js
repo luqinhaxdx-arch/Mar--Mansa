@@ -54,7 +54,7 @@ function posicionaCamera(dt) {
 	segueBarco(dt), prende();
 	const s = 1 - exp(-dt * 9); for (const k in cam) cam[k] += (quer[k] - cam[k]) * s;
 	const perto = suave(26, 9, cam.dist), alto = suave(.15, .6, cam.el), estreita = min(1, camera.aspect / 1.5);
-	const D = cam.dist * (B.meia[0] > 5 ? 1.22 : 1) * (1 + .16 * camVel) * entre(1, .72, suave(0, 1, leme.seg)) / max(.55, estreita), ay = entre(entre(1.25, B.olho, perto), .6, alto), ax = entre(1.1 + B.centro, .3 + B.centro, perto) * (1 - alto) * (1 - .6 * leme.seg), virou = bordo.g - RUMO_PESCA, cx = bordo.x + ax * cos(virou), cz = bordo.z - ax * sin(virou);
+	const D = cam.dist * B.longe * (1 + .16 * camVel) * entre(1, .72, suave(0, 1, leme.seg)) / max(.55, estreita), ay = entre(entre(1.25, B.olho, perto), .6, alto), ax = entre(1.1 + B.centro, .3 + B.centro, perto) * (1 - alto) * (1 - .6 * leme.seg), virou = bordo.g - RUMO_PESCA, cx = bordo.x + ax * cos(virou), cz = bordo.z - ax * sin(virou);
 	const ce = cos(cam.el), dx = sin(cam.az) * ce, dz = cos(cam.az) * ce, livre = bordo.x || bordo.z ? D : livreNoMar(dx, sin(cam.el), dz, D); camLivre = livre < camLivre ? entre(camLivre, livre, 1 - exp(-dt * 14)) : entre(camLivre, livre, 1 - exp(-dt * 2.5)); const D2 = min(D, camLivre);
 	const c = camera.position.set(cx + dx * D2, ay + sin(cam.el) * D2, cz + dz * D2);
 	c.y = max(c.y, altura(c.x, c.z) + .45 + .25 * tempo.agitado);
@@ -79,8 +79,8 @@ function quadro(t, dt, seco) {
 	U.uT.value = t, mede(), navega(seco ? 0 : dt), guiaBarco(c, seco ? 0 : dt), mexePescaria(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), navegaBordo(seco ? 0 : dt), curvaRastro(), mexeVaga(seco ? 0 : dt), molhaTudo(t, dt, seco), mexeCosta(t, dt, seco), aqueceIlha(regiaoAgora), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado, max(viagem.vel, bordo.vel)), flutua(dt), mexeCeu(t);
 	const v = viagem.vel + bordo.vel, [etapa, passo1, naAgua, extra, verga_] = pesca(), lancando = etapa === "cast" && !extra; leme.dentroAntes = leme.dentro; U.uVel.value = v;
 	boiando.position.set(0, fisica.y - .17 + .05 * v, 0), boiando.rotation.set(0, 0, 0);
-	const vento = { power: .25 + .55 * tempo.temporal + .35 * v };
-	soltaVara(), ponta.copy(barco.update(t, etapa === "wait" || etapa === "bite" ? 1 : naAgua, .05 * sin(t * 2.1), v, { weather: { sea: tempo.agitado, storm: tempo.temporal, night: tempo.noite, light: tempo.escuro }, pitch: fisica.pitch, roll: fisica.roll, dp: fisica.vp, dy: fisica.vy }, etapa, passo1, 0, 9, null, null, verga_ || 0, 0, extra ? { t, phase: etapa, wind: vento, weather: { sea: tempo.agitado, storm: tempo.temporal, shock: 0, wonder: 0, brace: 0, night: tempo.noite, apparition: 0 }, cold: 0, ...extra } : null)), igualaCorpo(), abreVara(ponta);
+	const vento = { power: .25 + .55 * tempo.temporal + .35 * v, hold: 0 };
+	soltaVara(), ponta.copy(barco.update(t, etapa === "wait" || etapa === "bite" ? 1 : naAgua, .05 * sin(t * 2.1), v, { weather: { sea: tempo.agitado, storm: tempo.temporal, night: tempo.noite, light: tempo.escuro }, pitch: fisica.pitch, roll: fisica.roll, dp: fisica.vp, dy: fisica.vy }, etapa, passo1, 0, 9, null, null, verga_ || 0, 0, extra ? { t, phase: etapa, wind: vento, weather: { sea: tempo.agitado, storm: tempo.temporal, shock: 0, wonder: 0, brace: 0, night: tempo.noite, apparition: 0 }, cold: 0, ...extra } : null)), abreVara(ponta), escondeGuia(); if (!aPe.ligado) boiando.updateMatrixWorld(true), tripulaBarco(t, seco ? 0 : dt);
 	const g = barco.boat.rotation.y, bx = B.linha + .18 * sin(t * 1.29), bz = .35 + .15 * sin(t * .4), ny = altura(bx, bz) + .05 + .02 * sin(t * 3.1), pend = .55, arco = sin(PI * naAgua) * 1.5 * (lancando ? 1 : .25);
 	const px = ponta.x + .1 * sin(t * 2.3) - v * .3, pz = ponta.z;
 	boia.position.set(entre(px, bx, naAgua), entre(ponta.y - pend - .34, ny, naAgua) + arco, entre(pz, bz, naAgua)), boia.rotation.set(.12 * sin(t * 1.7), 0, -.14 * sin(3 * t) - v * .5);
@@ -95,9 +95,9 @@ function quadro(t, dt, seco) {
 	linhaAr((k, p) => aPe.ligado ? linhaDaVara(k, p) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
 	{ const c = cabecaDele(); if (c) c.updateWorldMatrix(true, false), U.uCabeca.value.copy(c.matrixWorld).invert(); }
-	const L = U.uLuz.value; camSombra.position.set(bordo.x + B.centro + L.x * 14, 1.4 + L.y * 14, bordo.z + L.z * 14), camSombra.lookAt(bordo.x + B.centro, 1.4, bordo.z);
-	if (aPe.ligado) { const p = U.uDono.value; camSombra.position.copy(L).multiplyScalar(14).add(p), camSombra.lookAt(p); } // a pé, a sombra viva acompanha o pescador
-	const m = aPe.ligado && !bordo.fase ? 4 : B.meia[0] > 3 ? 7.5 : 5; camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
+	const L = U.uLuz.value, R_ = max(14, B.meia[0] + 13); camSombra.far = aPe.ligado && !bordo.fase ? 30 : R_ + 16, camSombra.position.set(bordo.x + B.centro + L.x * R_, 1.4 + L.y * R_, bordo.z + L.z * R_), camSombra.lookAt(bordo.x + B.centro, 1.4, bordo.z);
+	if (aPe.ligado) { const p = U.uDono.value; camSombra.position.copy(L).multiplyScalar(R_).add(p), camSombra.lookAt(p); } // a pé, a sombra viva acompanha o pescador
+	const m = aPe.ligado && !bordo.fase ? 4 : max(5, B.meia[0] * 1.12 + 1); camSombra.left = camSombra.bottom = -m, camSombra.right = camSombra.top = m, camSombra.updateProjectionMatrix(), camSombra.updateMatrixWorld();
 	U.uMSombra.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse).premultiply(VIES);
 	cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), motor.render(cena, camSombra);
 	cena.overrideMaterial = null, mapeiaChuva(), mexeParticulas(), modoFolha(false), sombreiaPerto(), preparaApoio();
@@ -142,7 +142,7 @@ function letreiro() {
 }
 function pinta_mapa() { if ($("mapa").hidden) return; const f = viagem.S / VOLTA_MAR * 2 * PI - PI / 2, r = 1 - viagem.L / LEME.limite * .3, b = $("barquinho").style; b.left = 50 + cos(f) * 27 * r + "%", b.top = 50 + sin(f) * 29 * r + "%"; }
 
-criaRespingo(), trocaBarco(num("barco", 0)), liga(girar), aplica();
+aPe.gente = criaPescador(), criaRespingo(), trocaBarco(num("barco", 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
 if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (pedido.has("lado")) viagem.L = num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= &lado= &rumo= põem o barco num ponto certo

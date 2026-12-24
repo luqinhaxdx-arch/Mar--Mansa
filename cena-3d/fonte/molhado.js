@@ -16,8 +16,6 @@ function peleMolhada(base, peso = 1) {
 	return m;
 }
 const vesteMolhado = (o, base, peso) => { const p = peleMolhada(base, peso); o.traverse((q) => { if (q.isMesh) q.material = p; }); };
-// pescador do barquinho aberto também se molha; nas cabines ele está protegido
-function vesteDoBarco() { const c = !qual && barco.boat.getObjectByName("fisher-head"); if (c) vesteMolhado(c.parent, 9, 1), vesteMolhado(c, 9, .75); }
 
 // ---------- a onda da praia, na mesma conta da placa de vídeo, para saber se a água chegou no pé
 const fr = Math.fround, sorteJS = (x, y) => { x = fr(x * 123.34), y = fr(y * 456.21); x = fr(x - floor(x)), y = fr(y - floor(y)); const d = fr(x * fr(x + 45.32) + y * fr(y + 45.32)); x = fr(x + d), y = fr(y + d); const p = fr(x * y); return p - floor(p); };

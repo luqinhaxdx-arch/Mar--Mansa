@@ -30,11 +30,16 @@ J.pele.material.uniforms = { ...U, uEspelho };
 const matSombra = material(`varying float vZ; void main(){ gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); vZ=gl_Position.z*.5+.5; }`,
 	`varying float vZ; void main(){ gl_FragColor=vec4(vZ,0.,0.,1.); }`, { transparent: false });
 
+// tam: quanto o barco cresce em relação ao desenho do jogo. A régua é a porta: a do Farol e a da Chalana ficam do tamanho da porta da casa (4,4 m de altura para um pescador de 3,1 m).
+// casco, meia, centro e olho já são contados com o barco crescido; cabine (de, até, meia largura, altura), luz e bordo são medidas do desenho (antes de crescer).
+// bordo: onde ele cai do pulo (borda = perto da beirada), pisa e senta; lado = corredor até a porta; banco = altura do assento em metros de verdade; peso = quanto o barco sente o pulo
 const BARCOS = [
-	{ nome: "Clássico", tipo: {}, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, luz: [-2.797, 2.035, -.42], bordo: { deque: [.72, .62, .05], banco: [.03, 1, .05], tam: 1, peso: 1 } },
-	{ nome: "Farol", tipo: { cabin: true }, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 7, olho: 1.9, luz: [.402, 4.3, -.64], bordo: { deque: [2.2, 1.15, 0], banco: [1.57, 1.5, .01], tam: 1, peso: .6 } },
-	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, casco: [-.9, 4.7, 1.35], meia: [6, 1.9], centro: -.9, linha: 7, olho: 1.9, luz: [.34, 2.78, .8], bordo: { deque: [2.2, 1.1, 0], banco: [1.57, 1.5, .01], tam: 1, peso: .4 } }
-]; // bordo: onde ele pisa e senta (medidas do barco), o tamanho dele ali e quanto o barco sente o pulo
+	{ nome: "Clássico", tipo: {}, tam: 1, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, longe: 1, folga: .3, luz: [-2.797, 2.035, -.42], bordo: { deque: [.72, .62, .05], banco: [.03, 1, .05], borda: 0, tam: 1, peso: 1 } },
+	{ nome: "Farol", tipo: { cabin: true }, tam: 1.82, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 10.6, olho: 1.75, longe: 1.4, folga: .45, cabine: [-2.1, .57, 1.1, 4.01], luz: [.402, 4.3, -.64], bordo: { deque: [1.8, 1.15, 0], banco: [1.484, 0, .01], borda: .85, lado: 1.2, tam: 1, peso: .45, passo: [.42, .36] } },
+	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, tam: 2.3, casco: [-.9, 4.7, 1.35], meia: [5.3, 1.9], centro: -.9, linha: 13.6, olho: 1.65, longe: 1.85, folga: .6, cabine: [-4.6, .7, 1.2, 3.7], luz: [.34, 2.78, .8], bordo: { deque: [1.75, 1.05, 0], banco: [1.463, 0, .01], borda: .95, lado: 1.12, tam: 1, peso: .3, passo: [.36, .31] } }
+];
+const ASSENTO_BARCO = .55, CONVES = 1.0; // altura do banquinho em cima do convés, em metros, e a altura do convés no desenho
+for (const b of BARCOS) { const s = b.tam; b.casco = b.casco.map((v) => v * s), b.meia = b.meia.map((v) => v * s), b.centro *= s, b.olho *= s; if (s > 1) b.bordo.banco[1] = CONVES + ASSENTO_BARCO / s; }
 const boiando = J.grupo(); cena.add(boiando);
 let barco, qual, B, lampiao;
 const luzLamp = brilho("#ffb14e", "uForcaLamp"), halo = poe(quadrado, luzLamp, 6.2); halo.scale.setScalar(2.1);
@@ -42,8 +47,8 @@ const fisica = { y: 0, vy: 0, pitch: 0, vp: 0, roll: 0, vr: 0 };
 function trocaBarco(i) {
 	if (bordo.fase) return; pescaria.e = "livre";
 	qual = i % BARCOS.length, B = BARCOS[qual];
-	if (barco) boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
-	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), criaRosto(barco.boat.getObjectByName("fisher-head")), barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
+	if (barco) saiDoConves(), boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
+	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), barco.homem = barco.boat.getObjectByName("fisher-head").parent, barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
 	lampiao = null;
 	if (!qual) { // lampião de vidro pendurado no mastro, como no desenho de hoje
 		lampiao = J.grupo(barco.boat); const g = J.grupo(lampiao);
@@ -52,13 +57,12 @@ function trocaBarco(i) {
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
 	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	if (!limpaCostura.nao) limpaCostura(); mesmoCorpo(), vesteDoBarco(), U.uCasco.value.set(...B.casco), medeCasco();
+	barco.boat.scale.setScalar(B.tam), conves.scale.setScalar(ESCALA / B.tam); if (qual) barco.homem.scale.setScalar(1 / B.tam), barco.boat.assento = B.bordo.banco[1] + .002, encolheBanco(); barco.piso = qual ? medePiso() : null; if (qual) B.bordo.deque[1] = pisoDoBarco(B.bordo.banco[0] + .56 / B.tam, B.bordo.deque[2]);
+	escondeGuia(), U.uCasco.value.set(...B.casco), medeCasco();
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
-// no modelo do jogo ele senta com o pescoço encolhido e, nos barcos de cabine, é menor. Aqui tem sempre o corpo de quem anda na ilha: assim nada estica nem cresce quando ele sai do barco
-const IGUALA = { sobe: .15, frente: .17 };
-function mesmoCorpo() { const o = barco.boat.getObjectByName("fisher-head")?.parent; if (o && o.scale.x < .99) o.scale.setScalar(1), o.position.x += IGUALA.frente; } // um passo à frente, para o chapéu não encostar na cabine
-function igualaCorpo() { const c = barco.boat.getObjectByName("fisher-head"); if (c) c.position.y += IGUALA.sobe; } // o jogo repõe a cabeça a cada quadro
+// o boneco que vem no modelo do barco é só um guia invisível (veja tripula.js)
+const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; }; // o jogo religa ele a cada quadro
 // quando a vara vai para trás (lançamento, espera em pé), braços e vara abrem para o lado direito dele e passam longe do rosto e da aba.
 // O jogo refaz a pose a cada quadro: soltaVara devolve a pose dele antes da conta, abreVara abre depois e leva a ponta (e a linha) junto
 const ABRE = { junta: null, vara: null, q1: new J.Group().quaternion, q2: new J.Group().quaternion, antes: new J.Matrix4(), de: .95, ate: 1.5, gira: .46, tomba: .22, aba: .46 };
@@ -68,13 +72,30 @@ function abreVara(ponta) {
 	ABRE.junta = j, ABRE.vara = v, ABRE.q1.copy(j.quaternion), ABRE.q2.copy(v.quaternion), v.updateWorldMatrix(true, false), ABRE.antes.copy(v.matrixWorld).invert();
 	j.rotation.y -= ABRE.gira * w, j.rotation.x += ABRE.tomba * w, v.rotation.x += ABRE.aba * w, v.updateWorldMatrix(true, false), ponta.applyMatrix4(ABRE.antes).applyMatrix4(v.matrixWorld);
 }
-// no modelo do jogo a manga e a calça têm dois tons que se cruzam e a emenda saía rasgada: aqui viram um tom só, e a camisa entra na calça
-function limpaCostura() {
-	const s = barco.boat.getObjectByName("fisher-head"), o = s?.parent; if (!o) return; const tom = (c, i) => [Math.atan2(c.getY(i), c.getX(i)), Math.atan2(c.getZ(i), c.getX(i))], mesmo = (a, b) => abs(a[0] - b[0]) < .06 && abs(a[1] - b[1]) < .06, luz_ = (c, i) => Math.hypot(c.getX(i), c.getY(i), c.getZ(i)), pinta = (c, de, ate, m) => { const l = luz_(m, 0), q = [m.getX(0) / l, m.getY(0) / l, m.getZ(0) / l], L_ = luz_(c, de); for (let i = de; i < ate; i++) { const v = l * luz_(c, i) / L_; c.setXYZ(i, q[0] * v, q[1] * v, q[2] * v); } c.needsUpdate = true; };
-	const br = o.getObjectByName("fisher-shoulder")?.children[0], an = o.getObjectByName("fisher-forearm")?.children[0]; if (br && an) { const c = an.geometry.attributes.color, base = br.geometry.attributes.color, manga = tom(c, 150); if (abs(manga[0] - tom(base, 0)[0]) < .3) { let n = 150; while (n < c.count && mesmo(tom(c, n), manga)) n++; if (n < 230) pinta(c, 150, n, base); } }
-	const corpo_ = o.children.find((q) => q.isMesh); if (!corpo_) return; const { position: p, color: c } = corpo_.geometry.attributes, calca = tom(c, 0); for (const ini of [208, 774]) if (c.count > 2000 && !mesmo(tom(c, ini), calca) || c.count > 2000) { let n = ini; while (n < ini + 58 && c.getX(n) < c.getZ(n)) n++; pinta(c, ini, n, c); }
-	const camisa = c.count > 2000 ? 1132 : 0; for (let i = camisa; i < min(camisa + 294, c.count); i++) /* no Farol e na Chalana as pernas são outra peça e a camisa vem primeiro */ if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
+const cascoDele = () => { let m; barco.boat.traverse((o) => { if (o.isMesh && o.geometry.attributes.position.count > (m?.geometry.attributes.position.count || 7000)) m = o; }); return m; };
+const noDesenho = (m, i, v) => v.fromBufferAttribute(m.geometry.attributes.position, i).applyMatrix4(m.matrixWorld).applyMatrix4(noDesenho.inv);
+// o barco cresceu, o pescador não: o banquinho da proa volta para o tamanho dele
+function encolheBanco() {
+	const m = cascoDele(), p = m.geometry.attributes.position, v = V3(), l = 1.3 / B.tam, f = (B.bordo.banco[1] - 1.085) / (1.51 - 1.085); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert(); const volta_ = m.matrixWorld.clone().invert();
+	// filetes da parede que atravessavam a frente da cabine do Farol voltam para dentro
+	// só as peças que cabem inteiras no lugar do banco: assim nenhuma tábua do convés é puxada junto
+	const ix = m.geometry.index, pai = new Int32Array(p.count).map((_, i) => i), dono = (i) => { while (pai[i] !== i) i = pai[i] = pai[pai[i]]; return i; }; for (let t = 0; t < ix.count; t += 3) { const a = dono(ix.getX(t)); pai[dono(ix.getX(t + 1))] = a, pai[dono(ix.getX(t + 2))] = a; }
+	const fora = new Uint8Array(p.count); for (let i = 0; i < p.count; i++) { noDesenho(m, i, v); if (v.x < .98 || v.x > 1.78 || abs(v.z) > .46 || v.y < .97 || v.y > 1.6) fora[dono(i)] = 1; }
+	const fundo = new Float32Array(p.count).fill(9), frente_ = new Float32Array(p.count).fill(-9); for (let i = 0; i < p.count; i++) { noDesenho(m, i, v); const d = dono(i); fundo[d] = min(fundo[d], v.x), frente_[d] = max(frente_[d], v.x); }
+	for (let i = 0; i < p.count; i++) { const d = dono(i); if (fundo[d] < .53 || frente_[d] > .545) continue; noDesenho(m, i, v), v.x -= .05, v.applyMatrix4(barco.boat.matrixWorld).applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); }
+	for (let i = 0; i < p.count; i++) { if (fora[dono(i)]) continue; noDesenho(m, i, v); v.x = 1.38 + (v.x - 1.38) * l, v.z *= l, v.y = v.y > 1.085 ? 1.085 + (v.y - 1.085) * f : v.y; v.applyMatrix4(barco.boat.matrixWorld).applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); }
+	p.needsUpdate = true;
 }
+// altura do convés em cada ponto, tirada do desenho, para os pés dele pisarem na tábua
+function medePiso() {
+	const x0 = -1.2, z0 = -1.6, c = .05, nx = 80, nz = 64, H = new Float32Array(nx * nz).fill(CONVES), v = V3(); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert();
+	for (const m of [cascoDele(), barco.boat.getObjectByName("hold-hatch").children[0]]) { const ix = m.geometry.index, V = new Float32Array(m.geometry.attributes.position.count * 3); for (let i = 0; i < V.length / 3; i++) noDesenho(m, i, v).toArray(V, i * 3);
+		for (let t = 0; t < ix.count; t += 3) { const [a, b, d] = [0, 1, 2].map((q) => ix.getX(t + q) * 3), alto = max(V[a + 1], V[b + 1], V[d + 1]); if (alto > 1.2 || alto < CONVES) continue; const ax = V[a], az = V[a + 2], bx = V[b] - ax, bz = V[b + 2] - az, dx = V[d] - ax, dz = V[d + 2] - az, k_ = bx * dz - dx * bz; if (abs(k_) < 1e-7) continue;
+			const lim = (q, o, n) => [max(0, Math.ceil((min(V[a + q], V[b + q], V[d + q]) - o) / c)), min(n - 1, floor((max(V[a + q], V[b + q], V[d + q]) - o) / c))], [i0, i1] = lim(0, x0, nx), [j0, j1] = lim(2, z0, nz);
+			for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const x = x0 + i * c - ax, z = z0 + j * c - az, u = (x * dz - dx * z) / k_, w = (bx * z - x * bz) / k_; if (u < 0 || w < 0 || u + w > 1) continue; const y = V[a + 1] + (V[b + 1] - V[a + 1]) * u + (V[d + 1] - V[a + 1]) * w; if (y > H[i * nz + j]) H[i * nz + j] = y; } } }
+	return (x, z) => { const u = min(nx - 1.01, max(0, (x - x0) / c)), w = min(nz - 1.01, max(0, (z - z0) / c)), i = floor(u), j = floor(w), a = u - i, b = w - j; return entre(entre(H[i * nz + j], H[(i + 1) * nz + j], a), entre(H[i * nz + j + 1], H[(i + 1) * nz + j + 1], a), b); };
+}
+const pisoDoBarco = (x, z) => barco.piso ? barco.piso(x, z) : B.bordo.deque[1]; // medidas do desenho
 // meia largura do casco por comprimento e altura, tirada do desenho: a água usa para não aparecer dentro do barco
 function medeCasco() {
 	const nx = 96, ny = 22, W = Array.from({ length: nx * ny }, () => []), M = V3(), inv = new J.Matrix4(); let m; barco.boat.updateMatrixWorld(true); barco.boat.traverse((o) => { if (o.isMesh && o.geometry.attributes.position.count > (m?.geometry.attributes.position.count || 7000)) m = o; });

@@ -97,7 +97,7 @@ function mexeVara(t, dt) {
 	const V = vara, G = aPe.gente, S = aPe.senta; if (!V.g) criaVara(G.tronco); V.t += dt; uGotaT.value += dt; let e = V.estado; const T_ = V.t;
 	// passagem de um momento para o outro
 	if (e === "pega" && (V.tira = min(1, V.tira + dt / DURA.pega)) >= 1) muda("segura"); else if (e === "guarda" && T_ > .22 && (V.tira = max(0, V.tira - dt / (DURA.guarda - .22))) <= 0) muda("costas");
-	else if (e === "segura" && !aPe.ar && naTabua()) muda("guarda");
+	else if (e === "segura" && aPe.ligado && !aPe.ar && naTabua()) muda("guarda");
 	else if (e === "arma" && T_ > DURA.arma && abs(volteia(V.mira - aPe.giro)) < .25) muda("lanca"), V.de.copy(V.boia), V.verga.v = -9;
 	else if (e === "lanca" && T_ > DURA.lanca) muda("espera"), jogaGotas(tonaDagua(V.alvo.x, V.alvo.z)), V.morde = 3.2 + 4.6 * acaso(floor(t * 7) + V.vez);
 	else if (e === "espera" && T_ > V.morde) muda("belisca"), V.prazo = 1.24 + 1.41 * Math.random(); else if (e === "belisca" && T_ > V.prazo) pescaria.combo = 0, voa("Escapou!", 0, boia.position), muda("recolhe"), sente("decepcionado", 2.6);
@@ -115,14 +115,15 @@ function mexeVara(t, dt) {
 	if (bordo.casa > 0) { const [pb, qb] = varaDoBarco(); desloca(pb, qb, bordo.casa, V3(-.75, .75, .55)); } V.g.scale.setScalar(1 + .22 * bordo.casa);
 	V.g.position.copy(p), V.g.quaternion.copy(q);
 	// a vara verga com o peso na ponta e chicoteia no lançamento
-	const verga = molaVai(V.verga, e === "fisga" ? 1.2 : briga ? .95 + .4 * puxao + .5 * pesa : e === "puxa" ? .5 : e === "belisca" ? .2 + .3 * max(0, sin(u * 17)) : e === "arma" ? -.1 : .07 * V.abre + .75 * bordo.casa, 3.1, .3, dt); V.gomos.forEach((s, i) => { s.position.y = i ? entre(.045, GOMO - .02, V.abre) : CABO; s.rotation.x = verga * V.abre * (.35 + i * .26) / 6; });
+	const verga = molaVai(V.verga, e === "fisga" ? 1.2 : briga ? .95 + .4 * puxao + .5 * pesa : e === "puxa" ? .5 : e === "belisca" ? .2 + .3 * max(0, sin(u * 17)) : e === "arma" ? -.1 : .07 * V.abre + .42 * bordo.casa + (aPe.ligado ? 0 : vergaDoBarco(t)), 3.1, .3, dt); V.gomos.forEach((s, i) => { s.position.y = i ? entre(.045, GOMO - .02, V.abre) : CABO; s.rotation.x = verga * V.abre * (.35 + i * .26) / 6; });
 	if (briga || e === "recolhe") V.manivela += dt * (e === "recolhe" ? 17 : 11 * (1 - .8 * puxao) * (1 - .55 * pesa)); V.mv.rotation.x = V.manivela;
 	// tronco acompanha; as mãos agarram
 	const fora = V.tira * (1 - colo), lean = (v.lean - pesa * (briga ? .2 + .1 * puxao : .08)) * fora, gira = v.gira * fora; G.tronco.rotation.x += lean, G.tronco.rotation.y += gira, G.cabeca.rotation.x -= lean * .7, G.cabeca.rotation.y -= gira * .8; V.baixa = v.baixa * fora - .05 * puxao - pesa * (briga ? .1 : .04);
 	if (e === "espera" || e === "belisca" || briga) G.cabeca.rotation.x += .1;
-	const naMao = e === "pega" ? suave(0, .3, V.tira) + 0 : e === "guarda" ? suave(0, .25, V.tira) : e === "costas" ? 0 : 1, dir = max(naMao, sin(PI * colo) * (V.colo > 0 && V.colo < 1 ? 1 : 0)), esq = max(v.esq * (1 - colo), suave(.4, 1, bordo.casa)) * V.tira;
-	if (dir > 0) levaMao(G.bracos[1], p, V3(-1, -.35, -.55), dir, .22);
+	const naMao = e === "pega" ? suave(0, .3, V.tira) + 0 : e === "guarda" ? suave(0, .25, V.tira) : e === "costas" ? 0 : 1, dir = max(naMao, sin(PI * colo) * (V.colo > 0 && V.colo < 1 ? 1 : 0)), solta_ = aPe.ligado ? 1 : 1 - aBordo.larga, esq = max(v.esq * (1 - colo), suave(.4, 1, bordo.casa)) * V.tira * solta_;
+	if (dir * solta_ > 0) levaMao(G.bracos[1], p, V3(-1, -.35, -.55), dir * solta_, .22);
 	if (esq > .01) { const m_ = V3(.125, .2, .14); m_.y += .075 * cos(V.manivela), m_.z += .075 * sin(V.manivela); levaMao(G.bracos[0], m_.applyQuaternion(q).add(p), V3(1, -.5, -.4), esq, .26); }
+	if (!aPe.ligado) return; // no barco quem cuida da linha e do peixe é pescaria.js
 	mostraPeixe(t, dt, e, u), mexeCata(t, dt);
 	// ponta da vara, linha e boia (contas no mundo)
 	const linha = V.tira >= 1 && V.colo < .05; boia.visible = linha && V.abre > .25; if (!linha) { V.tem = false, uForcaAnel.value = 0; return; }

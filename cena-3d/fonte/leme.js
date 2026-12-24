@@ -36,7 +36,7 @@ function guiaBarco(c, dt) {
 	const l = leme; if (!dt) return; const solto = noLeme(), piloto = viagem.etapa === "navega" ? pilota(dt) : null;
 	if (solto || piloto) { if (solto && (c.gas > .05 || c.freio > .05 || abs(c.x) > .3 && abs(l.v) > .5)) acorda(); piloto ? mexeLeme(piloto.x, piloto.gas, piloto.freio, dt, viagem.vmax) : podeGuiar() ? mexeLeme(c.x, c.gas, c.freio, dt) : mexeLeme(0, 0, abs(l.v) > .1 ? .6 : 0, dt); }
 	else if (!bordo.rota) l.wx = l.wz = l.v = l.w = 0; // recolhendo a linha antes da viagem, ou a pé
-	const anda_ = bordo.rota ? 0 : abs(l.v); l.parado = anda_ > .6 || c.gas > .05 && solto ? 0 : l.parado + dt; const quer_ = !bordo.rota && !aPe.ligado && (viagem.etapa === "navega" || l.parado < .8 && (anda_ > 1.6 || c.gas > .05)); l.dentro = min(1, max(0, l.dentro + dt * (quer_ ? .62 : -.42)));
+	const anda_ = bordo.rota ? 0 : abs(l.v); l.parado = anda_ > .6 || c.gas > .05 && solto ? 0 : l.parado + dt; const quer_ = !bordo.rota && !aPe.ligado && (viagem.etapa === "navega" || l.parado < .8 && (anda_ > 1.6 || c.gas > .05)); l.dentro = min(1, max(0, l.dentro + dt * (quer_ ? 1 : -1) * (B.bordo.passo || [.62, .42])[quer_ ? 0 : 1]));
 	const seg = quer_ || !aPe.ligado && !bordo.rota && l.seg > .5 && !linhaFora() ? 1 : 0; l.seg += (seg - l.seg) * (1 - exp(-dt * 1.9)); if (seg === 1 && l.seg > .995) l.seg = 1; if (seg === 0 && l.seg < .005) l.seg = 0;
 	viagem.vel = bordo.rota || aPe.ligado ? 0 : max(0, l.v) / 26; anotaRastro();
 }

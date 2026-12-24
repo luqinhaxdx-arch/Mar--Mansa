@@ -62,6 +62,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `raso.js` | mapa do que é sólido em cada região, para o barco não atravessar |
 | `leme.js` | motor, direção, batida e piloto da viagem |
+| `tripula.js` | o pescador da ilha dentro do barco: banco, cabine e vara apoiada no convés |
 | `vaga.js` | retângulo de luz ao lado do cais, quem está dentro dele e o caminho curto de atracar e sair |
 | `pescaria.js` | pesca no barco, manual e automática, hora certa e mochila |
 | `controle.js` | botões do controle, menus pelo controle e pausa |
@@ -132,7 +133,9 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Entrar e sair do barco (`embarque.js`):** `bordo.fase` diz o momento (anda, vira, pula, firma, senta, casa; na volta: recolhe, navega, encosta, solta, levanta, volta, sobe). Ele e o pescador do barco são dois bonecos; a troca acontece com os dois na mesma pose (`bordo.casa`). Barco novo precisa de `bordo` em `BARCOS` (onde ele pisa, onde senta, tamanho e peso). Ilha nova precisa de `R.chaoAPe.vaga` com `lado` e `porta`, e água funda no caminho de `tracaRota()`. A ilha é preparada em pedaços por `prontaIlha()` e `aqueceIlha()` enquanto ele pesca, para não travar na chegada.
 
-**Braços no barco (`proporcao.mjs`):** na montagem, os braços e o lugar da vara do pescador do barco são refeitos com as medidas do pescador de terra. Se o jogo mudar esse trecho, a montagem para e avisa. `abreVara` (`barco.js`) abre a vara para o lado quando ela vai para trás.
+**Um pescador só (`tripula.js`):** o boneco da ilha (`aPe.gente`) é o único que aparece, também dentro do barco. O boneco que vem no modelo do jogo fica invisível e serve de guia para o banco, a cabeça e a vara. `proporcao.mjs` só ajusta, na montagem, o lugar da vara dele e a altura do banco; se o jogo mudar esse trecho, a montagem para e avisa. `abreVara` (`barco.js`) abre a vara para o lado quando ela vai para trás.
+
+**Tamanho dos barcos (`BARCOS` em `barco.js`):** a régua é a porta. A do Farol e a da Chalana têm a altura da porta da casa, com folga dos lados e em cima; a ordem é Clássico, Farol, Chalana. `tam` cresce o barco e as medidas dele juntas; o pescador, a vara e o banquinho ficam do tamanho de sempre. `folga` é a distância até o cais e `cabine` é a parede que a câmera respeita.
 
 **Vaga (`vaga.js`), a marca padrão de todo ponto no mar com missão ou parada:** a luz é pintada na água por `vagaLuz` (`comum.js`), usada em `mar.js` e `costa.js`, com uma cortina clara por cima. Lugar e giro vêm de `R.chaoAPe.vaga` e o tamanho vem do barco em uso. `bordo.lado` diz para onde a proa fica (1 mar, -1 areia). Ilha nova precisa deixar a água livre em volta da vaga e um vão na corda do cais.
 

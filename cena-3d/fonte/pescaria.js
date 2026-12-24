@@ -58,7 +58,7 @@ function mexePescaria(dt) {
 // em que pé está o pescador do barco: [etapa do modelo, passo, linha na água, extra para o modelo, força da vergada]
 function pesca() {
 	const { etapa, t: s } = viagem, b = bordo, p = pescaria, u = p.dur ? min(1, p.t / p.dur) : 1, D_ = leme.dentro;
-	if (b.fase) return b.fase === "recolhe" ? ["hold", min(1, b.t / PARTIDA), 1 - suave(.1, .8, b.t / PARTIDA)] : ["hold", 1, 0]; // no trecho até o cais ele fica no banco
+	if (b.fase && !(qual && D_ > 0)) return b.fase === "recolhe" ? ["hold", min(1, b.t / PARTIDA), 1 - suave(.1, .8, b.t / PARTIDA)] : ["hold", 1, 0]; // no trecho até o cais ele fica no banco
 	if (etapa === "recolhe") return ["hold", min(1, s / PARTIDA), 1 - suave(.1, .8, s / PARTIDA)];
 	if (p.e === "lanca") return ["cast", u, suave(.3, .85, u)]; if (p.e === "espera") return ["wait", .5, 1]; if (p.e === "morde") return ["bite", u, 1, , .75]; if (p.e === "recolhe") return ["hold", u, 1 - suave(.1, .8, u)];
 	if (p.e === "puxa") return ["reel", u, 1 - suave(.5, .96, u), , .8 + .5 * (p.peixe?.peso || 0)]; if (p.e === "mostra") return ["hold", min(1, .24 * suave(1.7, 2.7, p.t) + (p.t > 2.7 ? 1 : 0)), 0];
