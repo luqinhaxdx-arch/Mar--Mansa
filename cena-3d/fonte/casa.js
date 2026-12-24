@@ -155,7 +155,7 @@ function quadroLar(t, dt, seco, c) {
 	{ const W = lar.regiao.modelo.matrixWorld, a = V3(...LAR.comodos[lar.comodo].luz).applyMatrix4(W), p = U.uDono.value, q = a.clone().sub(p); q.multiplyScalar(min(1, 2.4 / q.length())), U.uLamp.value.copy(p).add(q), U.uForcaLamp.value = uLar.uAcesa.value * .8; const cb = cabecaDele(); if (cb) cb.updateWorldMatrix(true, false), U.uCabeca.value.copy(cb.matrixWorld).invert(); }
 	{ const q = camSombra, l = U.uLuz.value; q.position.copy(l).multiplyScalar(26).add(V3(0, 3, 0)), q.lookAt(0, 3, 0), q.left = -15.8, q.right = 15.8, q.bottom = -12, q.top = 12, q.far = 60, q.updateProjectionMatrix(), q.updateMatrixWorld(); U.uMSombra.value.multiplyMatrices(q.projectionMatrix, q.matrixWorldInverse).premultiply(VIES); }
 	lar.cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), camSombra.layers.enable(5), motor.render(lar.cena, camSombra), camSombra.layers.set(1), lar.cena.overrideMaterial = null;
-	preparaApoio(lar.cena); U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setClearColor(L > .5 ? 0x07141f : 0x12303a, 1), motor.setRenderTarget(null), motor.clear(), motor.render(lar.cena, camera), passaFiltro(t);
+	pintaEspelho(), preparaApoio(lar.cena); U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setClearColor(L > .5 ? 0x07141f : 0x12303a, 1), motor.setRenderTarget(null), motor.clear(), motor.render(lar.cena, camera), passaFiltro(t);
 }
 
 // ---------- entrar e sair

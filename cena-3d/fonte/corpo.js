@@ -76,7 +76,7 @@ function mexeCorpo(t, dt) {
 		if (Pz) { par[0].rotation.x -= Pz.abre * .25, par[0].rotation.z += e * Pz.abre * (i === Pz.braco ? .75 : .45), par[1].rotation.x -= Pz.abre * .35; levaMao(par, V3(e * entre(.29, .5, Pz.apoia), entre(.27, .05, Pz.apoia), entre(.36, -.02, Pz.apoia)), V3(e, 0, -.6), Pz.mao); }
 		else if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
 	});
-	g.raiz.position.set(aPe.x, Pz ? Pz.y : aPe.y, aPe.z), g.raiz.rotation.set(0, aPe.giro, 0), rotina.deita && deitaEle(g.raiz), aPe.ligado && bordo.casa > 0 && tombaComBarco(), g.raiz.scale.setScalar(bordo.tam / ESCALA); encaixaCabeca(), mexeVara(t, dt), mexeRotina(t, dt);
+	g.raiz.position.set(aPe.x, Pz ? Pz.y : aPe.y, aPe.z), g.raiz.rotation.set(0, aPe.giro, 0), rotina.deita && deitaEle(g.raiz), aPe.ligado && bordo.casa > 0 && tombaComBarco(), g.raiz.scale.setScalar(bordo.tam / ESCALA); if (rotina.torce && !aPe.ligado) g.tronco.rotation.y += TORCE[qual] * rotina.torce, g.tronco.rotation.x -= .16 * rotina.torce, g.tronco.rotation.z -= .14 * rotina.torce; encaixaCabeca(), mexeVara(t, dt), mexeRotina(t, dt);
 }
 // chegou no chão depois de um pulo ou queda: amassa conforme a pancada
 function pousa(v) { corpo.agacha.v -= min(4.2, v * .42), corpo.estica.v -= min(1.5, v * .15); corpo.pes.forEach((p, i) => { const e = i ? -LADO : LADO; pisou(i, aPe.x + cos(aPe.giro) * e / ESCALA, aPe.z - sin(aPe.giro) * e / ESCALA, molha.t, true); }); }

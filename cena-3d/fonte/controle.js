@@ -31,8 +31,8 @@ function comandos(dt) {
 const temConvite = () => !$("bAcao").hidden || !!aPe.senta || varaOcupa() && vara.estado === "espera";
 
 // ---------- menus com o controle: direcional ou analógico escolhe, A confirma, B volta
-const botoesDe = (p) => [...$(p).querySelectorAll("button")].filter((b) => !b.disabled && b.offsetParent); let focoEm = null;
-function foca(b) { focoEm?.classList.remove("foco"), focoEm = b || null, b?.classList.add("foco"), b?.scrollIntoView({ block: "nearest" }); }
+const botoesDe = (p) => [...$(p).querySelectorAll("button,[data-foca]")].filter((b) => !b.disabled && b.offsetParent && !b.parentElement.closest("[data-foca]")); let focoEm = null;
+function foca(b) { focoEm?.classList.remove("foco"), focoEm = b || null, b?.classList.add("foco"), b?.scrollIntoView({ block: "nearest" }); const p = b?.closest(".painel"); if (p && b === botoesDe(p.id)[0]) p.scrollTop = 0; }
 function focaMenu() { const p = painelAberto(); if (!p || mando.usou !== "controle") return foca(); const l = botoesDe(p); foca(l.find((b) => b.hasAttribute("aria-current")) || l[0]); }
 function navegaMenu(n_, dt) {
 	const m = mando, p = painelAberto(); if (focoEm && (!focoEm.offsetParent || !$(p).contains(focoEm))) focaMenu(); if (n_.A && focoEm) { const b = focoEm; b.click(), redesenha = 3; if (focoEm && !focoEm.offsetParent) focaMenu(); return; }
@@ -51,8 +51,8 @@ function rotulos() {
 
 // ---------- mochila: o que ele pescou, catou e carrega. guarda.js é quem salva
 function mostraMochila() {
-	const m = mochila, L = [...m.peixes.values()].sort((a, b) => b.raro - a.raro || b.kg - a.kg), item = (cor, nome, det, n_) => `<li style="--cor:${cor}"><i></i><b>${nome}</b><span>${det}</span><em>${n_}</em></li>`, c = m.conchas;
+	const m = mochila, L = [...m.peixes.values()].sort((a, b) => b.raro - a.raro || b.kg - a.kg), item = (cor, nome, det, n_) => `<li data-foca style="--cor:${cor}"><i></i><b>${nome}</b><span>${det}</span><em>${n_}</em></li>`, c = m.conchas;
 	$("mPeixes").innerHTML = L.length ? L.map((p) => item(COR_RARO[p.raro], p.nome, `${RARO[p.raro]} · maior ${pesoTxt(p.kg)}`, "×" + p.n)).join("") : `<p>Nenhum peixe ainda. Lance a linha para começar.</p>`;
 	$("mConchas").innerHTML = [["estrela", "Estrela-do-mar", "#e8876a"], ["concha", "Concha", "#f0c48c"], ["buzio", "Búzio", "#e2a56c"]].filter(([k_]) => c[k_]).map(([k_, n_, cor]) => item(cor, n_, "da praia", "×" + c[k_])).join("") || `<p>Nada ainda. As conchas ficam espalhadas pela areia.</p>`;
-	$("mCoisas").innerHTML = item("#e2d3a0", "Vara telescópica", "sempre com você", "") + (rotina.cadeira.tem ? `<li style="--cor:#4a9aa8"><i></i><b>Cadeira de praia</b><span>${cadeiraAberta() ? "aberta" : "abre em lugar plano"}</span><button type="button" data-cadeira>${cadeiraAberta() ? "Guardar" : "Abrir"}</button></li>` : "") + item("#c8413b", "Barco " + B.nome, qual ? "com cabine" : "a motor, com lampião", ""); $("mTotal").textContent = m.total ? `${m.total} ${m.total === 1 ? "peixe" : "peixes"} · ${m.perfeitas} ${m.perfeitas === 1 ? "fisgada perfeita" : "fisgadas perfeitas"}` : "";
+	$("mCoisas").innerHTML = item("#e2d3a0", "Vara telescópica", "sempre com você", "") + (rotina.cadeira.tem ? `<li data-foca data-cadeira style="--cor:#4a9aa8"><i></i><b>Cadeira de praia</b><span>${cadeiraAberta() ? "aberta" : "abre em lugar plano"}</span><button type="button" tabindex="-1">${cadeiraAberta() ? "Guardar" : "Abrir"}</button></li>` : "") + item("#c8413b", "Barco " + B.nome, qual ? "com cabine" : "a motor, com lampião", ""); $("mTotal").textContent = m.total ? `${m.total} ${m.total === 1 ? "peixe" : "peixes"} · ${m.perfeitas} ${m.perfeitas === 1 ? "fisgada perfeita" : "fisgadas perfeitas"}` : "";
 }

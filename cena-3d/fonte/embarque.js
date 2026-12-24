@@ -97,7 +97,7 @@ function mexeBordo(c, dt) {
 		aPe.x = p.x, aPe.z = p.z, b.yc = dt ? entre(b.yc ?? h, h, 1 - exp(-dt * 14)) : h, aPe.y = doBarco(x, b.yc, z).y, noBarco(aPe.y); aPe.ritmo = min(1, vel / (JEITO.andar * .8)), aPe.passo = roda(aPe.passo + vel * dt / cicloDe(0, 0) * 2 * PI, 2 * PI);
 		vira_(u < .8 ? volteia(Math.atan2(ex * q, ez * q) + bordo.g) : fim, 9); return b.t > TT + .16 && (abs(volteia(aPe.giro - fim)) < .06 || b.t > TT + .5);
 	};
-	if (b.fase === "pula") { const w = salta(b.de, cai, b.giro0, V.giro + l_ * PI / 2 * .5, .95, .8, 1, Q_.tam); if (w > .45) noBarco(cai.y); if (w >= 1) b.fase = "firma", b.t = 0, b.yc = undefined, aPe.y = cai.y, aPe.vy = 0, pousa(4.6), b.desce.v = -.75 * Q_.peso, b.rola.v = -.42 * Q_.peso, sente("feliz", 1.4); }
+	if (b.fase === "pula") { const w = salta(b.de, cai, b.giro0, V.giro + l_ * PI / 2 * .5, .95, .8, 1, Q_.tam); if (w > .45) noBarco(cai.y); if (w >= 1) itemProBarco(), b.fase = "firma", b.t = 0, b.yc = undefined, aPe.y = cai.y, aPe.vy = 0, pousa(4.6), b.desce.v = -.75 * Q_.peso, b.rola.v = -.42 * Q_.peso, sente("feliz", 1.4); }
 	else if (b.fase === "firma") { aPe.x = cai.x, aPe.z = cai.z, aPe.y = cai.y, noBarco(cai.y); if (b.t > .26) b.fase = Q_.borda ? "chega" : "senta", b.t = 0; }
 	else if (b.fase === "chega") { if (passeia(false, V.giro + l_ * PI / 4)) b.fase = "senta", b.t = 0; }
 	else if (b.fase === "senta") { S || (aPe.senta = S = { A: {}, w: 0, fase: "bordo", t: 0, quieto: 0 }); sentaOuLevanta(b.t / 1.3, false); if (b.t > 1.02 && !b.empurra) b.empurra = true, b.desce.v -= .16, b.rola.v += .06; if (b.t > 1.3) b.pose = null, b.empurra = false, b.fase = "casa", b.t = 0, corpo.estica.v -= .5, b.desce.v -= .12, vara.estado !== "segura" && muda("pega"); }

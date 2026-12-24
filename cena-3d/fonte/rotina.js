@@ -1,10 +1,10 @@
 // ======================================================== rotina: as pequenas coisas do dia. Café, fruta, cama, guarda-roupa, armário e a cadeira de praia
 // Nada disto dá vantagem no jogo: é para viver com calma. Não há botão novo: tudo sai pela ação da tela (A no controle, E no teclado) ou pela mochila.
 // Medidas: pontos da casa nas medidas da ilha; pose das mãos em metros do pescador, no espaço do tronco (+x = esquerda dele, +z = frente).
-const GOLES = { caneca: 6, maca: 4, banana: 3 }, CORES_CANECA = ["#c8413b", "#f3ead6", "#4a9aa8"], FERVE = 7, DOSES = 3;
+const GOLES = { caneca: 6, maca: 4, banana: 3 }, CORES_CANECA = ["#c8413b", "#f3ead6", "#4a9aa8"], FERVE = 7, DOSES = 1; // um bule, uma caneca: quer mais, passa outro
 const NOME_ITEM = { caneca: ["Tomar um gole", "Café na mão"], maca: ["Morder a maçã", "Maçã"], banana: ["Morder a banana", "Banana"] };
 // item: o que está na mão; barco: o que ele deixou no barco. { tipo, resta, cor }; caneca com resta 0 está vazia
-const rotina = { item: null, barco: null, A: null, g: 0, chao: null, gole: 0, some: 0, quieto: 0, vez: 0, doses: 0, ferve: 0, nivel: null, mastiga: 0, roupa: 0, deita: 0, sono: null, porta: 0, cadeira: { tem: false, g: null, A: null, M: null, muda: [] }, x: null, xb: null };
+const rotina = { item: null, barco: null, A: null, g: 0, chao: null, gole: 0, some: 0, quieto: 0, vez: 0, doses: 0, ferve: 0, nivel: null, mastiga: 0, roupa: 0, deita: 0, sono: null, porta: 0, torce: 0, botao: 0, cadeira: { tem: false, g: null, A: null, M: null, muda: [] }, x: null, xb: null };
 
 // ---------- modelos
 const bule = (m) => { m.torno([[.001, 0], [.15, 0], [.18, .03], [.19, .09], [.16, .2], [.06, .26], [.001, .265]], TOM.vermelho, 18), m.em(0, .27, 0, () => m.bola(.026, .026, .026, TOM.escura, { n: 6 })), m.tubo([[.15, .1, 0], [.24, .16, 0], [.29, .26, 0]], (t) => .032 - .014 * t, TOM.vermelho, 8), m.tubo([[-.13, .22, 0], [-.1, .36, 0], [0, .41, 0], [.1, .36, 0], [.13, .22, 0]], .014, TOM.ferro, 6), m.vara([-.05, .41, 0], [.05, .41, 0], .024, TOM.madeiras[1], 7); };
@@ -40,16 +40,22 @@ function mostraItem(X, I) {
 }
 
 // ---------- o que fica na casa e muda: canecas dos ganchos, bule, chama, portas do guarda-roupa e a cadeira escondida
-const FOGAO = [3.23, .935, -.42], GANCHOS = [2.06, 1.42, 3.95], ROUPEIRO = [-1.36, -4.54], CANTO = [-.31, -4.52], BANANAS = [3.62, .755, 3.2], CAIXOTE = [6.16, .87, 1.2];
+const FOGAO = [3.23, .975, -.42], BOTAO = [3.09, .75, -.095], GANCHOS = [2.06, 1.42, 3.95], ROUPEIRO = [-1.36, -4.54], CANTO = [-.31, -4.52], BANANAS = [3.62, .755, 3.2], CAIXOTE = [6.16, .87, 1.2];
 function coisasDaCasa() { // devolve as peças que o mapa de andar precisa conhecer
 	const G = lar.regiao?.modelo ?? lar.cena.children[0], nova = (sem, faz) => { const m = massa(sem); faz(m); const q = poe(m.geo(), peleLar, 2.12, G); q.layers.enable(3), q.layers.enable(5); return Object.assign(q, { massa: m }); }, [bx, by, bz] = FOGAO, C = lar.coisas = {};
 	C.canecas = CORES_CANECA.map((c, i) => nova(310 + i, (m) => m.em(GANCHOS[0], GANCHOS[1], GANCHOS[2], () => m.em((i - 1) * .3 - .06, -.18, .085, () => caneca(m, c)), { ry: PI / 2 })));
 	C.bule = nova(314, (m) => m.em(bx, by, bz, () => bule(m))); C.vapor = vapor([.2, 1.25, 0]), G.add(C.vapor), C.vapor.position.set(bx + .2, by + .24, bz);
-	C.fogo = poe(geometria([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], [0, 2, 1, 0, 3, 2]), material(`varying vec2 vU; void main(){ vU=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`, `varying vec2 vU; uniform float uFogo; void main(){ float r=length(vU), a=atan(vU.x,vU.y), l=.62+.1*sin(a*14.)*sin(uT*11.+a*3.), k=smoothstep(.34,.0,abs(r-l))*uFogo; if(k<.02) discard; gl_FragColor=vec4(mix(vec3(.25,.5,1.),vec3(1.,.55,.15),smoothstep(.55,.95,r)+.25*sin(uT*17.+a*5.))*k,k);${FIM}}`, { depthWrite: false, blending: 2 }, { uFogo: C.uFogo = { value: 0 } }), 6.5, G), C.fogo.position.set(bx, by + .012, bz), C.fogo.scale.setScalar(.27);
+	C.uFogo = { value: 0 }, C.fogo = J.grupo(G), C.fogo.position.set(bx, .928, bz); C.halo = poe(geometria([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], [0, 2, 1, 0, 3, 2]), material(`varying vec2 vU; void main(){ vU=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`, `varying vec2 vU; uniform float uFogo; void main(){ float r=length(vU), k=pow(max(0.,1.-r),1.6)*uFogo*(.85+.15*sin(uT*13.)*sin(uT*7.3)); if(k<.004) discard; gl_FragColor=vec4(mix(vec3(1.,.42,.1),vec3(.3,.55,1.),smoothstep(.5,.2,r))*k*.75,k);${FIM}}`, { depthWrite: false, blending: 2 }, { uFogo: C.uFogo }), 6.5, C.fogo), C.halo.scale.setScalar(.42), C.halo.position.y = .004;
+	{ const P = [], I = []; for (let i = 0; i < 18; i++) for (const [x, y] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { P.push(i / 18, x, y); if (y && x < 0) { const q = i * 4; I.push(q, q + 1, q + 2, q, q + 2, q + 3); } }
+		C.chamas = poe(geometria(P, I), material(`varying vec3 vU; uniform float uFogo; void main(){ float id=position.x, a=id*6.28318, n0=ruido(vec2(id*37.,uT*4.6)), sobe=clamp(uFogo*1.7-id*.7,0.,1.), h=(.045+.035*n0)*sobe*(1.+.5*smoothstep(1.,1.4,uFogo)); vec2 d=vec2(sin(a),cos(a)); vec3 p=vec3(d*(.118+position.z*(.045+.02*n0)),0.).xzy; p.y=position.z*h; p.xz+=vec2(d.y,-d.x)*position.y*.024+d.yx*vec2(1.,-1.)*position.z*(n0-.5)*.03; vU=vec3(position.yz,id); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
+			`varying vec3 vU; uniform float uFogo; void main(){ float y=vU.y, x=abs(vU.x), l=(1.-y)*(.35+1.5*sqrt(max(0.,y+.12))), k=smoothstep(l,l-.28,x)*smoothstep(0.,.12,uFogo); if(k<.03) discard; vec3 c=mix(vec3(.12,.36,1.),vec3(.35,.75,1.),smoothstep(.0,.3,y)); c=mix(c,vec3(1.,.62,.16),smoothstep(.3,.62,y+.18*(1.-x))); c=mix(c,vec3(1.,.93,.6),smoothstep(.55,.0,x)*smoothstep(.2,.45,y)*(1.-smoothstep(.55,.85,y))); gl_FragColor=vec4(c*1.15,k*.95);${FIM}}`, { depthWrite: false, side: 2 }, { uFogo: C.uFogo }), 6.55, C.fogo); C.chamas.frustumCulled = C.halo.frustumCulled = false; }
+	C.botao = nova(323, (m) => m.em(BOTAO[0], BOTAO[1], BOTAO[2], () => botaoDoFogao(m), { rx: PI / 2 })), C.botao.matrixAutoUpdate = false; criaEspelho(G);
 	C.portas = [-1, 1].map((s) => { const q = nova(316 + s, (m) => m.em(ROUPEIRO[0] + s * .37, 1.08, ROUPEIRO[1] + .315, () => portaDoRoupeiro(m, s))); q.matrixAutoUpdate = false, q.s = s; return q; });
 	C.cadeira = nova(319, (m) => m.em(CANTO[0], .02, CANTO[1], () => cadeiraFechada(m), { ry: .1, rx: -.16 })); { const g = C.mao = J.grupo(G), m = massa(320); bule(m), solta(g, m), g.visible = false; const f = massa(321); f.torno([[.011, 0], [.008, -1]], "#5a2f18", 7), C.fio = solta(G, f), C.fio.visible = false; } rotina.x ??= criaItem(), arrumaCasa();
 	return C.portas.map((q) => [q.massa.P, q.massa.I]);
 }
+const botaoDoFogao = (m) => { m.torno([[.036, 0], [.034, .02], [.001, .024]], TOM.vermelho2, 10), m.em(0, .026, 0, () => m.bloco(.01, .008, .06, TOM.cal, .002)); };
+function viraBotao(dt) { const C = lar.coisas, A = rotina.A, alvo_ = rotina.ferve > 0 || A?.faz === "acende" && A.t > .5 ? 1 : 0; if (rotina.botao === alvo_ && C.girou === alvo_) return; rotina.botao = dt ? rotina.botao + limita(alvo_ - rotina.botao, dt * 3.4) : alvo_, C.girou = rotina.botao; const w = -suave(0, 1, rotina.botao) * 1.9, c = cos(w), s = sin(w), [x, y] = BOTAO; C.botao.matrix.set(c, -s, 0, x - c * x + s * y, s, c, 0, y - s * x - c * y, 0, 0, 1, 0, 0, 0, 0, 1), C.botao.matrixWorldNeedsUpdate = true; }
 const usada = (i) => [rotina.item, rotina.barco].some((I) => I?.tipo === "caneca" && I.cor === i), canecaLivre = () => [0, 1, 2].find((i) => !usada(i));
 function arrumaCasa() { const C = lar.coisas; if (!C) return; C.canecas.forEach((q, i) => { q.visible = !usada(i); }), C.cadeira.visible = !rotina.cadeira.tem; }
 function mexePortas(dt) { // as duas folhas do guarda-roupa giram na dobradiça; a geometria está no lugar da casa, por isso a matriz é feita à mão
@@ -60,11 +66,11 @@ function mexePortas(dt) { // as duas folhas do guarda-roupa giram na dobradiça;
 // ---------- lugares da casa que aceitam a ação da tela
 const vazia = () => rotina.item?.tipo === "caneca" && !rotina.item.resta;
 const PONTOS = [ // onde fica, até que distância chama e o que diz (nada = não aparece)
-	{ id: "gancho", em: [2.18, 1.27, 3.95], r: .98, diz: () => vazia() ? "Guardar a caneca" : !rotina.item && canecaLivre() !== undefined ? "Pegar uma caneca" : null },
-	{ id: "fogao", em: [3.23, 1.2, -.42], r: 1.02, diz: () => rotina.ferve > 0 ? null : rotina.doses ? vazia() ? "Servir o café" : rotina.item ? null : "Servir o café" : rotina.item && !vazia() ? null : "Fazer café" },
-	{ id: "maca", em: [6.0, 1.12, 1.2], r: .95, diz: () => rotina.item ? null : "Pegar uma maçã" }, { id: "banana", em: [3.55, .84, 3.2], r: .85, diz: () => rotina.item ? null : "Pegar uma banana" },
-	{ id: "armario", em: [5.85, 1.3, -.42], r: .95, diz: () => "Abrir o armário" }, { id: "roupas", em: [-1.36, 1.2, -4.3], r: .95, diz: () => "Abrir o guarda-roupa" },
-	{ id: "cama", em: [-4.55, .7, -3.5], r: .95, diz: () => "Dormir" }, { id: "cadeira", em: [CANTO[0], .6, CANTO[1]], r: .92, diz: () => rotina.cadeira.tem ? null : "Pegar a cadeira" }
+	{ id: "gancho", marca: [2.1, 1.42, 3.95], em: [2.18, 1.27, 3.95], r: .98, diz: () => vazia() ? "Guardar a caneca" : !rotina.item && canecaLivre() !== undefined ? "Pegar uma caneca" : null },
+	{ id: "fogao", marca: [3.23, 1.5, -.42], em: [3.23, 1.2, -.42], r: 1.02, diz: () => rotina.ferve > 0 ? null : rotina.doses ? vazia() ? "Servir o café" : rotina.item ? null : "Servir o café" : rotina.item && !vazia() ? null : "Fazer café" },
+	{ id: "maca", marca: [6.1, 1.24, 1.2], em: [6.0, 1.12, 1.2], r: .95, diz: () => rotina.item ? null : "Pegar uma maçã" }, { id: "banana", marca: [3.62, 1.02, 3.2], em: [3.55, .84, 3.2], r: .85, diz: () => rotina.item ? null : "Pegar uma banana" },
+	{ id: "armario", marca: [5.85, 1.45, -.3], em: [5.85, 1.3, -.42], r: .95, diz: () => "Abrir o armário" }, { id: "roupas", marca: [-1.36, 1.3, -4.2], em: [-1.36, 1.2, -4.3], r: .95, diz: () => "Abrir o guarda-roupa" },
+	{ id: "cama", marca: [-4.6, .98, -3.5], em: [-4.55, .7, -3.5], r: .95, diz: () => "Dormir" }, { id: "cadeira", marca: [CANTO[0], .95, CANTO[1]], em: [CANTO[0], .6, CANTO[1]], r: .92, diz: () => rotina.cadeira.tem ? null : "Pegar a cadeira" }
 ];
 function pontoPerto() {
 	if (!lar.dentro || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || varaOcupa()) return null; let bom = null, md = 9;
@@ -74,7 +80,7 @@ function usaPonto(P) {
 	const id = P.ponto.id, R = rotina; if (vara.estado === "segura") muda("guarda");
 	if (id === "roupas") return R.vira = aPe.az, abre("roupas"), focaMenu(); if (id === "armario") return R.olha = P.ponto.em, abre("armario"), focaMenu();
 	if (id === "cama") return deitaPerto(); if (id === "fogao" && R.doses && !vazia()) return recado("Pegue uma caneca nos ganchos primeiro");
-	const faz = id === "fogao" ? R.doses ? "servir" : "acende" : id === "gancho" && R.item ? "devolve" : id; R.A = { faz, t: 0, em: V3(...(faz === "acende" ? [3.09, .76, -.09] : faz === "servir" ? [FOGAO[0], FOGAO[1] + .41, FOGAO[2]] : P.ponto.em)), mao: faz === "acende" || faz === "servir" ? 1 : 0, fim: faz === "servir" ? 3.75 : 1.15 }, corpo.gesto = null;
+	const faz = id === "fogao" ? R.doses ? "servir" : "acende" : id === "gancho" && R.item ? "devolve" : id; R.A = { faz, t: 0, em: V3(...(faz === "acende" ? [BOTAO[0], BOTAO[1], BOTAO[2] + .07] : faz === "servir" ? [FOGAO[0], FOGAO[1] + .41, FOGAO[2]] : P.ponto.em)), mao: faz === "acende" || faz === "servir" ? 1 : 0, fim: faz === "servir" ? 3.75 : faz === "acende" ? 1.6 : 1.15, faz_: faz === "acende" ? .86 : .54 }, corpo.gesto = null;
 }
 // no lugar do andar, enquanto a mão trabalha
 function rotinando(c, dt) { const A = rotina.A; aPe.querPular = 0; if (A.t < .3 && Math.hypot(c.x, c.y) > .6) { rotina.A = null; return; } caminha(0, 0, false, dt); const a = Math.atan2(A.em.x - aPe.x, A.em.z - aPe.z); aPe.giro = volteia(aPe.giro + limita(volteia(a - aPe.giro) * (1 - exp(-dt * 11)), dt * 9)); }
@@ -93,25 +99,27 @@ function podeGole() {
 	return { gole: true, d: 9, txt: NOME_ITEM[I.tipo][0] };
 }
 function daGole() { if (podeGole()) rotina.gole = 1e-4, rotina.quieto = 0; }
-const LUGAR_BARCO = [[-.24, .62, 0], [-.24, .6, 0], [-.24, .6, 0]]; // onde a caneca descansa: para a frente e para a esquerda dele, em metros, a partir do banco; altura acima do banco
-function descansoNoBarco() { const [sx, sy, sz] = B.bordo.banco, S = B.tam, [f, l, y] = LUGAR_BARCO[qual], e = S / ESCALA; return V3(sx * e + k(f), sy * e + k(y), sz * e - k(l)); }
+const LUGAR_BARCO = [[-1.23, 1.655, -.16], [2.58, 1.469, -.06], [3.06, 1.4076, -.05]]; // onde a caneca descansa, atrás dele, nas medidas do desenho do barco: na tampa da caixa térmica ou no fundo do banquinho
+function descansoNoBarco() { const e = B.tam / ESCALA; return V3(...LUGAR_BARCO[qual]).multiplyScalar(e); }
+const TORCE = [1.4, 1.05, 1.05]; // quanto ele gira o tronco para alcançar
+function itemProBarco() { const R = rotina; if (!R.item) return; if (R.item.resta || R.item.tipo !== "caneca") R.barco = R.item, R.g = 0; R.item = null, R.gole = R.some = 0, R.chao = null, arrumaCasa(); } // pisou no barco: o café já aparece no lugar dele
 function mexeRotina(t, dt) {
 	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
 	if (A) { // inclina e estica o braço até a coisa
-		const antes_ = A.t; A.t += dt; const vai = A.faz === "servir" ? max(suave(0, .5, A.t) * (1 - suave(.55, 1.05, A.t)), suave(2.65, 3.15, A.t) * (1 - suave(3.25, 3.7, A.t))) : suave(.05, .5, A.t) * (1 - suave(.62, 1.1, A.t)), d = Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) * ESCALA; w1 = vai; G.tronco.rotation.x += vai * limita(max(0, d - .72) * .85, .5), G.cabeca.rotation.x -= vai * .12;
-		if (antes_ < .54 && A.t >= .54) A.faz === "servir" ? 0 : aconteceu(A.faz); if (A.t >= A.fim) { if (A.faz === "servir") R.nivel = null; R.A = null; }
+		const antes_ = A.t; A.t += dt; const vai = A.faz === "acende" ? suave(.05, .48, A.t) * (1 - suave(1, 1.5, A.t)) : A.faz === "servir" ? max(suave(0, .5, A.t) * (1 - suave(.55, 1.05, A.t)), suave(2.65, 3.15, A.t) * (1 - suave(3.25, 3.7, A.t))) : suave(.05, .5, A.t) * (1 - suave(.62, 1.1, A.t)), d = Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) * ESCALA; w1 = vai; G.tronco.rotation.x += vai * limita(max(0, d - .72) * .85, .5), G.cabeca.rotation.x -= vai * .12;
+		if (antes_ < A.faz_ && A.t >= A.faz_) A.faz === "servir" ? 0 : aconteceu(A.faz); if (A.t >= A.fim) { if (A.faz === "servir") R.nivel = null; R.A = null; }
 	}
-	const Y = noBarco_ ? R.barco : R.item; mostraItem(X, Y); if (!noBarco_ && R.xb.g.visible !== !!R.barco) mostraItem(R.xb, R.barco); if (noBarco_) R.x.g.visible = false;
-	G.raiz.updateWorldMatrix(true, true); const noTronco = (p) => G.tronco.worldToLocal((G.raiz.parent || cena).localToWorld(p.clone())); if (A?.faz === "servir") sirva(t, A, noTronco);
+	const Y = noBarco_ ? R.barco : R.item; mostraItem(X, Y); if (!noBarco_) { mostraItem(R.xb, R.barco); if (R.barco) { if (conves.parent !== barco.boat) barco.boat.add(conves); if (R.xb.g.parent !== conves) conves.add(R.xb.g); R.xb.g.position.copy(descansoNoBarco()), R.xb.g.rotation.set(0, PI / 2, 0), R.xb.g.scale.setScalar(R.barco.tipo === "caneca" ? .92 : 1.12); if (R.barco.tipo !== "caneca") R.xb.g.position.y += k(.13); } } R.torce = 0; if (noBarco_) R.x.g.visible = false;
+	G.raiz.updateWorldMatrix(true, true); const noTronco = (p) => G.tronco.worldToLocal((G.raiz.parent || cena).localToWorld(p.clone())); if (A?.faz === "servir") sirva(t, A, noTronco); if (A?.faz === "acende") levaMao(G.bracos[1], noTronco(A.em), V3(-1, -.5, -.5), w1, .34);
 	if (!Y) { R.g = 0, R.chao = null, R.gole = R.some = 0; if (A && !A.mao) levaMao(br, noTronco(A.em), V3(1, -.5, -.5), w1, .32); return; }
 	const c = Y.tipo === "caneca", anda_ = sin(aPe.passo * 2) * aPe.ritmo; let mao = V3(.42, c ? .56 : .66, c ? .47 : .5), w = 1, u = R.gole, leva = 0; mao.y += .02 * anda_ + .008 * sin(t * 1.7);
 	// no chão, na mão ou descansando no barco
 	const larga = aPe.ligado && LARGA_ITEM.has(V.estado); if (larga && !R.chao) { const s = sin(aPe.giro), q = cos(aPe.giro), l = k(aPe.senta ? .95 : .66), f = k(.18), x = aPe.x + q * l + s * f, z = aPe.z - s * l + q * f; R.chao = V3(x, aPe.mapa.alturaEm(x, z) + (c ? .01 : .07), z), R.gole = u = 0; } if (R.chao && !larga && V.estado !== "recolhe") R.volta = true, R.chao = null; if (dt) R.g += ((R.chao || noBarco_ && !u ? 0 : 1) - R.g) * (1 - exp(-dt * (R.chao ? 16 : 9)));
 	if (u) { // um gole ou uma mordida
-		const T = DURA_GOLE[Y.tipo], a = noBarco_ ? .55 : 0, antes_ = u; R.gole = u += dt; const p = u - a; leva = suave(0, .55, p) * (1 - suave(T - .6, T, p)); if (noBarco_) { const vai = suave(0, .42, u); w = vai * (1 - suave(T + a + .35, T + a + .8, u)), R.g = suave(.4, .52, u) * (1 - suave(T + a + .18, T + a + .3, u)); mao = noTronco(descansoNoBarco()).add(V3(c ? .16 : 0, c ? .13 : 0, 0)).lerp(mao, suave(.5, .95, u) * (1 - suave(T + a - .2, T + a + .2, u))); if (pescaria.e !== "espera" && pescaria.e !== "livre" && p < T - .6) R.gole = a + T - .6 + .01; }
-		const meio = a + (c ? 1.05 : .62); if (antes_ < meio && u >= meio) { Y.resta--, R.mastiga = c ? 0 : 1.3, sente(c ? "delicia" : "feliz", c ? 2.1 : 1.5), GUARDA.falta = min(GUARDA.falta, .5); } if (u >= T + a + (noBarco_ ? .8 : 0)) { R.gole = 0; if (!Y.resta && (!c || noBarco_ || !lar.dentro)) R.some = 1e-4; }
+		const T = DURA_GOLE[Y.tipo], a = noBarco_ ? 1 : 0, vo = a + T, antes_ = u; R.gole = u += dt; const p = u - a; leva = suave(0, .55, p) * (1 - suave(T - .6, T, p)); if (noBarco_) { /* vira o corpo para trás, pega, toma e devolve */ w = suave(0, .5, u) * (1 - suave(vo + .5, vo + 1.05, u)), R.g = suave(.6, .72, u) * (1 - suave(vo + .32, vo + .44, u)), R.torce = suave(0, .56, u) * (1 - suave(.74, 1.25, u)) + suave(vo - .3, vo + .28, u) * (1 - suave(vo + .5, vo + 1.05, u)); mao = noTronco(descansoNoBarco().add(V3(0, k(c ? .12 : .1), -k(.1)))).lerp(mao, suave(.74, 1.25, u) * (1 - suave(vo - .3, vo + .28, u))); if (pescaria.e !== "espera" && pescaria.e !== "livre" && p > .55 && p < T - .6) R.gole = vo - .59; }
+		const meio = a + (c ? 1.05 : .62); if (antes_ < meio && u >= meio) { Y.resta--, R.mastiga = c ? 0 : 1.3, sente(c ? "delicia" : "feliz", c ? 2.1 : 1.5), GUARDA.falta = min(GUARDA.falta, .5); } if (u >= T + a + (noBarco_ ? 1.1 : 0)) { R.gole = 0; if (!Y.resta && (!c || noBarco_ || !lar.dentro)) R.some = 1e-4; }
 	} else { // quieto, ele toma sozinho de vez em quando
-		const quieto_ = noBarco_ ? pescaria.e === "espera" && leme.dentro < .02 : aPe.senta ? aPe.senta.quieto > 3 : V.estado === "espera" || corpo.parado > 5; R.quieto = quieto_ ? R.quieto + dt : 0; if (R.quieto > 6 + 6 * acaso(R.vez)) R.vez++, daGole(), R.quieto = 0;
+		const pode = !noBarco_ || pescaria.e === "espera" && pescaria.t > .5 && pescaria.dur - pescaria.t > 2.4, quieto_ = noBarco_ ? pescaria.e !== "livre" && leme.dentro < .02 : aPe.senta ? aPe.senta.quieto > 3 : V.estado === "espera" || corpo.parado > 5; R.quieto = quieto_ ? R.quieto + dt : noBarco_ && leme.v < 1 ? R.quieto : 0; /* no barco a conta continua de um peixe para o outro */ if (pode && R.quieto > (noBarco_ ? 14 : 6) + 6 * acaso(R.vez)) R.vez++, daGole(), R.quieto = 0;
 	}
 	if (noBarco_ && !u) w = R.g; if (R.chao) w = R.g; R.mastiga = max(0, R.mastiga - dt);
 	if (A?.faz === "servir") mao.lerp(V3(.27, .4, .6), suave(.6, 1.1, A.t) * (1 - suave(2.6, 3.1, A.t))); else if (A && !A.mao) mao.lerp(noTronco(A.em), w1);
@@ -126,7 +134,7 @@ function mexeRotina(t, dt) {
 
 // ---------- fogão: acende, ferve, serve
 function mexeFogao(t, dt) {
-	const R = rotina, C = lar.coisas; if (!C) return; mexePortas(dt); if (R.ferve > 0 && (R.ferve -= dt) <= 0) R.ferve = 0, R.doses = DOSES, recado("O café está pronto"), sente("feliz", 1.6); const fogo = R.ferve > 0 ? 1 : 0; C.uFogo.value += (fogo * (.85 + .15 * sin(t * 23)) - C.uFogo.value) * (dt ? 1 - exp(-dt * 6) : 1); C.fogo.visible = C.uFogo.value > .02;
+	const R = rotina, C = lar.coisas; if (!C) return; mexePortas(dt), viraBotao(dt); if (R.ferve > 0 && (R.ferve -= dt) <= 0) R.ferve = 0, R.doses = DOSES, recado("O café está pronto"), sente("feliz", 1.6); const fogo = R.ferve > 0 ? 1 : 0; { const acende_ = fogo && FERVE - R.ferve < .5 ? 1.4 : 1; C.uFogo.value += (fogo * acende_ - C.uFogo.value) * (dt ? 1 - exp(-dt * (fogo ? 5 : 7)) : 1); } C.fogo.visible = C.uFogo.value > .02;
 	const v = R.ferve > 0 ? .25 + .75 * (1 - R.ferve / FERVE) : R.doses ? .4 : 0; C.vapor.sobe.value += (v - C.vapor.sobe.value) * (dt ? 1 - exp(-dt * 1.5) : 1), C.vapor.visible = C.vapor.sobe.value > .02 && C.bule.visible; if (R.A?.faz !== "servir") C.bule.visible = true, C.mao.visible = C.fio.visible = false;
 	if (R.vira !== undefined && !$("roupas").hidden) aPe.giro = volteia(aPe.giro + volteia(R.vira - aPe.giro) * (1 - exp(-dt * 7))); if (!$("roupas").hidden && aPe.ritmo > .3 || !$("armario").hidden && aPe.ritmo > .3 || !$("dormir").hidden && aPe.senta?.fase !== "fica") abre();
 }
@@ -162,7 +170,7 @@ let costura = null;
 function mede_roupa(G) { // chamado uma vez, com o boneco recém-feito
 	const base = ROUPAS[0], partes = [["macacao", base.macacao], ["macacao2", base.macacao2], ["camisa", base.camisa], ["manga", base.manga], ["lenco", base.lenco], ["lenco", "#b53630"], ["bota", base.bota], ["bota", "#3d2a26"], ["botao", base.botao], [null, "#c98a66"]].map(([p, c]) => [p, tinta(c), tinta(base[p] || c)]); costura = [];
 	const cb = G.cabeca.children[0]?.children[0]; G.raiz.traverse((o) => { if (!o.isMesh) return; let n_ = o; while (n_ && n_ !== G.cabeca) n_ = n_.parent; if (n_ && o !== cb) return; const a = o.geometry.attributes.color, pos = o.geometry.attributes.position, L = []; for (let i = 0; i < a.count; i++) { const c = [a.getX(i), a.getY(i), a.getZ(i)];
-		if (n_) { if (pos.getY(i) > .2 && c[0] > .2 && c[2] / c[0] < .22 && c[1] / c[0] > .24 && c[1] / c[0] < .72) L.push([i, "chapeu", c]); continue; } // o chapéu é tudo que é amarelo e laranja acima da testa
+		if (n_) { if (pos.getY(i) > .2 && c[0] > .2 && c[2] / c[0] < .1 && c[1] / c[0] > .24 && c[1] / c[0] < .72) L.push([i, "chapeu", c]); continue; } // o chapéu é o amarelo e o laranja vivos; a pele tem um pouco de azul e fica de fora
 		let bom = null, m = 9; for (const [p, b, ref] of partes) { const q = c.map((v, j) => (v + .004) / (b[j] + .004)), s = max(...q) / min(...q) + abs(Math.log((q[0] + q[1] + q[2]) / 3)) * .6; if (s < m) m = s, bom = [p, ref]; } if (bom[0]) L.push([i, bom[0], c.map((v, j) => v / bom[1][j]), c]); } if (L.length) costura.push([a, L]); });
 }
 function veste(i) {
@@ -172,7 +180,7 @@ function pintaRoupas() { $("lRoupas").innerHTML = ROUPAS.map((r, i) => `<button 
 
 // ---------- armário da cozinha: a tela já espera os itens de melhoria e de viagem; eles chegam em outro lote
 const ARMARIO = { melhorias: [], viagem: [], vagas: 4 };
-function pintaArmario() { for (const [id, L] of [["aMelhorias", ARMARIO.melhorias], ["aViagem", ARMARIO.viagem]]) $(id).innerHTML = Array.from({ length: max(ARMARIO.vagas, L.length) }, (_, i) => L[i] ? `<li style="--cor:${L[i].cor}"><i></i><b>${L[i].nome}</b><span>${L[i].det}</span></li>` : `<li class="vaga">Lugar vazio</li>`).join(""); }
+function pintaArmario() { for (const [id, L] of [["aMelhorias", ARMARIO.melhorias], ["aViagem", ARMARIO.viagem]]) $(id).innerHTML = Array.from({ length: max(ARMARIO.vagas, L.length) }, (_, i) => L[i] ? `<li data-foca style="--cor:${L[i].cor}"><i></i><b>${L[i].nome}</b><span>${L[i].det}</span></li>` : `<li data-foca class="vaga">Lugar vazio</li>`).join(""); }
 
 // ---------- cadeira de praia: abre em qualquer chão plano com espaço, serve de banco e deixa pescar sentado na beira
 const cadeiraAberta = () => !!rotina.cadeira.A, pescaSentado = () => aPe.senta?.A.cadeira && aPe.senta.fase === "fica", sentouPreso = () => !!aPe.senta && !pescaSentado();
@@ -193,6 +201,6 @@ function fechaCadeira() { const C = rotina.cadeira; if (!C.A) return; for (const
 function mexeCadeira(dt) { const C = rotina.cadeira; if (!C.A || C.abre >= 1) return; C.abre = min(1, C.abre + dt / .45); const u = C.abre, w = 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2; C.g.scale.set(1, max(.05, entre(.75, 1, w)), max(.05, w)); } // desdobra com um pulinho
 
 // ---------- troca de lugar: o que estava na mão entra no barco com ele e fica lá
-function guardaNoBarco() { const R = rotina; fechaCadeira(); if (R.item && (R.item.resta || R.item.tipo !== "caneca")) R.barco = R.item, R.g = 1; R.item = null, R.gole = R.some = 0, R.chao = null, R.A = null, arrumaCasa(); }
+function guardaNoBarco() { fechaCadeira(), itemProBarco(), rotina.A = null, rotina.gole = rotina.some = 0; }
 function rotinaSalva() { const R = rotina, q = (I) => I && { tipo: I.tipo, resta: I.resta, cor: I.cor }; return { item: q(R.item), barco: q(R.barco), doses: R.doses, roupa: R.roupa, cadeira: R.cadeira.tem }; }
 function lembraRotina(g) { if (!g || typeof g !== "object") return; const R = rotina, q = (I) => I && Object.hasOwn(GOLES, I.tipo) && Number.isInteger(I.resta) && I.resta >= 0 && I.resta <= GOLES[I.tipo] ? { tipo: I.tipo, resta: I.resta, cor: [0, 1, 2].includes(I.cor) ? I.cor : 0 } : null; R.item = q(g.item), R.barco = q(g.barco); if (R.item && R.barco && R.item.tipo === "caneca" && R.barco.tipo === "caneca" && R.item.cor === R.barco.cor) R.item.cor = (R.barco.cor + 1) % 3; if (R.barco && !R.barco.resta) R.barco = null; R.doses = Number.isInteger(g.doses) ? min(DOSES, max(0, g.doses)) : 0, R.roupa = Number.isInteger(g.roupa) && ROUPAS[g.roupa] ? g.roupa : 0, R.cadeira.tem = g.cadeira === true; }

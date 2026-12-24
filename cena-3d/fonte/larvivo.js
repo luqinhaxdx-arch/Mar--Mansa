@@ -34,6 +34,20 @@ function mexeVistas(t, dt, seco) { // com a câmera já no lugar; as cores de fo
 	{ const s = U.uSombraOn.value, [L_, ne, ra, la, ho] = lar.fora, dentro_ = [U.uEscuro.value, U.uNevoa.value, U.uRaio.value.x], h = U.uHora.value.clone(), d = U.uDono.value.clone(); U.uEscuro.value = L_, U.uNevoa.value = ne, U.uRaio.value.x = ra, U.uForcaLamp.value = la, U.uHora.value.copy(ho), U.uCostaOn.value = vista.costa; U.uSombraOn.value = 0, barco.boat.localToWorld(U.uLamp.value.set(...B.luz)), U.uDono.value.set(0, -99, 0); for (const i of L) pintaJanela(i, e, R); [U.uEscuro.value, U.uNevoa.value, U.uRaio.value.x] = dentro_, U.uHora.value.copy(h), U.uDono.value.copy(d), U.uSombraOn.value = s; } U.uCostaOn.value = 0; vista.nova = false;
 }
 
+// ---------- espelho do banheiro: a casa vista do outro lado do vidro, no recorte exato dele. Só é pintado quando aparece na tela
+const ESPELHO = [2.95, 1.56, -4.812, .76, 1.04], reflete = { cam: new J.PerspectiveCamera(), alvo: null, conta: 0, visto: false, uTex: { value: null }, uTem: { value: 0 } }, TAM_ESPELHO = { leve: [200, 256, 2], medio: [320, 416, 1], alto: [448, 584, 1], ultra: [640, 832, 1] };
+function criaEspelho(G) {
+	const [x, y, z, w, h] = ESPELHO, P = [x, y, z], I = []; for (let i = 0; i < 40; i++) { const a = i / 40 * 2 * PI; P.push(x + cos(a) * w / 2, y + sin(a) * h / 2, z), I.push(0, i + 1, (i + 1) % 40 + 1); }
+	reflete.uTex.value = semReflexo.texture; return reflete.vidro = poe(geometria(P, I), material(`varying vec2 vU; void main(){ vU=(position.xy-vec2(${n(x)},${n(y)}))/vec2(${n(w)},${n(h)}); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+		`varying vec2 vU; uniform sampler2D uTex; uniform float uTem; void main(){ float r=length(vU)*2., b=smoothstep(.9,.93,r); vec2 u=vec2(-vU.x,vU.y)*(1.-.05*b)+.5; vec3 c=mix(vec3(.5,.62,.64)*(1.-.7*uEscuro),texture2D(uTex,u).rgb,uTem)*vec3(.95,1.,.99); c+=.035*b+.03*smoothstep(.05,.0,abs(fract(vU.x*.8+vU.y*.5+.32)-.5)-.05)*(1.-uEscuro); c=mix(c,c*.72,smoothstep(.975,1.,r)); gl_FragColor=vec4(c,1.);${FIM}}`, { side: 2 }, { uTex: reflete.uTex, uTem: reflete.uTem }), 2.2, G);
+}
+function pintaEspelho() { // roda depois da sombra e antes da imagem
+	const [x, y, z, w, h] = ESPELHO, E = reflete, e = V3(camera.position.x / ESCALA, (camera.position.y - 3) / ESCALA, camera.position.z / ESCALA), f = camera.getWorldDirection(V3()); if (e.z < z + .12 || !janelaAparece([x, y, z, 0, 1, w], e, f)) { E.visto = false; return; }
+	const [l, a, cada] = TAM_ESPELHO[Q.nivel] || TAM_ESPELHO.alto; if (E.alvo?.width !== l) E.alvo?.dispose(), E.alvo = alvo(l, a, { colorSpace: "srgb", minFilter: 1006, magFilter: 1006, samples: Q.nivel === "leve" ? 0 : 4 }), E.uTex.value = E.alvo.texture, E.visto = false; if (E.visto && ++E.conta % cada) return;
+	const C = E.cam, d = e.z - z, q = ESCALA, u = e.x - x, v = y - e.y; C.projectionMatrix.makePerspective((u - w / 2) * q, (u + w / 2) * q, (v + h / 2) * q, (v - h / 2) * q, d * q, 60), C.projectionMatrixInverse.copy(C.projectionMatrix).invert(), C.position.set(e.x * ESCALA, camera.position.y, (z - d) * ESCALA), C.lookAt(e.x * ESCALA, camera.position.y, 0), C.updateMatrixWorld();
+	const antes = [U.uOclusao.value, U.uBrilha.value], c = U.uCam.value.clone(), o = U.uDono.value.clone(); U.uOclusao.value = U.uBrilha.value = 0, U.uCam.value.copy(C.position), U.uDono.value.set(0, -99, 0); motor.setClearColor(0x12303a, 1), motor.setRenderTarget(E.alvo), motor.clear(), E.vidro.visible = false, motor.render(lar.cena, C), E.vidro.visible = true, motor.setRenderTarget(null); [U.uOclusao.value, U.uBrilha.value] = antes, U.uCam.value.copy(c), U.uDono.value.copy(o); E.uTem.value = 1, E.visto = true;
+}
+
 // ---------- televisão: a previsão vem da mesma conta que faz o clima do jogo
 const NOME_CURTO = { "Noite estrelada": "Noite limpa" }, porHora = () => tempo.rapido ? 7.5 : 150;
 function previsao(horas = 5) { // [{ hora, nome }], só quando o tempo muda; o primeiro é agora
