@@ -102,7 +102,9 @@ const saida = {
 	Texture: classe("isTexture = !0"), PlaneGeometry: classe('"PlaneGeometry"'), Color: classe("isColor = !0"),
 	Vector3: "z", Matrix4: "vn", BufferGeometry: "Ar", Float32BufferAttribute: "Sr", SphereGeometry: "La", Matrix3: "pt",
 	criarBarco: "V_", materialBase: "ol", contornoDoBarco: "P_", grupo: "al", bola: "G", cilindro: "fl", capsula: "pl", aro: "ml", tubo: "hl", triangulos: "gl",
-	nuvemRisco: "$d", nuvemFofa: "ef", ilha: "tf", montanhas: "nf", veleiro: "rf", sorteio: "Kd", climaDoJogo: "P"
+	nuvemRisco: "$d", nuvemFofa: "ef", ilha: "tf", montanhas: "nf", veleiro: "rf", sorteio: "Kd", climaDoJogo: "P",
+	// carta náutica e ícones do HUD
+	icones: "vm", cartaDoMar: "bh", rotaDaCarta: "rh", barcoDaCarta: "xh", polvoDaCarta: "Th"
 };
 const TROCADAS = new Set(["yl"]); // yl = "pintura" antiga, com a luz fixa; a cena usa a de pintura.js
 const usa = new Set(), fila = Object.values(saida);
@@ -134,5 +136,6 @@ ${code}
 ${pintura}
 export { ${Object.entries(saida).map(([a, b]) => `${b} as ${a}`).join(", ")} };
 `);
+writeFileSync("cena-3d/gerado/logo.txt", /<h1><img src="([^"]+)"/.exec(html)[1]); // o letreiro do jogo
 console.log("peças:", usa.size, "de", pecas.length, "| tamanho:", Math.round(code.length / 1024), "KB | de fora:", faltam.join(" "));
 console.log("globais do jogo citados:", [...new Set(code.match(/globalThis\.mm\w+/g))].join(" "));

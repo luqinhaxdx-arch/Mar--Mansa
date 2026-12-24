@@ -9637,6 +9637,19 @@ function Y(e, t, ...n) {
 function X(e, t, ...n) {
 	e.fillStyle = t, e.fillRect(...n);
 }
+function Yd() {
+	let e = Kd(425), t = [];
+	for (let n = 0; n < 36; n++) {
+		let r = n < 2;
+		t.push({
+			x: r ? [.102, .879][n] : .128 + n * 24 / 36 + (e() - .5) * .22,
+			type: r ? n : Math.floor(e() * 5),
+			z: r ? [.98, .86][n] : .47 + e() * .68,
+			seed: n * 137 + 24
+		});
+	}
+	return t;
+}
 var Qd = /* @__PURE__ */ new Map();
 function Z(e, t, n) {
 	Qd.has(n) || Qd.set(n, new Path2D(n)), e.fillStyle = t, e.fill(Qd.get(n));
@@ -9696,6 +9709,678 @@ function nf(e, t, n, r, i, a, o) {
 function rf(e, t, n, r) {
 	e.save(), e.translate(t, n), e.scale(r, r), Z(e, "#367e81", "M-17 -5L15 -5 8 0H-13Z M-2 -6V-65H-1V-6Z"), Z(e, "#fffef1", "M-4 -7L-4 -61Q-29 -21 -21 -7Z M1 -56L20 -9H1Z"), Z(e, "#c6deda", "M1 -44L20 -9H12Z M-4 -61Q-17 -30 -15 -7H-21Q-29 -21 -4 -61Z"), Y(e, "#cc6146", -2, -66, -14, -63, -2, -61), J(e, "#fff6d9", -2, 1, 29, .97), e.restore();
 }
+var vm = {
+	logbook: "<g stroke=\"#52291b\" stroke-linejoin=\"round\"><path fill=\"#ffc770\" d=\"M3 5Q3 3 6 3L19 1V19L6 22Q3 22 3 20Z\"/><path fill=\"#ffebbb\" d=\"M4 6L20 3V19L6 22Q3 22 4 20Z\"/><path fill=\"#a9472c\" d=\"M4 5L18 2V18L4 21Z\"/><path stroke=\"#ffcb66\" fill=\"none\" d=\"M6 5V20M8 6L17 4V16L8 18Z\"/><path fill=\"#fff5bb\" stroke=\"none\" d=\"M12 6L13 10L16 10L13 12L12 16L11 12L8 12L11 10Z\"/><path fill=\"#22bfae\" d=\"M14 19V24L16 22L18 23V18\"/></g>",
+	bottle: "<path d=\"M9.6 1.6h4.8v2.7H9.6Z\" fill=\"#c98a4b\" stroke=\"#6b3d1c\" stroke-width=\".8\"/><path d=\"M10.2 4.3h3.6v3.6q4.6 1.7 4.6 6.7v5.6q0 1.6-1.6 1.6H7.2q-1.6 0-1.6-1.6v-5.6q0-5 4.6-6.7Z\" fill=\"#9fe3d9\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M8.4 12.6h7.2v6.2H8.4Z\" fill=\"#fff1bc\" stroke=\"#a5401a\" stroke-width=\".6\"/><path d=\"M8.4 15.7h7.2\" stroke=\"#f15633\" stroke-width=\"1.1\"/><path d=\"M7.5 12.9q0-2.6 2.1-4\" stroke=\"#effffd\" stroke-width=\".9\"/>",
+	tank: "<path d=\"M6.5 4.5h11l-.3 2.6Q21.8 9.5 21.4 14.6Q20.6 21 12 21.4Q3.4 21 2.6 14.6Q2.2 9.5 6.8 7.1Z\" fill=\"#c9f3f5\" stroke=\"#0b4a5c\" stroke-width=\".9\"/><path d=\"M3.1 11.2Q12 9.6 20.9 11.2Q21.6 14.8 20 17.6Q17 21 12 21Q7 21 4 17.6Q2.4 14.8 3.1 11.2Z\" fill=\"#26a4bb\" stroke=\"none\"/><path d=\"M4.4 18.3Q12 16.5 19.6 18.3Q17 20.9 12 21Q7 20.9 4.4 18.3Z\" fill=\"#ffd673\" stroke=\"none\"/><path d=\"M7.4 18.2Q6.5 15.6 7.9 13.4M8.6 18q1.1-2.5-.2-4.3\" stroke=\"#3fc77e\" stroke-width=\"1.2\"/><path d=\"M11 14.4q2.3-2.3 4.7 0-2.4 2.3-4.7 0Zm4.7 0 1.9-1.4v2.8Z\" fill=\"#ff8a3d\" stroke=\"#a5401a\" stroke-width=\".6\"/><circle cx=\"17.4\" cy=\"12.6\" r=\".7\" stroke=\"#e8fcff\" stroke-width=\".6\"/><path d=\"M5 12.6q.2 2.8 1.9 4.8\" stroke=\"#e8fcff\" stroke-width=\".9\" opacity=\".7\"/><ellipse cx=\"12\" cy=\"4.8\" rx=\"5.6\" ry=\"1.3\" fill=\"#e8fcff\" stroke=\"#0b4a5c\" stroke-width=\".9\"/>",
+	atlas: "<g stroke-width=\".9\" stroke=\"#16384d\"><path d=\"M1 5L8 2L16 5L23 2V19L16 22L8 19L1 22Z\" fill=\"#ffdb85\"/><path d=\"M8 2L16 5V22L8 19Z\" fill=\"#d99a49\"/><path d=\"M2 6L7 4V18L2 20ZM17 6L22 4V18L17 20Z\" fill=\"#fff0b8\" stroke=\"none\"/><path d=\"M3 17Q4 11 9 14T16 9\" fill=\"none\" stroke=\"#135463\" stroke-dasharray=\"1.5 2\" stroke-width=\"1.5\"/><circle cx=\"16\" cy=\"10\" r=\"5.8\" fill=\"#114666\" stroke=\"#ffcc70\"/><path d=\"M19.5 5.6L17 11L12.3 14.6L15 9Z\" fill=\"#fff6cb\" stroke=\"none\"/><path d=\"M19.5 5.6L17 11L15 9Z\" fill=\"#ff6944\" stroke=\"none\"/></g>",
+	box: "<g stroke=\"#622d20\" stroke-width=\".7\" stroke-linejoin=\"round\"><path d=\"M2 10V7Q2 3 6 3H18Q22 3 22 7V10Z\" fill=\"#ffb541\"/><path fill=\"#cd5930\" d=\"M2 10H22V20L20 21H4L2 20Z\"/><path fill=\"#ffd962\" d=\"M5 3H8V21H5ZM16 3H19V21H16Z\"/><rect x=\"1\" y=\"9\" width=\"22\" height=\"3\" rx=\"1\" fill=\"#ffde71\"/><path d=\"M8 10L12 7L16 10V14L12 17L8 14Z\" fill=\"#fff5a0\"/><path d=\"M10 12L12 9L14 12L12 15Z\" fill=\"#0ac1b3\"/></g>",
+	outfit: "<g stroke=\"#673525\" stroke-width=\".9\"><path fill=\"#ef9b26\" d=\"m7 3 1.4-1q3.6 3 7.2 0L17 3l5.9 5-3 5-2.1-.7.7 8.8q-6.4 1.5-13 0l.7-8.8-2.1.7-3-5Z\"/><path d=\"M6 20l.8-12L12 6l5.2 2 .8 12Z\" fill=\"#ffcf4e\" stroke=\"none\"/><path d=\"m8.4 2-2 1.4c.3 3 3 5.5 5.6 6.6 2.6-1.1 5.3-3.6 5.6-6.6L15.6 2Q12 8.5 8.4 2Z\" fill=\"#fc613f\"/><path d=\"M12 10v10M3 7l2.9 4.4M21 7l-2.9 4.4M7 15h3v2H7zm7 0h3v2h-3z\" stroke=\"#b45d25\" fill=\"#fff097\"/></g>",
+	lock: "<rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2.4\" stroke-width=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3m-4 5v2\" stroke-width=\"2\"/>",
+	check: "<path d=\"m4 12 5 5L20 6\" stroke-width=\"3\"/>",
+	refresh: "<path d=\"M4 10a8.25 8.25 0 0 1 14-4l2 2m0-5v5h-5M20 14a8.25 8.25 0 0 1-14 4l-2-2m0 5v-5h5\" stroke-width=\"2.3\"/>",
+	podium: "<g stroke=\"#574229\" stroke-width=\".85\"><path fill=\"#9befee\" d=\"M2 13h7v8H2z\"/><path fill=\"#f49a5d\" d=\"M15 15h7v6h-7z\"/><path fill=\"#ffb831\" d=\"M8 10h8v11H8z\"/><path fill=\"#ffe5a0\" stroke=\"none\" d=\"M9 11h6v2H9z\"/><path fill=\"#ffdd63\" d=\"M12 .4l1.6 3.2 3.6.5-2.6 2.6.6 3.5L12 8.6l-3.2 1.6.6-3.5-2.6-2.6 3.6-.5Z\"/><path d=\"m11 15 1.4-1v4.5\" stroke-width=\"1.3\"/></g>",
+	sun: "<circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"currentColor\"/><path d=\"M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20\"/>",
+	moon: "<path d=\"M18 17A10 10 0 0 1 9 2a10 10 0 1 0 12 15Z\" fill=\"currentColor\"/><path d=\"M17 5v5m-2.5-2.5h5\"/>",
+	squall: "<path d=\"M7 15H5a4 4 0 0 1 0-8 6 6 0 0 1 12 0 4 4 0 0 1 1 8h-1\" fill=\"currentColor\"/><path d=\"M12 12 9 17h4l-3 5 6-6h-4l2-4\" fill=\"currentColor\"/>",
+	journal: "<g stroke=\"#673e22\" stroke-width=\".85\" stroke-linejoin=\"round\"><path d=\"m3 2 16 .6 2 2 .3 15.9-2 1.7L3 21Z\" fill=\"#573626\"/><path d=\"m3 17 17 .2V21l-16-.6Z\" fill=\"#fff1bc\"/><path d=\"M3 2h16l1 16.8-17-.4Z\" fill=\"#ea962e\"/><path d=\"M5 2h14v16H5Z\" fill=\"#ffd673\"/><path d=\"M6.5 3.4h11V17h-11Z\" fill=\"#128594\"/><path d=\"m6 2-3-.2Q1.4 1.9 2 19l3.8-.6Z\" fill=\"#c6712f\"/><path d=\"M2 5h3m-3 8h3\" stroke=\"#f7d074\" stroke-width=\"1.5\"/><path d=\"m12 18 3 .2.4 5-1.9-1.3-1.5 1.4Z\" fill=\"#f15633\"/></g><path d=\"M7.5 10q3-4.6 7-1l2-1.5V12l-2-1.4Q11 14.5 7.5 10\" fill=\"#fff0b2\" stroke=\"none\"/><circle cx=\"10\" cy=\"9.8\" r=\".6\" fill=\"#09354a\" stroke=\"none\"/><path d=\"M9.5 14q2.7 1.3 5-.5\" stroke=\"#85e5da\" stroke-width=\"1\"/>",
+	cup: "<path d=\"M6 4H1.2Q1 12 9 12m9-8h4.8Q23 12 15 12\" stroke=\"#ffce50\" stroke-width=\"1.85\"/><path d=\"M5 2h14l-1 7Q17 13 13 14v3q1 2 4 2v2H7v-2q3 0 4-2v-3Q6 13 6 10Z\" fill=\"#ffb334\" stroke=\"#a55417\" stroke-width=\".85\"/><path d=\"M6 2Q6 11 12 14l2-1Q9 9 11 2\" fill=\"#fff19c\" stroke=\"none\"/><path d=\"M5 2h14M7 19h10\" stroke=\"#ffdb68\"/><path d=\"M12 4.2l1.1 2.3 2.6.3-2 1.8.5 2.5-2.2-1.2-2.3 1.2.5-2.5-1.8-1.8 2.6-.3Z\" fill=\"#fffbc2\" stroke=\"#e19223\" stroke-width=\".54\"/><path d=\"M6 20h12l1 3H5Z\" fill=\"#934b22\" stroke=\"#ffcb55\" stroke-width=\".85\"/>",
+	plus: "<path d=\"M5 12h14M12 5v14\"/>",
+	minus: "<path d=\"M5 12h14\"/>",
+	book: "<path d=\"M12 6C9 4 5 4 2 5v14q6-2 10 .4Q16 17 22 19V5q-5-1.8-10 1v13.4\"/>",
+	trophy: "<path d=\"M6 3h12v6a6 6 0 1 1-12 0zM12 15v5m-4 1h8M6 5H2q0 6 5 6m11-6h4q0 6-5 6\"/>",
+	pin: "<path d=\"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"10\" r=\"3\" stroke=\"none\" fill=\"#a6d7d7\"/>",
+	down: "<path d=\"m6 9 6 6 6-6\"/>",
+	sound: "<path d=\"M3 9h4l5-4v14l-5-4H3Z\" fill=\"currentColor\"/><path d=\"M16 8.5a6 6 0 0 1 0 7m3-10.5a10 10 0 0 1 0 14\"/>",
+	muted: "<path d=\"M2.5 9h4l5-4v14l-5-4h-4Z\" fill=\"currentColor\"/><path d=\"m16 10 5 5m0-5-5 5\"/>",
+	pip: "<rect x=\"2.2\" y=\"4.5\" width=\"19.6\" height=\"15\" rx=\"2.5\"/><rect x=\"11\" y=\"11\" width=\"8\" height=\"6\" stroke=\"none\" rx=\"1.2\" fill=\"currentColor\"/>",
+	full: "<path d=\"M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5\"/>",
+	small: "<path d=\"M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4\"/>",
+	settings: "<path fill=\"currentColor\" stroke=\"none\" fill-rule=\"evenodd\" d=\"m9.7 1 4.6 0 .8 2.6 1.4.6 2.4-1.3 3.2 3.3-1.2 2.3.5 1.4 2.2.7v3.7l-2.5.8-.6 1.2 1.2 2.4-3.1 3.1-2.6-1.3-1.2.5-.8 2.3h-4l-.9-2.5-1.2-.5-2.4 1.2-3.2-3.2 1.3-2.5-.6-1.2-2.5-.8V9.9l2.6-.8.5-1.3-1.1-2.3 3.1-3.1L8 3.6l1.1-.4ZM12 7.45a4.55 4.55 0 1 0 .01 9.1A4.55 4.55 0 0 0 12 7.45Z\"/>",
+	close: "<path d=\"m6 6 12 12M18 6 6 18\"/>",
+	pause: "<path d=\"M8.5 6v12m7-12v12\" stroke-width=\"4.8\"/>",
+	play: "<path fill=\"currentColor\" d=\"m7 5 12 7-12 7Z\"/>",
+	lock: "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"11\" rx=\"2\" fill=\"currentColor\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>",
+	wave: "<path d=\"M2 10q3 3 5 0t5 0 5 0 5 0M2 16q3 3 5 0t5 0 5 0 5 0\"/>",
+	check: "<path d=\"m5 13 4 4L19 7\"/>"
+};
+var { sin: Gm, cos: Km, PI: qm, abs: Jm } = Math;
+var Ym = qm * 2;
+var Xm = 1e3;
+var Zm = 560;
+var Qm = 2;
+var $m = "#ffdb8c";
+var eh = "#fff1c3";
+var th = "#092e48";
+var nh = [
+	[435, 142],
+	[522, 120],
+	[623, 99],
+	[709, 139],
+	[798, 159],
+	[850, 213],
+	[819, 278],
+	[850, 340],
+	[787, 393],
+	[703, 388],
+	[627, 426],
+	[542, 459],
+	[463, 425],
+	[385, 409],
+	[288, 435],
+	[197, 413],
+	[149, 359],
+	[180, 303],
+	[131, 252],
+	[153, 190],
+	[218, 165],
+	[274, 114],
+	[328, 101],
+	[379, 130]
+];
+var mmAh = [[900, 290], [904, 239], [835, 198], [798, 149], [695, 132], [611, 100], [505, 110], [399, 99], [313, 130], [210, 148], [178, 199], [112, 239], [110, 290], [139, 337], [148, 389], [235, 420], [298, 463], [407, 465], [505, 487], [602, 464], [710, 461], [776, 420], [862, 389], [873, 337]];
+function rh(e, t = !1) {
+	let n = (e % 24 + 24) % 24, r = Math.floor(n), i = n - r, a = (e) => (t === 2 ? mmAh : t ? Mh : nh)[(r + e + 24) % 24];
+	return a(0).map((e, t) => {
+		let n = a(-1)[t], r = a(1)[t], o = a(2)[t];
+		return e + .5 * i * (r - n + i * (2 * n - 5 * e + 4 * r - o + i * (3 * (e - r) + o - n)));
+	});
+}
+var ih = [
+	[
+		404,
+		65,
+		.66
+	],
+	[
+		478,
+		78,
+		.88
+	],
+	[
+		558,
+		58,
+		.67
+	],
+	[
+		577,
+		184,
+		.57
+	],
+	[
+		633,
+		207,
+		.7
+	],
+	[
+		679,
+		195,
+		.87
+	],
+	[
+		761,
+		91,
+		.54
+	],
+	[
+		828,
+		87,
+		1.06
+	],
+	[
+		876,
+		115,
+		.53
+	],
+	[
+		930,
+		162,
+		1.02
+	],
+	[
+		922,
+		241,
+		.81
+	],
+	[
+		767,
+		244,
+		.48
+	],
+	[
+		673,
+		325,
+		.78
+	],
+	[
+		731,
+		313,
+		.91
+	],
+	[
+		781,
+		339,
+		.58
+	],
+	[
+		635,
+		363,
+		.48
+	],
+	[
+		699,
+		493,
+		.79
+	],
+	[
+		618,
+		508,
+		1.02
+	],
+	[
+		547,
+		517,
+		.47
+	],
+	[
+		492,
+		359,
+		.39
+	],
+	[
+		421,
+		361,
+		.79
+	],
+	[
+		349,
+		331,
+		.79
+	],
+	[
+		292,
+		365,
+		.94
+	],
+	[
+		249,
+		333,
+		.47
+	],
+	[
+		256,
+		515,
+		.75
+	],
+	[
+		183,
+		477,
+		.73
+	],
+	[
+		120,
+		446,
+		.45
+	],
+	[
+		69,
+		372,
+		.85
+	],
+	[
+		87,
+		310,
+		.66
+	],
+	[
+		58,
+		249,
+		.82
+	],
+	[
+		64,
+		182,
+		.68
+	],
+	[
+		248,
+		232,
+		.61
+	],
+	[
+		296,
+		209,
+		.65
+	],
+	[
+		347,
+		182,
+		.58
+	],
+	[
+		206,
+		72,
+		.8
+	],
+	[
+		367,
+		51,
+		.43
+	]
+];
+var ah = Yd().map((e, t) => {
+	let [n, r, i] = ih[t];
+	return {
+		...e,
+		x: n,
+		y: r,
+		s: i * (.84 + .18 * e.z),
+		index: t
+	};
+});
+var oh = (e, t, n, ...r) => {
+	e.beginPath();
+	for (let t = 0; t < r.length; t += 2) e.lineTo(r[t], r[t + 1]);
+	e.strokeStyle = t, e.lineWidth = n, e.stroke();
+};
+function sh(e, t, n, r, i, a = 1) {
+	e.beginPath(), e.arc(t, n, r, 0, Ym), e.lineWidth = a, e.strokeStyle = i, e.stroke();
+}
+function ch(e, t, n, r, i) {
+	e.save(), e.translate(t, n), e.scale(r, r), i(), e.restore();
+}
+function lh(e) {
+	let t = document.createElement("canvas");
+	t.width = Xm, t.height = Zm;
+	let n = t.getContext("2d"), r = n.createImageData(Xm, Zm), i = r.data, a = new Float32Array(Xm * Zm), o = Kd(312);
+	for (let { x: e, y: t, s: n } of ah) {
+		let r = 40 + 78 * n, i = r * .68;
+		for (let n = Math.max(0, Math.floor(t - i)); n <= Math.min(Zm - 1, t + i); n++) {
+			let o = ((n - t) / i) ** 2;
+			for (let t = Math.max(0, Math.floor(e - r)); t <= Math.min(Xm - 1, e + r); t++) {
+				let i = 1 - o - ((t - e) / r) ** 2;
+				i > 0 && (a[n * Xm + t] += i * i);
+			}
+		}
+	}
+	let s = [
+		[
+			6,
+			45,
+			74
+		],
+		[
+			7,
+			71,
+			98
+		],
+		[
+			9,
+			94,
+			118
+		],
+		[
+			11,
+			125,
+			143
+		],
+		[
+			13,
+			153,
+			162
+		],
+		[
+			21,
+			181,
+			181
+		],
+		[
+			60,
+			205,
+			189
+		],
+		[
+			122,
+			228,
+			200
+		]
+	], c = Array.from({ length: Xm }, (e, t) => [Gm(t * .037) * 4 + Gm(t * .213) * 1.4 + Gm(t * .94) * .6, Km(t * .066) * 1.7 + Gm(t * .134)]);
+	for (let e = 0; e < Zm; e++) for (let t = 0; t < Xm; t++) {
+		let n = (t + e * Xm) * 4, r = Math.min(Xm - 1, Math.max(0, Math.round(t + c[e][0] + c[t][1]))), l = Math.min(Zm - 1, Math.max(0, Math.round(e + c[t][0] + c[e][1]))), u = Gm(t * .014 + e * .023) + .57 * Km(e * .049 + Gm(t * .026)) + .25 * Gm(t * .046 - e * .09), d = 1.04 + .78 * Math.min(1, Math.min(t, Xm - t, e, Zm - e) / 68) + .26 * u + 4.15 * a[l * Xm + r] + .035 * (o() - .5), f = Math.max(0, Math.min(6.99, d)), p = Math.floor(f), m = f - p, h = (o() - .5) * 9 + (m < .035 && f > 2 ? 14 : 0);
+		for (let e = 0; e < 3; e++) i[n + e] = s[p][e] + (s[p + 1][e] - s[p][e]) * (.14 + .68 * m) + h;
+		i[n + 3] = 255;
+	}
+	n.putImageData(r, 0, 0), e.drawImage(t, 0, 0);
+	for (let t = 20; t < Xm; t += 48) oh(e, "#d0ffff14", .8, t, 0, t, Zm);
+	for (let t = 16; t < Zm; t += 48) oh(e, "#d0ffff14", .8, 0, t, Xm, t);
+	for (let t = 20; t < Xm; t += 96) for (let n = 16; n < Zm; n += 96) oh(e, "#dafff637", 1, t - 2, n, t + 2, n), oh(e, "#dafff637", 1, t, n - 2, t, n + 2);
+	for (let t = 0; t < 1400; t++) {
+		let n = o() * Xm, r = o() * Zm;
+		J(e, t % 4 ? "#bdf2e82b" : "#07315538", n, r, 1 + o() ** 3 * 7, .3 + o() * .55);
+	}
+	for (let t = 0; t < 46; t++) {
+		let t = o() * Xm, n = o() * Zm;
+		Jm(t - 500) < 163 && Jm(n - 273) < 72 || ch(e, t, n, .55 + o() * .65, () => {
+			for (let t = 0; t < 2; t++) oh(e, "#b4f2e652", 1.4, -10 + t * 6, t * 4, -6 + t * 6, t * 4 - 2, -1 + t * 6, t * 4, 3 + t * 6, t * 4 - 2, 8 + t * 6, t * 4);
+		});
+	}
+}
+function uh(e, t, n, r) {
+	ch(e, t, n, r, () => {
+		Z(e, "#114c47", "M-1 2L-1-5H-10L-5-13H-8L-3-21H-5L0-33L5-21H3L8-13H5L10-5H1V2Z"), Z(e, "#398855", "M0-32L-5-21H-3L-8-13H-5L-10-5L1-8L-1-13L2-16L0-20L2-22Z"), Z(e, "#a9cf5e", "M0-33L-5-21L0-24L-1-19L-8-13L-4-20L-5-21Z");
+	});
+}
+function dh(e, t, n, r, i) {
+	ch(e, t, n, r, () => {
+		Z(e, "#6d4634", "M-12 0V-14L-5-22H7L14-12V0Z"), X(e, "#bf8250", -10, -12, 22, 11), Z(e, "#fff0ba", "M-11 0V-12L-5-20L2-12V0Z"), X(e, "#563f39", -7, -8, 5, 8), X(e, "#583e38", 5, -9, 4, 5), X(e, "#ffce55", 5, -9, 3, 3), X(e, "#705648", 5, -25, 3, 8), Z(e, i ? "#bd3924" : "#204b62", "M-15-11L-6-23H8L17-11H1L-5-19L-11-11Z"), Z(e, i ? "#ff7941" : "#5e878b", "M-6-23H8L15-14H1Z"), oh(e, "#ffe396", 1.6, -14, -12, -6, -23, 8, -23);
+	});
+}
+function fh(e, t, n, r) {
+	ch(e, t, n, 1, () => {
+		Z(e, "#173e4a", "M-11 1L-6-43H6L11 1Z"), Z(e, "#fff3cc", "M-9 0L-5-41H5L9 0Z"), Z(e, r, "M-6-36H6L7-28H-7ZM-8-19H8L9-10H-9Z"), Z(e, "#281e4870", "M1-42H5L10 0H1Z"), X(e, "#173e4a", -4, -7, 5, 8), X(e, "#173e4a", -2, -26, 3, 5), X(e, "#123744", -10, -44, 20, 4), X(e, "#11364c", -6, -54, 12, 10), X(e, "#ffdf68", -4, -52, 8, 7), X(e, "#fffcd1", -4, -52, 4, 7), Y(e, "#bf3324", -9, -54, 1, -62, 9, -54), Y(e, "#ff8d43", -9, -54, 1, -62, -1, -54), oh(e, "#5d3b27", 1.5, 0, -62, 0, -67);
+		let t = e.createRadialGradient(0, -49, 1, 0, -49, 16);
+		t.addColorStop(0, "#fff9adac"), t.addColorStop(1, "#ffce5000"), X(e, t, -16, -65, 32, 32);
+	});
+}
+function ph(e, t) {
+	e.save(), e.scale(t % 2 ? -1 : 1, .77 + .55 * Kd(t * 31)()), Z(e, "#214357", "M-43 3L-31-11L-24-28L-8-42L7-43L28-25L36-7L44 2L20 5L15-11L8-19L-3-20L-15-12L-17 3Z"), Z(e, "#47747c", "M-43 3L-31-13L-24-28L-8-42L7-43L28-25L19-23L9-29L-7-24L-22-8L-25 1Z"), Z(e, "#9db2a2", "M-36-6L-24-28L-8-42L0-41L-12-32L-17-20L-23-21Z"), Z(e, "#d9dbb5", "M-24-28L-8-42L7-43L15-36L5-39L-7-36Z"), Z(e, "#0f3747", "M-26 0L-18-18L-7-24L8-24L15-11L7-18L-4-19L-15-10L-17 3Z"), Z(e, "#75987d", "M10-28L24-26L35-9L26-16L23-13Z"), Z(e, "#b9d75f", "M-18-33L-8-43L5-45L13-40L-6-40Z"), oh(e, "#e9ffed", 1.5, -44, 3, -33, 4, -25, 3, -14, 5), oh(e, "#e9ffed", 1.5, 17, 5, 29, 6, 42, 3), uh(e, -24, -14, .42), uh(e, -18, -24, .36), e.restore();
+}
+function mh(e, { x: t, y: n, s: r, seed: i, type: a }) {
+	let o = Kd(i);
+	ch(e, t, n, r, () => {
+		e.scale(.97 + .13 * o(), .92 + .12 * o());
+		let t = new Path2D(), n = 3 + Math.floor(4 * o()), r = Ym * o();
+		for (let e = 0; e < 54; e++) {
+			let i = e * Ym / 54, a = 1 + .13 * Gm(n * i + r) + .056 * Km(9 * i + r) + .09 * o();
+			t.lineTo(42 * Km(i) * a, 17 * Gm(i) * a);
+		}
+		t.closePath();
+		for (let [n, r] of [
+			[28, "#8aeacc33"],
+			[14, "#bbffe45a"],
+			[5, "#f7ffe3d2"]
+		]) e.lineWidth = n, e.strokeStyle = r, e.stroke(t);
+		e.fillStyle = "#e7a969", e.fill(t), e.translate(0, -3), e.fillStyle = "#ffe29c", e.fill(t), J(e, "#fff3b7", -8, -3, 31, 12), e.save(), e.scale(.84, .85), e.translate(-1, -5), e.fillStyle = "#73543c", e.fill(t), e.translate(0, -4), e.fillStyle = "#759d49", e.fill(t), e.translate(-4, -2), e.fillStyle = "#b4cd5f", e.fill(t), e.restore();
+		for (let t = 0; t < 9; t++) {
+			let n = Ym * o(), r = Km(n) * (46 + 11 * o()), i = Gm(n) * (22 + 6 * o());
+			J(e, "#c8ffeaae", r, i, 5, 1.6), !(t % 2) && (Y(e, "#306269", r - 4, i, r - 2, i - 4, r + 2, i - 5, r + 5, i), Y(e, "#a8b5a1", r - 4, i, r - 2, i - 4, r + 2, i - 5, r, i - 2));
+		}
+		if (a === 4) Z(e, "#198894", "M-16 7L-14-22H12L21 8L27 13L18 19L5 20L-19 16Z"), Z(e, "#4bcbbb", "M-19 4Q0-3 21 2L28 14L10 21L-25 16Z"), Z(e, "#aaf2d7", "M-24 7L-8 4L-13 8L2 10L-20 11ZM9 5L23 5L26 11L19 9L22 7Z"), oh(e, "#fffae4", 1.6, -12, 15, -2, 14, 7, 15, 17, 14), oh(e, "#d8fff3", 1.4, -4, 8, 4, 7, 14, 8), ph(e, i);
+		else {
+			let t = a === 3, n = a === 1;
+			for (let r = 0; r < 11; r++) {
+				let i = r * 5.7 - 29;
+				uh(e, i, -5 - 8 * o(), (.47 + .67 * o()) * (1 - Jm(i) / 57) * (t || n ? .75 : a === 2 ? 1.23 : 1));
+			}
+			if (n && (fh(e, 5, -3, i % 5 == 0 ? "#157d94" : "#f24d32"), dh(e, -15, -1, .76, !0)), t) {
+				dh(e, -16, -5, .78, !1), dh(e, 14, -7, .93, !0), dh(e, -2, 1, 1, !0), oh(e, "#6b3e2e", 7, 8, 6, 13, 24, 23, 24), oh(e, "#d29755", 4, 7, 6, 12, 23, 23, 23);
+				for (let t = 0; t < 4; t++) oh(e, "#583c32", 1.5, 5 + t * 1.5, 9 + t * 4, 12 + t * 1.5, 7 + t * 4);
+			}
+			if (uh(e, -24, 0, .52), uh(e, 25, -1, .65), !t && !n) for (let t = 0; t < 4; t++) uh(e, -17 + t * 10, 1, .6 + .35 * o());
+		}
+	});
+}
+function hh(e, t, n) {
+	ch(e, t, n, 1, () => {
+		let t = "#e6c381";
+		sh(e, 0, 0, 42, t, 1.2), sh(e, 0, 0, 38, t, .7);
+		for (let n = 0; n < 48; n++) e.rotate(Ym / 48), oh(e, t, n % 3 ? 1 : 1.6, 0, 40, 0, n % 3 ? 37 : 34);
+		for (let t = 0; t < 8; t++) {
+			let n = t % 2 ? 32 : 53, r = t % 2 ? 6 : 9;
+			Y(e, "#073450", 0, -n - 3, r + 1, -r, 0, 2, -r - 1, -r), Y(e, eh, 0, -n, 0, 0, -r, -r), Y(e, t === 0 ? "#f15a39" : "#c19156", 0, -n, 0, 0, r, -r), e.rotate(qm / 4);
+		}
+		J(e, th, 0, 0, 9, 9), sh(e, 0, 0, 7, t, 2), J(e, eh, 0, 0, 3, 3), e.fillStyle = eh, e.font = "bold 15px Georgia,serif", e.textAlign = "center";
+		for (let [t, n, r] of [
+			[
+				"N",
+				0,
+				-58
+			],
+			[
+				"S",
+				0,
+				69
+			],
+			[
+				"O",
+				-65,
+				5
+			],
+			[
+				"L",
+				65,
+				5
+			]
+		]) e.fillText(t, n, r);
+	});
+}
+function gh(e) {
+	for (let t = 0; t < 24; t += 6) {
+		for (let [n, r, i] of [[
+			t,
+			t + 4,
+			!1
+		], [
+			t + 4,
+			t + 6,
+			!0
+		]]) {
+			let t = new Path2D();
+			for (let e = 0; e < 96; e++) t.lineTo(...rh(n + (r - n) * e / 95));
+			let a = (n, r, i = []) => {
+				e.setLineDash(i), e.strokeStyle = n, e.lineWidth = r, e.stroke(t);
+			};
+			i ? (a("#82e2dc88", 13), a("#072746", 11), a("#13345c", 7), a("#7fdcf4", 4.6, [.1, 11])) : (a("#09294060", 6), a("#ffe6a4", 3.8, [8, 9])), e.setLineDash([]);
+		}
+		let n = t + 2.28, [r, i] = rh(n), [a, o] = rh(n + .02);
+		ch(e, r, i, 1, () => {
+			e.rotate(Math.atan2(o - i, a - r)), Y(e, "#11465a", -10, -10, 12, 0, -10, 10, -6, 0), Y(e, "#ffda78", -7, -7, 9, 0, -7, 7, -4, 0);
+		});
+	}
+}
+function _h(e) {
+	for (let [t, n, r] of [
+		[
+			93,
+			132,
+			.72
+		],
+		[
+			917,
+			78,
+			.74
+		],
+		[
+			503,
+			507,
+			.63
+		],
+		[
+			742,
+			185,
+			.53
+		],
+		[
+			346,
+			251,
+			.5
+		],
+		[
+			922,
+			341,
+			.95
+		],
+		[
+			212,
+			282,
+			.51
+		],
+		[
+			313,
+			483,
+			.62
+		]
+	]) ch(e, t, n, r, () => {
+		oh(e, "#bdfffbc2", 2, -19, 4, -3, 5, 18, 4), oh(e, "#8cfaf1a6", 1.6, -6, 8, 11, 9), Y(e, "#672f2e", -14, -3, 13, -3, 7, 3, -9, 3), oh(e, "#ffe76c", 2, -14, -3, 12, -3), oh(e, "#754940", 1.7, -1, -5, -1, -32), Z(e, "#fff6cb", "M-3-29L-3-6L-15-6Q-14-19-3-29"), Y(e, "#dfcc94", 1, -22, 13, -6, 1, -6), Y(e, "#ff7441", 0, -33, 9, -30, 0, -28);
+	});
+	for (let [t, n, r] of [
+		[
+			384,
+			487,
+			.84
+		],
+		[
+			892,
+			208,
+			.32
+		],
+		[
+			129,
+			117,
+			.5
+		]
+	]) ch(e, t, n, r, () => {
+		e.rotate(.18), Z(e, "#062742a8", "M-44-4Q-36-16-7-11L-13-19Q0-18 10-9Q24-5 32-2L44-11L42 0L45 10L30 3Q18 4 9 7Q-7 18-15 16L-10 9Q-40 10-44-4"), Z(e, "#428d9d", "M-42-4Q-35-11-19-10Q-32-8-42-4"), J(e, "#9fd6ce", -33, -5, 1.6, 1);
+		for (let t = 0; t < 6; t++) sh(e, -38 + Gm(t * 3) * 13, -11 - t * 4, 1 + t % 3, "#bffdf68c");
+	});
+	for (let [t, n, r] of [
+		[
+			110,
+			72,
+			.76
+		],
+		[
+			730,
+			71,
+			.68
+		],
+		[
+			473,
+			210,
+			.69
+		],
+		[
+			815,
+			498,
+			.57
+		],
+		[
+			771,
+			489,
+			.56
+		],
+		[
+			552,
+			339,
+			.5
+		]
+	]) ch(e, t, n, r, () => {
+		for (let t = 0; t < 3; t++) ch(e, t * 21, t === 1 ? -16 : 4, t === 1 ? 1 : .72, () => {
+			Z(e, "#f7f6cd", "M-14-7 Q-5-7 0-2 Q8-8 16-6 Q6-4 0 3Q-4-3-14-7");
+		});
+	});
+	for (let [t, n, r] of [
+		[
+			601,
+			279,
+			.31
+		],
+		[
+			228,
+			300,
+			-.2
+		],
+		[
+			793,
+			456,
+			.12
+		],
+		[
+			386,
+			193,
+			-.6
+		],
+		[
+			459,
+			514,
+			.57
+		],
+		[
+			726,
+			217,
+			.25
+		],
+		[
+			115,
+			397,
+			.33
+		]
+	]) ch(e, t, n, 1, () => {
+		e.rotate(r);
+		for (let t = 0; t < 9; t++) {
+			let n = t * 4, r = 11 * Gm(t * 4.17) + t % 2 * 5;
+			J(e, "#072c45a3", n, r, 4.6, 1.7), Y(e, "#072c45a3", n + 3, r, n + 7, r - 2.1, n + 7, r + 2.1);
+		}
+	});
+}
+var vh;
+function yh(e) {
+	e.lineJoin = "round", e.lineCap = "round", lh(e);
+	for (let t of [
+		0,
+		.22,
+		.49,
+		.74,
+		.93,
+		1.22,
+		1.48,
+		1.72,
+		2.01,
+		2.29,
+		2.59,
+		2.92
+	]) oh(e, "#f1dfab20", .8, 908 - 1150 * Km(t), 467 - 1150 * Gm(t), 908 + 1150 * Km(t), 467 + 1150 * Gm(t));
+	_h(e);
+	for (let t of [...ah].sort((e, t) => e.y - t.y)) mh(e, t);
+	gh(e), hh(e, 908, 467);
+	for (let t = 0; t < 4; t++) e.save(), e.translate(t % 2 ? Xm : 0, t > 1 ? Zm : 0), e.scale(t % 2 ? -1 : 1, t > 1 ? -1 : 1), oh(e, "#f7db9eb0", 1.5, 65, 13, 26, 13, 13, 26, 13, 66), Y(e, $m, 12, 12, 23, 12, 12, 23), e.restore();
+}
+function bh() {
+	if (!vh) {
+		vh = document.createElement("canvas"), vh.width = Xm * Qm, vh.height = Zm * Qm;
+		let e = vh.getContext("2d");
+		e.scale(Qm, Qm), yh(e);
+	}
+	return vh;
+}
+var xh = "<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\">\n <circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#08263c\" stroke=\"#ffde8c\" stroke-width=\"3\"/>\n <circle cx=\"30\" cy=\"30\" r=\"23\" fill=\"#146076\" stroke=\"#86c7ba\" stroke-width=\"1\"/>\n <path d=\"M12 36q12 5 36-4l-8 10H19Z\" fill=\"#fa5235\" stroke=\"#5b2b23\" stroke-width=\"1.5\"/>\n <path d=\"M12 34q18 5 36-4\" stroke=\"#fff3c1\" stroke-width=\"3\" fill=\"none\"/>\n <path d=\"M18 33V22h13l4 11Z\" fill=\"#ffebb1\"/><path d=\"M21 26h4v5h-4zm6 0h3l2 5h-5Z\" fill=\"#17405b\"/>\n <path d=\"M16 22h17\" stroke=\"#ff8b39\" stroke-width=\"3\"/>\n <path d=\"M26 20V11\" stroke=\"#ffdc87\" stroke-width=\"2\"/>\n <path d=\"M27 11l11 3-11 4Z\" fill=\"#ff6341\"/>\n <path d=\"M14 43q4-4 8 0t8 0 8 0 8 0\" fill=\"none\" stroke=\"#a6ffec\" stroke-width=\"2.7\"/>\n</svg>";
+var Th = "<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\">\n <path fill=\"#c6a1ff\" d=\"M17 30C9 2 51 2 43 30Q39 39 47 36Q54 32 49 28Q57 29 54 38Q50 44 42 41Q44 48 50 46Q43 56 36 43Q34 48 39 53Q30 52 30 41Q30 52 21 53Q26 48 24 43Q17 56 10 46Q16 48 18 41Q10 44 6 38Q3 29 11 28Q6 32 13 36Q21 39 17 30Z\"/>\n <path d=\"M18 23l11 5q-8 10-11-5m24 0L31 28q8 10 11-5\" fill=\"#38153b\"/>\n <path d=\"M21 26l6 3q-5 5-6-3m18 0l-6 3q5 5 6-3\" fill=\"#ff7d48\"/>\n <path d=\"M21 19q2-6 10-6\" stroke=\"#ffe9ff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>";
+var Mh = [
+	[411, 117],
+	[486, 72],
+	[603, 106],
+	[713, 84],
+	[812, 128],
+	[865, 191],
+	[764, 249],
+	[823, 316],
+	[906, 383],
+	[801, 465],
+	[670, 438],
+	[577, 371],
+	[488, 407],
+	[399, 475],
+	[273, 451],
+	[219, 390],
+	[303, 336],
+	[247, 279],
+	[110, 295],
+	[95, 205],
+	[190, 150],
+	[251, 202],
+	[322, 179],
+	[317, 93]
+];
 function Ug(e, t, n, r, i, a, o, s) {
 	let c = il(-1.246, (t.cooler === 1 ? 1.975 : t.cooler ? 1.774 : 1.649) + .164, t.cooler === 1 ? .071 : .215), l = al(e);
 	l.name = "coffee-mug", fl(l, 15283483, 0, 0, 0, .19, .159, .313, 18), fl(l, 16774612, 0, -.121, 0, .166, .164, .045), ml(l, 16776419, 0, .154, 0, .185, .021).rotation.x = V / 2, fl(l, 4399379, 0, .157, 0, .165, .165, .008), G(l, 12216874, -.072, .163, .054, .061, .006, .021), ml(l, 16772540, .198, .008, 0, .103, .032), yl(l);
@@ -11982,4 +12667,4 @@ function yl(e, t = e) {
 }
 export { pele, yl as pintar };
 
-export { el as WebGLRenderer, ci as Scene, ai as Group, Hr as Mesh, ei as PerspectiveCamera, co as OrthographicCamera, Yr as ShaderMaterial, Rt as WebGLRenderTarget, Ft as Texture, Pa as PlaneGeometry, ur as Color, z as Vector3, vn as Matrix4, Ar as BufferGeometry, Sr as Float32BufferAttribute, La as SphereGeometry, pt as Matrix3, V_ as criarBarco, ol as materialBase, P_ as contornoDoBarco, al as grupo, G as bola, fl as cilindro, pl as capsula, ml as aro, hl as tubo, gl as triangulos, $d as nuvemRisco, ef as nuvemFofa, tf as ilha, nf as montanhas, rf as veleiro, Kd as sorteio, P as climaDoJogo };
+export { el as WebGLRenderer, ci as Scene, ai as Group, Hr as Mesh, ei as PerspectiveCamera, co as OrthographicCamera, Yr as ShaderMaterial, Rt as WebGLRenderTarget, Ft as Texture, Pa as PlaneGeometry, ur as Color, z as Vector3, vn as Matrix4, Ar as BufferGeometry, Sr as Float32BufferAttribute, La as SphereGeometry, pt as Matrix3, V_ as criarBarco, ol as materialBase, P_ as contornoDoBarco, al as grupo, G as bola, fl as cilindro, pl as capsula, ml as aro, hl as tubo, gl as triangulos, $d as nuvemRisco, ef as nuvemFofa, tf as ilha, nf as montanhas, rf as veleiro, Kd as sorteio, P as climaDoJogo, vm as icones, bh as cartaDoMar, rh as rotaDaCarta, xh as barcoDaCarta, Th as polvoDaCarta };

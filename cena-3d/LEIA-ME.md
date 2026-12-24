@@ -84,6 +84,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `moveisporao.js` | móveis e enfeites do porão |
 | `aquario.js` | o tanque, os peixes nadando, o viveiro do barco e o painel |
 | `icones.js` | desenhos da loja e do baú |
+| `carta.js` | HUD (letreiro de baixo, atalhos do canto) e carta náutica: rota, barco, casa e peixes de cada região |
 | `moedas.js` | moedas, quanto cada peixe rende e todos os preços (`PRECOS`, aprovados pelo dono) |
 | `baus.js` | os dois baús e o que está guardado |
 | `limpeza.js` | o aquário que suja e a limpeza |
@@ -93,7 +94,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `laguinho.js` | o laguinho perto da casa e o treino da fisgada (lugar e tamanho em `LAGO`) |
 | `chama.js` | botão da ação em cima do objeto e as bolinhas do que está perto |
 | `guarda.js` | salvar e lembrar |
-| `cena.js` | câmera, quadro a quadro, mapa e botões |
+| `cena.js` | câmera, quadro a quadro e botões |
 | `pintura.js` | guarda cor e direção das superfícies do barco para a luz ao vivo |
 | `modelo.html` | a página e os botões |
 | `extrair.mjs` | tira do `index.html` atual o barco, o pescador, os desenhos, o relógio do clima e o Three.js r175 |
@@ -189,6 +190,8 @@ Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças
 **Boca:** desligada a pedido do dono. Para voltar, `BOCA = true` em `rosto.js`.
 
 **Entrar no barco (futuro):** reaproveitar os passos de `mexeSenta()` (vai, vira, sobe, fica, desce).
+
+**HUD e carta (`carta.js`):** o papel do mapa, a rota, os ícones e o letreiro vêm do jogo original pelo `extrair.mjs`. Atalhos de menu ficam no canto superior direito; botão de ação fica em cima do objeto. Dentro de casa a tela não mostra hora nem clima, nem no mapa: isso é da televisão. `pontoNaCarta(S, L)` diz onde o barco cai no papel.
 
 **Barco livre (`leme.js`):** `LEME` guarda força, freio, ré e velocidade máxima. `viagem.S` é o lugar na volta, `viagem.L` é o quanto saiu da rota para o lado e `bordo.g` é o rumo. O casco é medido por círculos (`circulos`) contra o mapa de `raso.js`, feito aos poucos com o desenho das ilhas; ilha nova entra sozinha.
 
