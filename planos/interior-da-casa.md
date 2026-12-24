@@ -39,6 +39,10 @@ Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugest
 - **Baús que funcionam (depois do lote 4):** o do pé da cama e o do porão abrem com animação e viram inventário, para guardar colecionáveis e itens.
 - **Aquário que suja (depois do lote 4):** suja com o tempo e precisa ser limpo pagando moedas. Quanto maior o aquário, mais cara a limpeza. Valores e ritmo só com o sim do dono; depende de existir moeda na cena 3D.
 
+- **Vara e cadeira só fora de casa (durante o lote 5):** a vara some assim que ele entra e volta quando sai. No porão dá para trocar de vara. A cadeira de mochila não abre dentro de casa.
+- **Laguinho de treino da fisgada perfeita:** pedido para um próximo lote. O dono deixou o lugar em aberto. Sugestão do Diretor: do lado de fora, perto da casa, já que dentro de casa não há vara.
+- **Botões e menus (etapa própria, conversar antes):** manter o visual do jogo original. Avisos de ação bem minimalistas no canto superior direito, com ícones da mesma identidade. Perguntar o que fazer com o botão em cima do objeto, pedido antes.
+
 ## Como resolver (o dono liberou o plano)
 - **Troféus no porão**, numa estante de madeira com luz. O porão cresce com o aquário, então sobra parede. Na sala fica uma prateleira pequena com três troféus que o jogador escolhe para exibir.
 - **Um troféu por família de conquista.** O jogo atual já tem muitas medalhas em degraus (por exemplo, fisgar o Peixe Dourado 1, 5, 10 e 25 vezes). O mesmo troféu vai de madeira a bronze, prata e ouro. O que falta aparece como sombra, com a dica.
@@ -54,7 +58,7 @@ Hoje a cena 3D não tem moedas e esquece tudo ao fechar. Armário, computador e 
 2. **Capricho do andar de cima:** móveis, objetos, luz de dia e de noite, janelas vivas, sentar no sofá, televisão com a previsão do tempo, prateleira das conchas e quadro do maior peixe.
 3. **Cama, guarda-roupa e armário da cozinha:** dormir funcionando de verdade; no guarda-roupa, primeiras roupas para testar a troca; no armário, a tela pronta para receber os itens. Junto, a cadeira de mochila: achar, levar, abrir, sentar e pescar da beira.
 4. **Porão e aquário:** escada, tanque com água, peixes nadando, escolher quais entram, limites e o primeiro aumento de tamanho.
-5. **Computador, varas na parede e barcos na baía.** Preços só com o sim do dono.
+5. **Moedas, baús, aquário que suja, computador, varas na parede e barcos na baía.** Construído em 24/12/2026. Os preços marcados como teste em `cena-3d/fonte/moedas.js` esperam o sim do dono.
 6. **Estante de troféus**, no porão, e a prateleira dos favoritos na sala. As conquistas do jogo atual são trazidas para a cena 3D neste lote.
 
 Cada lote termina com fotos, teste, relatório e o ok do dono antes do seguinte.

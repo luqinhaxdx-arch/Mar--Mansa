@@ -34,7 +34,13 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
 - **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais.
 - **Porão e aquário:** a porta do corredor da casa desce. Todo peixe pescado cai no viveiro do barco; perto do vidro, o botão abre a lista para escolher quais vão nadar.
-- **Não tem (é das próximas etapas):** som, loja, moedas, pets, bichos visitantes e lendas.
+- **Moedas:** todo peixe rende moedas na hora. Peixe raro, espécie nova, fisgada boa e barco maior rendem mais.
+- **Baús:** o do pé da cama e o do porão abrem e guardam as mesmas coisas (conchas, frutas, canecas e a cadeira).
+- **Aquário que suja:** só enquanto se joga. Os peixes nunca morrem. Limpar custa moedas.
+- **Computador do porão:** abre a Loja do Porto, com melhorias, varas, barcos e cores de barco. As varas compradas ficam na parede, onde ele troca de vara. Os barcos comprados ficam amarrados na enseada, e o escolhido vai para a vaga dourada.
+- **Só fora de casa:** a vara some ao entrar e volta ao sair; a cadeira de mochila só abre do lado de fora.
+- **Para testar compras:** Pausa, "Moedas de teste" (20.000 moedas e sem exigir peixes pescados). "Testar barco" troca o barco sem comprar.
+- **Não tem (é das próximas etapas):** som, laguinho de treino, troféus, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
 
@@ -77,6 +83,12 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `porao.js` | o porão: tamanhos, paredes, escada, luz da água, descer e subir |
 | `moveisporao.js` | móveis e enfeites do porão |
 | `aquario.js` | o tanque, os peixes nadando, o viveiro do barco e o painel |
+| `icones.js` | desenhos da loja e do baú |
+| `moedas.js` | moedas, quanto cada peixe rende e todos os preços (`PRECOS`; os provisórios têm a palavra "teste") |
+| `baus.js` | os dois baús e o que está guardado |
+| `limpeza.js` | o aquário que suja e a limpeza |
+| `frota.js` | barcos amarrados na enseada e as fotos deles na loja |
+| `computador.js` | o computador, a loja e a parede das varas |
 | `chama.js` | botão da ação em cima do objeto e as bolinhas do que está perto |
 | `guarda.js` | salvar e lembrar |
 | `cena.js` | câmera, quadro a quadro, mapa e botões |

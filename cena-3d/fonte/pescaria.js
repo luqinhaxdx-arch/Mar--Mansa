@@ -1,6 +1,6 @@
 // ======================================================== pescaria: pesca do barco, manual (X lança, X de novo na hora certa) ou automática
 // A hora certa é a regra do jogo de hoje: o anel de fora encolhe e alinha com o de dentro em .55 da mordida.
-// Peixes, raridades e pesos também são os do jogo. Aqui é só para testar: nada é salvo e nada vale moeda.
+// Peixes, raridades e pesos também são os do jogo. Quanto cada peixe paga está em moedas.js.
 const RARO = ["Comum", "Incomum", "Raro", "Épico"], COR_RARO = ["#cfe6e4", "#8fe08a", "#6fc3ff", "#d9a2ff"];
 const CARDUME = [ // por região: nome, raridade, menor e maior peso em quilos. Tubarões, arraias e gigantes ficam para a pesca completa
 	"Sardinha 0 .08 .31;Cavalinha 0 .29 1.7;Carapau 0 .2 1.42;Sardinha-laje 0 .08 .33;Bonito 1 1.4 8.1;Agulha-preta 1 .24 1.74;Atum-branco 1 4 31;Cavala-wahoo 2 3 42",
@@ -22,11 +22,11 @@ const linhaFora = () => pescaria.e === "lanca" || pescaria.e === "espera" || pes
 const mochila = { peixes: new Map(), conchas: { estrela: 0, concha: 0, buzio: 0 }, total: 0, perfeitas: 0, maior: null }; // maior: { nome, kg, raro, dia, foto }, para o quadro da casa
 // que peixe veio: fisgada melhor e sequência de perfeitas puxam a sorte para os raros e os pesados
 function sorteiaPescado(nota, praia) {
-	const f = nota === 4 ? 2 * (1 + .1 * min(10, max(0, pescaria.combo - 1))) : nota === 3 ? 1.5 : 1, P = [100, 26 * f, 6 * f, 2 * f], L = CARDUME[regiaoAgora.id].filter((p) => !praia || p.de < 1.5 && p.raro < 3), n = [0, 0, 0, 0]; for (const p of L) n[p.raro]++;
+	const f = nota === 4 ? 2 * (1 + .1 * min(10, max(0, pescaria.combo - 1))) : nota === 3 ? 1.5 : 1, g = f * sorteMolinete(nota), P = [100, 26 * f, 6 * g, 2 * g], L = CARDUME[regiaoAgora.id].filter((p) => !praia || p.de < 1.5 && p.raro < 3), n = [0, 0, 0, 0]; for (const p of L) n[p.raro]++;
 	let s = Math.random() * L.reduce((a, p) => a + P[p.raro] / n[p.raro], 0); const p = L.find((q) => (s -= P[q.raro] / n[q.raro]) < 0) || L[0], teto = min(p.ate, max(p.de * 3, praia ? 9 : 45)); return { ...p, kg: p.de + (teto - p.de) * Math.random() ** (nota === 4 ? 1.05 : 1.6) };
 }
 const pesoTxt = (kg) => kg < 1 ? `${Math.max(1, Math.round(kg * 1000))} g` : `${kg.toFixed(kg < 10 ? 2 : 1).replace(".", ",")} kg`;
-function guardaPeixe(p) { const m = mochila.peixes.get(p.nome) || { ...p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p), poeNoViveiro(p); mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
+function guardaPeixe(p) { const nova = !mochila.peixes.has(p.nome), m = mochila.peixes.get(p.nome) || { ...PEIXES_CONHECIDOS.get(p.nome) ?? p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p), poeNoViveiro(p); p.nova = nova, p.rendeu = pagaPeixe(p, nova), voaMoedas(p.rendeu, aPe.ligado ? vara.noPeixe : boia.position); mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
 const COR_PEIXE = (nome) => { let h = 7; for (const c of nome) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
 const corpoDoPeixe = (p) => p.kg > 9 ? 3 : [0, 1, 2, 4, 5, 6][COR_PEIXE(p.nome) % 6]; // modelo de enfeite: a cor é sempre a mesma para cada espécie
 const anotaNota = (nota) => { nota === 4 ? (pescaria.combo++, mochila.perfeitas++) : pescaria.combo = 0; return FALA[nota] + (nota === 4 && pescaria.combo > 1 ? ` ×${pescaria.combo}` : ""); };
@@ -42,13 +42,13 @@ function lanca(sozinho) {
 	if (abs(leme.v) > 1.3 || leme.gas > .05) { sozinho || recado("Pare o barco para pescar"); return false; } if (!boiaNoMar()) { sozinho || recado("Vire o barco para a água livre"); return false; }
 	pescaria.peixe && (pescaria.peixe.g.visible = false), pescaria.peixe = null, leme.lado = null; passaPesca("lanca", CHEGADA); return true;
 }
-function fisga(nota) { const p = pescaria; if (p.e !== "morde") return; voa(anotaNota(nota), nota, boia.position); p.info = sorteiaPescado(nota), p.peixe = peixeDoTipo(corpoDoPeixe(p.info)); p.perto = 0; jogaGotas(boia.position), passaPesca("puxa", (1.55 + .5 * Math.random()) * (1 + .7 * p.peixe.peso)), sente("esforco", 1); }
+function fisga(nota) { const p = pescaria; if (p.e !== "morde") return; voa(anotaNota(nota), nota, boia.position); p.info = { ...sorteiaPescado(nota), nota }, p.peixe = peixeDoTipo(corpoDoPeixe(p.info)); p.perto = 0; jogaGotas(boia.position), passaPesca("puxa", (1.55 + .5 * Math.random()) * (1 + .7 * p.peixe.peso)), sente("esforco", 1); }
 function acorda() { const p = pescaria; if (p.e === "espera" || p.e === "lanca" && p.t > .9 || p.e === "morde") passaPesca("recolhe", RECOLHE); } // quis navegar com a linha na água
 function trocaAuto() { const p = pescaria; if (aPe.ligado || bordo.rota || viagem.etapa !== "pesca") return; p.auto = !p.auto, p.espera = 0, recado(p.auto ? "Pesca automática ligada" : "Pesca automática desligada"), rotulos(); }
 function mexePescaria(dt) {
 	const p = pescaria; uGotaT.value += aPe.ligado ? 0 : dt; if (!noLeme()) { if (p.e !== "livre") p.e = "livre"; if (p.peixe) p.peixe.g.visible = false; return; } p.t += dt; const u = p.dur ? p.t / p.dur : 0;
-	if (p.e === "lanca" && u >= 1) passaPesca("espera", 3.6 + 6.4 * Math.random()), jogaGotas(boia.position);
-	else if (p.e === "espera" && u >= 1) passaPesca("morde", 1.24 + 1.41 * Math.random()), p.sozinho = .72 + .2 * Math.random(), sente("surpreso", .9), jogaGotas(boia.position);
+	if (p.e === "lanca" && u >= 1) passaPesca("espera", (3.6 + 6.4 * Math.random()) * pressaIsca()), jogaGotas(boia.position);
+	else if (p.e === "espera" && u >= 1) passaPesca("morde", (1.24 + 1.41 * Math.random()) * folgaLinha()), p.sozinho = .72 + .2 * Math.random(), sente("surpreso", .9), jogaGotas(boia.position);
 	else if (p.e === "morde") { if (roda(p.t, .5) < dt) jogaGotas(boia.position); if (p.auto && u > p.sozinho) fisga(2); else if (u >= 1) p.combo = 0, voa("Escapou!", 0, boia.position), sente("decepcionado", 1.8), passaPesca("espera", 3 + 5 * Math.random()); }
 	else if (p.e === "puxa") { if (u < .55 && roda(p.t, .42) < dt) jogaGotas(boia.position); if (u >= 1) { const rec = guardaPeixe(p.info); passaPesca("mostra", 2.7), mostraPescado(p.info, rec), sente("feliz", 2.4); } }
 	else if (p.e === "mostra" && u >= 1) p.peixe && (p.peixe.g.visible = false), p.peixe = null, passaPesca("livre"), p.espera = 0;
@@ -80,7 +80,7 @@ const tamanhoDe = (i) => i ? i.kg > 9 ? .8 : entre(.72, 1.12, suave(0, 6, i.kg))
 const pontoNaTela = (p, sobe = 0) => { const v = V3(p.x, p.y + sobe, p.z).project(camera); return v.z > 1 ? null : [(v.x * .5 + .5) * innerWidth, (.5 - v.y * .5) * innerHeight]; };
 function voa(txt, nota, p) { const d = document.createElement("div"), q = pontoNaTela(p) || [innerWidth / 2, innerHeight / 2]; d.className = "voa n" + nota, d.textContent = txt, d.style.left = min(innerWidth - 130, max(130, q[0])) + "px", d.style.top = max(150, q[1] - 34) + "px", $("sobre").append(d), setTimeout(() => d.remove(), 1900); }
 let recadoFim, cartaoFim; function recado(txt) { const d = $("recado"); d.textContent = txt, d.classList.add("vista"), clearTimeout(recadoFim), recadoFim = setTimeout(() => d.classList.remove("vista"), 2400); }
-function mostraPescado(i, recorde) { const d = $("cartao"); d.style.setProperty("--cor", COR_RARO[i.raro]), d.innerHTML = `<b>${i.nome}</b><span>${pesoTxt(i.kg)} · <i>${RARO[i.raro]}</i>${recorde ? " · maior até agora" : ""}</span>`, d.classList.add("vista"), clearTimeout(cartaoFim), cartaoFim = setTimeout(() => d.classList.remove("vista"), 3000); }
+function mostraPescado(i, recorde) { const d = $("cartao"); d.style.setProperty("--cor", COR_RARO[i.raro]), d.innerHTML = `<b>${i.nome}</b><span>${pesoTxt(i.kg)} · <i>${RARO[i.raro]}</i>${recorde ? " · maior até agora" : i.nova ? " · espécie nova" : ""}</span>${i.rendeu ? `<em>${ICONE.moeda}+${comPonto(i.rendeu)}</em>` : ""}`, d.classList.add("vista"), clearTimeout(cartaoFim), cartaoFim = setTimeout(() => d.classList.remove("vista"), 3000); }
 const anel_ = { nota: null, visivel: false };
 function mexeAnel() { // vale para o barco e para a praia
 	const p = pescaria, V = vara, praia = aPe.ligado && V.estado === "belisca", vivo = praia || !p.auto && p.e === "morde" && noLeme(), d = $("anel"); if (vivo !== anel_.visivel) anel_.visivel = vivo, d.hidden = !vivo, anel_.nota = null; if (!vivo) return;

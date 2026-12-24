@@ -48,7 +48,7 @@ function trocaBarco(i) {
 	if (bordo.fase) return; pescaria.e = "livre";
 	qual = i % BARCOS.length, B = BARCOS[qual];
 	if (barco) saiDoConves(), boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
-	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), barco.lanche = ["coffee-mug", "galley-coffee", "galley-apple"].map((q) => barco.boat.getObjectByName(q)).filter(Boolean), barco.homem = barco.boat.getObjectByName("fisher-head").parent, barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
+	constroiBarco(bolsa.casco, boiando); // em frota.js
 	lampiao = null;
 	if (!qual) { // lampião de vidro pendurado no mastro, como no desenho de hoje
 		lampiao = J.grupo(barco.boat); const g = J.grupo(lampiao);
@@ -56,9 +56,8 @@ function trocaBarco(i) {
 		for (let k = 0; k < 4; k++) J.cilindro(g, 0x311f2a, cos(k * PI / 2) * .115, .02, sin(k * PI / 2) * .115, .012, .012, .32, 5);
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
-	barco.boat.scale.setScalar(B.tam), conves.scale.setScalar(ESCALA / B.tam); if (qual) barco.homem.scale.setScalar(1 / B.tam), arrumaConves(), arrumaPorta(); else barco.piso = null;
-	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	escondeGuia(), U.uCasco.value.set(...B.casco), medeCasco();
+	conves.scale.setScalar(ESCALA / B.tam); barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
+	U.uCasco.value.set(...B.casco), medeCasco();
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
 // o boneco que vem no modelo do barco é só um guia invisível (veja tripula.js)

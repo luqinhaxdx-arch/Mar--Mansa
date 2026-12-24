@@ -35,11 +35,11 @@ function trabalhaRaso(prazo) { // milésimos de segundo por quadro; Infinity ter
 // distância até a pedra mais próxima num ponto do mundo (0 = dentro dela)
 function lonjura(x, z) {
 	const s = cos(RUMO) * x - sin(RUMO) * z, l = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let d = FUNDEIO.max;
-	for (const R of REGIOES) { if (!R.raso) continue; const u = (s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa - .5, w = (l + FUNDEIO.meio) / FUNDEIO.casa - .5, n = FUNDEIO.n, i = floor(u), j = floor(w); if (i < 0 || j < 0 || i >= n - 1 || j >= n - 1) continue; const a = u - i, b = w - j, q = i * n + j, D = R.raso.D; d = min(d, ((D[q] * (1 - b) + D[q + 1] * b) * (1 - a) + (D[q + n] * (1 - b) + D[q + n + 1] * b) * a) / 8); }
+	for (const R of REGIOES) { if (!R.raso) continue; const u = (s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa - .5, w = (l + FUNDEIO.meio) / FUNDEIO.casa - .5, n = FUNDEIO.n, i = floor(u), j = floor(w); if (i < 0 || j < 0 || i >= n - 1 || j >= n - 1) continue; const a = u - i, b = w - j, q = i * n + j, D = R.raso.D; d = min(d, max(0, atePartida(R, s - ladoDe(R), l)), ((D[q] * (1 - b) + D[q + 1] * b) * (1 - a) + (D[q + n] * (1 - b) + D[q + n + 1] * b) * a) / 8); }
 	return d;
 }
 function alturaSolida(x, z) { // quão alta é a pedra ali (para a câmera); -9 = mar
 	const s = cos(RUMO) * x - sin(RUMO) * z, l = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let h = -9;
-	for (const R of REGIOES) { if (!R.raso) continue; const i = floor((s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa), j = floor((l + FUNDEIO.meio) / FUNDEIO.casa), n = FUNDEIO.n; if (i < 1 || j < 1 || i >= n - 1 || j >= n - 1) continue; const q = i * n + j; if (R.raso.D[q] < 9) h = max(h, max(R.raso.topo[q], R.raso.topo[q + 1], R.raso.topo[q - 1], R.raso.topo[q + n], R.raso.topo[q - n]) / 3); }
+	for (const R of REGIOES) { if (!R.raso) continue; const i = floor((s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa), j = floor((l + FUNDEIO.meio) / FUNDEIO.casa), n = FUNDEIO.n; if (i < 1 || j < 1 || i >= n - 1 || j >= n - 1) continue; const q = i * n + j; h = max(h, alturaDaFrota(R, s - ladoDe(R), l)); if (R.raso.D[q] < 9) h = max(h, max(R.raso.topo[q], R.raso.topo[q + 1], R.raso.topo[q - 1], R.raso.topo[q + n], R.raso.topo[q - n]) / 3); }
 	return h;
 }

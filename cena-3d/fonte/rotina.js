@@ -53,13 +53,13 @@ function coisasDaCasa() { // devolve as peças que o mapa de andar precisa conhe
 			`varying vec3 vU; uniform float uFogo; void main(){ float y=vU.y, x=abs(vU.x), l=(1.-y)*(.35+1.5*sqrt(max(0.,y+.12))), k=smoothstep(l,l-.28,x)*smoothstep(0.,.12,uFogo); if(k<.03) discard; vec3 c=mix(vec3(.12,.36,1.),vec3(.35,.75,1.),smoothstep(.0,.3,y)); c=mix(c,vec3(1.,.62,.16),smoothstep(.3,.62,y+.18*(1.-x))); c=mix(c,vec3(1.,.93,.6),smoothstep(.55,.0,x)*smoothstep(.2,.45,y)*(1.-smoothstep(.55,.85,y))); gl_FragColor=vec4(c*1.15,k*.95);${FIM}}`, { depthWrite: false, side: 2 }, { uFogo: C.uFogo }), 6.55, C.fogo); C.chamas.frustumCulled = C.halo.frustumCulled = false; }
 	C.botao = nova(323, (m) => m.em(BOTAO[0], BOTAO[1], BOTAO[2], () => botaoDoFogao(m), { rx: PI / 2 })), C.botao.matrixAutoUpdate = false; criaEspelho(G);
 	C.portas = [-1, 1].map((s) => { const q = nova(316 + s, (m) => m.baixa(.84, () => m.em(ROUPEIRO[0] + s * .37, 1.08, ROUPEIRO[1] + .315, () => portaDoRoupeiro(m, s)))); q.matrixAutoUpdate = false, q.s = s; return q; });
-	C.cadeira = nova(319, (m) => m.em(CANTO[0], .02, CANTO[1], () => cadeiraFechada(m), { ry: .1, rx: -.16 })); { const g = C.mao = J.grupo(G), m = massa(320); m.em(0, 0, 0, () => bule(m), { s: BULE }), solta(g, m), g.visible = false; const f = massa(321); f.torno([[.011, 0], [.008, -1]], "#5a2f18", 7), C.fio = solta(G, f), C.fio.visible = false; } rotina.x ??= criaItem(), arrumaCasa();
+	C.tampaBau = nova(433, (m) => tampaDeBau(m, BAU_CASA, "#a26a44", [-.36, .36])); C.cadeira = nova(319, (m) => m.em(CANTO[0], .02, CANTO[1], () => cadeiraFechada(m), { ry: .1, rx: -.16 })); { const g = C.mao = J.grupo(G), m = massa(320); m.em(0, 0, 0, () => bule(m), { s: BULE }), solta(g, m), g.visible = false; const f = massa(321); f.torno([[.011, 0], [.008, -1]], "#5a2f18", 7), C.fio = solta(G, f), C.fio.visible = false; } rotina.x ??= criaItem(), arrumaCasa();
 	return C.portas.map((q) => [q.massa.P, q.massa.I]);
 }
 const botaoDoFogao = (m) => { m.torno([[.036, 0], [.034, .02], [.001, .024]], TOM.vermelho2, 10), m.em(0, .026, 0, () => m.bloco(.01, .008, .06, TOM.cal, .002)); };
 function viraBotao(dt) { const C = lar.coisas, A = rotina.A, alvo_ = rotina.ferve > 0 || A?.faz === "acende" && A.t > .5 ? 1 : 0; if (rotina.botao === alvo_ && C.girou === alvo_) return; rotina.botao = dt ? rotina.botao + limita(alvo_ - rotina.botao, dt * 3.4) : alvo_, C.girou = rotina.botao; const w = -suave(0, 1, rotina.botao) * 1.9, c = cos(w), s = sin(w), [x, y] = BOTAO; C.botao.matrix.set(c, -s, 0, x - c * x + s * y, s, c, 0, y - s * x - c * y, 0, 0, 1, 0, 0, 0, 0, 1), C.botao.matrixWorldNeedsUpdate = true; }
-const usada = (i) => [rotina.item, rotina.barco].some((I) => I?.tipo === "caneca" && I.cor === i), canecaLivre = () => [0, 1, 2].find((i) => !usada(i));
-function arrumaCasa() { const C = lar.coisas; if (!C) return; C.canecas.forEach((q, i) => { q.visible = !usada(i); }), C.cadeira.visible = !rotina.cadeira.tem; }
+const usada = (i) => [rotina.item, rotina.barco].some((I) => I?.tipo === "caneca" && I.cor === i) || bau.coisas.caneca.includes(i), canecaLivre = () => [0, 1, 2].find((i) => !usada(i));
+function arrumaCasa() { const C = lar.coisas; if (!C) return; C.canecas.forEach((q, i) => { q.visible = !usada(i); }), C.cadeira.visible = !rotina.cadeira.tem && !bau.coisas.cadeira; }
 function mexePortas(dt) { // as duas folhas do guarda-roupa giram na dobradiça; a geometria está no lugar da casa, por isso a matriz é feita à mão
 	const C = lar.coisas, quer_ = $("roupas").hidden ? 0 : 1; if (!C || rotina.porta === quer_ && C.porta === quer_) return; rotina.porta = dt ? rotina.porta + limita(quer_ - rotina.porta, dt * 2.2) : quer_, C.porta = rotina.porta; const w = suave(0, 1, rotina.porta) * 1.95;
 	for (const q of C.portas) { const a = q.s * w, c = cos(a), s = sin(a), x = ROUPEIRO[0] + q.s * .72, z = ROUPEIRO[1] + .3; q.matrix.set(c, 0, s, x - c * x - s * z, 0, 1, 0, 0, -s, 0, c, z + s * x - c * z, 0, 0, 0, 1), q.matrixWorldNeedsUpdate = true; }
@@ -72,7 +72,7 @@ const PONTOS = [ // onde fica, até que distância chama e o que diz (nada = nã
 	{ id: "fogao", marca: [3.23, 1.16, -.32], em: [3.23, .9, -.32], r: 1.02, diz: () => rotina.ferve > 0 ? null : rotina.doses ? vazia() ? "Servir o café" : rotina.item ? null : "Servir o café" : rotina.item && !vazia() ? null : "Fazer café" },
 	{ id: "maca", marca: [6.1, 1.04, 1.2], em: [6.0, .88, 1.2], r: .95, diz: () => rotina.item ? null : "Pegar uma maçã" }, { id: "banana", marca: [3.62, .92, 3.2], em: [3.55, .74, 3.2], r: .85, diz: () => rotina.item ? null : "Pegar uma banana" },
 	{ id: "armario", marca: [5.85, 1.18, -.3], em: [5.85, 1.05, -.42], r: .95, diz: () => "Abrir o armário" }, { id: "roupas", marca: [-1.36, 1.1, -4.2], em: [-1.36, 1, -4.3], r: .95, diz: () => "Abrir o guarda-roupa" },
-	{ id: "cama", marca: [-4.6, .98, -3.5], em: [-4.55, .7, -3.5], r: .95, diz: () => "Dormir" }, { id: "cadeira", marca: [CANTO[0], .95, CANTO[1]], em: [CANTO[0], .6, CANTO[1]], r: .92, diz: () => rotina.cadeira.tem ? null : "Pegar a cadeira" }
+	{ id: "cama", marca: [-4.6, .98, -3.5], em: [-4.55, .7, -3.5], r: .95, diz: () => "Dormir" }, { id: "cadeira", marca: [CANTO[0], .95, CANTO[1]], em: [CANTO[0], .6, CANTO[1]], r: .92, diz: () => rotina.cadeira.tem || bau.coisas.cadeira ? null : "Pegar a cadeira" }
 ];
 function pontoPerto() {
 	if (!lar.dentro || lar.porao || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || varaOcupa()) return null; let bom = null, md = 9;
@@ -85,11 +85,11 @@ function usaPonto(P) {
 	const faz = id === "fogao" ? R.doses ? "servir" : "acende" : id === "gancho" && R.item ? "devolve" : id; R.A = { faz, t: 0, em: V3(...(faz === "acende" ? [BOTAO[0], BOTAO[1], BOTAO[2] + .07] : faz === "servir" ? [FOGAO[0], FOGAO[1] + .41 * BULE, FOGAO[2]] : P.ponto.em)), mao: faz === "acende" || faz === "servir" ? 1 : 0, fim: faz === "servir" ? 3.75 : faz === "acende" ? 1.6 : 1.15, faz_: faz === "acende" ? .86 : .54 }, corpo.gesto = null;
 }
 // no lugar do andar, enquanto a mão trabalha
-function rotinando(c, dt) { const A = rotina.A; aPe.querPular = 0; if (A.t < .3 && Math.hypot(c.x, c.y) > .6) { rotina.A = null; return; } const a = Math.atan2(A.em.x - aPe.x, A.em.z - aPe.z), f = A.t < .5 ? limita(max(0, Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) - .3) * 4, .8) : 0; caminha(sin(a) * f, cos(a) * f, false, dt); /* dá o passo que falta para alcançar */ aPe.giro = volteia(aPe.giro + limita(volteia(a - aPe.giro) * (1 - exp(-dt * 11)), dt * 9)); }
+function rotinando(c, dt) { const A = rotina.A; if (A.anda) return A.anda(c, dt); aPe.querPular = 0; if (A.t < .3 && Math.hypot(c.x, c.y) > .6) { rotina.A = null; return; } const a = Math.atan2(A.em.x - aPe.x, A.em.z - aPe.z), f = A.t < .5 ? limita(max(0, Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) - .3) * 4, .8) : 0; caminha(sin(a) * f, cos(a) * f, false, dt); /* dá o passo que falta para alcançar */ aPe.giro = volteia(aPe.giro + limita(volteia(a - aPe.giro) * (1 - exp(-dt * 11)), dt * 9)); }
 const novoItem = (tipo, cor = 0) => ({ tipo, resta: tipo === "caneca" ? 0 : GOLES[tipo], cor });
 function aconteceu(faz) { // a mão chegou lá
-	const R = rotina; if (faz === "gancho") R.item = novoItem("caneca", canecaLivre()); else if (faz === "devolve") R.item = null; else if (faz === "maca" || faz === "banana") R.item = novoItem(faz); else if (faz === "acende") R.ferve = FERVE, recado("Passando o café…"); else if (faz === "cadeira") R.cadeira.tem = true, sente("feliz", 2.6), recado("Você achou a cadeira de praia! Ela está na mochila"), mostraMochila();
-	if (R.item && faz !== "acende") R.g = 1, R.gole = R.some = 0, R.quieto = 0, R.nivel = null; arrumaCasa(), GUARDA.falta = min(GUARDA.falta, .5);
+	const R = rotina; if (faz === "gancho") R.item = novoItem("caneca", canecaLivre()); else if (faz === "vara") usaCompra("vara" + R.A.qual), sente("feliz", 2), recado("Vara escolhida. Ela aparece quando ele sair de casa"); else if (faz === "devolve") R.item = null; else if (faz === "maca" || faz === "banana") R.item = novoItem(faz); else if (faz === "acende") R.ferve = FERVE, recado("Passando o café…"); else if (faz === "cadeira") R.cadeira.tem = true, sente("feliz", 2.6), recado("Você achou a cadeira de praia! Ela está na mochila"), mostraMochila();
+	if (R.item && faz !== "acende" && faz !== "vara") R.g = 1, R.gole = R.some = 0, R.quieto = 0, R.nivel = null; arrumaCasa(), GUARDA.falta = min(GUARDA.falta, .5);
 }
 
 // ---------- tomar e morder
@@ -108,8 +108,8 @@ function descansoNoBarco() { const e = B.tam / ESCALA; return V3(...LUGAR_BARCO[
 const TORCE = [1.4, 1.05, 1.05]; // quanto ele gira o tronco para alcançar
 function itemProBarco() { const R = rotina; if (!R.item) return; if (R.item.resta || R.item.tipo !== "caneca") R.barco = R.item, R.g = 0; R.item = null, R.gole = R.some = 0, R.chao = null, arrumaCasa(); } // pisou no barco: o café já aparece no lugar dele
 function mexeRotina(t, dt) {
-	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro && !lar.porao) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
-	if (A) { // inclina e estica o braço até a coisa
+	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro) mexeTampas(dt); if (lar.porao) mexePc(t, dt); if (lar.dentro && !lar.porao) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
+	if (A?.pose) A.t += dt, A.pose(t, dt); else if (A) { // inclina e estica o braço até a coisa
 		const antes_ = A.t; A.t += dt; const vai = A.faz === "acende" ? suave(.05, .48, A.t) * (1 - suave(1, 1.5, A.t)) : A.faz === "servir" ? max(suave(0, .5, A.t) * (1 - suave(.55, 1.05, A.t)), suave(2.65, 3.15, A.t) * (1 - suave(3.25, 3.7, A.t))) : suave(.05, .5, A.t) * (1 - suave(.62, 1.1, A.t)), d = Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) * ESCALA; w1 = vai; G.tronco.rotation.x += vai * limita(max(0, d - .72) * .85, .5), G.cabeca.rotation.x -= vai * .12;
 		if (antes_ < A.faz_ && A.t >= A.faz_) A.faz === "servir" ? 0 : aconteceu(A.faz); if (A.t >= A.fim) { if (A.faz === "servir") R.nivel = null; R.A = null; }
 	}
@@ -174,19 +174,19 @@ function pintaRoupas() { $("lRoupas").innerHTML = ROUPAS.map((r, i) => `<button 
 
 // ---------- armário da cozinha: a tela já espera os itens de melhoria e de viagem; eles chegam em outro lote
 const ARMARIO = { melhorias: [], viagem: [], vagas: 4 };
-function pintaArmario() { for (const [id, L] of [["aMelhorias", ARMARIO.melhorias], ["aViagem", ARMARIO.viagem]]) $(id).innerHTML = Array.from({ length: max(ARMARIO.vagas, L.length) }, (_, i) => L[i] ? `<li data-foca style="--cor:${L[i].cor}"><i></i><b>${L[i].nome}</b><span>${L[i].det}</span></li>` : `<li data-foca class="vaga">Lugar vazio</li>`).join(""); }
+function pintaArmario() { pintaArmarioLoja(); for (const [id, L] of [["aMelhorias", ARMARIO.melhorias], ["aViagem", ARMARIO.viagem]]) $(id).innerHTML = Array.from({ length: max(ARMARIO.vagas, L.length) }, (_, i) => L[i] ? `<li data-foca style="--cor:${L[i].cor}"><i></i><b>${L[i].nome}</b><span>${L[i].det}</span></li>` : `<li data-foca class="vaga">Lugar vazio</li>`).join(""); }
 
 // ---------- cadeira de praia: abre em qualquer chão plano com espaço, serve de banco e deixa pescar sentado na beira
 const cadeiraAberta = () => !!rotina.cadeira.A, pescaSentado = () => aPe.senta?.A.cadeira && aPe.senta.fase === "fica", sentouPreso = () => !!aPe.senta && !pescaSentado();
 function lugarDaCadeira() { // primeiro logo atrás dele, depois em volta. Devolve onde e por que não deu
 	const M = aPe.mapa, T = M.terra; for (const [d, f] of [[0, -1.15], [.5, -1.1], [-.5, -1.1], [1.25, -.2], [-1.25, -.2], [0, 1.5]]) {
 		const s = sin(aPe.giro), q = cos(aPe.giro), x = aPe.x + k(q * d + s * f), z = aPe.z + k(q * f - s * d), h = M.alturaEm(x, z); if (abs(h - aPe.y) > k(.5) || T.aguaEm(x, z) < .1 && M.altoDoPiso(x, z) < -1 || !cabe(M, x, z, h, k(.62)) || (aPe.regiao.chaoAPe.assentos || []).some((A) => Math.hypot(A.x - x, A.z - z) < .75)) continue;
-		const P = aPe.regiao.chaoAPe.porta || lar.dentro && { x: LAR.porta[0], z: LAR.porta[1] }; if (P && Math.hypot(P.x - x, P.z - z) < 1.1) continue; const cantos = [[-.3, -.3], [.3, -.3], [-.3, .3], [.3, .3]].map(([a, b]) => M.alturaEm(x + q * a + s * b, z + q * b - s * a)); if (max(...cantos) - min(...cantos) > .24) continue;
+		const P = aPe.regiao.chaoAPe.porta ; if (P && Math.hypot(P.x - x, P.z - z) < 1.1) continue; const cantos = [[-.3, -.3], [.3, -.3], [-.3, .3], [.3, .3]].map(([a, b]) => M.alturaEm(x + q * a + s * b, z + q * b - s * a)); if (max(...cantos) - min(...cantos) > .24) continue;
 		const fx = x + s * k(1.3), fz = z + q * k(1.3); if (!cabe(M, fx, fz, M.alturaEm(fx, fz))) continue; return { x, z, y: (cantos[0] + cantos[1] + cantos[2] + cantos[3]) / 4, giro: aPe.giro };
 	} return null;
 }
 function abreCadeira() {
-	const C = rotina.cadeira; if (!C.tem || !aPe.ligado || aPe.senta || aPe.ar || bordo.fase || cata.A || varaOcupa()) return recado(aPe.ligado ? "Agora não dá para abrir a cadeira" : "Desça do barco para abrir a cadeira"); fechaCadeira(); const L = lugarDaCadeira(); if (!L) return recado("Aqui não cabe a cadeira. Procure um lugar plano");
+	const C = rotina.cadeira; if (lar.dentro) return recado("A cadeira de praia só abre do lado de fora"); if (!C.tem || !aPe.ligado || aPe.senta || aPe.ar || bordo.fase || cata.A || varaOcupa()) return recado(aPe.ligado ? "Agora não dá para abrir a cadeira" : "Desça do barco para abrir a cadeira"); fechaCadeira(); const L = lugarDaCadeira(); if (!L) return recado("Aqui não cabe a cadeira. Procure um lugar plano");
 	if (!C.g) { C.g = J.grupo(); const m = massa(330); cadeiraDePraia(m), solta(C.g, m); } aPe.regiao.modelo.add(C.g), C.g.visible = true, C.g.position.set(L.x, L.y, L.z), C.g.rotation.set(0, L.giro, 0), C.abre = 0, C.dono = aPe.regiao; C.A = { x: L.x, y: L.y + k(ASSENTO), z: L.z, giro: L.giro, folga: [0, 0], cadeira: true, vista: .5 }, aPe.regiao.chaoAPe.assentos.push(C.A);
 	const M = C.M = aPe.mapa; C.muda = []; for (let i = floor((L.x - .24 - M.x0) / CELULA); i <= (L.x + .24 - M.x0) / CELULA; i++) for (let j = floor((L.z - .24 - M.z0) / CELULA); j <= (L.z + .24 - M.z0) / CELULA; j++) { const q = i * M.nz + j; if (Math.hypot(M.x0 + (i + .5) * CELULA - L.x, M.z0 + (j + .5) * CELULA - L.z) < .24 && !(M.tipo[q] & 1)) M.tipo[q] |= 1, C.muda.push(q); }
 	corpo.agacha.v -= 1.6, sente("feliz", 1.6), mostraMochila(); return true;
