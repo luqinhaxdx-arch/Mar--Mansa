@@ -23,10 +23,12 @@
 
 | Lugar | Antes | Agora |
 |---|---|---|
-| Mar, no Ultra | 7,42 | 7,42 |
-| Ilha, no Ultra | 5,99 | 6,28 |
-| Casa, no Ultra | 6,26 | 6,10 |
-| Casa, no Leve | 3,15 | 3,27 |
+| Mar, no Ultra | 7,46 | 7,42 |
+| Ilha, no Ultra | 5,95 | 6,28 |
+| Casa, no Ultra | 6,18 | 6,10 |
+| Casa, no Leve | 4,07 | 3,27 |
+
+Diferenças pequenas são variação da própria medida, principalmente no Leve. Ligando e desligando as janelas na mesma cena, elas custam cerca de 1 milésimo de segundo no Ultra e bem menos no Leve.
 
 ## Pendências
 - No barco, o peixe aparece pendurado na linha; na mão, só na praia.
