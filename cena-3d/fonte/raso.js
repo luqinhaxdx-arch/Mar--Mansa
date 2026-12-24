@@ -28,18 +28,14 @@ function* riscaRaso(R) {
 	const curto = new Uint8Array(n * n); for (let q = 0; q < n * n; q++) curto[q] = min(248, D[q] * 8); R.raso = { D: curto, topo };
 }
 let obraRasa = null; const perguntaRaso = { x: 0, z: 0 };
-const faltaRaso = (R) => abs(ladoDe(R)) < PASSO * .5 + 330 && !R.raso, ladoDe = (R) => roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2;
-function trabalhaRaso(prazo) { // milésimos de segundo por quadro; Infinity termina o que falta aqui perto
-	const fim = performance.now() + prazo; do { if (!obraRasa) { const f = REGIOES.filter(faltaRaso).sort((a, b) => abs(ladoDe(a)) - abs(ladoDe(b)))[0]; if (!f) return; obraRasa = riscaRaso(f); } if (obraRasa.next().done) obraRasa = null; } while (performance.now() < fim);
+const faltaRaso = (R) => !R.raso, ladoDe = (R) => R.mx - viagem.S, fundoDe = (R) => R.mz - viagem.L;
+function trabalhaRaso(prazo, tudo = false) { // milésimos de segundo por quadro; Infinity termina o que falta aqui perto; tudo = as doze regiões
+	const fim = performance.now() + prazo; do { if (!obraRasa) { const f = REGIOES.filter(faltaRaso).sort((a, b) => distancia(a) - distancia(b))[0]; if (!f || prazo === Infinity && !tudo && distancia(f) > 700) return; obraRasa = riscaRaso(f); } if (obraRasa.next().done) obraRasa = null; } while (performance.now() < fim);
 }
 // distância até a pedra mais próxima num ponto do mundo (0 = dentro dela)
-function lonjura(x, z) {
-	const s = cos(RUMO) * x - sin(RUMO) * z, l = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let d = FUNDEIO.max;
-	for (const R of REGIOES) { if (!R.raso) continue; const u = (s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa - .5, w = (l + FUNDEIO.meio) / FUNDEIO.casa - .5, n = FUNDEIO.n, i = floor(u), j = floor(w); if (i < 0 || j < 0 || i >= n - 1 || j >= n - 1) continue; const a = u - i, b = w - j, q = i * n + j, D = R.raso.D; d = min(d, max(0, atePartida(R, s - ladoDe(R), l)), ((D[q] * (1 - b) + D[q + 1] * b) * (1 - a) + (D[q + n] * (1 - b) + D[q + n + 1] * b) * a) / 8); }
-	return d;
-}
+const lonjura = (x, z) => vaoEm(cos(RUMO) * x - sin(RUMO) * z + viagem.S, sin(RUMO) * x + cos(RUMO) * z + viagem.L);
 function alturaSolida(x, z) { // quão alta é a pedra ali (para a câmera); -9 = mar
-	const s = cos(RUMO) * x - sin(RUMO) * z, l = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let h = -9;
-	for (const R of REGIOES) { if (!R.raso) continue; const i = floor((s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa), j = floor((l + FUNDEIO.meio) / FUNDEIO.casa), n = FUNDEIO.n; if (i < 1 || j < 1 || i >= n - 1 || j >= n - 1) continue; const q = i * n + j; h = max(h, alturaDaFrota(R, s - ladoDe(R), l)); if (R.raso.D[q] < 9) h = max(h, max(R.raso.topo[q], R.raso.topo[q + 1], R.raso.topo[q - 1], R.raso.topo[q + n], R.raso.topo[q - n]) / 3); }
+	const s = cos(RUMO) * x - sin(RUMO) * z + viagem.S, l_ = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let h = -9;
+	for (const R of REGIOES) { if (!R.raso) continue; const l = l_ - R.mz, i = floor((s - R.mx + FUNDEIO.meio) / FUNDEIO.casa), j = floor((l + FUNDEIO.meio) / FUNDEIO.casa), n = FUNDEIO.n; if (i < 1 || j < 1 || i >= n - 1 || j >= n - 1) continue; const q = i * n + j; h = max(h, alturaDaFrota(R, s - R.mx, l)); if (R.raso.D[q] < 9) h = max(h, max(R.raso.topo[q], R.raso.topo[q + 1], R.raso.topo[q - 1], R.raso.topo[q + n], R.raso.topo[q - n]) / 3); }
 	return h;
 }

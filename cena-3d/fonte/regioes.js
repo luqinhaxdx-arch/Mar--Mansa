@@ -1,8 +1,10 @@
-// ======================================================== as 12 regiões do Mar Aberto, numa volta que se fecha
+// ======================================================== as 12 regiões do Mar Aberto, cada uma no seu lugar do mar
 // Nomes e ordem do jogo. "agua": cor que tinge o mar e força; "nevoa": bruma fixa do lugar.
 // Dentro de monta(o, L): L(ângulo, distância) dá o ponto visto do barco parado no meio da região
 // (0 = fundo da vista normal, 90 = direita, 180 = atrás da câmera). O caminho do barco precisa ficar livre.
-const PASSO = 520, VOLTA_MAR = PASSO * 12, RUMO = -.22;
+// O mar é um mapa de verdade: x cresce para o leste, z para o sul. NO_MAR diz onde fica o meio de cada região, e a carta náutica usa os mesmos números.
+const RUMO = -.22, MAR = { x: 2090, z: 1160 };
+const NO_MAR = [[-400, -760], [470, -730], [1330, -720], [1690, 60], [30, 40], [480, 790], [880, 20], [-400, 770], [-1290, 760], [-1700, 30], [-830, 20], [-1290, -690]];
 const REGIOES = [
 	{ nome: "Ilhas do Norte", dica: "A prainha e a casa do pescador", monta(o, L) {
 		enseada(this, o);
@@ -108,13 +110,13 @@ const feixeVol = material(`varying vec3 vL,vC,vW; void main(){ vL=position; vC=(
 		float a=min(.85,s*dt*.17*(1.+1.4*uNevoa+uHora.z*.5))*acesa; gl_FragColor=vec4(${hex("#ffe9b4")}*a,a);${FIM}}`, { depthWrite: false, depthTest: false, blending: 2, side: 1 });
 let triangulos = 0; const lampadas = [];
 REGIOES.forEach((R, i) => {
-	const o = oficina(4711 + i * 379); R.grupo = J.grupo(rumo), R.id = i;
+	const o = oficina(4711 + i * 379); R.grupo = J.grupo(rumo), R.id = i, [R.mx, R.mz] = NO_MAR[i], R.marcos = []; for (const k of ["terra", "agulha", "casa", "arco", "cais", "naufragio", "cristal"]) { const f = o[k]; o[k] = (...a) => (R.marcos.push([k, ...a]), f(...a)); } // marcos: o que a carta desenha por cima das ilhas
 	R.monta(o, naRota);
-	if (i % 2 === 0) o.boiaMar(PASSO / 2, -46, i % 4 ? "pinho2" : "vermelho");
+	if (i % 2 === 0) o.boiaMar(260, -46, i % 4 ? "pinho2" : "vermelho");
 	const f = o.fecha(); triangulos += f.triangulos + (R.triangulosM || 0);
 	if (pedido.has("medir")) { const q = f.malhas.flatMap((g) => [...g.attributes.position.array]); let perto = 1e9, longe = 0; for (let k = 0; k < q.length; k += 3) if (q[k + 1] > .3) { if (q[k + 1] < 12) perto = min(perto, abs(q[k + 2])); longe = max(longe, abs(q[k])); } console.warn(R.nome, "rota livre até", perto.toFixed(0), "m; comprimento", longe.toFixed(0), "m;", f.triangulos, "triângulos"); }
 	// construções, chão simples e plantas simples; o visual completo troca as duas últimas por malha fina e árvores fractais
-	R.simples = f.malhas.map((g) => { const m = poe(g, peleIlha, 2.5, R.grupo); m.layers.enable(2), m.layers.enable(3), m.frustumCulled = true; return m; }), R.chao = f.chao, R.plantas = f.plantas, R.emissores = f.emissores;
+	R.simples = f.malhas.map((g) => { const m = poe(g, peleIlha, 2.5, R.grupo); m.layers.enable(2), m.layers.enable(3), m.frustumCulled = true; return m; }), R.chao = f.chao, R.plantas = f.plantas, R.emissores = f.emissores, R.farois = o.farois;
 	poe(f.praia, pelePraia, 2.4, R.grupo).frustumCulled = true;
 	for (const l of o.farois) {
 		const g = J.grupo(R.grupo); g.position.set(l.x, l.y, l.z); const b = poe(quadrado, l.vidro ? luzFarolGrande : luzFarol, 4.6, g); b.scale.setScalar(l.h * .42);
@@ -135,37 +137,43 @@ function* capricha(R) {
 const rumoFora = (m) => { m.parent.remove(m), m.geometry.dispose(); };
 let obra = null, obraDe = null;
 const falta = (R) => !R.modelo && (R.nivel !== malhaFina() && malhaFina() > 0 || Q.arvores === "fractais" && !R.bosque);
-const distancia = (R) => abs(roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2);
+const distancia = (R) => Math.hypot(R.mx - viagem.S, R.mz - viagem.L);
 function trabalha(prazo) { // prazo em milésimos de segundo; Infinity termina na hora
 	const fim = performance.now() + prazo;
 	do {
-		if (!obra) { const f = REGIOES.filter(falta); if (!f.length) return; const alvo = viagem.etapa !== "pesca" && falta(REGIOES[viagem.alvo]) ? REGIOES[viagem.alvo] : f.sort((a, b) => distancia(a) - distancia(b))[0]; obraDe = alvo, obra = capricha(alvo); if (prazo === Infinity && distancia(alvo) > PASSO * .5 && viagem.etapa === "pesca") { obra = null; return; } }
+		if (!obra) { const f = REGIOES.filter(falta); if (!f.length) return; const alvo = viagem.etapa !== "pesca" && falta(REGIOES[viagem.alvo]) ? REGIOES[viagem.alvo] : f.sort((a, b) => distancia(a) - distancia(b))[0]; obraDe = alvo, obra = capricha(alvo); if (prazo === Infinity && distancia(alvo) > 430 && viagem.etapa === "pesca") { obra = null; return; } }
 		if (obra.next().done) obra = null;
 	} while (performance.now() < fim);
 }
 function refazObra() { obra = null; }
 
 // ======================================================== viagem
-const viagem = { S: 0, L: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, nevoa: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
+const viagem = { S: NO_MAR[0][0], L: NO_MAR[0][1], via: null, feito: 0, pula: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, nevoa: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
 let regiaoAgora = REGIOES[0];
 const PARTIDA = 1.7, CHEGADA = 1.9;
-const falta_ate = (i) => roda(i * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2;
-function viaja(i) { // pelo mapa: o próprio barco navega até lá. Trecho longo, ou começo longe do corredor livre: um banco de neblina encurta o caminho
-	const v = viagem; if (v.etapa !== "pesca" || aPe.ligado || bordo.fase || pescaria.e === "puxa" || i === regiaoAgora.id && abs(falta_ate(i)) < 60 && abs(v.L) < 45) return false;
-	const mesma = i === regiaoAgora.id, perto = abs(v.L) < 45 && !mesma, d = roda(i * PASSO - v.S, VOLTA_MAR), anda = perto ? min(d, PASSO * 1.15) : 170;
-	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, dur: 5 + anda / 26, pulou: perto && d <= PASSO * 1.15, corta: !perto, anda, resta: 999 }), v.meio = perto ? v.dur * .5 : 2.6, pescaria.e = "livre"; return v.apressa = true;
+const noMeio = (i) => distancia(REGIOES[i]) < 55, longeDeTudo = () => distancia(regiaoAgora) > 470;
+// pelo mapa: o próprio barco navega até lá, em linha reta, desviando das ilhas. Trecho longo: no meio ele entra num banco de neblina e corre pelo mesmo caminho
+function viaja(i) {
+	const v = viagem; if (v.etapa !== "pesca" || aPe.ligado || bordo.fase || pescaria.e === "puxa" || noMeio(i)) return false;
+	const via = tracaCaminho([v.S, v.L], [REGIOES[i].mx, REGIOES[i].mz]), longa = via.total > TRILHO.direto;
+	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, via, feito: 0, resta: via.total, longa, pula: 0, meio: 6.5, dur: 8 + (longa ? 420 : via.total) / 22 }), pescaria.e = "livre"; return v.apressa = true;
 }
+const passouDoPonto = (v) => { const f = v.via.P.at(-1), g = rumoDe(f[0] - v.S, f[1] - v.L); return cos(g - bordo.g) < .2; };
 function navega(dt) {
 	const v = viagem; v.t += dt; if (v.etapa === "recolhe" && v.t > PARTIDA) v.etapa = "navega", v.t = 0; if (v.etapa !== "navega") return;
-	const m = v.meio; if (!v.pulou && v.t > m) { v.pulou = true; const resto = v.corta ? 115 : v.anda * .5; v.S = roda(v.alvo * PASSO - resto, VOLTA_MAR); if (v.corta) v.L = 0, bordo.g = RUMO_PESCA, leme.w = 0, [leme.wx, leme.wz] = frente(RUMO_PESCA).map((q) => q * max(8, leme.v)), pegada_.length = 0, quer.az = cam.az = RUMO_PESCA - PI / 2; v.nublou = v.t; }
-	v.nevoa = v.dur && (!v.pulou || v.nublou) ? suave(m - 2.4, m - .3, v.t) * (1 - suave(m + .5, m + 3.4, v.t)) : 0; v.resta = v.pulou ? falta_ate(v.alvo) : 999;
-	if (v.pulou && (v.resta < .8 || v.resta < 4 && abs(leme.v) < .7) || v.t > v.dur * 2 + 25) { if (v.resta > 40) v.S = v.alvo * PASSO, v.L = 0; v.etapa = "pesca", v.t = 0, v.nevoa = 0, v.nublou = 0; }
+	acertaAndado(v); const m = v.meio, some = TRILHO.some;
+	if (v.longa && v.t > m && v.pula < 1) { // dentro da neblina o barco corre pelo caminho, sem sumir do mapa
+		if (!v.pula) v.de = v.feito; v.pula = min(1, max(1e-4, (v.t - m) / some)); const d = entre(v.de, v.via.total - TRILHO.chega, suave(0, 1, v.pula)), p = noCaminho(v.via, d), g = rumoDe(p.ds, p.dl), vira = volteia(g - bordo.g), q = max(8, leme.v);
+		v.S = p.s, v.L = p.l, v.feito = d, bordo.g = g, leme.w = 0, [leme.wx, leme.wz] = frente(g).map((k) => k * q), pegada_.length = 0, quer.az += vira, cam.az += vira;
+	}
+	v.nevoa = v.longa ? suave(m - 2.4, m - .1, v.t) * (1 - suave(m + some + .3, m + some + 3.4, v.t)) : 0;
+	const chegou = v.resta < 1.2 || v.resta < 9 && (abs(leme.v) < .7 || passouDoPonto(v)), perdeu = v.t > v.dur * 2 + 30; if (perdeu && !chegou) v.S = REGIOES[v.alvo].mx, v.L = REGIOES[v.alvo].mz; if (chegou || perdeu) v.etapa = "pesca", v.t = 0, v.nevoa = 0, v.via = null;
 }
+const corDaAgua = V3();
 function mexeRegioes(t) {
-	const q = viagem.S / PASSO, i = Math.round(q), a = REGIOES[floor(q) % 12], b = REGIOES[(floor(q) + 1) % 12], k = suave(.25, .75, q - floor(q));
-	regiaoAgora = REGIOES[i % 12];
-	U.uCorAgua.value.copy(a.cor).multiplyScalar(1 - k).addScaledVector(b.cor, k), U.uForcaAgua.value = entre(a.forca, b.forca, k);
-	for (const R of REGIOES) { let d = roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2; R.grupo.position.set(d, 0, -viagem.L), R.grupo.visible = abs(d) < 1500, R.longe = abs(d) > (ultra() ? 640 : 430);
+	{ let R = regiaoAgora, m = distancia(R) - 25; for (const q of REGIOES) { const d = distancia(q); if (d < m) m = d, R = q; } regiaoAgora = R; } // a mais próxima, com uma folga para não ficar trocando na divisa
+	{ let soma = 0, f = 0; corDaAgua.set(0, 0, 0); for (const R of REGIOES) { const w = 1 - suave(250, 540, distancia(R)); if (w > 0) soma += w, f += w * R.forca, corDaAgua.addScaledVector(R.cor, w); } if (soma > .001) U.uCorAgua.value.copy(corDaAgua).multiplyScalar(1 / soma); U.uForcaAgua.value = f / max(1, soma); }
+	for (const R of REGIOES) { const d = distancia(R); R.grupo.position.set(R.mx - viagem.S, 0, R.mz - viagem.L), R.grupo.visible = d < 1500, R.longe = d > (ultra() ? 640 : 480);
 		if (R.modelo) mexeEnseada(R, d);
 		const fino = !R.longe && !!R.fina && malhaFina() > 0, mato = !R.longe && !!R.bosque && Q.arvores === "fractais"; R.simples[1].visible = !fino, R.simples[2].visible = !mato; if (R.fina) R.fina.visible = fino; if (R.bosque) for (const m of R.bosque) m.visible = mato; if (R.capim) for (const m of R.capim) m.visible = mato && Q.nivel !== "medio"; }
 	U.uVi.value.set(viagem.mx, viagem.andou + bordo.rastro, viagem.mz);

@@ -104,7 +104,7 @@ const saida = {
 	criarBarco: "V_", materialBase: "ol", contornoDoBarco: "P_", grupo: "al", bola: "G", cilindro: "fl", capsula: "pl", aro: "ml", tubo: "hl", triangulos: "gl",
 	nuvemRisco: "$d", nuvemFofa: "ef", ilha: "tf", montanhas: "nf", veleiro: "rf", sorteio: "Kd", climaDoJogo: "P",
 	// carta náutica e ícones do HUD
-	icones: "vm", cartaDoMar: "bh", rotaDaCarta: "rh", barcoDaCarta: "xh", polvoDaCarta: "Th"
+	icones: "vm", pinheiroDaCarta: "uh", casaDaCarta: "dh", farolDaCarta: "fh", arcoDaCarta: "ph", rosaDaCarta: "hh", enfeitesDaCarta: "_h", barcoDaCarta: "xh", polvoDaCarta: "Th"
 };
 const TROCADAS = new Set(["yl"]); // yl = "pintura" antiga, com a luz fixa; a cena usa a de pintura.js
 const usa = new Set(), fila = Object.values(saida);

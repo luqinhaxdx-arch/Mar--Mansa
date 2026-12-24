@@ -22,7 +22,7 @@ function passaTempo(dt, seco) {
 	tempo.noite = c.night, tempo.entardecer = c.dusk;
 	const manha = suave(4.6, 6.2, h) * (1 - suave(8.2, 9.2, h)) * (tempo.dia % 5 === 1 ? .8 : 0);
 	const [t, m, a, v] = NO_CLIMA[tempo.modo] || [c.storm, c.sea, c.shower, manha];
-	const s = seco ? 1 : 1 - exp(-dt * .55), naRegiao = regiaoAgora.nevoa || 0;
+	const s = seco ? 1 : 1 - exp(-dt * .55), naRegiao = (regiaoAgora.nevoa || 0) * (1 - suave(300, 520, distancia(regiaoAgora)));
 	tempo.temporal += (t - tempo.temporal) * s, tempo.agitado += (m - tempo.agitado) * s, tempo.chuva += (a - tempo.chuva) * s;
 	tempo.nevoa += (max(v, naRegiao * (1 - tempo.temporal * .6)) - tempo.nevoa) * s;
 	tempo.escuro = max(tempo.noite, .77 * tempo.temporal);
@@ -37,7 +37,7 @@ function passaTempo(dt, seco) {
 	CORES.serra.forEach(([d, e, i], k) => linear(U.uSerra.value[k], mist(mist(d, e, E), i, L)));
 	for (const [u, k] of [["uCorAstro", "astro"], ["uCorIlha", "ilha"], ["uCorBruma", "bruma"], ["uCorNevoa", "nevoa"], ["uCorNuvem", "nuvem"]]) linear(U[u].value, cor4(CORES[k]));
 	U.uHora.value.set(N, E, T), U.uEscuro.value = L, U.uAgitado.value = tempo.agitado, U.uChuva.value = tempo.chuva;
-	U.uNevoa.value = max(tempo.nevoa, viagem.nevoa), U.uRaio.value.x = tempo.clarao;
+	U.uNevoa.value = max(tempo.nevoa, viagem.nevoa), U.uBanco.value = viagem.nevoa > 0 ? viagem.nevoa ** 3 : 0, U.uRaio.value.x = tempo.clarao;
 	// o sol nasce à esquerda e se põe à direita da vista normal, sempre baixo como no desenho do jogo
 	const alt = sin((h - 6) / 24 * 2 * PI), dir = (v, fi, el) => v.set(sin(fi * GRAU) * cos(el * GRAU), sin(el * GRAU), -cos(fi * GRAU) * cos(el * GRAU));
 	dir(U.uSol.value, -8 + 2.2 * (h - 9.35), 2 + 5.9 * alt), dir(U.uLua.value, -13 + 1.9 * roda(h - 18, 24), 3.4 + 3.4 * max(-.5, -alt));

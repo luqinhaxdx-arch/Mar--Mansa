@@ -38,13 +38,13 @@ button[aria-pressed=true] { background: linear-gradient(#ffe39b, #f6bd52); color
 #mapa { inset: 0; margin: auto; width: min(95vw, 1460px, calc(160vh + 10px)); height: fit-content; max-width: none; padding: 7px 16px 12px; border-radius: 30px 10px 30px 10px; z-index: 3; box-shadow: 0 0 0 100vmax #001a2ab8, 0 21px 84px #001129ab, inset 0 0 0 5px #061f30, inset 0 0 0 6px #d3bf804f }
 #mapa header { display: flex; align-items: center; gap: 14px; padding: 8px 8px 9px } #mapa h2 { display: flex; align-items: center; gap: 11px; margin: 0 auto 0 0; font-size: clamp(18px, 2.7vh, 26px) } #mapa h2 i { width: 42px; height: 42px; transform: rotate(-9deg) } #mapa h2 svg { display: block; filter: drop-shadow(0 3px 2px #042539) } #ctTempo { display: flex; align-items: center; gap: 9px; font-weight: 850; color: #d0eeec } #ctTempo[hidden] { display: none } #ctTempo svg { width: 23px; height: 23px; color: #ffda89 } #ctTempo b { border-left: 1px solid #91c2bc62; padding-left: 13px; margin-left: 5px; font-variant-numeric: tabular-nums; color: #fffbeb }
 .navega { display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 24%, 330px); gap: 14px } #rota { position: relative; container-type: inline-size; isolation: isolate; overflow: hidden; border: 1px solid #e4c581; border-radius: 14px 5px 14px 5px; background: #074364; box-shadow: 0 0 0 4px #011a294d; cursor: default } #rota canvas { display: block; width: 100%; height: auto } #rota::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 32px #01243d97 }
-.nomeDoMar { position: absolute; left: 48.2%; top: 48.6%; transform: translate(-50%, -50%); text-align: center; color: #fff4d1; pointer-events: none; text-shadow: 0 .2cqw .1cqw #043251, 0 0 1.1cqw #033452 } .nomeDoMar span { font: italic 680 3.55cqw/1.15 Fraunces, Georgia, serif; letter-spacing: .02em; white-space: nowrap } .nomeDoMar i { display: flex; align-items: center; justify-content: center; gap: .6cqw; color: #ffda85; margin-top: .28cqw } .nomeDoMar svg { width: 3cqw; height: 2.65cqw } .nomeDoMar i::before, .nomeDoMar i::after { content: ""; width: 5.1cqw; height: 1px; background: linear-gradient(90deg, transparent, #ffda85) } .nomeDoMar i::after { transform: rotate(180deg) }
-.tracos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke-linecap: round; stroke-linejoin: round } #fossa { stroke: #9558ed99; stroke-width: 18 } #trecho { stroke: #fff3b04d; stroke-width: 15 } #caminho { stroke: #ff8b4d; stroke-width: 5; stroke-dasharray: 9 8; filter: drop-shadow(0 0 4px #ffd071) }
+.nomeDoMar { position: absolute; transform: translate(-50%, -50%); text-align: center; color: #fff4d1; pointer-events: none; text-shadow: 0 .2cqw .1cqw #043251, 0 0 1.1cqw #033452 } .nomeDoMar span { font: italic 680 2.6cqw/1.15 Fraunces, Georgia, serif; letter-spacing: .02em; white-space: nowrap } .nomeDoMar i { display: flex; align-items: center; justify-content: center; gap: .6cqw; color: #ffda85; margin-top: .28cqw } .nomeDoMar svg { width: 3cqw; height: 2.65cqw } .nomeDoMar i::before, .nomeDoMar i::after { content: ""; width: 5.1cqw; height: 1px; background: linear-gradient(90deg, transparent, #ffda85) } .nomeDoMar i::after { transform: rotate(180deg) }
+.ponto i { grid-area: 1 / 1 } .ponto.destino i { background: #ff8b4d } .ponto.destino::after { content: ""; grid-area: 1 / 1; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #ffb27a; animation: pulsa 1.8s ease-out infinite } #cartaCasa.some { visibility: hidden }
 #rota .ponto { position: absolute; transform: translate(-50%, -50%); width: 4.6cqw; height: 4.6cqw; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; display: grid; place-items: center } .ponto i { width: 41%; height: 41%; border: 2px solid #ffe29b; border-radius: 50%; background: #174965; box-shadow: 0 1px 4px #031f39, 0 0 0 1px #0c3653; display: grid; place-items: center; transition: scale .16s } .ponto i::before { content: ""; width: 49%; height: 49%; background: #ffe6ac; rotate: 45deg } .ponto.nova i::before { background: none; box-shadow: inset 0 0 0 1.5px #ffe6ac99 } .ponto:hover i { scale: 1.2 } .ponto[aria-pressed=true] i { background: #ff7245; scale: 1.5; box-shadow: 0 0 0 2px #053046, 0 0 0 3px #ffdfa5, 0 0 13px #fff19d } .ponto[aria-pressed=true] i::before { background: #fff6d8 } #rota .ponto.fundo { width: 5.35cqw; height: 5.35cqw; background: radial-gradient(#633f9d, #20183d); border: 2px solid #e6b8ff; box-shadow: 0 0 0 2px #251844, 0 0 17px 6px #b484ffcc } .fundo svg { width: 88%; height: 88% } #rota .ponto.fundo[aria-pressed=true] { border-color: #ffe4a0; box-shadow: 0 0 0 3px #381856, 0 0 0 5px #ffdb8c, 0 0 21px 9px #caa5ff95 }
 #cartaNome { position: absolute; transform: translateX(-50%); pointer-events: none; white-space: nowrap; background: #05283df7; padding: 5px 12px; color: #fff3c9; font: 850 clamp(12px, 1.6cqw, 16px)/1.3 Nunito, sans-serif; border: 1px solid #ffda89; border-radius: 10px 4px; box-shadow: 0 5px 14px #03253f52 }
-#cartaCasa { position: absolute; translate: -50% -50%; width: 3.3cqw; height: 3.3cqw; padding: .55cqw; border-radius: 50%; background: #0b3146; border: 2px solid #ffde8c; color: #ffb45e; box-shadow: 0 2px 5px #03213ca8 } #cartaCasa svg { display: block; width: 100%; height: 100% }
-#barquinho { position: absolute; width: 5.4cqw; height: 5.4cqw; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 3px 3px #03213ca8) } #barquinho svg { position: relative; display: block; width: 100%; height: 100% } #barquinho b { position: absolute; inset: 0 } #barquinho b::after { content: ""; position: absolute; left: 96%; top: 50%; width: 1.35cqw; height: 1.7cqw; transform: translateY(-50%); background: #ffde8c; clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%) } #barquinho::before, .apeado #cartaCasa::before { content: ""; position: absolute; inset: 1%; border-radius: 50%; border: 2px solid #fff3ae; animation: pulsa 2.8s ease-out infinite } .apeado #barquinho { width: 4cqw; height: 4cqw } .apeado #barquinho::before { display: none } .apeado #cartaCasa { width: 4.2cqw; height: 4.2cqw } @keyframes pulsa { 0% { transform: scale(.9); opacity: .86 } 100% { transform: scale(1.8); opacity: 0 } } @media (prefers-reduced-motion: reduce) { #barquinho::before, #cartaCasa::before { animation: none !important } }
-.legenda { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 26px); padding: 10px 6px 2px; font-size: 14px; font-weight: 830; color: #e0f3ee; white-space: nowrap } .legenda > div { display: flex; align-items: center; gap: 8px } .legenda #ctOnde { display: block; margin-right: auto } #ctOnde small { display: block; font: 950 11.5px/1.2 Nunito, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #ffda89 } #ctOnde strong { font-size: 16px; font-weight: 900 } @media (max-width: 1400px) { .legenda { font-size: 12.5px; gap: 12px } .legenda > div { gap: 6px } #ctOnde strong { font-size: 14.5px } } .tr1 { width: 38px; border-top: 4px dashed #ffe6a4 } .tr2 { width: 40px; height: 10px; border: 1px solid #437587; border-radius: 8px; background: radial-gradient(circle, #7fdcf4 2px, transparent 2.4px) 1px center / 10px 10px repeat-x #092947 } .tr3, .tr4 { width: 13px; height: 13px; rotate: 45deg; background: #ffe6ac } .tr4 { background: none; border: 1.5px solid #ffe6acb0 }
+#cartaCasa { position: absolute; translate: -50% -50%; width: 2.7cqw; height: 2.7cqw; padding: .42cqw; border-radius: 50%; background: #0b3146; border: 2px solid #ffde8c; color: #ffb45e; box-shadow: 0 2px 5px #03213ca8 } #cartaCasa svg { display: block; width: 100%; height: 100% }
+#barquinho { position: absolute; z-index: 1; width: 4.4cqw; height: 4.4cqw; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 3px 3px #03213ca8) } #barquinho svg { position: relative; display: block; width: 100%; height: 100% } #barquinho b { position: absolute; inset: 0 } #barquinho b::after { content: ""; position: absolute; left: 96%; top: 50%; width: 1.35cqw; height: 1.7cqw; transform: translateY(-50%); background: #ffde8c; clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%) } #barquinho::before { content: ""; position: absolute; inset: 1%; border-radius: 50%; border: 2px solid #fff3ae; animation: pulsa 2.8s ease-out infinite } @keyframes pulsa { 0% { transform: scale(.9); opacity: .86 } 100% { transform: scale(1.8); opacity: 0 } } @media (prefers-reduced-motion: reduce) { #barquinho::before, #cartaCasa::before { animation: none !important } }
+.legenda { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 26px); padding: 10px 6px 2px; font-size: 14px; font-weight: 830; color: #e0f3ee; white-space: nowrap } .legenda > div { display: flex; align-items: center; gap: 8px } .legenda #ctOnde { display: block; margin-right: auto } #ctOnde small { display: block; font: 950 11.5px/1.2 Nunito, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #ffda89 } #ctOnde strong { font-size: 16px; font-weight: 900 } @media (max-width: 1400px) { .legenda { font-size: 12.5px; gap: 12px } .legenda > div { gap: 6px } #ctOnde strong { font-size: 14.5px } } .tr5 { width: 24px; height: 24px } .tr5 svg { display: block; width: 100%; height: 100% } .tr5.casa { padding: 4px; border-radius: 50%; background: #0b3146; border: 1.5px solid #ffde8c; color: #ffb45e } .tr3, .tr4 { width: 13px; height: 13px; rotate: 45deg; background: #ffe6ac } .tr4 { background: none; border: 1.5px solid #ffe6acb0 }
 #plano { display: flex; flex-direction: column; min-height: 0; padding: 14px 15px 15px; border: 1px solid #73bdbe69; border-radius: 7px 15px; background: linear-gradient(151deg, #164d5f, #072a40 58%, #082b3d) } #plano > b { font: 400 21px/1.15 Paytone, Nunito, sans-serif; color: #ffda89 } #ctDica { margin-top: 4px; font-size: 15px; font-weight: 800 } #ctEstado { margin-top: 5px; font-size: 13px; color: #b0dadd } #ctEstado.aqui { color: #9df3d2 } #plano h3 { display: flex; justify-content: space-between; margin: 14px 0 3px; font: 940 12px/1.25 Nunito, sans-serif; letter-spacing: .09em; text-transform: uppercase } #ctConta { color: #b0dadd; letter-spacing: 0; text-transform: none; font-size: 13px } #ctPeixes { flex: 1 1 0; min-height: 150px; overflow-y: auto; list-style: none; padding: 0; scrollbar-width: thin; scrollbar-color: #59949c transparent } #ctPeixes li { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid #a5e9dc1c; font-size: 14px; color: #bed5db } #ctPeixes li.tem { color: #fff8e2 } #ctPeixes i { width: 13px; height: 13px; flex: none; border-radius: 50%; border: 1.5px solid var(--cor) } #ctPeixes .tem i { background: var(--cor) } #ctPeixes small { margin-left: auto; font-size: 12px; color: var(--cor) }
 #ctVai { margin-top: 11px; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 9px; color: #112f39; background: linear-gradient(#ffe8a9, #f4b04d); border-color: #ffe5a4; box-shadow: none; font-weight: 950 } #ctVai:disabled { background: #164e51; color: #c4e4de; border-color: #65b6a57d; cursor: default } #ctVai:disabled kbd { display: none } #ctVai kbd, .legenda kbd { font: 900 12.5px/1 Nunito, sans-serif; background: #14324a; color: #fff8e2; border-radius: 7px; padding: 5px 8px } #avisoMapa { margin-top: 8px; min-height: 17px; text-align: center; font-size: 13px; color: #b0dadd }
 @media (max-height: 640px), (max-width: 900px) { #mapa { width: min(98vw, calc(140vh)); padding: 5px 10px 8px } .legenda > div:not(#ctOnde) { display: none } #ctDica { font-size: 13px } #plano { padding: 9px 11px } #ctPeixes { min-height: 60px } }
@@ -103,7 +103,7 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 <nav class="atalhos" aria-label="Atalhos"><div id="moedas" aria-label="Moedas"><i></i><b id="nMoedas">0</b></div><button type="button" class="atalho" id="bMochila" aria-expanded="false"><i data-desenho="mochila"></i><span>Mochila</span><kbd data-t="I" data-c="Y">I</kbd></button><button type="button" class="atalho" id="bMapa" aria-expanded="false"><i data-desenho="atlas"></i><span>Mapa</span><kbd data-t="M" data-c="Select">M</kbd></button><button type="button" class="atalho redondo" id="bPausa" aria-expanded="false" aria-label="Pausa"><i data-desenho="pause"></i><kbd data-t="P" data-c="Start">P</kbd></button></nav>
 <div class="lugar" aria-live="polite"><div class="ceu"><i id="ceu"></i></div><b id="lugar"></b><div id="quando"></div></div>
 <section class="painel" id="mapa" aria-label="Carta náutica" hidden><header><h2><i data-desenho="atlas"></i>Carta náutica</h2><div id="ctTempo"></div><button type="button" class="xis" id="ctFecha" aria-label="Fechar o mapa"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></header>
-<div class="navega"><div><div id="rota"></div><div class="legenda"><div id="ctOnde"></div><div><i class="tr1"></i>Percurso</div><div><i class="tr2"></i>Águas profundas</div><div><i class="tr3"></i>Já visitada</div><div><i class="tr4"></i>Não visitada</div></div></div>
+<div class="navega"><div><div id="rota"></div><div class="legenda"><div id="ctOnde"></div><div><i class="tr5" id="legVoce"></i>Você</div><div><i class="tr5 casa" id="legCasa"></i>Sua casa</div><div><i class="tr3"></i>Já visitada</div><div><i class="tr4"></i>Não visitada</div></div></div>
 <aside id="plano"><b id="ctNome"></b><p id="ctDica"></p><p id="ctEstado"></p><h3>Peixes daqui<span id="ctConta"></span></h3><ul id="ctPeixes"></ul><button type="button" id="ctVai"><kbd data-t="Enter" data-c="A">Enter</kbd><span>Navegar até aqui</span></button><p id="avisoMapa"></p></aside></div></section>
 <section class="painel" id="mochila" aria-label="Mochila" hidden><h2>Mochila</h2><p id="mTotal"></p><h3 id="mVivConta"></h3><ul id="mViveiro"></ul><h3>Peixes que você já pescou</h3><ul id="mPeixes"></ul><h3>Da praia</h3><ul id="mConchas"></ul><h3>Equipamento</h3><ul id="mCoisas"></ul></section>
 <section class="painel" id="pausa" aria-label="Pausa" hidden><h2>Jogo pausado</h2><div class="linha"><button type="button" id="bContinua">Continuar</button><button type="button" data-abre="mapa">Mapa</button><button type="button" data-abre="mochila">Mochila</button><button type="button" id="bClima" aria-expanded="false">Hora e clima</button><button type="button" id="bGraficos" aria-expanded="false">Gráficos</button><button type="button" id="bBarco">Testar barco: <span></span></button><button type="button" id="bTeste">Moedas: infinitas</button></div>
@@ -9768,19 +9768,6 @@ function Y(e, t, ...n) {
 function X(e, t, ...n) {
 	e.fillStyle = t, e.fillRect(...n);
 }
-function Yd() {
-	let e = Kd(425), t = [];
-	for (let n = 0; n < 36; n++) {
-		let r = n < 2;
-		t.push({
-			x: r ? [.102, .879][n] : .128 + n * 24 / 36 + (e() - .5) * .22,
-			type: r ? n : Math.floor(e() * 5),
-			z: r ? [.98, .86][n] : .47 + e() * .68,
-			seed: n * 137 + 24
-		});
-	}
-	return t;
-}
 var Qd = /* @__PURE__ */ new Map();
 function Z(e, t, n) {
 	Qd.has(n) || Qd.set(n, new Path2D(n)), e.fillStyle = t, e.fill(Qd.get(n));
@@ -9877,238 +9864,8 @@ var vm = {
 };
 var { sin: Gm, cos: Km, PI: qm, abs: Jm } = Math;
 var Ym = qm * 2;
-var Xm = 1e3;
-var Zm = 560;
-var Qm = 2;
-var $m = "#ffdb8c";
 var eh = "#fff1c3";
 var th = "#092e48";
-var nh = [
-	[435, 142],
-	[522, 120],
-	[623, 99],
-	[709, 139],
-	[798, 159],
-	[850, 213],
-	[819, 278],
-	[850, 340],
-	[787, 393],
-	[703, 388],
-	[627, 426],
-	[542, 459],
-	[463, 425],
-	[385, 409],
-	[288, 435],
-	[197, 413],
-	[149, 359],
-	[180, 303],
-	[131, 252],
-	[153, 190],
-	[218, 165],
-	[274, 114],
-	[328, 101],
-	[379, 130]
-];
-var mmAh = [[900, 290], [904, 239], [835, 198], [798, 149], [695, 132], [611, 100], [505, 110], [399, 99], [313, 130], [210, 148], [178, 199], [112, 239], [110, 290], [139, 337], [148, 389], [235, 420], [298, 463], [407, 465], [505, 487], [602, 464], [710, 461], [776, 420], [862, 389], [873, 337]];
-function rh(e, t = !1) {
-	let n = (e % 24 + 24) % 24, r = Math.floor(n), i = n - r, a = (e) => (t === 2 ? mmAh : t ? Mh : nh)[(r + e + 24) % 24];
-	return a(0).map((e, t) => {
-		let n = a(-1)[t], r = a(1)[t], o = a(2)[t];
-		return e + .5 * i * (r - n + i * (2 * n - 5 * e + 4 * r - o + i * (3 * (e - r) + o - n)));
-	});
-}
-var ih = [
-	[
-		404,
-		65,
-		.66
-	],
-	[
-		478,
-		78,
-		.88
-	],
-	[
-		558,
-		58,
-		.67
-	],
-	[
-		577,
-		184,
-		.57
-	],
-	[
-		633,
-		207,
-		.7
-	],
-	[
-		679,
-		195,
-		.87
-	],
-	[
-		761,
-		91,
-		.54
-	],
-	[
-		828,
-		87,
-		1.06
-	],
-	[
-		876,
-		115,
-		.53
-	],
-	[
-		930,
-		162,
-		1.02
-	],
-	[
-		922,
-		241,
-		.81
-	],
-	[
-		767,
-		244,
-		.48
-	],
-	[
-		673,
-		325,
-		.78
-	],
-	[
-		731,
-		313,
-		.91
-	],
-	[
-		781,
-		339,
-		.58
-	],
-	[
-		635,
-		363,
-		.48
-	],
-	[
-		699,
-		493,
-		.79
-	],
-	[
-		618,
-		508,
-		1.02
-	],
-	[
-		547,
-		517,
-		.47
-	],
-	[
-		492,
-		359,
-		.39
-	],
-	[
-		421,
-		361,
-		.79
-	],
-	[
-		349,
-		331,
-		.79
-	],
-	[
-		292,
-		365,
-		.94
-	],
-	[
-		249,
-		333,
-		.47
-	],
-	[
-		256,
-		515,
-		.75
-	],
-	[
-		183,
-		477,
-		.73
-	],
-	[
-		120,
-		446,
-		.45
-	],
-	[
-		69,
-		372,
-		.85
-	],
-	[
-		87,
-		310,
-		.66
-	],
-	[
-		58,
-		249,
-		.82
-	],
-	[
-		64,
-		182,
-		.68
-	],
-	[
-		248,
-		232,
-		.61
-	],
-	[
-		296,
-		209,
-		.65
-	],
-	[
-		347,
-		182,
-		.58
-	],
-	[
-		206,
-		72,
-		.8
-	],
-	[
-		367,
-		51,
-		.43
-	]
-];
-var ah = Yd().map((e, t) => {
-	let [n, r, i] = ih[t];
-	return {
-		...e,
-		x: n,
-		y: r,
-		s: i * (.84 + .18 * e.z),
-		index: t
-	};
-});
 var oh = (e, t, n, ...r) => {
 	e.beginPath();
 	for (let t = 0; t < r.length; t += 2) e.lineTo(r[t], r[t + 1]);
@@ -10119,82 +9876,6 @@ function sh(e, t, n, r, i, a = 1) {
 }
 function ch(e, t, n, r, i) {
 	e.save(), e.translate(t, n), e.scale(r, r), i(), e.restore();
-}
-function lh(e) {
-	let t = document.createElement("canvas");
-	t.width = Xm, t.height = Zm;
-	let n = t.getContext("2d"), r = n.createImageData(Xm, Zm), i = r.data, a = new Float32Array(Xm * Zm), o = Kd(312);
-	for (let { x: e, y: t, s: n } of ah) {
-		let r = 40 + 78 * n, i = r * .68;
-		for (let n = Math.max(0, Math.floor(t - i)); n <= Math.min(Zm - 1, t + i); n++) {
-			let o = ((n - t) / i) ** 2;
-			for (let t = Math.max(0, Math.floor(e - r)); t <= Math.min(Xm - 1, e + r); t++) {
-				let i = 1 - o - ((t - e) / r) ** 2;
-				i > 0 && (a[n * Xm + t] += i * i);
-			}
-		}
-	}
-	let s = [
-		[
-			6,
-			45,
-			74
-		],
-		[
-			7,
-			71,
-			98
-		],
-		[
-			9,
-			94,
-			118
-		],
-		[
-			11,
-			125,
-			143
-		],
-		[
-			13,
-			153,
-			162
-		],
-		[
-			21,
-			181,
-			181
-		],
-		[
-			60,
-			205,
-			189
-		],
-		[
-			122,
-			228,
-			200
-		]
-	], c = Array.from({ length: Xm }, (e, t) => [Gm(t * .037) * 4 + Gm(t * .213) * 1.4 + Gm(t * .94) * .6, Km(t * .066) * 1.7 + Gm(t * .134)]);
-	for (let e = 0; e < Zm; e++) for (let t = 0; t < Xm; t++) {
-		let n = (t + e * Xm) * 4, r = Math.min(Xm - 1, Math.max(0, Math.round(t + c[e][0] + c[t][1]))), l = Math.min(Zm - 1, Math.max(0, Math.round(e + c[t][0] + c[e][1]))), u = Gm(t * .014 + e * .023) + .57 * Km(e * .049 + Gm(t * .026)) + .25 * Gm(t * .046 - e * .09), d = 1.04 + .78 * Math.min(1, Math.min(t, Xm - t, e, Zm - e) / 68) + .26 * u + 4.15 * a[l * Xm + r] + .035 * (o() - .5), f = Math.max(0, Math.min(6.99, d)), p = Math.floor(f), m = f - p, h = (o() - .5) * 9 + (m < .035 && f > 2 ? 14 : 0);
-		for (let e = 0; e < 3; e++) i[n + e] = s[p][e] + (s[p + 1][e] - s[p][e]) * (.14 + .68 * m) + h;
-		i[n + 3] = 255;
-	}
-	n.putImageData(r, 0, 0), e.drawImage(t, 0, 0);
-	for (let t = 20; t < Xm; t += 48) oh(e, "#d0ffff14", .8, t, 0, t, Zm);
-	for (let t = 16; t < Zm; t += 48) oh(e, "#d0ffff14", .8, 0, t, Xm, t);
-	for (let t = 20; t < Xm; t += 96) for (let n = 16; n < Zm; n += 96) oh(e, "#dafff637", 1, t - 2, n, t + 2, n), oh(e, "#dafff637", 1, t, n - 2, t, n + 2);
-	for (let t = 0; t < 1400; t++) {
-		let n = o() * Xm, r = o() * Zm;
-		J(e, t % 4 ? "#bdf2e82b" : "#07315538", n, r, 1 + o() ** 3 * 7, .3 + o() * .55);
-	}
-	for (let t = 0; t < 46; t++) {
-		let t = o() * Xm, n = o() * Zm;
-		Jm(t - 500) < 163 && Jm(n - 273) < 72 || ch(e, t, n, .55 + o() * .65, () => {
-			for (let t = 0; t < 2; t++) oh(e, "#b4f2e652", 1.4, -10 + t * 6, t * 4, -6 + t * 6, t * 4 - 2, -1 + t * 6, t * 4, 3 + t * 6, t * 4 - 2, 8 + t * 6, t * 4);
-		});
-	}
 }
 function uh(e, t, n, r) {
 	ch(e, t, n, r, () => {
@@ -10215,41 +9896,6 @@ function fh(e, t, n, r) {
 }
 function ph(e, t) {
 	e.save(), e.scale(t % 2 ? -1 : 1, .77 + .55 * Kd(t * 31)()), Z(e, "#214357", "M-43 3L-31-11L-24-28L-8-42L7-43L28-25L36-7L44 2L20 5L15-11L8-19L-3-20L-15-12L-17 3Z"), Z(e, "#47747c", "M-43 3L-31-13L-24-28L-8-42L7-43L28-25L19-23L9-29L-7-24L-22-8L-25 1Z"), Z(e, "#9db2a2", "M-36-6L-24-28L-8-42L0-41L-12-32L-17-20L-23-21Z"), Z(e, "#d9dbb5", "M-24-28L-8-42L7-43L15-36L5-39L-7-36Z"), Z(e, "#0f3747", "M-26 0L-18-18L-7-24L8-24L15-11L7-18L-4-19L-15-10L-17 3Z"), Z(e, "#75987d", "M10-28L24-26L35-9L26-16L23-13Z"), Z(e, "#b9d75f", "M-18-33L-8-43L5-45L13-40L-6-40Z"), oh(e, "#e9ffed", 1.5, -44, 3, -33, 4, -25, 3, -14, 5), oh(e, "#e9ffed", 1.5, 17, 5, 29, 6, 42, 3), uh(e, -24, -14, .42), uh(e, -18, -24, .36), e.restore();
-}
-function mh(e, { x: t, y: n, s: r, seed: i, type: a }) {
-	let o = Kd(i);
-	ch(e, t, n, r, () => {
-		e.scale(.97 + .13 * o(), .92 + .12 * o());
-		let t = new Path2D(), n = 3 + Math.floor(4 * o()), r = Ym * o();
-		for (let e = 0; e < 54; e++) {
-			let i = e * Ym / 54, a = 1 + .13 * Gm(n * i + r) + .056 * Km(9 * i + r) + .09 * o();
-			t.lineTo(42 * Km(i) * a, 17 * Gm(i) * a);
-		}
-		t.closePath();
-		for (let [n, r] of [
-			[28, "#8aeacc33"],
-			[14, "#bbffe45a"],
-			[5, "#f7ffe3d2"]
-		]) e.lineWidth = n, e.strokeStyle = r, e.stroke(t);
-		e.fillStyle = "#e7a969", e.fill(t), e.translate(0, -3), e.fillStyle = "#ffe29c", e.fill(t), J(e, "#fff3b7", -8, -3, 31, 12), e.save(), e.scale(.84, .85), e.translate(-1, -5), e.fillStyle = "#73543c", e.fill(t), e.translate(0, -4), e.fillStyle = "#759d49", e.fill(t), e.translate(-4, -2), e.fillStyle = "#b4cd5f", e.fill(t), e.restore();
-		for (let t = 0; t < 9; t++) {
-			let n = Ym * o(), r = Km(n) * (46 + 11 * o()), i = Gm(n) * (22 + 6 * o());
-			J(e, "#c8ffeaae", r, i, 5, 1.6), !(t % 2) && (Y(e, "#306269", r - 4, i, r - 2, i - 4, r + 2, i - 5, r + 5, i), Y(e, "#a8b5a1", r - 4, i, r - 2, i - 4, r + 2, i - 5, r, i - 2));
-		}
-		if (a === 4) Z(e, "#198894", "M-16 7L-14-22H12L21 8L27 13L18 19L5 20L-19 16Z"), Z(e, "#4bcbbb", "M-19 4Q0-3 21 2L28 14L10 21L-25 16Z"), Z(e, "#aaf2d7", "M-24 7L-8 4L-13 8L2 10L-20 11ZM9 5L23 5L26 11L19 9L22 7Z"), oh(e, "#fffae4", 1.6, -12, 15, -2, 14, 7, 15, 17, 14), oh(e, "#d8fff3", 1.4, -4, 8, 4, 7, 14, 8), ph(e, i);
-		else {
-			let t = a === 3, n = a === 1;
-			for (let r = 0; r < 11; r++) {
-				let i = r * 5.7 - 29;
-				uh(e, i, -5 - 8 * o(), (.47 + .67 * o()) * (1 - Jm(i) / 57) * (t || n ? .75 : a === 2 ? 1.23 : 1));
-			}
-			if (n && (fh(e, 5, -3, i % 5 == 0 ? "#157d94" : "#f24d32"), dh(e, -15, -1, .76, !0)), t) {
-				dh(e, -16, -5, .78, !1), dh(e, 14, -7, .93, !0), dh(e, -2, 1, 1, !0), oh(e, "#6b3e2e", 7, 8, 6, 13, 24, 23, 24), oh(e, "#d29755", 4, 7, 6, 12, 23, 23, 23);
-				for (let t = 0; t < 4; t++) oh(e, "#583c32", 1.5, 5 + t * 1.5, 9 + t * 4, 12 + t * 1.5, 7 + t * 4);
-			}
-			if (uh(e, -24, 0, .52), uh(e, 25, -1, .65), !t && !n) for (let t = 0; t < 4; t++) uh(e, -17 + t * 10, 1, .6 + .35 * o());
-		}
-	});
 }
 function hh(e, t, n) {
 	ch(e, t, n, 1, () => {
@@ -10284,30 +9930,6 @@ function hh(e, t, n) {
 			]
 		]) e.fillText(t, n, r);
 	});
-}
-function gh(e) {
-	for (let t = 0; t < 24; t += 6) {
-		for (let [n, r, i] of [[
-			t,
-			t + 4,
-			!1
-		], [
-			t + 4,
-			t + 6,
-			!0
-		]]) {
-			let t = new Path2D();
-			for (let e = 0; e < 96; e++) t.lineTo(...rh(n + (r - n) * e / 95));
-			let a = (n, r, i = []) => {
-				e.setLineDash(i), e.strokeStyle = n, e.lineWidth = r, e.stroke(t);
-			};
-			i ? (a("#82e2dc88", 13), a("#072746", 11), a("#13345c", 7), a("#7fdcf4", 4.6, [.1, 11])) : (a("#09294060", 6), a("#ffe6a4", 3.8, [8, 9])), e.setLineDash([]);
-		}
-		let n = t + 2.28, [r, i] = rh(n), [a, o] = rh(n + .02);
-		ch(e, r, i, 1, () => {
-			e.rotate(Math.atan2(o - i, a - r)), Y(e, "#11465a", -10, -10, 12, 0, -10, 10, -6, 0), Y(e, "#ffda78", -7, -7, 9, 0, -7, 7, -4, 0);
-		});
-	}
 }
 function _h(e) {
 	for (let [t, n, r] of [
@@ -10454,64 +10076,8 @@ function _h(e) {
 		}
 	});
 }
-var vh;
-function yh(e) {
-	e.lineJoin = "round", e.lineCap = "round", lh(e);
-	for (let t of [
-		0,
-		.22,
-		.49,
-		.74,
-		.93,
-		1.22,
-		1.48,
-		1.72,
-		2.01,
-		2.29,
-		2.59,
-		2.92
-	]) oh(e, "#f1dfab20", .8, 908 - 1150 * Km(t), 467 - 1150 * Gm(t), 908 + 1150 * Km(t), 467 + 1150 * Gm(t));
-	_h(e);
-	for (let t of [...ah].sort((e, t) => e.y - t.y)) mh(e, t);
-	gh(e), hh(e, 908, 467);
-	for (let t = 0; t < 4; t++) e.save(), e.translate(t % 2 ? Xm : 0, t > 1 ? Zm : 0), e.scale(t % 2 ? -1 : 1, t > 1 ? -1 : 1), oh(e, "#f7db9eb0", 1.5, 65, 13, 26, 13, 13, 26, 13, 66), Y(e, $m, 12, 12, 23, 12, 12, 23), e.restore();
-}
-function bh() {
-	if (!vh) {
-		vh = document.createElement("canvas"), vh.width = Xm * Qm, vh.height = Zm * Qm;
-		let e = vh.getContext("2d");
-		e.scale(Qm, Qm), yh(e);
-	}
-	return vh;
-}
 var xh = "<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\">\n <circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#08263c\" stroke=\"#ffde8c\" stroke-width=\"3\"/>\n <circle cx=\"30\" cy=\"30\" r=\"23\" fill=\"#146076\" stroke=\"#86c7ba\" stroke-width=\"1\"/>\n <path d=\"M12 36q12 5 36-4l-8 10H19Z\" fill=\"#fa5235\" stroke=\"#5b2b23\" stroke-width=\"1.5\"/>\n <path d=\"M12 34q18 5 36-4\" stroke=\"#fff3c1\" stroke-width=\"3\" fill=\"none\"/>\n <path d=\"M18 33V22h13l4 11Z\" fill=\"#ffebb1\"/><path d=\"M21 26h4v5h-4zm6 0h3l2 5h-5Z\" fill=\"#17405b\"/>\n <path d=\"M16 22h17\" stroke=\"#ff8b39\" stroke-width=\"3\"/>\n <path d=\"M26 20V11\" stroke=\"#ffdc87\" stroke-width=\"2\"/>\n <path d=\"M27 11l11 3-11 4Z\" fill=\"#ff6341\"/>\n <path d=\"M14 43q4-4 8 0t8 0 8 0 8 0\" fill=\"none\" stroke=\"#a6ffec\" stroke-width=\"2.7\"/>\n</svg>";
 var Th = "<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\">\n <path fill=\"#c6a1ff\" d=\"M17 30C9 2 51 2 43 30Q39 39 47 36Q54 32 49 28Q57 29 54 38Q50 44 42 41Q44 48 50 46Q43 56 36 43Q34 48 39 53Q30 52 30 41Q30 52 21 53Q26 48 24 43Q17 56 10 46Q16 48 18 41Q10 44 6 38Q3 29 11 28Q6 32 13 36Q21 39 17 30Z\"/>\n <path d=\"M18 23l11 5q-8 10-11-5m24 0L31 28q8 10 11-5\" fill=\"#38153b\"/>\n <path d=\"M21 26l6 3q-5 5-6-3m18 0l-6 3q5 5 6-3\" fill=\"#ff7d48\"/>\n <path d=\"M21 19q2-6 10-6\" stroke=\"#ffe9ff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>";
-var Mh = [
-	[411, 117],
-	[486, 72],
-	[603, 106],
-	[713, 84],
-	[812, 128],
-	[865, 191],
-	[764, 249],
-	[823, 316],
-	[906, 383],
-	[801, 465],
-	[670, 438],
-	[577, 371],
-	[488, 407],
-	[399, 475],
-	[273, 451],
-	[219, 390],
-	[303, 336],
-	[247, 279],
-	[110, 295],
-	[95, 205],
-	[190, 150],
-	[251, 202],
-	[322, 179],
-	[317, 93]
-];
 function Ug(e, t, n, r, i, a, o, s) {
 	let c = il(-1.246, (t.cooler === 1 ? 1.975 : t.cooler ? 1.774 : 1.649) + .164, t.cooler === 1 ? .071 : .215), l = al(e);
 	l.name = "coffee-mug", fl(l, 15283483, 0, 0, 0, .19, .159, .313, 18), fl(l, 16774612, 0, -.121, 0, .166, .164, .045), ml(l, 16776419, 0, .154, 0, .185, .021).rotation.x = V / 2, fl(l, 4399379, 0, .157, 0, .165, .165, .008), G(l, 12216874, -.072, .163, .054, .061, .006, .021), ml(l, 16772540, .198, .008, 0, .103, .032), yl(l);
@@ -12800,7 +12366,7 @@ function yl(e, t = e) {
 
 
 
-return { pele: pele, pintar: yl, WebGLRenderer: el, Scene: ci, Group: ai, Mesh: Hr, PerspectiveCamera: ei, OrthographicCamera: co, ShaderMaterial: Yr, WebGLRenderTarget: Rt, Texture: Ft, PlaneGeometry: Pa, Color: ur, Vector3: z, Matrix4: vn, BufferGeometry: Ar, Float32BufferAttribute: Sr, SphereGeometry: La, Matrix3: pt, criarBarco: V_, materialBase: ol, contornoDoBarco: P_, grupo: al, bola: G, cilindro: fl, capsula: pl, aro: ml, tubo: hl, triangulos: gl, nuvemRisco: $d, nuvemFofa: ef, ilha: tf, montanhas: nf, veleiro: rf, sorteio: Kd, climaDoJogo: P, icones: vm, cartaDoMar: bh, rotaDaCarta: rh, barcoDaCarta: xh, polvoDaCarta: Th };
+return { pele: pele, pintar: yl, WebGLRenderer: el, Scene: ci, Group: ai, Mesh: Hr, PerspectiveCamera: ei, OrthographicCamera: co, ShaderMaterial: Yr, WebGLRenderTarget: Rt, Texture: Ft, PlaneGeometry: Pa, Color: ur, Vector3: z, Matrix4: vn, BufferGeometry: Ar, Float32BufferAttribute: Sr, SphereGeometry: La, Matrix3: pt, criarBarco: V_, materialBase: ol, contornoDoBarco: P_, grupo: al, bola: G, cilindro: fl, capsula: pl, aro: ml, tubo: hl, triangulos: gl, nuvemRisco: $d, nuvemFofa: ef, ilha: tf, montanhas: nf, veleiro: rf, sorteio: Kd, climaDoJogo: P, icones: vm, pinheiroDaCarta: uh, casaDaCarta: dh, farolDaCarta: fh, arcoDaCarta: ph, rosaDaCarta: hh, enfeitesDaCarta: _h, barcoDaCarta: xh, polvoDaCarta: Th };
 })();
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
@@ -12848,7 +12414,7 @@ const U = {
 	uCeu: { value: Array.from({ length: 6 }, () => V3()) }, uSerra: { value: Array.from({ length: 4 }, () => V3()) },
 	uCorAstro: { value: V3() }, uCorIlha: { value: V3() }, uCorBruma: { value: V3() }, uCorNevoa: { value: V3() }, uCorNuvem: { value: V3() }, uCorAgua: { value: V3() },
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
-	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
+	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uBanco: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
 	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uMVaga: { value: new J.Matrix4() }, uVaga: { value: [4, 2, 0, 0] }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uAguaLuz: { value: [0, 0, 0, 0] }, uBrilha: { value: 0 },
 	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
@@ -12860,7 +12426,7 @@ const U = {
 };
 const GLSL_BASE = `
 precision highp float;
-uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
+uniform float uT,uFase[${ONDAS.length}],uAlt[${ONDAS.length}],uEscuro,uAgitado,uChuva,uNevoa,uBanco,uForcaLamp,uVel,uBrilha,uPasso; uniform vec3 uCam,uSol,uHora,uCorBruma,uCorNevoa,uRaio,uLamp,uVi,uCeu[6];
 uniform vec4 uOnda; uniform sampler2D uCosta; uniform mat4 uMCosta; uniform float uCostaOn; uniform vec3 uCentro;
 vec2 costa(vec2 p){ vec2 u=(uMCosta*vec4(p.x,0.,p.y,1.)).xz; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return vec2(60.,0.); vec4 t=texture2D(uCosta,u); return vec2(t.x*60.,t.y); }
 float mareta(vec2 p){ float h=0., s; // as ondas do mar aberto
@@ -12890,7 +12456,7 @@ vec4 vagaLuz(vec3 p){ if(uVaga.z<=0.) return vec4(0.); vec2 q=(uMVaga*vec4(p.x,0
 float fila(vec2 M){ return uOnda.x+(ruido(M*.022)-.5)*1.5+.15*sin(M.x*.09+M.y*.07); }
 float tamOnda(float n,vec2 M){ n=mod(n,64.); return mix(.5,1.,sorte(vec2(n*.37,3.)))*(.55+.75*ruido(M*.04+n*5.3)); }
 // neblina: encorpa com a distância e fica deitada na água
-vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); return mix(c,uCorNevoa,clamp(f*1.04,0.,1.)); }
+vec3 nevoa(vec3 c,float dist,float y){ float f=uNevoa*(1.-exp(-dist*mix(.0012,.0105,uNevoa*uNevoa)))*exp(-max(y,0.)*mix(.05,.016,uNevoa)); f=max(f*1.04,uBanco*(1.-exp(-max(0.,dist-13.)*.085))); return mix(c,uCorNevoa,clamp(f,0.,1.)); }
 `;
 const material = (vertexShader, fragmentShader, extra = {}, mais) =>
 	new J.ShaderMaterial({ uniforms: mais ? { ...U, ...mais } : U, vertexShader: GLSL_BASE + vertexShader, fragmentShader: GLSL_BASE + fragmentShader, transparent: true, side: 2, ...extra });
@@ -13130,7 +12696,7 @@ function passaTempo(dt, seco) {
 	tempo.noite = c.night, tempo.entardecer = c.dusk;
 	const manha = suave(4.6, 6.2, h) * (1 - suave(8.2, 9.2, h)) * (tempo.dia % 5 === 1 ? .8 : 0);
 	const [t, m, a, v] = NO_CLIMA[tempo.modo] || [c.storm, c.sea, c.shower, manha];
-	const s = seco ? 1 : 1 - exp(-dt * .55), naRegiao = regiaoAgora.nevoa || 0;
+	const s = seco ? 1 : 1 - exp(-dt * .55), naRegiao = (regiaoAgora.nevoa || 0) * (1 - suave(300, 520, distancia(regiaoAgora)));
 	tempo.temporal += (t - tempo.temporal) * s, tempo.agitado += (m - tempo.agitado) * s, tempo.chuva += (a - tempo.chuva) * s;
 	tempo.nevoa += (max(v, naRegiao * (1 - tempo.temporal * .6)) - tempo.nevoa) * s;
 	tempo.escuro = max(tempo.noite, .77 * tempo.temporal);
@@ -13145,7 +12711,7 @@ function passaTempo(dt, seco) {
 	CORES.serra.forEach(([d, e, i], k) => linear(U.uSerra.value[k], mist(mist(d, e, E), i, L)));
 	for (const [u, k] of [["uCorAstro", "astro"], ["uCorIlha", "ilha"], ["uCorBruma", "bruma"], ["uCorNevoa", "nevoa"], ["uCorNuvem", "nuvem"]]) linear(U[u].value, cor4(CORES[k]));
 	U.uHora.value.set(N, E, T), U.uEscuro.value = L, U.uAgitado.value = tempo.agitado, U.uChuva.value = tempo.chuva;
-	U.uNevoa.value = max(tempo.nevoa, viagem.nevoa), U.uRaio.value.x = tempo.clarao;
+	U.uNevoa.value = max(tempo.nevoa, viagem.nevoa), U.uBanco.value = viagem.nevoa > 0 ? viagem.nevoa ** 3 : 0, U.uRaio.value.x = tempo.clarao;
 	// o sol nasce à esquerda e se põe à direita da vista normal, sempre baixo como no desenho do jogo
 	const alt = sin((h - 6) / 24 * 2 * PI), dir = (v, fi, el) => v.set(sin(fi * GRAU) * cos(el * GRAU), sin(el * GRAU), -cos(fi * GRAU) * cos(el * GRAU));
 	dir(U.uSol.value, -8 + 2.2 * (h - 9.35), 2 + 5.9 * alt), dir(U.uLua.value, -13 + 1.9 * roda(h - 18, 24), 3.4 + 3.4 * max(-.5, -alt));
@@ -13189,7 +12755,7 @@ const ceu = poe(new J.SphereGeometry(2500, 48, 32), material(
 	  vec3 cb=i==0?${hex("#5c7d94")}:i==1?${hex("#3d5674")}:${hex("#283f60")}; cb=mix(cb,${hex("#0b1a34")},smoothstep(l,l+9.,e0)); cb+=${hex("#8fb1c4")}*.05*(1.-smoothstep(0.,.5,e0-l)); cb=mix(cb,cb*vec3(.3,.36,.5),N*.75);
 	  c=mix(c,cb,m*min(1.,T*1.4)); } }
 	 float rz=exp(-pow(abs(mod(az-uRaio.y+540.,360.)-180.)/26.,2.)); c+=${hex("#b3cbff")}*uRaio.x*(.05+.3*rz)*smoothstep(-2.,3.,e0);
-	 c=mix(c,uCorNevoa,uNevoa*(1.-smoothstep(1.,13.+9.*uNevoa,e0))*.97);
+	 c=mix(c,uCorNevoa,uNevoa*(1.-smoothstep(1.,13.+9.*uNevoa,e0))*.97); c=mix(c,uCorNevoa,uBanco*.98);
 	 gl_FragColor=vec4(c,1.-uBrilha*(1.-uNevoa)*(.55*(1.-smoothstep(1.,1.3,a))*sol+.1*(1.-smoothstep(1.,1.3,b))*lua));${FIM}}`, { depthWrite: false, depthTest: false, blending: 0 }), 0);
 
 // ======================================================== nuvens e serras: os desenhos do jogo numa volta de 360 graus
@@ -14083,10 +13649,10 @@ function sombreiaPerto() {
 		if (perto.alvo?.width !== T) perto.alvo?.dispose(), perto.alvo = new J.WebGLRenderTarget(T, T, { type: 1015, format: 1030, minFilter: 1008, magFilter: 1006, generateMipmaps: true });
 		const [x0, x1, z0, z1] = perto.caixa, L = U.uLuz.value, c = V3((x0 + x1) / 2, 0, (z0 + z1) / 2).applyMatrix4(R.modelo.matrixWorld), k = perto.cam; k.position.copy(L).multiplyScalar(420).add(c), k.lookAt(c), k.updateMatrixWorld(); const inv = k.matrixWorldInverse, l = [1e9, -1e9, 1e9, -1e9];
 		for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [0, 24]) { const p = V3(x, y, z).applyMatrix4(R.modelo.matrixWorld).applyMatrix4(inv); l[0] = min(l[0], p.x), l[1] = max(l[1], p.x), l[2] = min(l[2], p.y), l[3] = max(l[3], p.y); }
-		[k.left, k.right, k.bottom, k.top] = l, k.updateProjectionMatrix(), perto.base.multiplyMatrices(k.projectionMatrix, inv).premultiply(VIES), perto.onde = R.grupo.position.x, perto.feito = chave;
+		[k.left, k.right, k.bottom, k.top] = l, k.updateProjectionMatrix(), perto.base.multiplyMatrices(k.projectionMatrix, inv).premultiply(VIES), perto.onde = R.grupo.position.x, perto.fundo = R.grupo.position.z, perto.feito = chave;
 		U.uPasso.value = 1, U.uSombraPerto.value = null, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(perto.alvo), motor.clear(), motor.render(cena, k), U.uPasso.value = 0;
 	}
-	const d = R.grupo.position.x - perto.onde; U.uSombraPerto.value = perto.alvo.texture, U.uMPerto.value.copy(perto.base).multiply(new J.Matrix4().set(1, 0, 0, -cos(RUMO) * d, 0, 1, 0, 0, 0, 0, 1, sin(RUMO) * d, 0, 0, 0, 1)), U.uPertoOn.value = 1;
+	const d = R.grupo.position.x - perto.onde, e = R.grupo.position.z - perto.fundo; U.uSombraPerto.value = perto.alvo.texture, U.uMPerto.value.copy(perto.base).multiply(new J.Matrix4().set(1, 0, 0, -cos(RUMO) * d - sin(RUMO) * e, 0, 1, 0, 0, 0, 0, 1, sin(RUMO) * d - cos(RUMO) * e, 0, 0, 0, 1)), U.uPertoOn.value = 1;
 	R.luzes.forEach((p, i) => U.uLuzes.value[i].set(...p).applyMatrix4(R.modelo.matrixWorld));
 }
 
@@ -14611,14 +14177,16 @@ function enseada(R, o) {
 }
 const ruidoJS = (x, y) => .5 + .25 * sin(x * 2.1 + 1.3 * sin(y * 1.7)) + .25 * sin(y * 2.7 + 1.1 * sin(x * 1.3 + 2));
 function mexeEnseada(R, d) { // de longe, plantas simples; os níveis mais leves também
-	const v = R.verde, fino = abs(d) < 330 && Q.arvores === "fractais"; for (const q of v.fino) q.visible = fino; for (const q of v.simples) q.visible = !fino && !R.longe; for (const q of v.miudo) q.visible = fino && Q.nivel !== "leve" && (Q.nivel !== "medio" || aPe.ligado); for (const q of v.longe) q.visible = !R.longe;
+	const v = R.verde, fino = d < 400 && Q.arvores === "fractais"; for (const q of v.fino) q.visible = fino; for (const q of v.simples) q.visible = !fino && !R.longe; for (const q of v.miudo) q.visible = fino && Q.nivel !== "leve" && (Q.nivel !== "medio" || aPe.ligado); for (const q of v.longe) q.visible = !R.longe;
 }
 
-// ======================================================== as 12 regiões do Mar Aberto, numa volta que se fecha
+// ======================================================== as 12 regiões do Mar Aberto, cada uma no seu lugar do mar
 // Nomes e ordem do jogo. "agua": cor que tinge o mar e força; "nevoa": bruma fixa do lugar.
 // Dentro de monta(o, L): L(ângulo, distância) dá o ponto visto do barco parado no meio da região
 // (0 = fundo da vista normal, 90 = direita, 180 = atrás da câmera). O caminho do barco precisa ficar livre.
-const PASSO = 520, VOLTA_MAR = PASSO * 12, RUMO = -.22;
+// O mar é um mapa de verdade: x cresce para o leste, z para o sul. NO_MAR diz onde fica o meio de cada região, e a carta náutica usa os mesmos números.
+const RUMO = -.22, MAR = { x: 2090, z: 1160 };
+const NO_MAR = [[-400, -760], [470, -730], [1330, -720], [1690, 60], [30, 40], [480, 790], [880, 20], [-400, 770], [-1290, 760], [-1700, 30], [-830, 20], [-1290, -690]];
 const REGIOES = [
 	{ nome: "Ilhas do Norte", dica: "A prainha e a casa do pescador", monta(o, L) {
 		enseada(this, o);
@@ -14724,13 +14292,13 @@ const feixeVol = material(`varying vec3 vL,vC,vW; void main(){ vL=position; vC=(
 		float a=min(.85,s*dt*.17*(1.+1.4*uNevoa+uHora.z*.5))*acesa; gl_FragColor=vec4(${hex("#ffe9b4")}*a,a);${FIM}}`, { depthWrite: false, depthTest: false, blending: 2, side: 1 });
 let triangulos = 0; const lampadas = [];
 REGIOES.forEach((R, i) => {
-	const o = oficina(4711 + i * 379); R.grupo = J.grupo(rumo), R.id = i;
+	const o = oficina(4711 + i * 379); R.grupo = J.grupo(rumo), R.id = i, [R.mx, R.mz] = NO_MAR[i], R.marcos = []; for (const k of ["terra", "agulha", "casa", "arco", "cais", "naufragio", "cristal"]) { const f = o[k]; o[k] = (...a) => (R.marcos.push([k, ...a]), f(...a)); } // marcos: o que a carta desenha por cima das ilhas
 	R.monta(o, naRota);
-	if (i % 2 === 0) o.boiaMar(PASSO / 2, -46, i % 4 ? "pinho2" : "vermelho");
+	if (i % 2 === 0) o.boiaMar(260, -46, i % 4 ? "pinho2" : "vermelho");
 	const f = o.fecha(); triangulos += f.triangulos + (R.triangulosM || 0);
 	if (pedido.has("medir")) { const q = f.malhas.flatMap((g) => [...g.attributes.position.array]); let perto = 1e9, longe = 0; for (let k = 0; k < q.length; k += 3) if (q[k + 1] > .3) { if (q[k + 1] < 12) perto = min(perto, abs(q[k + 2])); longe = max(longe, abs(q[k])); } console.warn(R.nome, "rota livre até", perto.toFixed(0), "m; comprimento", longe.toFixed(0), "m;", f.triangulos, "triângulos"); }
 	// construções, chão simples e plantas simples; o visual completo troca as duas últimas por malha fina e árvores fractais
-	R.simples = f.malhas.map((g) => { const m = poe(g, peleIlha, 2.5, R.grupo); m.layers.enable(2), m.layers.enable(3), m.frustumCulled = true; return m; }), R.chao = f.chao, R.plantas = f.plantas, R.emissores = f.emissores;
+	R.simples = f.malhas.map((g) => { const m = poe(g, peleIlha, 2.5, R.grupo); m.layers.enable(2), m.layers.enable(3), m.frustumCulled = true; return m; }), R.chao = f.chao, R.plantas = f.plantas, R.emissores = f.emissores, R.farois = o.farois;
 	poe(f.praia, pelePraia, 2.4, R.grupo).frustumCulled = true;
 	for (const l of o.farois) {
 		const g = J.grupo(R.grupo); g.position.set(l.x, l.y, l.z); const b = poe(quadrado, l.vidro ? luzFarolGrande : luzFarol, 4.6, g); b.scale.setScalar(l.h * .42);
@@ -14751,37 +14319,43 @@ function* capricha(R) {
 const rumoFora = (m) => { m.parent.remove(m), m.geometry.dispose(); };
 let obra = null, obraDe = null;
 const falta = (R) => !R.modelo && (R.nivel !== malhaFina() && malhaFina() > 0 || Q.arvores === "fractais" && !R.bosque);
-const distancia = (R) => abs(roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2);
+const distancia = (R) => Math.hypot(R.mx - viagem.S, R.mz - viagem.L);
 function trabalha(prazo) { // prazo em milésimos de segundo; Infinity termina na hora
 	const fim = performance.now() + prazo;
 	do {
-		if (!obra) { const f = REGIOES.filter(falta); if (!f.length) return; const alvo = viagem.etapa !== "pesca" && falta(REGIOES[viagem.alvo]) ? REGIOES[viagem.alvo] : f.sort((a, b) => distancia(a) - distancia(b))[0]; obraDe = alvo, obra = capricha(alvo); if (prazo === Infinity && distancia(alvo) > PASSO * .5 && viagem.etapa === "pesca") { obra = null; return; } }
+		if (!obra) { const f = REGIOES.filter(falta); if (!f.length) return; const alvo = viagem.etapa !== "pesca" && falta(REGIOES[viagem.alvo]) ? REGIOES[viagem.alvo] : f.sort((a, b) => distancia(a) - distancia(b))[0]; obraDe = alvo, obra = capricha(alvo); if (prazo === Infinity && distancia(alvo) > 430 && viagem.etapa === "pesca") { obra = null; return; } }
 		if (obra.next().done) obra = null;
 	} while (performance.now() < fim);
 }
 function refazObra() { obra = null; }
 
 // ======================================================== viagem
-const viagem = { S: 0, L: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, nevoa: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
+const viagem = { S: NO_MAR[0][0], L: NO_MAR[0][1], via: null, feito: 0, pula: 0, mx: 0, mz: 0, resta: 0, vmax: 25, andou: 0, vel: 0, nevoa: 0, etapa: "pesca", t: 0, dur: 0, alvo: 0 };
 let regiaoAgora = REGIOES[0];
 const PARTIDA = 1.7, CHEGADA = 1.9;
-const falta_ate = (i) => roda(i * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2;
-function viaja(i) { // pelo mapa: o próprio barco navega até lá. Trecho longo, ou começo longe do corredor livre: um banco de neblina encurta o caminho
-	const v = viagem; if (v.etapa !== "pesca" || aPe.ligado || bordo.fase || pescaria.e === "puxa" || i === regiaoAgora.id && abs(falta_ate(i)) < 60 && abs(v.L) < 45) return false;
-	const mesma = i === regiaoAgora.id, perto = abs(v.L) < 45 && !mesma, d = roda(i * PASSO - v.S, VOLTA_MAR), anda = perto ? min(d, PASSO * 1.15) : 170;
-	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, dur: 5 + anda / 26, pulou: perto && d <= PASSO * 1.15, corta: !perto, anda, resta: 999 }), v.meio = perto ? v.dur * .5 : 2.6, pescaria.e = "livre"; return v.apressa = true;
+const noMeio = (i) => distancia(REGIOES[i]) < 55, longeDeTudo = () => distancia(regiaoAgora) > 470;
+// pelo mapa: o próprio barco navega até lá, em linha reta, desviando das ilhas. Trecho longo: no meio ele entra num banco de neblina e corre pelo mesmo caminho
+function viaja(i) {
+	const v = viagem; if (v.etapa !== "pesca" || aPe.ligado || bordo.fase || pescaria.e === "puxa" || noMeio(i)) return false;
+	const via = tracaCaminho([v.S, v.L], [REGIOES[i].mx, REGIOES[i].mz]), longa = via.total > TRILHO.direto;
+	Object.assign(v, { alvo: i, etapa: linhaFora() ? "recolhe" : "navega", t: 0, via, feito: 0, resta: via.total, longa, pula: 0, meio: 6.5, dur: 8 + (longa ? 420 : via.total) / 22 }), pescaria.e = "livre"; return v.apressa = true;
 }
+const passouDoPonto = (v) => { const f = v.via.P.at(-1), g = rumoDe(f[0] - v.S, f[1] - v.L); return cos(g - bordo.g) < .2; };
 function navega(dt) {
 	const v = viagem; v.t += dt; if (v.etapa === "recolhe" && v.t > PARTIDA) v.etapa = "navega", v.t = 0; if (v.etapa !== "navega") return;
-	const m = v.meio; if (!v.pulou && v.t > m) { v.pulou = true; const resto = v.corta ? 115 : v.anda * .5; v.S = roda(v.alvo * PASSO - resto, VOLTA_MAR); if (v.corta) v.L = 0, bordo.g = RUMO_PESCA, leme.w = 0, [leme.wx, leme.wz] = frente(RUMO_PESCA).map((q) => q * max(8, leme.v)), pegada_.length = 0, quer.az = cam.az = RUMO_PESCA - PI / 2; v.nublou = v.t; }
-	v.nevoa = v.dur && (!v.pulou || v.nublou) ? suave(m - 2.4, m - .3, v.t) * (1 - suave(m + .5, m + 3.4, v.t)) : 0; v.resta = v.pulou ? falta_ate(v.alvo) : 999;
-	if (v.pulou && (v.resta < .8 || v.resta < 4 && abs(leme.v) < .7) || v.t > v.dur * 2 + 25) { if (v.resta > 40) v.S = v.alvo * PASSO, v.L = 0; v.etapa = "pesca", v.t = 0, v.nevoa = 0, v.nublou = 0; }
+	acertaAndado(v); const m = v.meio, some = TRILHO.some;
+	if (v.longa && v.t > m && v.pula < 1) { // dentro da neblina o barco corre pelo caminho, sem sumir do mapa
+		if (!v.pula) v.de = v.feito; v.pula = min(1, max(1e-4, (v.t - m) / some)); const d = entre(v.de, v.via.total - TRILHO.chega, suave(0, 1, v.pula)), p = noCaminho(v.via, d), g = rumoDe(p.ds, p.dl), vira = volteia(g - bordo.g), q = max(8, leme.v);
+		v.S = p.s, v.L = p.l, v.feito = d, bordo.g = g, leme.w = 0, [leme.wx, leme.wz] = frente(g).map((k) => k * q), pegada_.length = 0, quer.az += vira, cam.az += vira;
+	}
+	v.nevoa = v.longa ? suave(m - 2.4, m - .1, v.t) * (1 - suave(m + some + .3, m + some + 3.4, v.t)) : 0;
+	const chegou = v.resta < 1.2 || v.resta < 9 && (abs(leme.v) < .7 || passouDoPonto(v)), perdeu = v.t > v.dur * 2 + 30; if (perdeu && !chegou) v.S = REGIOES[v.alvo].mx, v.L = REGIOES[v.alvo].mz; if (chegou || perdeu) v.etapa = "pesca", v.t = 0, v.nevoa = 0, v.via = null;
 }
+const corDaAgua = V3();
 function mexeRegioes(t) {
-	const q = viagem.S / PASSO, i = Math.round(q), a = REGIOES[floor(q) % 12], b = REGIOES[(floor(q) + 1) % 12], k = suave(.25, .75, q - floor(q));
-	regiaoAgora = REGIOES[i % 12];
-	U.uCorAgua.value.copy(a.cor).multiplyScalar(1 - k).addScaledVector(b.cor, k), U.uForcaAgua.value = entre(a.forca, b.forca, k);
-	for (const R of REGIOES) { let d = roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2; R.grupo.position.set(d, 0, -viagem.L), R.grupo.visible = abs(d) < 1500, R.longe = abs(d) > (ultra() ? 640 : 430);
+	{ let R = regiaoAgora, m = distancia(R) - 25; for (const q of REGIOES) { const d = distancia(q); if (d < m) m = d, R = q; } regiaoAgora = R; } // a mais próxima, com uma folga para não ficar trocando na divisa
+	{ let soma = 0, f = 0; corDaAgua.set(0, 0, 0); for (const R of REGIOES) { const w = 1 - suave(250, 540, distancia(R)); if (w > 0) soma += w, f += w * R.forca, corDaAgua.addScaledVector(R.cor, w); } if (soma > .001) U.uCorAgua.value.copy(corDaAgua).multiplyScalar(1 / soma); U.uForcaAgua.value = f / max(1, soma); }
+	for (const R of REGIOES) { const d = distancia(R); R.grupo.position.set(R.mx - viagem.S, 0, R.mz - viagem.L), R.grupo.visible = d < 1500, R.longe = d > (ultra() ? 640 : 480);
 		if (R.modelo) mexeEnseada(R, d);
 		const fino = !R.longe && !!R.fina && malhaFina() > 0, mato = !R.longe && !!R.bosque && Q.arvores === "fractais"; R.simples[1].visible = !fino, R.simples[2].visible = !mato; if (R.fina) R.fina.visible = fino; if (R.bosque) for (const m of R.bosque) m.visible = mato; if (R.capim) for (const m of R.capim) m.visible = mato && Q.nivel !== "medio"; }
 	U.uVi.value.set(viagem.mx, viagem.andou + bordo.rastro, viagem.mz);
@@ -14819,21 +14393,53 @@ function* riscaRaso(R) {
 	const curto = new Uint8Array(n * n); for (let q = 0; q < n * n; q++) curto[q] = min(248, D[q] * 8); R.raso = { D: curto, topo };
 }
 let obraRasa = null; const perguntaRaso = { x: 0, z: 0 };
-const faltaRaso = (R) => abs(ladoDe(R)) < PASSO * .5 + 330 && !R.raso, ladoDe = (R) => roda(R.id * PASSO - viagem.S + VOLTA_MAR / 2, VOLTA_MAR) - VOLTA_MAR / 2;
-function trabalhaRaso(prazo) { // milésimos de segundo por quadro; Infinity termina o que falta aqui perto
-	const fim = performance.now() + prazo; do { if (!obraRasa) { const f = REGIOES.filter(faltaRaso).sort((a, b) => abs(ladoDe(a)) - abs(ladoDe(b)))[0]; if (!f) return; obraRasa = riscaRaso(f); } if (obraRasa.next().done) obraRasa = null; } while (performance.now() < fim);
+const faltaRaso = (R) => !R.raso, ladoDe = (R) => R.mx - viagem.S, fundoDe = (R) => R.mz - viagem.L;
+function trabalhaRaso(prazo, tudo = false) { // milésimos de segundo por quadro; Infinity termina o que falta aqui perto; tudo = as doze regiões
+	const fim = performance.now() + prazo; do { if (!obraRasa) { const f = REGIOES.filter(faltaRaso).sort((a, b) => distancia(a) - distancia(b))[0]; if (!f || prazo === Infinity && !tudo && distancia(f) > 700) return; obraRasa = riscaRaso(f); } if (obraRasa.next().done) obraRasa = null; } while (performance.now() < fim);
 }
 // distância até a pedra mais próxima num ponto do mundo (0 = dentro dela)
-function lonjura(x, z) {
-	const s = cos(RUMO) * x - sin(RUMO) * z, l = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let d = FUNDEIO.max;
-	for (const R of REGIOES) { if (!R.raso) continue; const u = (s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa - .5, w = (l + FUNDEIO.meio) / FUNDEIO.casa - .5, n = FUNDEIO.n, i = floor(u), j = floor(w); if (i < 0 || j < 0 || i >= n - 1 || j >= n - 1) continue; const a = u - i, b = w - j, q = i * n + j, D = R.raso.D; d = min(d, max(0, atePartida(R, s - ladoDe(R), l)), ((D[q] * (1 - b) + D[q + 1] * b) * (1 - a) + (D[q + n] * (1 - b) + D[q + n + 1] * b) * a) / 8); }
-	return d;
-}
+const lonjura = (x, z) => vaoEm(cos(RUMO) * x - sin(RUMO) * z + viagem.S, sin(RUMO) * x + cos(RUMO) * z + viagem.L);
 function alturaSolida(x, z) { // quão alta é a pedra ali (para a câmera); -9 = mar
-	const s = cos(RUMO) * x - sin(RUMO) * z, l = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let h = -9;
-	for (const R of REGIOES) { if (!R.raso) continue; const i = floor((s - ladoDe(R) + FUNDEIO.meio) / FUNDEIO.casa), j = floor((l + FUNDEIO.meio) / FUNDEIO.casa), n = FUNDEIO.n; if (i < 1 || j < 1 || i >= n - 1 || j >= n - 1) continue; const q = i * n + j; h = max(h, alturaDaFrota(R, s - ladoDe(R), l)); if (R.raso.D[q] < 9) h = max(h, max(R.raso.topo[q], R.raso.topo[q + 1], R.raso.topo[q - 1], R.raso.topo[q + n], R.raso.topo[q - n]) / 3); }
+	const s = cos(RUMO) * x - sin(RUMO) * z + viagem.S, l_ = sin(RUMO) * x + cos(RUMO) * z + viagem.L; let h = -9;
+	for (const R of REGIOES) { if (!R.raso) continue; const l = l_ - R.mz, i = floor((s - R.mx + FUNDEIO.meio) / FUNDEIO.casa), j = floor((l + FUNDEIO.meio) / FUNDEIO.casa), n = FUNDEIO.n; if (i < 1 || j < 1 || i >= n - 1 || j >= n - 1) continue; const q = i * n + j; h = max(h, alturaDaFrota(R, s - R.mx, l)); if (R.raso.D[q] < 9) h = max(h, max(R.raso.topo[q], R.raso.topo[q + 1], R.raso.topo[q - 1], R.raso.topo[q + n], R.raso.topo[q - n]) / 3); }
 	return h;
 }
+
+// ======================================================== caminho: o barco acha sozinho por onde passar entre as ilhas, de qualquer ponto do mar
+// O mar vira um quadriculado; cada casa sabe a distância até a pedra mais próxima (raso.js). O caminho é o mais curto que passa longe delas.
+const TRILHO = { casa: 20, folga: 14, bom: 30, direto: 640, chega: 190, some: 1.9 }; // direto = até essa distância ele navega o tempo todo; some = segundos dentro da neblina
+const noMar = { nx: 0, nz: 0, vao: null };
+// distância até a pedra mais próxima num ponto do mapa do mar, sem depender de onde o barco está
+function vaoEm(s, l) {
+	let d = FUNDEIO.max; const n = FUNDEIO.n;
+	for (const R of REGIOES) { if (!R.raso) continue; const u = (s - R.mx + FUNDEIO.meio) / FUNDEIO.casa - .5, w = (l - R.mz + FUNDEIO.meio) / FUNDEIO.casa - .5, i = floor(u), j = floor(w); if (i < 0 || j < 0 || i >= n - 1 || j >= n - 1) continue; const a = u - i, b = w - j, q = i * n + j, D = R.raso.D; d = min(d, max(0, atePartida(R, s - R.mx, l - R.mz)), ((D[q] * (1 - b) + D[q + 1] * b) * (1 - a) + (D[q + n] * (1 - b) + D[q + n + 1] * b) * a) / 8); }
+	return d;
+}
+// para viajar, o vaivém dos veleiros também conta como lugar ocupado
+function vaoDeViagem(s, l) { let d = vaoEm(s, l); for (const v of velas) { const x = s - v.regiao.mx - v.x, z = l - v.regiao.mz - v.z; if (abs(x) < 60 && abs(z) < 45) d = min(d, max(1, Math.hypot(max(0, abs(x) - 17), max(0, abs(z) - 6)) - v.L * .42)); } return d; }
+function medeMar() { // uma vez só, quando todas as regiões já têm o mapa de batida
+	if (noMar.vao) return; trabalhaRaso(Infinity, true); const c = TRILHO.casa, nx = noMar.nx = Math.ceil(2 * MAR.x / c) + 1, nz = noMar.nz = Math.ceil(2 * MAR.z / c) + 1, v = noMar.vao = new Float32Array(nx * nz);
+	for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) v[i * nz + j] = vaoDeViagem(i * c - MAR.x, j * c - MAR.z);
+}
+const passaLivre = (a, b, folga) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(d / 5); for (let i = 1; i < n; i++) if (vaoDeViagem(entre(a[0], b[0], i / n), entre(a[1], b[1], i / n)) < folga) return false; return true; };
+function tracaCaminho(de, ate) { // devolve os pontos do mar por onde passar, já sem as quinas que sobram
+	medeMar(); const { nx, nz, vao } = noMar, c = TRILHO.casa, N = nx * nz, casaDe = ([s, l]) => max(0, min(nx - 1, Math.round((s + MAR.x) / c))) * nz + max(0, min(nz - 1, Math.round((l + MAR.z) / c))), a = casaDe(de), b = casaDe(ate);
+	const custo = new Float32Array(N).fill(1e9), veio = new Int32Array(N).fill(-1), fila_ = [], pesa = [], bi = floor(b / nz), bj = b % nz;
+	const poe_ = (q, f) => { let i = fila_.length; fila_.push(q), pesa.push(f); while (i) { const p = (i - 1) >> 1; if (pesa[p] <= pesa[i]) break; [fila_[p], fila_[i]] = [fila_[i], fila_[p]], [pesa[p], pesa[i]] = [pesa[i], pesa[p]], i = p; } };
+	const tira_ = () => { const q = fila_[0], u = fila_.pop(), f = pesa.pop(); if (fila_.length) { fila_[0] = u, pesa[0] = f; for (let i = 0; ;) { let m = i; for (const k of [2 * i + 1, 2 * i + 2]) if (k < fila_.length && pesa[k] < pesa[m]) m = k; if (m === i) break; [fila_[m], fila_[i]] = [fila_[i], fila_[m]], [pesa[m], pesa[i]] = [pesa[i], pesa[m]], i = m; } } return q; };
+	const feito = new Uint8Array(N); custo[a] = 0, poe_(a, 0);
+	while (fila_.length) { const q = tira_(); if (feito[q]) continue; feito[q] = 1; if (q === b) break; const i = floor(q / nz), j = q % nz;
+		for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) { const u = i + x, w = j + z; if (!x && !z || u < 0 || w < 0 || u >= nx || w >= nz) continue; const p = u * nz + w; if (feito[p]) continue; const v = vao[p], g = custo[q] + (x && z ? 1.4142 : 1) * (v < 1 ? 400 : v < TRILHO.folga ? 40 : 1 + max(0, TRILHO.bom - v) * .06); if (g < custo[p]) custo[p] = g, veio[p] = q, poe_(p, g + Math.hypot(u - bi, w - bj)); } }
+	const L = [ate]; for (let q = veio[b]; q >= 0 && q !== a; q = veio[q]) L.push([floor(q / nz) * c - MAR.x, (q % nz) * c - MAR.z]); L.push(de), L.reverse();
+	const R = [L[0]]; for (let i = 0; i < L.length - 1;) { let k = i + 1; for (let j = min(L.length - 1, i + 60); j > i + 1; j--) if (passaLivre(L[i], L[j], 18)) { k = j; break; } R.push(L[k]), i = k; } return medeCaminho(R);
+}
+function medeCaminho(P) { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return { P, C, total: C.at(-1) }; }
+function noCaminho(K, d) { // ponto e direção depois de andar d
+	const { P, C } = K; let i = 1; while (i < P.length - 1 && C[i] < d) i++; const a = P[i - 1], b = P[i], t = max(0, min(1, (d - C[i - 1]) / max(1e-6, C[i] - C[i - 1]))), m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { s: entre(a[0], b[0], t), l: entre(a[1], b[1], t), ds: (b[0] - a[0]) / m, dl: (b[1] - a[1]) / m };
+}
+const rumoDe = (ds, dl) => Math.atan2(sin(RUMO) * ds - cos(RUMO) * dl, cos(RUMO) * ds + sin(RUMO) * dl); // direção no mapa -> giro do barco
+// anda a marca do caminho até o ponto mais próximo do barco, sem voltar atrás
+function acertaAndado(v) { const K = v.via; let m = 1e9, d_ = v.feito; for (let d = v.feito; d <= min(K.total, v.feito + 45); d += 1.5) { const p = noCaminho(K, d), q = Math.hypot(p.s - v.S, p.l - v.L); if (q < m) m = q, d_ = d; } v.feito = d_; const f = K.P.at(-1); v.resta = K.total - d_ < 12 ? Math.hypot(f[0] - v.S, f[1] - v.L) : K.total - d_; }
 
 // ======================================================== barco e pescador (os modelos do jogo, com luz ao vivo)
 const alvoTx = (l, a) => { const r = new J.WebGLRenderTarget(l, a); r.texture.generateMipmaps = false; return r; };
@@ -15609,7 +15215,7 @@ function entregaLeme() { // saiu do cais: daqui para a frente quem dirige é o j
 }
 let olhouCais = 0;
 function vigiaCais(dt) { // navegando: perto do cais liga os detalhes da praia e convida para descer
-	const b = bordo; if (aPe.ligado || b.fase) return; const R = REGIOES.find((r) => r.chaoAPe?.pronta && abs(ladoDe(r)) < 420), d = R ? (aPe.regiao = R, b.cais = Math.hypot(berco().x, berco().z)) : b.cais = 999, perto = d < (b.perto ? 105 : 95); if (perto !== b.perto) b.perto = perto, mostraDePerto(aPe.regiao, perto), U.uAPe.value = perto ? 1 : 0;
+	const b = bordo; if (aPe.ligado || b.fase) return; const R = REGIOES.find((r) => r.chaoAPe?.pronta && distancia(r) < 520), d = R ? (aPe.regiao = R, b.cais = Math.hypot(berco().x, berco().z)) : b.cais = 999, perto = d < (b.perto ? 105 : 95); if (perto !== b.perto) b.perto = perto, mostraDePerto(aPe.regiao, perto), U.uAPe.value = perto ? 1 : 0;
 	if ((olhouCais -= dt) > 0) return; olhouCais = .1; convida(R && R === regiaoAgora && noLeme() && pescaria.e !== "puxa" && podeAtracar(R) ? { txt: "Atracar", cais: true } : podeGole());
 }
 const podeAtracar = (R) => naVaga(R) && abs(leme.v) < VAGA.rapido;
@@ -15730,20 +15336,20 @@ function vergaDoBarco(t) {
 }
 
 // ======================================================== leme: o jogador dirige o barco pelo mar
-// O barco continua no meio da cena e quem desliza é o mundo: viagem.S = ao longo da rota, viagem.L = para o lado dela.
+// O barco continua no meio da cena e quem desliza é o mundo: viagem.S e viagem.L são o lugar do barco no mapa do mar (leste e sul).
 // bordo.g é sempre o rumo do barco. W = velocidade no mundo; ela escorrega um pouco para o lado nas curvas, como barco de verdade.
-const LEME = { vmax: 25, re: 4.5, acelera: 8.5, freia: 15, solta: .42, gira: .74, escorrega: 2.1, limite: 405 };
+const LEME = { vmax: 25, re: 4.5, acelera: 8.5, freia: 15, solta: .42, gira: .74, escorrega: 2.1 };
 const leme = { v: 0, w: 0, wx: 0, wz: 0, seg: 0, dentro: 0, bateu: 0, gas: 0, freio: 0, curva: 0, livre: false, parado: 99, aviso: 0 };
 const noLeme = () => !aPe.ligado && !bordo.rota && viagem.etapa === "pesca", frente = (g) => [cos(g), -sin(g)], lado_ = (g) => [sin(g), cos(g)];
 // anda no mundo: devolve para S e L e para a água o mesmo deslocamento
-function deslizaMundo(dx, dz) { viagem.S = roda(viagem.S + cos(RUMO) * dx - sin(RUMO) * dz, VOLTA_MAR), viagem.L += sin(RUMO) * dx + cos(RUMO) * dz, viagem.mx += dx, viagem.mz += dz; }
+function deslizaMundo(dx, dz) { viagem.S += cos(RUMO) * dx - sin(RUMO) * dz, viagem.L += sin(RUMO) * dx + cos(RUMO) * dz, viagem.mx += dx, viagem.mz += dz; }
 function rebase() { if (!bordo.x && !bordo.z) return; deslizaMundo(bordo.x, bordo.z), bordo.x = bordo.z = 0; } // o barco volta a ser o meio da cena
 const circulos = (g) => { const [L, w] = B.meia, [fx, fz] = frente(g), p = L - w * .95; return [[p, w * .72], [p * .5, w], [0, w], [-p * .5, w], [-p, w]].map(([a, r]) => [(a + B.centro) * fx, (a + B.centro) * fz, r + .12]); };
 const cabeAqui = (x, z, g, folga = 0) => circulos(g).every(([cx, cz, r]) => lonjura(x + cx, z + cz) - FUNDEIO.borda > r + folga);
 function barreira(dt) { // empurra para fora do que é sólido e tira a velocidade que ia contra a pedra
 	const b = bordo, l = leme; let batida = 0; const empurra = (nx, nz, f, cx, cz) => { deslizaMundo(nx * f, nz * f); const contra = l.wx * nx + l.wz * nz; if (contra < 0) l.wx -= nx * contra * 1.18, l.wz -= nz * contra * 1.18, batida = max(batida, -contra); l.w += limita((cx * nz - cz * nx) * -.09 * f, .05) + limita((cx * nz - cz * nx) * -.004 * max(0, -contra), .05); };
 	for (let vez = 0; vez < 3; vez++) { let pior = null, falta_ = 1e-3; for (const [cx, cz, r] of circulos(b.g)) { const f = r - (lonjura(cx, cz) - FUNDEIO.borda); if (f > falta_) falta_ = f, pior = [cx, cz]; } if (!pior) break; const [cx, cz] = pior, e = .7; let nx = lonjura(cx + e, cz) - lonjura(cx - e, cz), nz = lonjura(cx, cz + e) - lonjura(cx, cz - e), m = Math.hypot(nx, nz); if (m < 1e-3) { const [fx, fz] = frente(b.g); nx = -fx, nz = -fz, m = 1; } empurra(nx / m, nz / m, min(1.2, falta_), cx, cz); }
-	for (const v of velas) { if (!v.regiao.grupo.visible || abs(ladoDe(v.regiao)) > 520) continue; const lx = v.m.position.x + ladoDe(v.regiao), lz = v.m.position.z - viagem.L, x = cos(RUMO) * lx + sin(RUMO) * lz, z = -sin(RUMO) * lx + cos(RUMO) * lz, R_ = v.L * .42; for (const [cx, cz, r] of circulos(b.g)) { const dx = cx - x, dz = cz - z, d = Math.hypot(dx, dz) || 1; if (d < R_ + r) empurra(dx / d, dz / d, min(1.2, R_ + r - d), cx, cz); } }
+	for (const v of velas) { if (!v.regiao.grupo.visible || distancia(v.regiao) > 560) continue; const lx = v.m.position.x + ladoDe(v.regiao), lz = v.m.position.z + fundoDe(v.regiao), x = cos(RUMO) * lx + sin(RUMO) * lz, z = -sin(RUMO) * lx + cos(RUMO) * lz, R_ = v.L * .42; for (const [cx, cz, r] of circulos(b.g)) { const dx = cx - x, dz = cz - z, d = Math.hypot(dx, dz) || 1; if (d < R_ + r) empurra(dx / d, dz / d, min(1.2, R_ + r - d), cx, cz); } }
 	if (batida > 1.2 && l.bateu <= 0) l.bateu = .5, fisica.vr += .05 * min(10, batida), fisica.vp -= .035 * min(10, batida), sente("surpreso", 1);
 	l.bateu = max(0, l.bateu - dt);
 }
@@ -15756,8 +15362,8 @@ function mexeLeme(x, gas, freio, dt, vmax = LEME.vmax) {
 		if (freio > .02) vf > .15 ? vf = max(0, vf - freio * LEME.freia * h) : l.freou || gas > .02 ? 0 : vf += (-LEME.re * freio - vf) * (1 - exp(-1.6 * h)); if (antes_ > .15 && vf <= .15 && freio > .02) l.freou = true;
 		vs *= exp(-LEME.escorrega * h); const forca_ = min(1, .28 * (gas > .02 ? 1 : 0) + abs(vf) / 6), alvo_ = -x * LEME.gira * forca_ * entre(1, .74, min(1, abs(vf) / 25)) * (vf < -.4 ? -1 : 1); l.w += (alvo_ - l.w) * (1 - exp(-(abs(x) > .05 ? 3.2 : 4.4) * h));
 		l.wx = fx * vf + sx * vs, l.wz = fz * vf + sz * vs; b.g = volteia(b.g + l.w * h), l.v = vf;
-		// longe demais da rota, a maré segura
-		const dl = sin(RUMO) * l.wx + cos(RUMO) * l.wz, passou = (abs(viagem.L) - LEME.limite) / 35; if (passou > 0 && dl * viagem.L > 0) { const k_ = dl * min(1, passou); l.wx -= sin(RUMO) * k_, l.wz -= cos(RUMO) * k_; if (l.aviso <= 0) recado("A maré puxa de volta"), l.aviso = 9; }
+		// na beira do mapa, a maré segura
+		for (const [onde, fim_, ex, ez] of [[viagem.S, MAR.x, cos(RUMO), -sin(RUMO)], [viagem.L, MAR.z, sin(RUMO), cos(RUMO)]]) { const d_ = ex * l.wx + ez * l.wz, passou = (abs(onde) - fim_ + 45) / 35; if (passou > 0 && d_ * onde > 0) { const k_ = d_ * min(1, passou); l.wx -= ex * k_, l.wz -= ez * k_; if (l.aviso <= 0) recado("A maré puxa de volta"), l.aviso = 9; } }
 		deslizaMundo(l.wx * h, l.wz * h), barreira(h);
 	}
 	if (freio < .02) l.freou = false; l.aviso -= dt; const v = Math.hypot(l.wx, l.wz); if (v < .05 && gas < .02 && freio < .02) l.wx = l.wz = l.v = 0; viagem.andou += max(0, l.v) * dt;
@@ -15771,9 +15377,9 @@ function guiaBarco(c, dt) {
 	const seg = quer_ || !aPe.ligado && !bordo.rota && l.seg > .5 && !linhaFora() ? 1 : 0; l.seg += (seg - l.seg) * (1 - exp(-dt * 1.9)); if (seg === 1 && l.seg > .995) l.seg = 1; if (seg === 0 && l.seg < .005) l.seg = 0;
 	viagem.vel = bordo.rota || aPe.ligado ? 0 : max(0, l.v) / 26; anotaRastro();
 }
-// piloto da viagem pelo mapa: procura o corredor livre no meio da região e segue por ele
+// piloto da viagem pelo mapa: mira um pouco à frente no caminho traçado (caminho.js) e alivia nas curvas
 function pilota() {
-	const v = viagem, dS = 26 + abs(v.L) * .5, alvo_ = RUMO - Math.atan2(-v.L, dS), erro = volteia(alvo_ - bordo.g), falta_ = v.resta, x = limita(-erro * 2.4 + leme.w * .6, 1), quer_ = min(v.vmax, sqrt(9 * max(0, falta_ - .5)) + .6);
+	const v = viagem, p = noCaminho(v.via, min(v.via.total, v.feito + 10 + leme.v * .75)), erro = volteia(rumoDe(p.s - v.S, p.l - v.L) - bordo.g), falta_ = v.resta, x = limita(-erro * 2.4 + leme.w * .6, 1), quer_ = min(v.vmax * entre(1, .3, suave(.35, 1.5, abs(erro))), sqrt(9 * max(0, falta_ - .5)) + .6);
 	return { x, gas: leme.v < quer_ - .3 ? (abs(erro) > 1 ? .4 : 1) : 0, freio: leme.v > quer_ + .4 ? min(1, (leme.v - quer_) * .5) : 0 };
 }
 
@@ -17308,8 +16914,78 @@ const ICONE = {
 	vara: "<svg viewBox='0 0 24 24'><path d='M4 20.5 20.5 3' stroke='#1b3a4c' stroke-width='3' stroke-linecap='round'/><path d='M4 20.5 20.5 3' stroke='COR1' stroke-width='1.9' stroke-linecap='round'/><path d='M9 15.2l1.6-1.7M13.4 10.5l1.5-1.6M17 6.7l1.2-1.3' stroke='COR2' stroke-width='2.1'/><path d='M4 20.5 7 17.3' stroke='#c79a63' stroke-width='2.8' stroke-linecap='round'/><circle cx='10' cy='17.5' r='2.5' fill='#d6dee3' stroke='#45596a' stroke-width='.9'/><path d='M20.5 3v7.5q0 1.8-1.7 1.6' stroke='#e8f4f2' stroke-width='.8' fill='none'/></svg>"
 };
 
+// ======================================================== o papel da carta náutica, desenhado a partir das ilhas de verdade
+// Nada aqui é posição escolhida à mão: a terra sai do mapa de batida (raso.js), as plantas e casas saem das próprias ilhas.
+// Ilha nova ou refeita aparece sozinha no lugar e no formato certos. TINTA_DA_TERRA só escolhe as cores de cada região.
+const CARTA = { w: 1000, h: 560, k: 1000 / 4300, nitido: 2, rosa: [914, 470], titulo: [762, 474] }; // k = quanto do papel vale uma unidade do mar
+const noPapel = (s, l) => [CARTA.w / 2 + s * CARTA.k, CARTA.h / 2 + l * CARTA.k];
+// praia escura, praia clara, barranco, mato escuro, mato claro, altura do barranco, planta do lugar
+const TINTA_DA_TERRA = {
+	padrao: ["#d99a5c", "#ffe29c", "#73543c", "#759d49", "#b4cd5f", 5, "redonda"], 2: ["#d99a5c", "#ffe29c", "#8a6440", "#98a052", "#d3cf72", 6, "palmeira"], 3: ["#8d7f64", "#efe0bb", "#8b7857", "#6d9a4b", "#a9cd62", 10, "redonda"], 4: ["#c0705f", "#ffcfae", "#a9574e", "#dd8a74", "#f6bd99", 5, "palmeira"],
+	5: ["#dba164", "#ffe9b0", "#d9ae6c", "#f3d692", "#fff2c2", 2, "palmeira"], 6: ["#3c5560", "#a9b5a4", "#495b55", "#648753", "#9db768", 7, "pinheiro"], 7: ["#2e4a56", "#8ca39f", "#476064", "#66887a", "#a0b89c", 7, "pinheiro"], 8: ["#1b1740", "#5d4c94", "#282150", "#3d3274", "#7560ba", 7, "cristal"],
+	9: ["#8d7f64", "#efe0bb", "#8b7857", "#6d9a4b", "#a9cd62", 9, "pinheiro"], 10: ["#5d6c3b", "#bccb74", "#48592c", "#4b8a47", "#86bd52", 5, "redonda"], 11: ["#3f5560", "#bcc8c1", "#566b73", "#7f9a8c", "#c3d3bd", 6, "pinheiro"]
+};
+const tintaDe_mar = (i) => TINTA_DA_TERRA[i] || TINTA_DA_TERRA.padrao;
+const rgbDe = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+function* pintaPapel() { // aos poucos, enquanto ele joga; quem abre a carta antes termina o que falta
+	const { w: W, h: H, k: K, nitido: N } = CARTA, w = W * N, h = H * N, tela_ = document.createElement("canvas"), r = J.sorteio(312), vai = (a, b) => a + (b - a) * r(); tela_.width = w, tela_.height = h; const e = tela_.getContext("2d"); e.lineJoin = e.lineCap = "round";
+	const linha = (cor, g, ...p) => { e.beginPath(); for (let i = 0; i < p.length; i += 2) e.lineTo(p[i], p[i + 1]); e.strokeStyle = cor, e.lineWidth = g, e.stroke(); }, forma = (cor, d) => { e.fillStyle = cor, e.fill(new Path2D(d)); }, bolha = (cor, x, y, a, b = a) => { e.fillStyle = cor, e.beginPath(), e.ellipse(x, y, a, b, 0, 0, 7), e.fill(); }, em = (x, y, s, f) => { e.save(), e.translate(x, y), e.scale(s, s), f(), e.restore(); };
+	// 1. onde é terra: distância com sinal até a beirada, em pontos da tela (dentro = positivo)
+	const u = 1 / (K * N), D = new Float32Array(w * h).fill(-99), dono = new Uint8Array(w * h), f = FUNDEIO;
+	for (const R of REGIOES) { const [cx, cy] = noPapel(R.mx, R.mz).map((v) => v * N), m = f.meio / u; for (let y = max(0, floor(cy - m)); y < min(h, cy + m); y++) { if (y % 24 === 0) yield; for (let x = max(0, floor(cx - m)); x < min(w, cx + m); x++) { const i = floor(((x - cx) * u + f.meio) / f.casa), j = floor(((y - cy) * u + f.meio) / f.casa); if (i < 0 || j < 0 || i >= f.n || j >= f.n) continue; const v = 1.3 - R.raso.D[i * f.n + j] / 8 / u, q = y * w + x; if (v > D[q] && v > -13) D[q] = v, dono[q] = R.id; } } }
+	{ const dentro = D.map((v) => v >= 1.2 ? 99 : max(0, v)), p = (q, o, c) => { const v = dentro[o] + c; if (v < dentro[q]) dentro[q] = v; };
+		yield; for (let y = 1; y < h - 1; y++) { if (y % 60 === 0) yield; for (let x = 1; x < w - 1; x++) { const q = y * w + x; if (dentro[q] > 1) p(q, q - 1, 1), p(q, q - w, 1), p(q, q - w - 1, 1.41), p(q, q - w + 1, 1.41); } } for (let y = h - 2; y; y--) { if (y % 60 === 0) yield; for (let x = w - 2; x; x--) { const q = y * w + x; if (dentro[q] > 1) p(q, q + 1, 1), p(q, q + w, 1), p(q, q + w + 1, 1.41), p(q, q + w - 1, 1.41); } }
+		for (let q = 0; q < w * h; q++) if (D[q] > 0) D[q] = max(D[q], dentro[q]); }
+	const dentroDe = (x, y) => { const i = Math.round(x * N), j = Math.round(y * N); return i < 0 || j < 0 || i >= w || j >= h ? -99 : D[j * w + i]; };
+	// 2. o mar, com o mesmo degradê do original: quanto mais perto da terra, mais claro
+	const L = new Float32Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) L[y * W + x] = D[y * N * w + x * N] > 0 ? 0 : 99;
+	{ const p = (q, o, c) => { const v = L[o] + c; if (v < L[q]) L[q] = v; }; for (let y = 1; y < H; y++) for (let x = 1; x < W - 1; x++) { const q = y * W + x; p(q, q - 1, 1), p(q, q - W, 1), p(q, q - W - 1, 1.41), p(q, q - W + 1, 1.41); } for (let y = H - 2; y >= 0; y--) for (let x = W - 2; x; x--) { const q = y * W + x; p(q, q + 1, 1), p(q, q + W, 1), p(q, q + W + 1, 1.41), p(q, q + W - 1, 1.41); } }
+	yield; const mar_ = document.createElement("canvas"); mar_.width = W, mar_.height = H; { const c = mar_.getContext("2d"), im = c.createImageData(W, H), T = [[6, 45, 74], [7, 71, 98], [9, 94, 118], [11, 125, 143], [13, 153, 162], [21, 181, 181], [60, 205, 189], [122, 228, 200]], [bx, by] = noPapel(...NO_MAR[8]), [nx, ny] = noPapel(...NO_MAR[7]);
+		for (let y = 0; y < H; y++) { if (y % 12 === 0) yield; for (let x = 0; x < W; x++) { const q = y * W + x, t = 1 - min(1, L[q] / 32), onda = sin(x * .014 + y * .023) + .57 * cos(y * .049 + sin(x * .026)) + .25 * sin(x * .046 - y * .09), v = max(0, min(6.99, 1.02 + .7 * min(1, min(x, W - x, y, H - y) / 60) + .24 * onda + 4.6 * t * t + .3 * t + .035 * (r() - .5))), i = floor(v), m = v - i, g = (r() - .5) * 9 + (m < .035 && v > 2 ? 14 : 0);
+			const fossa = .72 * (1 - suave(30, 92, Math.hypot(x - bx, (y - by) * 1.1))), bruma = .34 * (1 - suave(34, 90, Math.hypot(x - nx, (y - ny) * 1.15))), C = [58, 38, 128], B_ = [168, 200, 200]; for (let k = 0; k < 3; k++) { let c_ = T[i][k] + (T[i + 1][k] - T[i][k]) * (.14 + .68 * m) + g; c_ = entre(c_, C[k] * (.5 + .16 * v), fossa), c_ = entre(c_, B_[k], bruma), im.data[q * 4 + k] = c_; } im.data[q * 4 + 3] = 255; } }
+		c.putImageData(im, 0, 0); }
+	e.save(), e.scale(N, N), e.drawImage(mar_, 0, 0); for (let t = 20; t < W; t += 48) linha("#d0ffff14", .8, t, 0, t, H); for (let t = 16; t < H; t += 48) linha("#d0ffff14", .8, 0, t, W, t); for (let x = 20; x < W; x += 96) for (let y = 16; y < H; y += 96) linha("#dafff637", 1, x - 2, y, x + 2, y), linha("#dafff637", 1, x, y - 2, x, y + 2);
+	yield; for (let i = 0; i < 1400; i++) bolha(i % 4 ? "#bdf2e82b" : "#07315538", r() * W, r() * H, 1 + r() ** 3 * 7, .3 + r() * .55); const [rx, ry] = CARTA.rosa; for (let i = 0; i < 12; i++) { const a = i * .262; linha("#f1dfab20", .8, rx - 1150 * cos(a), ry - 1150 * sin(a), rx + 1150 * cos(a), ry + 1150 * sin(a)); }
+	// 3. enfeites do original (barcos, baleias, gaivotas, cardumes), só onde há mar vazio
+	{ const f_ = document.createElement("canvas"); f_.width = w, f_.height = h; const c = f_.getContext("2d"); c.scale(N, N), c.lineJoin = c.lineCap = "round", J.enfeitesDaCarta(c); yield; const tem = [[rx, ry, 92], [CARTA.titulo[0], CARTA.titulo[1], 74], ...NO_MAR.map((p) => [...noPapel(...p), 26])], livre = (raio, seco) => { for (let i = 0; i < 400; i++) { const x = vai(30, W - 30), y = vai(28, H - 28); if (tem.every(([a, b, d]) => Math.hypot(x - a, y - b) > d + raio) && L[floor(y) * W + floor(x)] > seco) { tem.push([x, y, raio]); return [x, y]; } } };
+		for (const [n, [x, y, a, b], raio, seco, tam] of [[6, [897, 303, 50, 50], 24, 17, .72], [2, [340, 440, 92, 66], 40, 24, .74], [5, [94, 48, 62, 36], 28, 8, .8], [9, [588, 260, 58, 52], 22, 13, .8]]) for (let i = 0; i < n; i++) { const p = livre(raio, seco); if (p) e.drawImage(f_, x * N, y * N, a * N, b * N, p[0] - a * tam / 2, p[1] - b * tam / 2, a * tam, b * tam); }
+		for (let i = 0; i < 46; i++) { const p = [r() * W, r() * H]; if (L[floor(p[1]) * W + floor(p[0])] > 9 && Math.hypot(p[0] - CARTA.titulo[0], p[1] - CARTA.titulo[1]) > 90) em(p[0], p[1], vai(.5, 1), () => { for (let t = 0; t < 2; t++) linha("#b4f2e652", 1.4, -10 + t * 6, t * 4, -6 + t * 6, t * 4 - 2, -1 + t * 6, t * 4, 3 + t * 6, t * 4 - 2, 8 + t * 6, t * 4); }); } }
+	e.restore();
+	// 4. a terra em camadas: espuma, praia, barranco e mato, cada uma um pouco mais alta
+	{ const im = e.getImageData(0, 0, w, h), P = im.data, cores = REGIOES.map((R) => tintaDe_mar(R.id).slice(0, 5).map(rgbDe)), alto = REGIOES.map((R) => tintaDe_mar(R.id)[5] * N / 2), poe_ = (q, c, a) => { if (a <= 0) return; a = min(1, a); for (let k = 0; k < 3; k++) P[q * 4 + k] = entre(P[q * 4 + k], c[k], a); }, BR = [226, 255, 236];
+		for (let y = 0; y < h; y++) { if (y % 16 === 0) yield; for (let x = 0; x < w; x++) { const q = y * w + x, d = D[q]; let id = dono[q], s2 = -99, s3 = -99, s4 = -99, s5 = -99; for (const a of [0, 2]) { const o = q + a * w; if (o < w * h && D[o] > s2 && a) s2 = D[o], D[q] <= 0 && D[o] > 0 && (id = dono[o]); } const A = alto[id]; for (const [n_, a] of [[3, 2], [4, 2 + A], [5, 4 + A]]) { const o = q + Math.round(a) * w, v = o < w * h ? D[o] : -99; n_ === 3 ? s3 = v : n_ === 4 ? s4 = v : s5 = v; }
+			if (d < -12 && s4 < 0) continue; const C = cores[id]; if (d <= 1) poe_(q, BR, d > -3 ? .72 : .3 * (1 + (d + 3) / 9)); poe_(q, C[0], d), poe_(q, C[1], s2);
+			let parede = -99; for (let a = 2; a <= 2 + A; a++) { const o = q + a * w; if (o < w * h) parede = max(parede, D[o]); } poe_(q, C[2], parede - 4.4), poe_(q, C[3], s4 - 4.4), poe_(q, C[4], s5 - 8.4 - 1.5 * sin(x * .11 + y * .07) - 1.2 * sin(y * .19 - x * .05)); } }
+		e.putImageData(im, 0, 0); }
+	e.save(), e.scale(N, N);
+	// 5. o que fica em cima: cada coisa no lugar onde ela está na ilha
+	const coisas = [], perto_ = (x, y, d) => coisas.some((c) => Math.hypot(c.x - x, (c.y - y) * 1.35) < d + (c.r || 0)), poe2 = (x, y, d, tipo, s, mais, raio = 0) => { if (perto_(x, y, d)) return; coisas.push({ x, y, tipo, s, mais, r: raio }); };
+	const pinta = { pinheiro: (s) => J.pinheiroDaCarta(e, 0, 0, s), casa: (s, i) => J.casaDaCarta(e, 0, 0, s, i !== 1), farol: (s, i) => em(0, 0, s, () => J.farolDaCarta(e, 0, 0, i ? "#157d94" : "#f24d32")), arco: (s, i) => em(0, 0, s, () => J.arcoDaCarta(e, i)),
+		redonda: (s) => em(0, 0, s, () => { linha("#5b3b2c", 3, 0, 0, 0, -10), bolha("#2c6a48", 0, -17, 11, 10), bolha("#4b9a55", -1.5, -19, 9, 8), bolha("#a9cf5e", -4, -22, 4.6, 3.8); }), palmeira: (s) => em(0, 0, s, () => { linha("#8a5a36", 3, 0, 0, 1, -10, 4, -20); for (const [a, b] of [[-11, -20], [-9, -28], [1, -31], [13, -28], [16, -18]]) { e.beginPath(), e.moveTo(4, -21), e.quadraticCurveTo((4 + a) / 2, min(-21, b) - 5, a, b + 3), e.strokeStyle = a < 2 ? "#6db35a" : "#2f7c50", e.lineWidth = 4, e.stroke(); } }),
+		torre: (s, c) => em(0, 0, s, () => { forma(c[2], "M-9 2L-7-22L-2-33L4-31L8-18L10 2Q0 6-9 2Z"), forma(c[1], "M-9 2L-7-22L-2-33L0-30L-2-14L-1 4Z"), forma(c[4], "M-7-22L-2-33L4-31L6-25L0-27L-4-22Z"); }), pico: (s) => em(0, 0, s, () => { forma("#3f5560", "M-30 4L-12-24L0-42L12-22L30 4Q0 10-30 4Z"), forma("#8ba1a5", "M-30 4L-12-24L0-42L-3-18L-10 6Z"), forma("#f4fbf5", "M-12-24L0-42L12-22L6-25L2-17L-4-24L-8-19Z"); }),
+		cristal: (s) => em(0, 0, s, () => { forma("#7ff2ff66", "M-9 3L-5-16L1-24L8-10L10 3Z"), forma("#56d5f0", "M-6 2L-4-12L-1-17L2-10L1 3Z"), forma("#c9fbff", "M-6 2L-4-12L-1-17L-2-2Z"), forma("#b78cf5", "M2 3L4-8L7-11L9-5L8 3Z"); }), naufragio: (s) => em(0, 0, s, () => { forma("#4b2c25", "M-22 1L-17-9L16-5L23-11L17 4Q-4 8-22 1Z"), forma("#8a5a36", "M-17-9L16-5L23-11L21-5L-18-4Z"), linha("#5d3b27", 2, -4, -7, 2, -32), linha("#5d3b27", 1.5, -8, -23, 10, -20), forma("#fff0cba0", "M-6-22L8-20L6-11L-3-14Z"); }) };
+	for (const R of REGIOES) { yield; const T = tintaDe_mar(R.id), sobe = (T[5] + 2) / 2, lugar = (x, z) => noPapel(R.mx + x, R.mz + z), q = J.sorteio(90 + R.id), topo = (x, y) => dentroDe(x, y) > 5 ? sobe : 1;
+		for (const l of R.farois) { const [x, y] = lugar(l.x, l.z); poe2(x, y - topo(x, y), 5, "farol", .48, R.id === 6 && floor(x) % 2, 3); }
+		{ const c = R.modelo && casaNoMar(R); if (c) { const [x, y] = noPapel(...c); coisas.push({ x, y: y - 1, tipo: "casa", s: .62, mais: 0, r: 5 }); } }
+		for (const [k, ...a] of R.marcos) { const [x, y] = k === "cristal" ? lugar(a[0], a[2]) : k === "casa" ? lugar(a[0], a[2]) : lugar(a[0], a[1]);
+			if (k === "arco") poe2(x, y + 2, 9, "arco", max(.26, min(.62, a[2] / 170)), R.id * 7 + floor(x), 4); else if (k === "naufragio") poe2(x, y, 5, "naufragio", .6, 0, 6); else if (k === "terra" && a[5]?.perfil === "pico") poe2(x, y, 10, "pico", a[2] / 95, 0, 8); else if (k === "casa") poe2(x, y - topo(x, y), 7.5, "casa", .42, floor(x * 3) % 3 === 0 ? 1 : 0, 2); else if (k === "cristal") poe2(x, y, 8, "cristal", .5); else if (k === "agulha" && a[3] > 15) poe2(x, y + 1.5, 6, "torre", min(.75, .22 + a[3] / 110), T, 2); else if (k === "cais") { const [u_, v_] = lugar(a[0] + cos(a[3]) * a[2], a[1] - sin(a[3]) * a[2]); linha("#6b3e2e", 3.4, x, y, u_, v_), linha("#d29755", 2, x, y - .5, u_, v_ - .5); } }
+		const plantas_ = R.plantas; if (plantas_.length > 6) { for (const p of plantas_) if (p.tipo !== "junco" && p.tipo !== "arbusto") { const [x, y] = lugar(p.x, p.z), t = p.tipo === "seca" ? "pinheiro" : p.tipo; poe2(x, y - topo(x, y), 4.6, t, (t === "pinheiro" ? .36 : .4) * (.85 + .3 * q())); } }
+		else if (T[6] !== "cristal") for (let i = 0; i < 1600; i++) { const x = (q() - .5) * 860, z = (q() - .5) * 860, [a, b] = lugar(x, z), d = dentroDe(a, b); if (d > 6) poe2(a, b - sobe, 5.2, q() < .6 ? "pinheiro" : "redonda", .34 + .12 * q()); } }
+	for (const c of coisas.sort((a, b) => a.y - b.y)) e.save(), e.translate(c.x, c.y), pinta[c.tipo](c.s, c.mais), e.restore();
+	J.rosaDaCarta(e, rx, ry); for (let t = 0; t < 4; t++) e.save(), e.translate(t % 2 ? W : 0, t > 1 ? H : 0), e.scale(t % 2 ? -1 : 1, t > 1 ? -1 : 1), linha("#f7db9eb0", 1.5, 65, 13, 26, 13, 13, 26, 13, 66), forma("#f7db9e", "M12 12H23L12 23Z"), e.restore(); e.restore(); return tela_;
+}
+// lugar da porta de casa e do pescador no mapa do mar
+function noMapaDaIlha(R, x, z) { R.modelo.updateMatrix(); const p = V3(x, 0, z).applyMatrix4(R.modelo.matrix); return [R.mx + p.x, R.mz + p.z]; }
+const casaNoMar = (R) => R.chaoAPe?.porta ? noMapaDaIlha(R, R.chaoAPe.porta.x, R.chaoAPe.porta.z) : null;
+let obraDoPapel = null, papelPronto = null;
+function adiantaPapel(prazo) { // milésimos de segundo por quadro
+	if (papelPronto) return papelPronto; if (prazo === Infinity) trabalhaRaso(Infinity, true); else if (obraRasa || REGIOES.some(faltaRaso)) return; const fim = performance.now() + prazo; obraDoPapel ??= pintaPapel();
+	do { const q = obraDoPapel.next(); if (q.done) return papelPronto = q.value; } while (performance.now() < fim);
+}
+
 // ======================================================== HUD e carta náutica, no traço do jogo original
-// O desenho do mapa, a rota e os ícones vêm do próprio jogo (extrair.mjs). Aqui eles só ganham vida com a viagem da cena 3D.
+// Os ícones vêm do próprio jogo (extrair.mjs) e o papel é desenhado a partir das ilhas (papel.js). O barco aparece exatamente onde está no mar.
 const desenhoDe = (n_) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">${DESENHOS[n_] || J.icones[n_]}</svg>`;
 const DESENHOS = { // os que o jogo original não tem, no mesmo traço
 	mochila: "<g stroke='#5b2b23' stroke-width='.9'><path d='M8.6 5.6Q8.4 1.6 12 1.6t3.4 4' fill='none' stroke='#5b2b23' stroke-width='3'/><path d='M8.6 5.6Q8.4 1.6 12 1.6t3.4 4' fill='none' stroke='#d99a49' stroke-width='1.4'/><path d='M2.4 13.6q0-2 2.2-2v8.6q-2.2 0-2.2-2ZM21.6 13.6q0-2-2.2-2v8.6q2.2 0 2.2-2Z' fill='#c6712f'/><path d='M4.4 11.4Q4.4 4.6 12 4.6t7.6 6.8v8.4q0 2.4-2.4 2.4H6.8q-2.4 0-2.4-2.4Z' fill='#e8583a'/><path d='M4.4 11.6Q4.4 4.6 12 4.6t7.6 7q-7.6 3.4-15.2 0Z' fill='#ffcf5a'/><path d='M7.2 15.2h9.6v4.4q0 1-1 1H8.2q-1 0-1-1Z' fill='#ffdb85'/><path d='M10.4 11.4h3.2v5h-3.2Z' fill='#128594'/></g><path d='M6.6 9.4Q7.8 6.6 10.6 6.2' stroke='#fff6cb' stroke-width='1.1'/><path d='M11.2 14.2h1.6' stroke='#fff6cb' stroke-width='1.2'/>",
@@ -17319,53 +16995,52 @@ const DESENHOS = { // os que o jogo original não tem, no mesmo traço
 const DESENHO_DO_TEMPO = { "Tempestade": "squall", "Neblina": "neblina", "Mar agitado": "wave", "Noite estrelada": "moon", "Entardecer": "poente", "Amanhecer": "poente", "Céu limpo": "sun" };
 const horaDaTela = () => { const m = floor(tempo.hora * 60); return `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")}`; };
 
-// ---------- onde cada coisa cai no papel. A rota do jogo tem 24 passos; aqui ela tem 12 regiões de tamanho igual
-const FIM_DA_REGIAO = [1.25, 2.9, 4, 6, 10, 12, 14.5, 16, 18, 19.65, 22, 23.5], MEIO_DA_REGIAO = FIM_DA_REGIAO.map((f, i, l) => (f + (i ? l[i - 1] : l.at(-1) - 24)) / 2);
-const CASA_NO_MAPA = [462, 74], papel = { r: 0, pronta: false, t: 0, de: 0 };
-const passoNaRota = (S) => { const q = roda(S / PASSO, 12), i = floor(q), a = MEIO_DA_REGIAO[i], b = i === 11 ? MEIO_DA_REGIAO[0] + 24 : MEIO_DA_REGIAO[i + 1]; return entre(a, b, q - i); };
-function pontoNaCarta(S, L) { // S anda pela rota, L é quanto o barco saiu dela: para dentro da volta ou para fora
-	const g = passoNaRota(S), [x, y] = J.rotaDaCarta(g), [u, v] = J.rotaDaCarta(g + .03), m = Math.hypot(u - x, v - y) || 1, tx = (u - x) / m, ty = (v - y) / m, d = 74 * Math.tanh(L * .3 / 74); return { x: x - ty * d, y: y + tx * d, tx, ty };
+// ---------- onde cada coisa cai no papel
+const papel = { r: 0, pronta: false, t: 0, de: 0 }, ondeNoPapel = (i) => noPapel(...NO_MAR[i]);
+const PESSOA = `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#08263c" stroke="#ffde8c" stroke-width="3"/><circle cx="30" cy="30" r="23" fill="#146076" stroke="#86c7ba"/><path d="M19 30h22v6q0 11-11 11T19 36Z" fill="#c98a66"/><path d="M18 35q4-3 12-1 8-2 12 1 0 14-12 14T18 35Z" fill="#fff6e4"/><circle cx="30" cy="34" r="3" fill="#e08a63"/><path d="M10 29q20 7 40 0-3-5-9-6l-2-9q-9-4-18 0l-2 9q-6 1-9 6Z" fill="#ffc648" stroke="#5b2b23" stroke-width="1.5"/><path d="M19.4 22q10.600 4 21.200 0l-.7-3.600q-10 3.600-19.800 0Z" fill="#e8583a"/></svg>`;
+function euNoMapa() { // lugar e direção no mapa do mar: do barco quando ele navega, do pescador quando ele anda
+	const v = viagem, R = lar.dentro ? REGIOES.find((q) => q.modelo && q.chaoAPe?.porta) : aPe.regiao; if (!aPe.ligado || !R?.modelo) { const [fx, fz] = frente(bordo.g); return { s: v.S + cos(RUMO) * bordo.x - sin(RUMO) * bordo.z, l: v.L + sin(RUMO) * bordo.x + cos(RUMO) * bordo.z, ds: cos(RUMO) * fx - sin(RUMO) * fz, dl: sin(RUMO) * fx + cos(RUMO) * fz }; }
+	if (lar.dentro) { const [s, l] = casaNoMar(R); return { s, l, ds: 0, dl: 0 }; } const [s, l] = noMapaDaIlha(R, aPe.x, aPe.z), [a, b] = noMapaDaIlha(R, aPe.x + sin(aPe.giro), aPe.z + cos(aPe.giro)); return { s, l, ds: a - s, dl: b - l };
 }
-const linhaDaCarta = (a, b) => Array.from({ length: 49 }, (_, i) => J.rotaDaCarta(entre(a, b, i / 48)).map((v) => v.toFixed(1)).join(",")).join(" ");
 const podeViajar = () => viagem.etapa === "pesca" && !aPe.ligado && !bordo.fase && pescaria.e !== "puxa", porCento = (v, t) => (v / t * 100).toFixed(2) + "%";
 
 function montaCarta() { // só na primeira vez que abre
-	if (papel.pronta) return; papel.pronta = true; const desenho = J.cartaDoMar(); desenho.setAttribute("aria-hidden", "true"), $("rota").prepend(desenho);
-	$("rota").insertAdjacentHTML("beforeend", `<div class="nomeDoMar" aria-hidden="true"><span>Mar Aberto</span><i>${desenhoDe("wave")}</i></div><svg class="tracos" viewBox="0 0 1000 560" aria-hidden="true"><polyline id="fossa" points="${linhaDaCarta(FIM_DA_REGIAO[7], FIM_DA_REGIAO[8])}"/><polyline id="trecho"/><polyline id="caminho"/></svg>`
-		+ REGIOES.map((R, i) => { const [x, y] = J.rotaDaCarta(MEIO_DA_REGIAO[i]); return `<button type="button" class="ponto${i === 8 ? " fundo" : ""}" data-r="${i}" style="left:${porCento(x, 1000)};top:${porCento(y, 560)}" aria-label="${R.nome}">${i === 8 ? J.polvoDaCarta : "<i></i>"}</button>`; }).join("")
-		+ `<div class="lar" id="cartaCasa" style="left:${porCento(CASA_NO_MAPA[0], 1000)};top:${porCento(CASA_NO_MAPA[1], 560)}">${desenhoDe("casa")}</div><div id="barquinho"><b></b>${J.barcoDaCarta}</div><div id="cartaNome"></div>`);
+	if (papel.pronta) return; papel.pronta = true; const desenho = adiantaPapel(Infinity); desenho.setAttribute("aria-hidden", "true"), $("rota").prepend(desenho); const lar_ = REGIOES.find((R) => R.modelo && R.chaoAPe?.porta), casa_ = papel.casa = lar_ && noPapel(...casaNoMar(lar_));
+	$("rota").insertAdjacentHTML("beforeend", `<div class="nomeDoMar" aria-hidden="true" style="left:${porCento(CARTA.titulo[0], 1000)};top:${porCento(CARTA.titulo[1], 560)}"><span>Mar Aberto</span><i>${desenhoDe("wave")}</i></div>`
+		+ REGIOES.map((R, i) => { const [x, y] = ondeNoPapel(i); return `<button type="button" class="ponto${i === 8 ? " fundo" : ""}" data-r="${i}" style="left:${porCento(x, 1000)};top:${porCento(y, 560)}" aria-label="${R.nome}">${i === 8 ? J.polvoDaCarta : "<i></i>"}</button>`; }).join("")
+		+ (casa_ ? `<div class="lar" id="cartaCasa" style="left:${porCento(casa_[0], 1000)};top:${porCento(casa_[1], 560)}">${desenhoDe("casa")}</div>` : "") + `<div id="barquinho"><b></b><span></span></div><div id="cartaNome"></div>`); $("legVoce").innerHTML = J.barcoDaCarta, $("legCasa").innerHTML = desenhoDe("casa");
 	$("rota").onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return; const i = +b.dataset.r; if (i === papel.r && !papel.nova && podeViajar()) partePara(i); else escolheRegiao(i); };
 	$("rota").onpointerover = (e) => { const b = e.target.closest("[data-r]"); nomeNaCarta(b ? +b.dataset.r : papel.r); }, $("rota").onpointerleave = () => nomeNaCarta(papel.r);
 }
-function nomeNaCarta(i) { const [x, y] = J.rotaDaCarta(MEIO_DA_REGIAO[i]), n_ = $("cartaNome"); n_.textContent = REGIOES[i].nome, n_.style.left = porCento(limita3(x, 95, 905), 1000), n_.style.top = porCento(y + 24, 560); }
+function nomeNaCarta(i) { const [x, y] = ondeNoPapel(i), n_ = $("cartaNome"); n_.textContent = REGIOES[i].nome, n_.style.left = porCento(limita3(x, 95, 905), 1000), n_.style.top = porCento(y + 24, 560); }
 const limita3 = (v, a, b) => max(a, min(b, v));
 function abreCarta() { montaCarta(), escolheRegiao(viagem.etapa === "pesca" ? regiaoAgora.id : viagem.alvo), papel.nova = true, papel.chave = "", mexeCarta(); }
 function escolheRegiao(i) { // mostra a região no painel do lado; viajar é outro passo
 	papel.r = i, papel.nova = false; const R = REGIOES[i], L = CARDUME[i], tem = L.filter((p) => mochila.peixes.has(p.nome)).length;
-	for (const b of $("rota").querySelectorAll("[data-r]")) b.setAttribute("aria-pressed", +b.dataset.r === i); nomeNaCarta(i), $("trecho").setAttribute("points", i === 8 ? "" : linhaDaCarta(i ? FIM_DA_REGIAO[i - 1] : FIM_DA_REGIAO[11] - 24, FIM_DA_REGIAO[i]));
+	for (const b of $("rota").querySelectorAll("[data-r]")) b.setAttribute("aria-pressed", +b.dataset.r === i); nomeNaCarta(i);
 	$("ctNome").textContent = R.nome, $("ctDica").textContent = R.dica, $("ctConta").textContent = `${tem} de ${L.length}`;
 	$("ctPeixes").innerHTML = [...L].sort((a, b) => a.raro - b.raro).map((p) => `<li class="${mochila.peixes.has(p.nome) ? "tem" : ""}" style="--cor:${COR_RARO[p.raro]}"><i></i><b>${p.nome}</b><small>${RARO[p.raro]}</small></li>`).join(""); papel.chave = "", mexeCarta();
 }
 function partePara(i) { if (!viaja(i)) return; abre(); mando.solta = true; }
 function andaNaCarta(dx, dy) { // setinhas: o ponto mais próximo naquela direção
-	const [x, y] = J.rotaDaCarta(MEIO_DA_REGIAO[papel.r]); let bom = -1, md = 1e9; MEIO_DA_REGIAO.forEach((g, i) => { if (i === papel.r) return; const [u, v] = J.rotaDaCarta(g), a = u - x, b = v - y, vai = a * dx + b * dy, lado = abs(a * dy) + abs(b * dx); if (vai < 12) return; const d = vai + lado * 1.4; if (d < md) md = d, bom = i; }); if (bom >= 0) escolheRegiao(bom);
+	const [x, y] = ondeNoPapel(papel.r); let bom = -1, md = 1e9; NO_MAR.forEach((_, i) => { if (i === papel.r) return; const [u, v] = ondeNoPapel(i), a = u - x, b = v - y, vai = a * dx + b * dy, lado = abs(a * dy) + abs(b * dx); if (vai < 12) return; const d = vai + lado * 1.4; if (d < md) md = d, bom = i; }); if (bom >= 0) escolheRegiao(bom);
 }
 function mexeCarta() { // o barco anda no papel enquanto a carta está aberta
-	if (!papel.pronta || $("mapa").hidden) return; const v = viagem, p = pontoNaCarta(v.S, v.L), b = $("barquinho"), indo = v.etapa !== "pesca", emCasa = lar.dentro; b.style.left = porCento(p.x, 1000), b.style.top = porCento(p.y, 560);
-	const [fx, fz] = frente(bordo.g), s = cos(RUMO) * fx - sin(RUMO) * fz, l = sin(RUMO) * fx + cos(RUMO) * fz; b.firstChild.style.transform = `rotate(${Math.atan2(p.ty * s + p.tx * l, p.tx * s - p.ty * l).toFixed(2)}rad)`;
-	const aqui = v.etapa === "pesca" ? regiaoAgora.id : -1, pode = podeViajar() && !(papel.r === aqui && abs(falta_ate(papel.r)) < 60 && abs(v.L) < 45), chave = [aqui, indo, v.alvo, pode, aPe.ligado, emCasa, bordo.fase, tempo.nome, horaDaTela(), papel.r, indo && Math.round(v.S / 12)].join(); if (chave === papel.chave) return; papel.chave = chave;
-	$("rota").classList.toggle("apeado", aPe.ligado); for (const q of $("rota").querySelectorAll("[data-r]")) { const i = +q.dataset.r; q.toggleAttribute("aria-current", i === aqui), q.classList.toggle("nova", !feitos.regioes.has(i)); }
-	{ let a = passoNaRota(v.S), c = MEIO_DA_REGIAO[v.alvo]; if (c < a) c += 24; $("caminho").setAttribute("points", indo && c - a < 20 ? linhaDaCarta(a, c) : ""); }
+	if (!papel.pronta || $("mapa").hidden) return; const v = viagem, eu = euNoMapa(), [x, y] = noPapel(eu.s, eu.l), b = $("barquinho"), indo = v.etapa === "navega" || v.etapa === "recolhe", emCasa = lar.dentro; b.style.left = porCento(x, 1000), b.style.top = porCento(y, 560);
+	b.firstChild.hidden = emCasa, b.firstChild.style.transform = `rotate(${Math.atan2(eu.dl, eu.ds).toFixed(2)}rad)`; if (papel.casa) $("cartaCasa").classList.toggle("some", Math.hypot(x - papel.casa[0], y - papel.casa[1]) < 24);
+	const longe = !aPe.ligado && longeDeTudo(), aqui = indo || longe ? -1 : regiaoAgora.id, pode = podeViajar() && !noMeio(papel.r), chave = [aqui, indo, v.alvo, pode, aPe.ligado, emCasa, bordo.fase, tempo.nome, horaDaTela(), papel.r, regiaoAgora.id].join(); if (chave === papel.chave) return; papel.chave = chave;
+	b.lastChild.innerHTML = aPe.ligado ? PESSOA : J.barcoDaCarta;
+	$("rota").classList.toggle("apeado", aPe.ligado); for (const q of $("rota").querySelectorAll("[data-r]")) { const i = +q.dataset.r; q.toggleAttribute("aria-current", i === aqui), q.classList.toggle("nova", !feitos.regioes.has(i)), q.classList.toggle("destino", indo && i === v.alvo); }
 	$("ctTempo").hidden = emCasa, $("ctTempo").innerHTML = emCasa ? "" : `${desenhoDe(DESENHO_DO_TEMPO[tempo.nome] || "sun")}<span>${tempo.nome}</span><b>${horaDaTela()}</b>`;
-	$("ctOnde").innerHTML = aPe.ligado ? `<small>Você</small><strong>${emCasa ? "Em casa" : "Na ilha"} · ${regiaoAgora.nome}</strong>` : `<small>Seu barco</small><strong>${indo ? "Rumo a " + REGIOES[v.alvo].nome : "Em " + regiaoAgora.nome}</strong>`;
+	$("ctOnde").innerHTML = aPe.ligado ? `<small>Você</small><strong>${emCasa ? "Em casa" : "Na ilha"} · ${regiaoAgora.nome}</strong>` : `<small>Seu barco</small><strong>${indo ? "Rumo a " + REGIOES[v.alvo].nome : longe ? "Mar aberto, perto de " + regiaoAgora.nome : "Em " + regiaoAgora.nome}</strong>`;
 	$("ctEstado").textContent = papel.r === aqui ? "Você está aqui" : feitos.regioes.has(papel.r) ? "Você já navegou por aqui" : "Você ainda não conhece", $("ctEstado").className = papel.r === aqui ? "aqui" : "";
-	$("ctVai").disabled = !pode, $("ctVai").lastElementChild.textContent = papel.r === aqui && !aPe.ligado ? pode ? "Voltar para a rota" : "Você está aqui" : "Navegar até aqui"; $("avisoMapa").textContent = emCasa ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : indo ? "O barco já está a caminho." : pescaria.e === "puxa" ? "Termine de puxar o peixe." : !pode ? "" : "O barco vai sozinho até lá.";
+	$("ctVai").disabled = !pode, $("ctVai").lastElementChild.textContent = !aPe.ligado && !indo && noMeio(papel.r) ? "Você está aqui" : "Navegar até aqui"; $("avisoMapa").textContent = emCasa ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : indo ? "O barco já está a caminho." : pescaria.e === "puxa" ? "Termine de puxar o peixe." : !pode ? "" : "O barco vai sozinho até lá.";
 }
 
 // ---------- o letreiro de baixo. Dentro de casa ele só diz o cômodo: hora e clima ficam para a televisão
 let placa = "";
 function letreiro() {
-	const indo = viagem.etapa !== "pesca", casa = lar.dentro, nome = casa ? lar.planta.comodos[lar.comodo].nome : indo ? "Rumo a " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, chave = [nome, casa || horaDaTela() + tempo.nome, aPe.ligado, bordo.fase].join("|");
+	const indo = viagem.etapa !== "pesca", casa = lar.dentro, solto = !aPe.ligado && !indo && longeDeTudo(), nome = solto ? "Mar Aberto" : casa ? lar.planta.comodos[lar.comodo].nome : indo ? "Rumo a " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, chave = [nome, casa || horaDaTela() + tempo.nome, aPe.ligado, bordo.fase].join("|");
 	$("bPe").hidden = !aPe.ligado || casa, $("bAuto").hidden = aPe.ligado, mexeCarta(), segueAcao(); if (chave === placa) return; placa = chave;
 	$("lugar").textContent = nome, $("ceu").innerHTML = desenhoDe(casa ? "casa" : DESENHO_DO_TEMPO[tempo.nome] || "sun"), $("quando").innerHTML = casa ? `<span>${lar.aqui.nome}</span>` : `<time>${horaDaTela()}</time><em></em><span>${tempo.nome}</span>`;
 }
@@ -17660,7 +17335,7 @@ function moldaTrofeu(m, i, d) { m.com({ luz: d ? .16 : .03 }, () => { const L = 
 // ---------- quando uma conquista sobe de degrau
 const degrauDe = (F) => { const q = F.quanto() + 1e-6; return F.metas.filter((v) => q >= v).length; };
 function mexeTrofeus(dt) {
-	const F = feitos; if ((F.t -= dt) > 0) return; F.t = .5; if (!aPe.ligado && viagem.etapa === "pesca" && regiaoAgora) F.regioes.add(regiaoAgora.id); F.aquario = max(F.aquario, new Set(aquario.peixes.map((p) => p.info.nome).filter((q) => mochila.peixes.has(q))).size);
+	const F = feitos; if ((F.t -= dt) > 0) return; F.t = .5; if (!aPe.ligado && viagem.etapa === "pesca" && !longeDeTudo()) F.regioes.add(regiaoAgora.id); F.aquario = max(F.aquario, new Set(aquario.peixes.map((p) => p.info.nome).filter((q) => mochila.peixes.has(q))).size);
 	FAMILIAS.forEach((f, i) => { const d = degrauDe(f); if (d <= F.degrau[i]) return; bolsa.moedas += PREMIO * (d - F.degrau[i]), F.degrau[i] = d, F.fila = F.fila.filter((k_) => k_ !== i), F.fila.push(i), GUARDA.falta = min(GUARDA.falta, .5); if (F.sala.length < 3 && !F.sala.includes(i)) F.sala.push(i); });
 	if (!F.fila.length || painelAberto() || trocando || lar.troca || bordo.fase || $("recado").classList.contains("vista") || vara.estado === "belisca" || pescaria.e === "morde") return;
 	if (F.fila.length > 2) recado(`${F.fila.length} troféus novos na estante do porão!`), F.fila = []; else { const i = F.fila.shift(); recado(`Troféu de ${TITULO[F.degrau[i]].toLowerCase()}: ${FAMILIAS[i].nome}`); } sente("feliz", 2), F.t = 3;
@@ -17726,7 +17401,7 @@ const horaTotal = () => tempo.dia * 24 + tempo.hora;
 function voltaAchados(R) { (R.chaoAPe.achados || []).forEach((A, i) => { const ch = R.id + ":" + i, q = levados.get(ch), falta_ = q !== undefined && horaTotal() - q < GUARDA.volta; if (!falta_) levados.delete(ch); if (A.g) falta_ ? (A.foi = true, A.g.visible = false) : poeNaAreia(A); }); }
 const levouAchado = (A) => { const R = aPe.regiao, i = R.chaoAPe.achados.indexOf(A); if (i >= 0) levados.set(R.id + ":" + i, horaTotal()); guarda(); };
 function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio do pulo, nem atracando
-	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
+	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { mapa: 2, S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;
@@ -17746,7 +17421,8 @@ function lembra() { // lê e confere: guardado estragado é ignorado, sem travar
 }
 const PEIXES_CONHECIDOS = new Map(CARDUME.flat().map((p) => [p.nome, p]));
 function voltaAoLugar(l) { // depois que a cena está de pé
-	viagem.S = roda(l.S, VOLTA_MAR), viagem.L = min(LEME.limite, max(-LEME.limite, l.L)), bordo.g = l.g, quer.az = cam.az = bordo.g - RUMO_PESCA; if (l.onde === "barco") return; mexeRegioes(12), cena.updateMatrixWorld(true); if (!regiaoAgora.chaoAPe || ![l.x, l.z, l.giro].every(Number.isFinite)) return;
+	if (l.mapa !== 2) { const q = roda(l.S, 6240), i = Math.round(q / 520), R = REGIOES[i % 12]; l.S = R.mx + q - i * 520, l.L += R.mz; } // guardado antigo, de quando o mar era uma volta só
+	viagem.S = max(-MAR.x, min(MAR.x, l.S)), viagem.L = max(-MAR.z, min(MAR.z, l.L)), bordo.g = l.g, quer.az = cam.az = bordo.g - RUMO_PESCA; if (l.onde === "barco") return; mexeRegioes(12), cena.updateMatrixWorld(true); if (!regiaoAgora.chaoAPe || ![l.x, l.z, l.giro].every(Number.isFinite)) return;
 	if ((l.onde === "casa" || l.onde === "porao") && regiaoAgora.chaoAPe.porta) { desce(); l.onde === "casa" ? entraNoLar(l.x, l.z, l.giro) : (entraNoLar(), entraNoPorao(l.x, l.z, l.giro)); } else desce(l.x, l.z, l.giro);
 }
 addEventListener("pagehide", guarda), document.addEventListener("visibilitychange", () => document.hidden && guarda());
@@ -17832,7 +17508,7 @@ function mede() {
 }
 const ponta = V3(), luzB = V3();
 function quadro(t, dt, seco) {
-	const c = seco ? { x: 0, y: 0, ox: 0, oy: 0, gas: 0, freio: 0 } : comandos(dt); if (!seco) guardaDeVez(dt), mexeMoedas(dt), sujaTanque(dt), mexeTrofeus(dt), mexeLago(dt); if (lar.dentro) return quadroLar(t, dt, seco, c); pediuLeme.sim = c.gas > .05 || abs(c.x) > .3; const longe_ = viagem.apressa && viagem.etapa === "navega"; trabalha(primeiro || seco || longe_ && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false; if (longe_) viagem.apressa = false; if (!seco && t > 13 && !obra) trabalhaRaso(aPe.ligado ? .8 : 2); if (t > 14 && viagem.etapa === "pesca" && !aPe.ligado && regiaoAgora.modelo && (obra || !faltaRaso(regiaoAgora))) prontaIlha(regiaoAgora, 3);
+	const c = seco ? { x: 0, y: 0, ox: 0, oy: 0, gas: 0, freio: 0 } : comandos(dt); if (!seco) guardaDeVez(dt), mexeMoedas(dt), sujaTanque(dt), mexeTrofeus(dt), mexeLago(dt); if (lar.dentro) return quadroLar(t, dt, seco, c); pediuLeme.sim = c.gas > .05 || abs(c.x) > .3; const longe_ = viagem.apressa && viagem.etapa === "navega"; trabalha(primeiro || seco || longe_ && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false; if (longe_) viagem.apressa = false; if (!seco && t > 13 && !obra) trabalhaRaso(aPe.ligado ? .8 : 2), adiantaPapel(aPe.ligado ? .8 : 2); if (t > 14 && viagem.etapa === "pesca" && !aPe.ligado && regiaoAgora.modelo && (obra || !faltaRaso(regiaoAgora))) prontaIlha(regiaoAgora, 3);
 	U.uT.value = t, mede(), navega(seco ? 0 : dt), guiaBarco(c, seco ? 0 : dt), mexePescaria(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), navegaBordo(seco ? 0 : dt), curvaRastro(), mexeVaga(seco ? 0 : dt), molhaTudo(t, dt, seco), mexeCosta(t, dt, seco), aqueceIlha(regiaoAgora), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado, max(viagem.vel, bordo.vel)), flutua(dt), mexeCeu(t), mexeFrota(t);
 	const v = viagem.vel + bordo.vel, [etapa, passo1, naAgua, extra, verga_] = pesca(), lancando = etapa === "cast" && !extra; leme.dentroAntes = leme.dentro; U.uVel.value = v;
 	boiando.position.set(0, fisica.y - .17 + .05 * v, 0), boiando.rotation.set(0, 0, 0);
@@ -17895,10 +17571,10 @@ painelRosto();
 const lembrado = lembra(); lembrado || presenteia(), aPe.gente = criaPescador(), mede_roupa(aPe.gente), rotina.roupa && veste(rotina.roupa), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
-if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (pedido.has("lado")) viagem.L = num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= &lado= &rumo= põem o barco num ponto certo
+if (pedido.has("r")) [viagem.S, viagem.L] = NO_MAR[roda(Math.round(+pedido.get("r")), 12)]; if (pedido.has("mar")) [viagem.S, viagem.L] = pedido.get("mar").split(",").map(Number); if (pedido.has("lado")) viagem.L += num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= (região) ou ?mar=x,z e &lado= &rumo= põem o barco num ponto certo
 { // começa já assentado na onda e com o clima pedido
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
-	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)); for (let i = 0, n = num("indo", 5) * 60; i < n; i++) navega(1 / 60), guiaBarco({ x: 0, gas: 0, freio: 0 }, 1 / 60), flutua(1 / 60), segueBarco(1 / 60); camVel = viagem.vel, cam.az = quer.az, cam.el = quer.el; }
+	if (pedido.has("indo")) { viagem.S -= 400, mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)); for (let i = 0, n = num("indo", 5) * 60; i < n; i++) navega(1 / 60), guiaBarco({ x: 0, gas: 0, freio: 0 }, 1 / 60), flutua(1 / 60), segueBarco(1 / 60); camVel = viagem.vel, cam.az = quer.az, cam.el = quer.el; }
 }
 if (lembrado?.lugar) voltaAoLugar(lembrado.lugar);
 if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U, vara, cata, usaVara, pegaOuGuarda, achaAgua, achadoPerto, cataIsso, varaOcupa, boia, muda, bordo, barcoPerto, entraNoBarco, saiDoBarco, quadro, viagem, tracaRota, pontoDaRota, berco, apressa, boiando, barco: () => barco, cam, quer }; } // ?ape=x,z,giro,câmera para testar num ponto certo

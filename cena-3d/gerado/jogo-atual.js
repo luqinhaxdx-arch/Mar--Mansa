@@ -9637,19 +9637,6 @@ function Y(e, t, ...n) {
 function X(e, t, ...n) {
 	e.fillStyle = t, e.fillRect(...n);
 }
-function Yd() {
-	let e = Kd(425), t = [];
-	for (let n = 0; n < 36; n++) {
-		let r = n < 2;
-		t.push({
-			x: r ? [.102, .879][n] : .128 + n * 24 / 36 + (e() - .5) * .22,
-			type: r ? n : Math.floor(e() * 5),
-			z: r ? [.98, .86][n] : .47 + e() * .68,
-			seed: n * 137 + 24
-		});
-	}
-	return t;
-}
 var Qd = /* @__PURE__ */ new Map();
 function Z(e, t, n) {
 	Qd.has(n) || Qd.set(n, new Path2D(n)), e.fillStyle = t, e.fill(Qd.get(n));
@@ -9746,238 +9733,8 @@ var vm = {
 };
 var { sin: Gm, cos: Km, PI: qm, abs: Jm } = Math;
 var Ym = qm * 2;
-var Xm = 1e3;
-var Zm = 560;
-var Qm = 2;
-var $m = "#ffdb8c";
 var eh = "#fff1c3";
 var th = "#092e48";
-var nh = [
-	[435, 142],
-	[522, 120],
-	[623, 99],
-	[709, 139],
-	[798, 159],
-	[850, 213],
-	[819, 278],
-	[850, 340],
-	[787, 393],
-	[703, 388],
-	[627, 426],
-	[542, 459],
-	[463, 425],
-	[385, 409],
-	[288, 435],
-	[197, 413],
-	[149, 359],
-	[180, 303],
-	[131, 252],
-	[153, 190],
-	[218, 165],
-	[274, 114],
-	[328, 101],
-	[379, 130]
-];
-var mmAh = [[900, 290], [904, 239], [835, 198], [798, 149], [695, 132], [611, 100], [505, 110], [399, 99], [313, 130], [210, 148], [178, 199], [112, 239], [110, 290], [139, 337], [148, 389], [235, 420], [298, 463], [407, 465], [505, 487], [602, 464], [710, 461], [776, 420], [862, 389], [873, 337]];
-function rh(e, t = !1) {
-	let n = (e % 24 + 24) % 24, r = Math.floor(n), i = n - r, a = (e) => (t === 2 ? mmAh : t ? Mh : nh)[(r + e + 24) % 24];
-	return a(0).map((e, t) => {
-		let n = a(-1)[t], r = a(1)[t], o = a(2)[t];
-		return e + .5 * i * (r - n + i * (2 * n - 5 * e + 4 * r - o + i * (3 * (e - r) + o - n)));
-	});
-}
-var ih = [
-	[
-		404,
-		65,
-		.66
-	],
-	[
-		478,
-		78,
-		.88
-	],
-	[
-		558,
-		58,
-		.67
-	],
-	[
-		577,
-		184,
-		.57
-	],
-	[
-		633,
-		207,
-		.7
-	],
-	[
-		679,
-		195,
-		.87
-	],
-	[
-		761,
-		91,
-		.54
-	],
-	[
-		828,
-		87,
-		1.06
-	],
-	[
-		876,
-		115,
-		.53
-	],
-	[
-		930,
-		162,
-		1.02
-	],
-	[
-		922,
-		241,
-		.81
-	],
-	[
-		767,
-		244,
-		.48
-	],
-	[
-		673,
-		325,
-		.78
-	],
-	[
-		731,
-		313,
-		.91
-	],
-	[
-		781,
-		339,
-		.58
-	],
-	[
-		635,
-		363,
-		.48
-	],
-	[
-		699,
-		493,
-		.79
-	],
-	[
-		618,
-		508,
-		1.02
-	],
-	[
-		547,
-		517,
-		.47
-	],
-	[
-		492,
-		359,
-		.39
-	],
-	[
-		421,
-		361,
-		.79
-	],
-	[
-		349,
-		331,
-		.79
-	],
-	[
-		292,
-		365,
-		.94
-	],
-	[
-		249,
-		333,
-		.47
-	],
-	[
-		256,
-		515,
-		.75
-	],
-	[
-		183,
-		477,
-		.73
-	],
-	[
-		120,
-		446,
-		.45
-	],
-	[
-		69,
-		372,
-		.85
-	],
-	[
-		87,
-		310,
-		.66
-	],
-	[
-		58,
-		249,
-		.82
-	],
-	[
-		64,
-		182,
-		.68
-	],
-	[
-		248,
-		232,
-		.61
-	],
-	[
-		296,
-		209,
-		.65
-	],
-	[
-		347,
-		182,
-		.58
-	],
-	[
-		206,
-		72,
-		.8
-	],
-	[
-		367,
-		51,
-		.43
-	]
-];
-var ah = Yd().map((e, t) => {
-	let [n, r, i] = ih[t];
-	return {
-		...e,
-		x: n,
-		y: r,
-		s: i * (.84 + .18 * e.z),
-		index: t
-	};
-});
 var oh = (e, t, n, ...r) => {
 	e.beginPath();
 	for (let t = 0; t < r.length; t += 2) e.lineTo(r[t], r[t + 1]);
@@ -9988,82 +9745,6 @@ function sh(e, t, n, r, i, a = 1) {
 }
 function ch(e, t, n, r, i) {
 	e.save(), e.translate(t, n), e.scale(r, r), i(), e.restore();
-}
-function lh(e) {
-	let t = document.createElement("canvas");
-	t.width = Xm, t.height = Zm;
-	let n = t.getContext("2d"), r = n.createImageData(Xm, Zm), i = r.data, a = new Float32Array(Xm * Zm), o = Kd(312);
-	for (let { x: e, y: t, s: n } of ah) {
-		let r = 40 + 78 * n, i = r * .68;
-		for (let n = Math.max(0, Math.floor(t - i)); n <= Math.min(Zm - 1, t + i); n++) {
-			let o = ((n - t) / i) ** 2;
-			for (let t = Math.max(0, Math.floor(e - r)); t <= Math.min(Xm - 1, e + r); t++) {
-				let i = 1 - o - ((t - e) / r) ** 2;
-				i > 0 && (a[n * Xm + t] += i * i);
-			}
-		}
-	}
-	let s = [
-		[
-			6,
-			45,
-			74
-		],
-		[
-			7,
-			71,
-			98
-		],
-		[
-			9,
-			94,
-			118
-		],
-		[
-			11,
-			125,
-			143
-		],
-		[
-			13,
-			153,
-			162
-		],
-		[
-			21,
-			181,
-			181
-		],
-		[
-			60,
-			205,
-			189
-		],
-		[
-			122,
-			228,
-			200
-		]
-	], c = Array.from({ length: Xm }, (e, t) => [Gm(t * .037) * 4 + Gm(t * .213) * 1.4 + Gm(t * .94) * .6, Km(t * .066) * 1.7 + Gm(t * .134)]);
-	for (let e = 0; e < Zm; e++) for (let t = 0; t < Xm; t++) {
-		let n = (t + e * Xm) * 4, r = Math.min(Xm - 1, Math.max(0, Math.round(t + c[e][0] + c[t][1]))), l = Math.min(Zm - 1, Math.max(0, Math.round(e + c[t][0] + c[e][1]))), u = Gm(t * .014 + e * .023) + .57 * Km(e * .049 + Gm(t * .026)) + .25 * Gm(t * .046 - e * .09), d = 1.04 + .78 * Math.min(1, Math.min(t, Xm - t, e, Zm - e) / 68) + .26 * u + 4.15 * a[l * Xm + r] + .035 * (o() - .5), f = Math.max(0, Math.min(6.99, d)), p = Math.floor(f), m = f - p, h = (o() - .5) * 9 + (m < .035 && f > 2 ? 14 : 0);
-		for (let e = 0; e < 3; e++) i[n + e] = s[p][e] + (s[p + 1][e] - s[p][e]) * (.14 + .68 * m) + h;
-		i[n + 3] = 255;
-	}
-	n.putImageData(r, 0, 0), e.drawImage(t, 0, 0);
-	for (let t = 20; t < Xm; t += 48) oh(e, "#d0ffff14", .8, t, 0, t, Zm);
-	for (let t = 16; t < Zm; t += 48) oh(e, "#d0ffff14", .8, 0, t, Xm, t);
-	for (let t = 20; t < Xm; t += 96) for (let n = 16; n < Zm; n += 96) oh(e, "#dafff637", 1, t - 2, n, t + 2, n), oh(e, "#dafff637", 1, t, n - 2, t, n + 2);
-	for (let t = 0; t < 1400; t++) {
-		let n = o() * Xm, r = o() * Zm;
-		J(e, t % 4 ? "#bdf2e82b" : "#07315538", n, r, 1 + o() ** 3 * 7, .3 + o() * .55);
-	}
-	for (let t = 0; t < 46; t++) {
-		let t = o() * Xm, n = o() * Zm;
-		Jm(t - 500) < 163 && Jm(n - 273) < 72 || ch(e, t, n, .55 + o() * .65, () => {
-			for (let t = 0; t < 2; t++) oh(e, "#b4f2e652", 1.4, -10 + t * 6, t * 4, -6 + t * 6, t * 4 - 2, -1 + t * 6, t * 4, 3 + t * 6, t * 4 - 2, 8 + t * 6, t * 4);
-		});
-	}
 }
 function uh(e, t, n, r) {
 	ch(e, t, n, r, () => {
@@ -10084,41 +9765,6 @@ function fh(e, t, n, r) {
 }
 function ph(e, t) {
 	e.save(), e.scale(t % 2 ? -1 : 1, .77 + .55 * Kd(t * 31)()), Z(e, "#214357", "M-43 3L-31-11L-24-28L-8-42L7-43L28-25L36-7L44 2L20 5L15-11L8-19L-3-20L-15-12L-17 3Z"), Z(e, "#47747c", "M-43 3L-31-13L-24-28L-8-42L7-43L28-25L19-23L9-29L-7-24L-22-8L-25 1Z"), Z(e, "#9db2a2", "M-36-6L-24-28L-8-42L0-41L-12-32L-17-20L-23-21Z"), Z(e, "#d9dbb5", "M-24-28L-8-42L7-43L15-36L5-39L-7-36Z"), Z(e, "#0f3747", "M-26 0L-18-18L-7-24L8-24L15-11L7-18L-4-19L-15-10L-17 3Z"), Z(e, "#75987d", "M10-28L24-26L35-9L26-16L23-13Z"), Z(e, "#b9d75f", "M-18-33L-8-43L5-45L13-40L-6-40Z"), oh(e, "#e9ffed", 1.5, -44, 3, -33, 4, -25, 3, -14, 5), oh(e, "#e9ffed", 1.5, 17, 5, 29, 6, 42, 3), uh(e, -24, -14, .42), uh(e, -18, -24, .36), e.restore();
-}
-function mh(e, { x: t, y: n, s: r, seed: i, type: a }) {
-	let o = Kd(i);
-	ch(e, t, n, r, () => {
-		e.scale(.97 + .13 * o(), .92 + .12 * o());
-		let t = new Path2D(), n = 3 + Math.floor(4 * o()), r = Ym * o();
-		for (let e = 0; e < 54; e++) {
-			let i = e * Ym / 54, a = 1 + .13 * Gm(n * i + r) + .056 * Km(9 * i + r) + .09 * o();
-			t.lineTo(42 * Km(i) * a, 17 * Gm(i) * a);
-		}
-		t.closePath();
-		for (let [n, r] of [
-			[28, "#8aeacc33"],
-			[14, "#bbffe45a"],
-			[5, "#f7ffe3d2"]
-		]) e.lineWidth = n, e.strokeStyle = r, e.stroke(t);
-		e.fillStyle = "#e7a969", e.fill(t), e.translate(0, -3), e.fillStyle = "#ffe29c", e.fill(t), J(e, "#fff3b7", -8, -3, 31, 12), e.save(), e.scale(.84, .85), e.translate(-1, -5), e.fillStyle = "#73543c", e.fill(t), e.translate(0, -4), e.fillStyle = "#759d49", e.fill(t), e.translate(-4, -2), e.fillStyle = "#b4cd5f", e.fill(t), e.restore();
-		for (let t = 0; t < 9; t++) {
-			let n = Ym * o(), r = Km(n) * (46 + 11 * o()), i = Gm(n) * (22 + 6 * o());
-			J(e, "#c8ffeaae", r, i, 5, 1.6), !(t % 2) && (Y(e, "#306269", r - 4, i, r - 2, i - 4, r + 2, i - 5, r + 5, i), Y(e, "#a8b5a1", r - 4, i, r - 2, i - 4, r + 2, i - 5, r, i - 2));
-		}
-		if (a === 4) Z(e, "#198894", "M-16 7L-14-22H12L21 8L27 13L18 19L5 20L-19 16Z"), Z(e, "#4bcbbb", "M-19 4Q0-3 21 2L28 14L10 21L-25 16Z"), Z(e, "#aaf2d7", "M-24 7L-8 4L-13 8L2 10L-20 11ZM9 5L23 5L26 11L19 9L22 7Z"), oh(e, "#fffae4", 1.6, -12, 15, -2, 14, 7, 15, 17, 14), oh(e, "#d8fff3", 1.4, -4, 8, 4, 7, 14, 8), ph(e, i);
-		else {
-			let t = a === 3, n = a === 1;
-			for (let r = 0; r < 11; r++) {
-				let i = r * 5.7 - 29;
-				uh(e, i, -5 - 8 * o(), (.47 + .67 * o()) * (1 - Jm(i) / 57) * (t || n ? .75 : a === 2 ? 1.23 : 1));
-			}
-			if (n && (fh(e, 5, -3, i % 5 == 0 ? "#157d94" : "#f24d32"), dh(e, -15, -1, .76, !0)), t) {
-				dh(e, -16, -5, .78, !1), dh(e, 14, -7, .93, !0), dh(e, -2, 1, 1, !0), oh(e, "#6b3e2e", 7, 8, 6, 13, 24, 23, 24), oh(e, "#d29755", 4, 7, 6, 12, 23, 23, 23);
-				for (let t = 0; t < 4; t++) oh(e, "#583c32", 1.5, 5 + t * 1.5, 9 + t * 4, 12 + t * 1.5, 7 + t * 4);
-			}
-			if (uh(e, -24, 0, .52), uh(e, 25, -1, .65), !t && !n) for (let t = 0; t < 4; t++) uh(e, -17 + t * 10, 1, .6 + .35 * o());
-		}
-	});
 }
 function hh(e, t, n) {
 	ch(e, t, n, 1, () => {
@@ -10153,30 +9799,6 @@ function hh(e, t, n) {
 			]
 		]) e.fillText(t, n, r);
 	});
-}
-function gh(e) {
-	for (let t = 0; t < 24; t += 6) {
-		for (let [n, r, i] of [[
-			t,
-			t + 4,
-			!1
-		], [
-			t + 4,
-			t + 6,
-			!0
-		]]) {
-			let t = new Path2D();
-			for (let e = 0; e < 96; e++) t.lineTo(...rh(n + (r - n) * e / 95));
-			let a = (n, r, i = []) => {
-				e.setLineDash(i), e.strokeStyle = n, e.lineWidth = r, e.stroke(t);
-			};
-			i ? (a("#82e2dc88", 13), a("#072746", 11), a("#13345c", 7), a("#7fdcf4", 4.6, [.1, 11])) : (a("#09294060", 6), a("#ffe6a4", 3.8, [8, 9])), e.setLineDash([]);
-		}
-		let n = t + 2.28, [r, i] = rh(n), [a, o] = rh(n + .02);
-		ch(e, r, i, 1, () => {
-			e.rotate(Math.atan2(o - i, a - r)), Y(e, "#11465a", -10, -10, 12, 0, -10, 10, -6, 0), Y(e, "#ffda78", -7, -7, 9, 0, -7, 7, -4, 0);
-		});
-	}
 }
 function _h(e) {
 	for (let [t, n, r] of [
@@ -10323,64 +9945,8 @@ function _h(e) {
 		}
 	});
 }
-var vh;
-function yh(e) {
-	e.lineJoin = "round", e.lineCap = "round", lh(e);
-	for (let t of [
-		0,
-		.22,
-		.49,
-		.74,
-		.93,
-		1.22,
-		1.48,
-		1.72,
-		2.01,
-		2.29,
-		2.59,
-		2.92
-	]) oh(e, "#f1dfab20", .8, 908 - 1150 * Km(t), 467 - 1150 * Gm(t), 908 + 1150 * Km(t), 467 + 1150 * Gm(t));
-	_h(e);
-	for (let t of [...ah].sort((e, t) => e.y - t.y)) mh(e, t);
-	gh(e), hh(e, 908, 467);
-	for (let t = 0; t < 4; t++) e.save(), e.translate(t % 2 ? Xm : 0, t > 1 ? Zm : 0), e.scale(t % 2 ? -1 : 1, t > 1 ? -1 : 1), oh(e, "#f7db9eb0", 1.5, 65, 13, 26, 13, 13, 26, 13, 66), Y(e, $m, 12, 12, 23, 12, 12, 23), e.restore();
-}
-function bh() {
-	if (!vh) {
-		vh = document.createElement("canvas"), vh.width = Xm * Qm, vh.height = Zm * Qm;
-		let e = vh.getContext("2d");
-		e.scale(Qm, Qm), yh(e);
-	}
-	return vh;
-}
 var xh = "<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\">\n <circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#08263c\" stroke=\"#ffde8c\" stroke-width=\"3\"/>\n <circle cx=\"30\" cy=\"30\" r=\"23\" fill=\"#146076\" stroke=\"#86c7ba\" stroke-width=\"1\"/>\n <path d=\"M12 36q12 5 36-4l-8 10H19Z\" fill=\"#fa5235\" stroke=\"#5b2b23\" stroke-width=\"1.5\"/>\n <path d=\"M12 34q18 5 36-4\" stroke=\"#fff3c1\" stroke-width=\"3\" fill=\"none\"/>\n <path d=\"M18 33V22h13l4 11Z\" fill=\"#ffebb1\"/><path d=\"M21 26h4v5h-4zm6 0h3l2 5h-5Z\" fill=\"#17405b\"/>\n <path d=\"M16 22h17\" stroke=\"#ff8b39\" stroke-width=\"3\"/>\n <path d=\"M26 20V11\" stroke=\"#ffdc87\" stroke-width=\"2\"/>\n <path d=\"M27 11l11 3-11 4Z\" fill=\"#ff6341\"/>\n <path d=\"M14 43q4-4 8 0t8 0 8 0 8 0\" fill=\"none\" stroke=\"#a6ffec\" stroke-width=\"2.7\"/>\n</svg>";
 var Th = "<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\">\n <path fill=\"#c6a1ff\" d=\"M17 30C9 2 51 2 43 30Q39 39 47 36Q54 32 49 28Q57 29 54 38Q50 44 42 41Q44 48 50 46Q43 56 36 43Q34 48 39 53Q30 52 30 41Q30 52 21 53Q26 48 24 43Q17 56 10 46Q16 48 18 41Q10 44 6 38Q3 29 11 28Q6 32 13 36Q21 39 17 30Z\"/>\n <path d=\"M18 23l11 5q-8 10-11-5m24 0L31 28q8 10 11-5\" fill=\"#38153b\"/>\n <path d=\"M21 26l6 3q-5 5-6-3m18 0l-6 3q5 5 6-3\" fill=\"#ff7d48\"/>\n <path d=\"M21 19q2-6 10-6\" stroke=\"#ffe9ff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>";
-var Mh = [
-	[411, 117],
-	[486, 72],
-	[603, 106],
-	[713, 84],
-	[812, 128],
-	[865, 191],
-	[764, 249],
-	[823, 316],
-	[906, 383],
-	[801, 465],
-	[670, 438],
-	[577, 371],
-	[488, 407],
-	[399, 475],
-	[273, 451],
-	[219, 390],
-	[303, 336],
-	[247, 279],
-	[110, 295],
-	[95, 205],
-	[190, 150],
-	[251, 202],
-	[322, 179],
-	[317, 93]
-];
 function Ug(e, t, n, r, i, a, o, s) {
 	let c = il(-1.246, (t.cooler === 1 ? 1.975 : t.cooler ? 1.774 : 1.649) + .164, t.cooler === 1 ? .071 : .215), l = al(e);
 	l.name = "coffee-mug", fl(l, 15283483, 0, 0, 0, .19, .159, .313, 18), fl(l, 16774612, 0, -.121, 0, .166, .164, .045), ml(l, 16776419, 0, .154, 0, .185, .021).rotation.x = V / 2, fl(l, 4399379, 0, .157, 0, .165, .165, .008), G(l, 12216874, -.072, .163, .054, .061, .006, .021), ml(l, 16772540, .198, .008, 0, .103, .032), yl(l);
@@ -12667,4 +12233,4 @@ function yl(e, t = e) {
 }
 export { pele, yl as pintar };
 
-export { el as WebGLRenderer, ci as Scene, ai as Group, Hr as Mesh, ei as PerspectiveCamera, co as OrthographicCamera, Yr as ShaderMaterial, Rt as WebGLRenderTarget, Ft as Texture, Pa as PlaneGeometry, ur as Color, z as Vector3, vn as Matrix4, Ar as BufferGeometry, Sr as Float32BufferAttribute, La as SphereGeometry, pt as Matrix3, V_ as criarBarco, ol as materialBase, P_ as contornoDoBarco, al as grupo, G as bola, fl as cilindro, pl as capsula, ml as aro, hl as tubo, gl as triangulos, $d as nuvemRisco, ef as nuvemFofa, tf as ilha, nf as montanhas, rf as veleiro, Kd as sorteio, P as climaDoJogo, vm as icones, bh as cartaDoMar, rh as rotaDaCarta, xh as barcoDaCarta, Th as polvoDaCarta };
+export { el as WebGLRenderer, ci as Scene, ai as Group, Hr as Mesh, ei as PerspectiveCamera, co as OrthographicCamera, Yr as ShaderMaterial, Rt as WebGLRenderTarget, Ft as Texture, Pa as PlaneGeometry, ur as Color, z as Vector3, vn as Matrix4, Ar as BufferGeometry, Sr as Float32BufferAttribute, La as SphereGeometry, pt as Matrix3, V_ as criarBarco, ol as materialBase, P_ as contornoDoBarco, al as grupo, G as bola, fl as cilindro, pl as capsula, ml as aro, hl as tubo, gl as triangulos, $d as nuvemRisco, ef as nuvemFofa, tf as ilha, nf as montanhas, rf as veleiro, Kd as sorteio, P as climaDoJogo, vm as icones, uh as pinheiroDaCarta, dh as casaDaCarta, fh as farolDaCarta, ph as arcoDaCarta, hh as rosaDaCarta, _h as enfeitesDaCarta, xh as barcoDaCarta, Th as polvoDaCarta };

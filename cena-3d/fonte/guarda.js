@@ -8,7 +8,7 @@ const horaTotal = () => tempo.dia * 24 + tempo.hora;
 function voltaAchados(R) { (R.chaoAPe.achados || []).forEach((A, i) => { const ch = R.id + ":" + i, q = levados.get(ch), falta_ = q !== undefined && horaTotal() - q < GUARDA.volta; if (!falta_) levados.delete(ch); if (A.g) falta_ ? (A.foi = true, A.g.visible = false) : poeNaAreia(A); }); }
 const levouAchado = (A) => { const R = aPe.regiao, i = R.chaoAPe.achados.indexOf(A); if (i >= 0) levados.set(R.id + ":" + i, horaTotal()); guarda(); };
 function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio do pulo, nem atracando
-	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
+	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { mapa: 2, S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;
@@ -28,7 +28,8 @@ function lembra() { // lê e confere: guardado estragado é ignorado, sem travar
 }
 const PEIXES_CONHECIDOS = new Map(CARDUME.flat().map((p) => [p.nome, p]));
 function voltaAoLugar(l) { // depois que a cena está de pé
-	viagem.S = roda(l.S, VOLTA_MAR), viagem.L = min(LEME.limite, max(-LEME.limite, l.L)), bordo.g = l.g, quer.az = cam.az = bordo.g - RUMO_PESCA; if (l.onde === "barco") return; mexeRegioes(12), cena.updateMatrixWorld(true); if (!regiaoAgora.chaoAPe || ![l.x, l.z, l.giro].every(Number.isFinite)) return;
+	if (l.mapa !== 2) { const q = roda(l.S, 6240), i = Math.round(q / 520), R = REGIOES[i % 12]; l.S = R.mx + q - i * 520, l.L += R.mz; } // guardado antigo, de quando o mar era uma volta só
+	viagem.S = max(-MAR.x, min(MAR.x, l.S)), viagem.L = max(-MAR.z, min(MAR.z, l.L)), bordo.g = l.g, quer.az = cam.az = bordo.g - RUMO_PESCA; if (l.onde === "barco") return; mexeRegioes(12), cena.updateMatrixWorld(true); if (!regiaoAgora.chaoAPe || ![l.x, l.z, l.giro].every(Number.isFinite)) return;
 	if ((l.onde === "casa" || l.onde === "porao") && regiaoAgora.chaoAPe.porta) { desce(); l.onde === "casa" ? entraNoLar(l.x, l.z, l.giro) : (entraNoLar(), entraNoPorao(l.x, l.z, l.giro)); } else desce(l.x, l.z, l.giro);
 }
 addEventListener("pagehide", guarda), document.addEventListener("visibilitychange", () => document.hidden && guarda());

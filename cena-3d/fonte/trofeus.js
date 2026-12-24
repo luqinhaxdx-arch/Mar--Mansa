@@ -33,7 +33,7 @@ function moldaTrofeu(m, i, d) { m.com({ luz: d ? .16 : .03 }, () => { const L = 
 // ---------- quando uma conquista sobe de degrau
 const degrauDe = (F) => { const q = F.quanto() + 1e-6; return F.metas.filter((v) => q >= v).length; };
 function mexeTrofeus(dt) {
-	const F = feitos; if ((F.t -= dt) > 0) return; F.t = .5; if (!aPe.ligado && viagem.etapa === "pesca" && regiaoAgora) F.regioes.add(regiaoAgora.id); F.aquario = max(F.aquario, new Set(aquario.peixes.map((p) => p.info.nome).filter((q) => mochila.peixes.has(q))).size);
+	const F = feitos; if ((F.t -= dt) > 0) return; F.t = .5; if (!aPe.ligado && viagem.etapa === "pesca" && !longeDeTudo()) F.regioes.add(regiaoAgora.id); F.aquario = max(F.aquario, new Set(aquario.peixes.map((p) => p.info.nome).filter((q) => mochila.peixes.has(q))).size);
 	FAMILIAS.forEach((f, i) => { const d = degrauDe(f); if (d <= F.degrau[i]) return; bolsa.moedas += PREMIO * (d - F.degrau[i]), F.degrau[i] = d, F.fila = F.fila.filter((k_) => k_ !== i), F.fila.push(i), GUARDA.falta = min(GUARDA.falta, .5); if (F.sala.length < 3 && !F.sala.includes(i)) F.sala.push(i); });
 	if (!F.fila.length || painelAberto() || trocando || lar.troca || bordo.fase || $("recado").classList.contains("vista") || vara.estado === "belisca" || pescaria.e === "morde") return;
 	if (F.fila.length > 2) recado(`${F.fila.length} troféus novos na estante do porão!`), F.fila = []; else { const i = F.fila.shift(); recado(`Troféu de ${TITULO[F.degrau[i]].toLowerCase()}: ${FAMILIAS[i].nome}`); } sente("feliz", 2), F.t = 3;

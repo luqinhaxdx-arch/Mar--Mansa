@@ -27,7 +27,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **12 regiões em 3D**, com os nomes e a ordem do jogo, numa volta que se fecha. Cada uma tem cor de água e paisagem próprias.
 - **Dia inteiro a cada 1 hora**, como no jogo, com as mesmas cores de céu, serras e água. "Tempo acelerado" passa rápido.
 - **Clima** automático (a mesma conta do jogo) ou escolhido: céu limpo, mar agitado, tempestade e neblina.
-- **Barco livre:** acelera, freia, dá ré, vira e encosta nas ilhas sem atravessar. **Viagem pelo mapa:** recolhe a linha, navega com rastro e respingos, chega e lança. Trecho longo passa por um banco de neblina que encurta o caminho.
+- **Barco livre:** acelera, freia, dá ré, vira e encosta nas ilhas sem atravessar. **Viagem pelo mapa:** recolhe a linha e vai direto até a região, desviando das ilhas. Trecho longo passa por um banco de neblina e corre pelo mesmo caminho.
 - **Filtro por cima da imagem:** brilho nos reflexos da água, no sol e nas luzes da noite (desligado, suave ou forte) e o granulado do jogo de hoje, um pouco mais forte.
 - **Visual Ultra (começa ligado):** texturas e relevo feitos por conta, árvores fractais com folhas recortadas, sombras suaves,
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
@@ -68,6 +68,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `raso.js` | mapa do que é sólido em cada região, para o barco não atravessar |
+| `caminho.js` | acha por onde o barco passa entre as ilhas, de qualquer ponto do mar até a região escolhida |
 | `leme.js` | motor, direção, batida e piloto da viagem |
 | `tripula.js` | o pescador da ilha dentro do barco: banco, cabine e vara apoiada no convés |
 | `vaga.js` | retângulo de luz ao lado do cais, quem está dentro dele e o caminho curto de atracar e sair |
@@ -84,7 +85,8 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `moveisporao.js` | móveis e enfeites do porão |
 | `aquario.js` | o tanque, os peixes nadando, o viveiro do barco e o painel |
 | `icones.js` | desenhos da loja e do baú |
-| `carta.js` | HUD (letreiro de baixo, atalhos do canto) e carta náutica: rota, barco, casa e peixes de cada região |
+| `papel.js` | desenho da carta náutica, feito a partir das ilhas de verdade (cores em `TINTA_DA_TERRA`) |
+| `carta.js` | HUD (letreiro de baixo, atalhos do canto) e a carta viva: onde você está, para onde aponta, sua casa e os peixes de cada região |
 | `moedas.js` | moedas, quanto cada peixe rende e todos os preços (`PRECOS`, aprovados pelo dono) |
 | `baus.js` | os dois baús e o que está guardado |
 | `limpeza.js` | o aquário que suja e a limpeza |
@@ -191,9 +193,11 @@ Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças
 
 **Entrar no barco (futuro):** reaproveitar os passos de `mexeSenta()` (vai, vira, sobe, fica, desce).
 
-**HUD e carta (`carta.js`):** o papel do mapa, a rota, os ícones e o letreiro vêm do jogo original pelo `extrair.mjs`. Atalhos de menu ficam no canto superior direito; botão de ação fica em cima do objeto. Dentro de casa a tela não mostra hora nem clima, nem no mapa: isso é da televisão. `pontoNaCarta(S, L)` diz onde o barco cai no papel.
+**Mapa do mar (`regioes.js`):** o mar é um mapa aberto. `NO_MAR` diz onde fica o meio de cada região (x para o leste, z para o sul) e `MAR` é a beira do mundo, onde a maré segura o barco. Mudar uma região de lugar é mudar dois números: a cena, a carta e as viagens acompanham.
 
-**Barco livre (`leme.js`):** `LEME` guarda força, freio, ré e velocidade máxima. `viagem.S` é o lugar na volta, `viagem.L` é o quanto saiu da rota para o lado e `bordo.g` é o rumo. O casco é medido por círculos (`circulos`) contra o mapa de `raso.js`, feito aos poucos com o desenho das ilhas; ilha nova entra sozinha.
+**HUD e carta (`carta.js` e `papel.js`):** a carta é desenhada sozinha a partir das ilhas: a terra sai do mapa de batida (`raso.js`); árvores, casas, faróis e arcos saem de onde eles estão. Ilha refeita aparece certa no mapa sem desenhar nada à mão. Os ícones vêm do jogo original pelo `extrair.mjs`. Atalhos de menu ficam no canto superior direito; botão de ação fica em cima do objeto. Dentro de casa a tela não mostra hora nem clima, nem no mapa: isso é da televisão. `noPapel(x, z)` diz onde um ponto do mar cai no papel.
+
+**Barco livre (`leme.js`):** `LEME` guarda força, freio, ré e velocidade máxima. `viagem.S` e `viagem.L` são o lugar do barco no mapa do mar e `bordo.g` é o rumo. O casco é medido por círculos (`circulos`) contra o mapa de `raso.js`, feito aos poucos com o desenho das ilhas; ilha nova entra sozinha.
 
 **Botões (`controle.js`):** os números ficam em `BOTOES`, com o jeito padrão (Xbox) e o genérico. Os botões principais foram escolhidos pelo dono: não trocar sem perguntar.
 

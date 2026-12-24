@@ -195,9 +195,9 @@ function sombreiaPerto() {
 		if (perto.alvo?.width !== T) perto.alvo?.dispose(), perto.alvo = new J.WebGLRenderTarget(T, T, { type: 1015, format: 1030, minFilter: 1008, magFilter: 1006, generateMipmaps: true });
 		const [x0, x1, z0, z1] = perto.caixa, L = U.uLuz.value, c = V3((x0 + x1) / 2, 0, (z0 + z1) / 2).applyMatrix4(R.modelo.matrixWorld), k = perto.cam; k.position.copy(L).multiplyScalar(420).add(c), k.lookAt(c), k.updateMatrixWorld(); const inv = k.matrixWorldInverse, l = [1e9, -1e9, 1e9, -1e9];
 		for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [0, 24]) { const p = V3(x, y, z).applyMatrix4(R.modelo.matrixWorld).applyMatrix4(inv); l[0] = min(l[0], p.x), l[1] = max(l[1], p.x), l[2] = min(l[2], p.y), l[3] = max(l[3], p.y); }
-		[k.left, k.right, k.bottom, k.top] = l, k.updateProjectionMatrix(), perto.base.multiplyMatrices(k.projectionMatrix, inv).premultiply(VIES), perto.onde = R.grupo.position.x, perto.feito = chave;
+		[k.left, k.right, k.bottom, k.top] = l, k.updateProjectionMatrix(), perto.base.multiplyMatrices(k.projectionMatrix, inv).premultiply(VIES), perto.onde = R.grupo.position.x, perto.fundo = R.grupo.position.z, perto.feito = chave;
 		U.uPasso.value = 1, U.uSombraPerto.value = null, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(perto.alvo), motor.clear(), motor.render(cena, k), U.uPasso.value = 0;
 	}
-	const d = R.grupo.position.x - perto.onde; U.uSombraPerto.value = perto.alvo.texture, U.uMPerto.value.copy(perto.base).multiply(new J.Matrix4().set(1, 0, 0, -cos(RUMO) * d, 0, 1, 0, 0, 0, 0, 1, sin(RUMO) * d, 0, 0, 0, 1)), U.uPertoOn.value = 1;
+	const d = R.grupo.position.x - perto.onde, e = R.grupo.position.z - perto.fundo; U.uSombraPerto.value = perto.alvo.texture, U.uMPerto.value.copy(perto.base).multiply(new J.Matrix4().set(1, 0, 0, -cos(RUMO) * d - sin(RUMO) * e, 0, 1, 0, 0, 0, 0, 1, sin(RUMO) * d - cos(RUMO) * e, 0, 0, 0, 1)), U.uPertoOn.value = 1;
 	R.luzes.forEach((p, i) => U.uLuzes.value[i].set(...p).applyMatrix4(R.modelo.matrixWorld));
 }

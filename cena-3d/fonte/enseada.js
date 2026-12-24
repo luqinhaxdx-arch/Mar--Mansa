@@ -250,5 +250,5 @@ function enseada(R, o) {
 }
 const ruidoJS = (x, y) => .5 + .25 * sin(x * 2.1 + 1.3 * sin(y * 1.7)) + .25 * sin(y * 2.7 + 1.1 * sin(x * 1.3 + 2));
 function mexeEnseada(R, d) { // de longe, plantas simples; os níveis mais leves também
-	const v = R.verde, fino = abs(d) < 330 && Q.arvores === "fractais"; for (const q of v.fino) q.visible = fino; for (const q of v.simples) q.visible = !fino && !R.longe; for (const q of v.miudo) q.visible = fino && Q.nivel !== "leve" && (Q.nivel !== "medio" || aPe.ligado); for (const q of v.longe) q.visible = !R.longe;
+	const v = R.verde, fino = d < 400 && Q.arvores === "fractais"; for (const q of v.fino) q.visible = fino; for (const q of v.simples) q.visible = !fino && !R.longe; for (const q of v.miudo) q.visible = fino && Q.nivel !== "leve" && (Q.nivel !== "medio" || aPe.ligado); for (const q of v.longe) q.visible = !R.longe;
 }
