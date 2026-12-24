@@ -1,6 +1,6 @@
 # Plano: interior da casa e porão do aquário
 
-Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. O lote 1 foi construído em 24/12/2026. Depois do teste do dono: câmera sempre dentro da casa, sem portas no quarto e no banheiro, móveis de abrir sempre com a frente livre, cômodos e teto maiores com os mesmos móveis. O lote 2 foi construído em 24/12/2026, com mais detalhe nas formas dos móveis; o quadro do maior peixe ficou na parede da televisão. O dono aprovou. O lote 3 foi construído em 24/12/2026, junto com a rotina. O dono testou, gostou e pediu ajustes, feitos no mesmo dia (espelho que reflete, pia, um bule por caneca, botão em cima do objeto, menus na setinha). O lote 4 (porão e aquário) foi construído em 24/12/2026 e espera o teste do dono; o aumento do aquário está de graça só para testar, e o preço espera o sim dele.
+Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. O lote 1 foi construído em 24/12/2026. Depois do teste do dono: câmera sempre dentro da casa, sem portas no quarto e no banheiro, móveis de abrir sempre com a frente livre, cômodos e teto maiores com os mesmos móveis. O lote 2 foi construído em 24/12/2026, com mais detalhe nas formas dos móveis; o quadro do maior peixe ficou na parede da televisão. O dono aprovou. O lote 3 foi construído em 24/12/2026, junto com a rotina. O dono testou, gostou e pediu ajustes, feitos no mesmo dia (espelho que reflete, pia, um bule por caneca, botão em cima do objeto, menus na setinha). O lote 4 (porão e aquário) foi construído em 24/12/2026 e o dono gostou de primeira; o aumento do aquário está de graça só para testar, e o preço espera o sim dele.
 
 ## O que o dono definiu
 - A casa é um cenário separado. Perto da porta aparece "Entrar na casa", o botão A abre e a tela de carregamento leva para dentro. Descer para o porão tem outro carregamento.
@@ -35,6 +35,9 @@ Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugest
 - **Quantos peixes:** nada de 300 como no jogo anterior. Por enquanto, cerca de 100 peixes de modelagem única, começando pelo Mar Aberto; quantos por região será pensado junto com o dono. Cada um tem variações (albino, colorido e outras) feitas só com textura, sem remodelar. Os modelos saem em lotes, quando chegar a hora, talvez no Blender.
 
 - **Rotina (pedido depois do lote 2):** coisas simples do dia para um jogo calmo: fazer café, comer maçã ou banana. O copinho sai da cozinha; se ele levar café para o barco, fica lá para tomar. Também dá para tomar no sofá ou lá fora. Não deve virar mecânica pesada.
+
+- **Baús que funcionam (depois do lote 4):** o do pé da cama e o do porão abrem com animação e viram inventário, para guardar colecionáveis e itens.
+- **Aquário que suja (depois do lote 4):** suja com o tempo e precisa ser limpo pagando moedas. Quanto maior o aquário, mais cara a limpeza. Valores e ritmo só com o sim do dono; depende de existir moeda na cena 3D.
 
 ## Como resolver (o dono liberou o plano)
 - **Troféus no porão**, numa estante de madeira com luz. O porão cresce com o aquário, então sobra parede. Na sala fica uma prateleira pequena com três troféus que o jogador escolhe para exibir.
