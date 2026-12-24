@@ -15095,7 +15095,7 @@ function arrumaBoia(t, dt, naAgua) {
 	const p = pescaria, u = p.dur ? min(1, p.t / p.dur) : 0; if (p.e === "morde") boia.position.y -= .12 + .11 * abs(sin(p.t * 12)); else if (p.e === "espera") boia.position.y -= .05 * suave(.965, 1, sin(p.t * 1.7 + 2));
 	else if (p.e === "puxa" && u < .6) { const [sx, sz] = lado_(bordo.g), [fx, fz] = frente(bordo.g), w = .8 * sin(p.t * 5) * (1 - u), v = -1.9 * suave(0, .55, u); boia.position.x += sx * w + fx * v, boia.position.z += sz * w + fz * v, boia.position.y -= .16; }
 	const X = p.peixe; if (!X) { boia.visible = true; return; } if (X.g.parent !== cena) cena.add(X.g); const mostra_ = p.e === "mostra", fora = p.e === "puxa" ? suave(.52, .6, u) : 1, some = mostra_ ? 1 - suave(2.2, 2.65, p.t) : 1, s = 1.95 * tamanhoDe(p.info) * max(.01, fora * some);
-	X.g.visible = fora > .02, X.g.scale.setScalar(s), X.g.position.copy(boia.position), X.g.position.y -= .3 * X.s * s + (mostra_ ? 0 : .02), X.g.rotation.set(0, -bordo.g + .5 * sin(t * 1.4), PI / 2 + .16 * sin(t * (mostra_ ? 3 : 14)) * (mostra_ ? 1 : 1.6)), X.cauda.rotation.y = .55 * sin(t * (mostra_ ? 13 : 24)), X.cx.rotation.y = .14 * sin(t * (mostra_ ? 13 : 24) - 1); boia.visible = !mostra_;
+	X.g.visible = fora > .02, X.g.scale.setScalar(s), X.g.position.copy(boia.position), X.g.position.y -= .3 * X.s * s + .02, X.g.rotation.set(0, -bordo.g + .5 * sin(t * 1.4), PI / 2 + .16 * sin(t * (mostra_ ? 3 : 14)) * (mostra_ ? 1 : 1.6)), X.cauda.rotation.y = .55 * sin(t * (mostra_ ? 13 : 24)), X.cx.rotation.y = .14 * sin(t * (mostra_ ? 13 : 24) - 1); boia.visible = true;
 }
 const tamanhoDe = (i) => i ? i.kg > 9 ? .8 : entre(.72, 1.12, suave(0, 6, i.kg)) : 1;
 
