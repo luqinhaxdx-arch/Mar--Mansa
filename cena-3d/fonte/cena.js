@@ -25,6 +25,7 @@ tela.addEventListener("dblclick", volta);
 const teclas = new Set();
 addEventListener("keydown", (e) => {
 	const k = e.key.toLowerCase(); teclas.add(k);
+	if (lar.troca) return;
 	if (k.startsWith("arrow")) e.preventDefault();
 	if (e.repeat) return;
 	if (k === "p" || k === "escape") { if (k === "escape" && painelAberto()) return voltaMenu(); return poePausa(), void (mando.solta = false); } if (pausado) return;
@@ -75,7 +76,7 @@ function mede() {
 }
 const ponta = V3(), luzB = V3();
 function quadro(t, dt, seco) {
-	const c = seco ? { x: 0, y: 0, ox: 0, oy: 0, gas: 0, freio: 0 } : comandos(dt); pediuLeme.sim = c.gas > .05 || abs(c.x) > .3; const longe_ = viagem.apressa && viagem.etapa === "navega"; trabalha(primeiro || seco || longe_ && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false; if (longe_) viagem.apressa = false; if (!seco && t > 13 && !obra) trabalhaRaso(aPe.ligado ? .8 : 2); if (t > 14 && viagem.etapa === "pesca" && !aPe.ligado && regiaoAgora.modelo && (obra || !faltaRaso(regiaoAgora))) prontaIlha(regiaoAgora, 3);
+	const c = seco ? { x: 0, y: 0, ox: 0, oy: 0, gas: 0, freio: 0 } : comandos(dt); if (!seco) guardaDeVez(dt); if (lar.dentro) return quadroLar(t, dt, seco, c); pediuLeme.sim = c.gas > .05 || abs(c.x) > .3; const longe_ = viagem.apressa && viagem.etapa === "navega"; trabalha(primeiro || seco || longe_ && falta(REGIOES[viagem.alvo]) ? Infinity : 3.5), primeiro = false; if (longe_) viagem.apressa = false; if (!seco && t > 13 && !obra) trabalhaRaso(aPe.ligado ? .8 : 2); if (t > 14 && viagem.etapa === "pesca" && !aPe.ligado && regiaoAgora.modelo && (obra || !faltaRaso(regiaoAgora))) prontaIlha(regiaoAgora, 3);
 	U.uT.value = t, mede(), navega(seco ? 0 : dt), guiaBarco(c, seco ? 0 : dt), mexePescaria(seco ? 0 : dt), passaTempo(dt, seco), mexeRegioes(t), navegaBordo(seco ? 0 : dt), curvaRastro(), mexeVaga(seco ? 0 : dt), molhaTudo(t, dt, seco), mexeCosta(t, dt, seco), aqueceIlha(regiaoAgora), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado, max(viagem.vel, bordo.vel)), flutua(dt), mexeCeu(t);
 	const v = viagem.vel + bordo.vel, [etapa, passo1, naAgua, extra, verga_] = pesca(), lancando = etapa === "cast" && !extra; leme.dentroAntes = leme.dentro; U.uVel.value = v;
 	boiando.position.set(0, fisica.y - .17 + .05 * v, 0), boiando.rotation.set(0, 0, 0);
@@ -136,13 +137,13 @@ let guardado; const filtraOuNao = () => { guardado ? (Object.assign(Q, guardado)
 painelRosto();
 let placa = "";
 function letreiro() {
-	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");
-	$("bPe").hidden = !aPe.ligado, $("bAuto").hidden = aPe.ligado; const chave = txt + aPe.ligado + viagem.etapa + bordo.fase; pinta_mapa(); if (chave === placa) return; placa = chave; const [a, b, c] = txt.split("|"); $("lugar").textContent = a, $("quando").textContent = b, $("dica").textContent = c;
-	for (const b of $("rota").children) b.toggleAttribute("aria-current", +b.dataset.r === regiaoAgora.id), b.disabled = viagem.etapa !== "pesca" || aPe.ligado || !!bordo.fase; $("avisoMapa").textContent = aPe.ligado ? "Entre no barco para viajar." : viagem.etapa === "pesca" ? "" : "O barco já está a caminho.";
+	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = lar.dentro ? [lar.regiao.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, LAR.comodos[lar.comodo].nome].join("|") : [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");
+	$("bPe").hidden = !aPe.ligado || lar.dentro, $("bAuto").hidden = aPe.ligado; const chave = txt + aPe.ligado + viagem.etapa + bordo.fase; pinta_mapa(); if (chave === placa) return; placa = chave; const [a, b, c] = txt.split("|"); $("lugar").textContent = a, $("quando").textContent = b, $("dica").textContent = c;
+	for (const b of $("rota").children) b.toggleAttribute("aria-current", +b.dataset.r === regiaoAgora.id), b.disabled = viagem.etapa !== "pesca" || aPe.ligado || !!bordo.fase; $("avisoMapa").textContent = lar.dentro ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : viagem.etapa === "pesca" ? "" : "O barco já está a caminho.";
 }
 function pinta_mapa() { if ($("mapa").hidden) return; const f = viagem.S / VOLTA_MAR * 2 * PI - PI / 2, r = 1 - viagem.L / LEME.limite * .3, b = $("barquinho").style; b.left = 50 + cos(f) * 27 * r + "%", b.top = 50 + sin(f) * 29 * r + "%"; }
 
-aPe.gente = criaPescador(), criaRespingo(), trocaBarco(num("barco", 0)), liga(girar), aplica();
+const lembrado = lembra(); aPe.gente = criaPescador(), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
 if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (pedido.has("lado")) viagem.L = num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= &lado= &rumo= põem o barco num ponto certo
@@ -150,6 +151,7 @@ if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (p
 	const t = num("t", 12); mexeRegioes(t), passaTempo(0, true), acertaOndas(t, U.uVi.value.x, U.uVi.value.z, tempo.agitado), fisica.y = altura(0, 0); for (let i = 0; i < 90; i++) flutua(1 / 60);
 	if (pedido.has("indo")) { viagem.S = roda(viagem.S - PASSO, VOLTA_MAR), mexeRegioes(12), viaja(roda(Math.round(num("r", 0)), 12)); for (let i = 0, n = num("indo", 5) * 60; i < n; i++) navega(1 / 60), guiaBarco({ x: 0, gas: 0, freio: 0 }, 1 / 60), flutua(1 / 60), segueBarco(1 / 60); camVel = viagem.vel, cam.az = quer.az, cam.el = quer.el; }
 }
+if (lembrado?.lugar) voltaAoLugar(lembrado.lugar);
 if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U, vara, cata, usaVara, pegaOuGuarda, achaAgua, achadoPerto, cataIsso, varaOcupa, boia, muda, bordo, barcoPerto, entraNoBarco, saiDoBarco, quadro, viagem, tracaRota, pontoDaRota, berco, apressa, boiando, barco: () => barco, cam, quer }; } // ?ape=x,z,giro,câmera para testar num ponto certo
 if (pedido.has("retrato")) $("rosto").hidden = false, aPe.ligado && cameraAPe(1);
 const fps = document.getElementById("fps");
@@ -174,5 +176,6 @@ if (pedido.has("medir")) { // ?medir no endereço: tempo de verdade de cada quad
 { // desenha uma vez tudo que ainda está escondido, para nada ser preparado no meio da viagem
 	const escondidos = []; cena.traverse((o) => { if (o.isMesh && !o.visible) escondidos.push(o), o.visible = true; }); modoFolha(true); motor.compile(cena, camera); motor.setRenderTarget(reflexo), motor.compile(cena, camera), motor.setRenderTarget(null); /* o reflexo na água usa outra versão de cada material */ for (const o of escondidos) o.visible = false;
 }
+if (pedido.has("casa")) { const [x, z, g, az, el] = (pedido.get("casa") || "0,3,180").split(",").map(Number); aPe.ligado || (mexeRegioes(12), cena.updateMatrixWorld(true), desce()), entraNoLar(x, z, g * GRAU), az === undefined || (aPe.az = az * GRAU), el === undefined || (aPe.el = el * GRAU), cameraLar(1); } // ?casa=x,z,giro,câmera,altura abre já lá dentro
 requestAnimationFrame(anda);
 document.body.classList.add("pronto");

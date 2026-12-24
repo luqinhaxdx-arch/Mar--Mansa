@@ -1,6 +1,6 @@
 # Plano: interior da casa e porão do aquário
 
-Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. Nada foi construído: ele pediu para fechar o plano antes.
+Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. O lote 1 foi construído em 24/12/2026.
 
 ## O que o dono definiu
 - A casa é um cenário separado. Perto da porta aparece "Entrar na casa", o botão A abre e a tela de carregamento leva para dentro. Descer para o porão tem outro carregamento.
@@ -32,6 +32,7 @@ Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugest
 - **Quadro do maior peixe**, com cuidado na escala: o maior será o tubarão-baleia.
 
 - **Peixes do aquário são modelos 3D**, os mesmos que ele pesca, nadando de verdade no tanque. Nada de desenho 2D como no jogo anterior. Vale para todos, até o tubarão-baleia. Hoje a cena só tem poucos modelos genéricos, repetidos com cores diferentes; cada espécie precisa ganhar o seu, usado na pesca e no aquário.
+- **Quantos peixes:** nada de 300 como no jogo anterior. Por enquanto, cerca de 100 peixes de modelagem única, começando pelo Mar Aberto; quantos por região será pensado junto com o dono. Cada um tem variações (albino, colorido e outras) feitas só com textura, sem remodelar. Os modelos saem em lotes, quando chegar a hora, talvez no Blender.
 
 ## Como resolver (o dono liberou o plano)
 - **Troféus no porão**, numa estante de madeira com luz. O porão cresce com o aquário, então sobra parede. Na sala fica uma prateleira pequena com três troféus que o jogador escolhe para exibir.

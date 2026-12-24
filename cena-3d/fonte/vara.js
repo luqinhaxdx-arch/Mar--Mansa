@@ -40,7 +40,7 @@ function criaPeixe(i) { // nadando para +x, com 60 cm
 	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); solta(cauda, q); return { g, cx, cauda, s, peso };
 }
 const peixesDoBarco = [], peixeDoTipo = (i) => aPe.ligado ? peixesDele[i] ??= criaPeixe(i) : peixesDoBarco[i] ??= criaPeixe(i);
-// achados: { x, z, tipo, cor } em R.chaoAPe.achados. Voltam para a praia na próxima vez que ele descer do barco
+// achados: { x, z, tipo, cor } em R.chaoAPe.achados. Voltam para a praia um dia do jogo depois (guarda.js)
 const ACHADOS = {
 	estrela(m, c) { for (let i = 0; i < 5; i++) m.em(0, .035, 0, () => { m.em(.12, 0, 0, () => m.bola(.135, .042, .058, c, { n: 7, q: 0 })); for (let j = 0; j < 3; j++) m.em(.06 + j * .065, .036 - j * .006, 0, () => m.bola(.013, .01, .013, "#fff0d4", { n: 4, q: 0 })); }, { ry: i * 1.2566 }); m.em(0, .04, 0, () => m.bola(.075, .045, .075, c, { n: 8, q: 0 })); },
 	concha(m, c) { m.em(0, .02, -.07, () => { for (let i = 0; i < 9; i++) { const a = (i - 4) * .3, l = .235 - .012 * abs(i - 4); m.tubo([[0, .012, 0], [sin(a) * l * .5, .062 - .004 * abs(i - 4), cos(a) * l * .5], [sin(a) * l, .012, cos(a) * l]], (t) => .013 + .027 * t, i % 2 ? c : "#fff1de", 6, { q: 0 }); } m.bola(.06, .03, .035, c, { n: 7, q: 0 }); }); },
@@ -65,7 +65,7 @@ const tonaDagua = (x, z) => { const w = noMundo(x, 0, z), a = aguaEmCima(x, z, 0
 // ---------- onde dá para lançar: para onde a câmera olha, depois para os lados
 // a pé só se pesca da beira da ilha: em cima de tábua (cais, rampa, varanda) a vara fica nas costas
 const naTabua = () => { const y = aPe.mapa ? aPe.mapa.altoDoPiso(aPe.x, aPe.z) : -9; return y > -1 && y >= aPe.mapa.terra.chaoEm(aPe.x, aPe.z); };
-function pegaVara() { if (naTabua()) recado("No cais não dá para pescar. Vá até a beira da ilha"); else if (!achaAgua()) recado("Chegue mais perto da água para pescar"); else muda("pega"); }
+function pegaVara() { if (lar.dentro) recado("Dentro de casa não dá para pescar"); else if (naTabua()) recado("No cais não dá para pescar. Vá até a beira da ilha"); else if (!achaAgua()) recado("Chegue mais perto da água para pescar"); else muda("pega"); }
 function achaAgua() {
 	const M = aPe.mapa, T = M.terra, b = U.uBarco.value; if (aPe.y > k(3.6) || !T || naTabua()) return null;
 	for (const base of [aPe.az + PI, aPe.giro]) for (const o of [0, .22, -.22, .45, -.45, .75, -.75]) {
@@ -83,7 +83,7 @@ function usaVara() {
 	if (V.estado === "belisca") { const nota = notaDe(V.t / V.prazo); voa(anotaNota(nota), nota, boia.position), V.info = sorteiaPescado(nota, true), V.vez++; muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = peixeDoTipo(corpoDoPeixe(V.info)), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
 	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5); }
 }
-function limpaMaos() { const V = vara; V.estado = "costas", V.t = V.tira = V.colo = 0, Object.assign(V.v, POSES.segura, { abre: 0 }), V.alvo = V.mira = V.agua = null; for (const p of peixesDele) if (p) p.g.visible = false; V.peixe = null, uForcaAnel.value = 0, uGotaT.value = 9; cata.A = null; for (const A of aPe.regiao?.chaoAPe.achados || []) A.g && poeNaAreia(A); convidaVara(); }
+function limpaMaos() { const V = vara; V.estado = "costas", V.t = V.tira = V.colo = 0, Object.assign(V.v, POSES.segura, { abre: 0 }), V.alvo = V.mira = V.agua = null; for (const p of peixesDele) if (p) p.g.visible = false; V.peixe = null, uForcaAnel.value = 0, uGotaT.value = 9; cata.A = null; aPe.regiao?.chaoAPe.achados && voltaAchados(aPe.regiao); convidaVara(); }
 const humorDaVara = () => ({ arma: "concentrado", lanca: "esforco", belisca: "surpreso", fisga: "esforco", briga: "esforco", puxa: "surpreso", mostra: "feliz" })[vara.estado] || (vara.estado === "espera" ? roda(vara.t, 13) < 8 ? "concentrado" : "tranquilo" : null);
 
 // ---------- quem manda nos pés durante a pesca: ele fica plantado e vira para o lado certo
@@ -165,7 +165,7 @@ function mexeCata(t, dt) {
 	C.baixa = -.34 * desce_; G.tronco.rotation.x += .86 * desce_ - .05 * ver, G.cabeca.rotation.x -= .3 * desce_ + .1 * ver, G.cabeca.rotation.y += .3 * ver;
 	G.raiz.updateWorldMatrix(true, true); const chao_ = G.tronco.worldToLocal(noMundo(A.x, A.y + k(.09), A.z)), alto_ = V3(.8, 1.24, .4), bolso = V3(.26, .42, .42), w1 = suave(.6, 1.1, u), mao = u < .6 ? chao_ : V3(entre(entre(chao_.x, alto_.x, w1), bolso.x, guarda), entre(entre(chao_.y, alto_.y, w1), bolso.y, guarda), entre(entre(chao_.z, alto_.z, w1), bolso.z, guarda) + .18 * sin(PI * w1) * (1 - guarda));
 	levaMao(G.bracos[0], mao, V3(1, -.4, -.5), suave(.05, .4, u) * (1 - suave(2.6, 2.85, u)), .3);
-	if (u > .56 && !A.foi) A.foi = true, mochila.conchas[A.tipo]++, mostraMochila(), G.raiz.add(A.g); if (A.foi && u <= 2.7) { G.raiz.updateWorldMatrix(true, true); const m = G.raiz.worldToLocal(G.bracos[0][1].localToWorld(V3(0, -.36, .13))); A.g.position.copy(m), A.g.rotation.set(entre(0, 1.1, w1), entre(A.x * 5, .4 + .5 * sin(t * 1.6), w1), 0), A.g.scale.setScalar(max(.01, entre(1, 1.7, ver) * (1 - suave(.55, 1, guarda)))); }
+	if (u > .56 && !A.foi) A.foi = true, mochila.conchas[A.tipo]++, mostraMochila(), levouAchado(A), G.raiz.add(A.g); if (A.foi && u <= 2.7) { G.raiz.updateWorldMatrix(true, true); const m = G.raiz.worldToLocal(G.bracos[0][1].localToWorld(V3(0, -.36, .13))); A.g.position.copy(m), A.g.rotation.set(entre(0, 1.1, w1), entre(A.x * 5, .4 + .5 * sin(t * 1.6), w1), 0), A.g.scale.setScalar(max(.01, entre(1, 1.7, ver) * (1 - suave(.55, 1, guarda)))); }
 	if (u > 1 && u - dt <= 1) sente("feliz", 1.5); if (u > 2.85) A.g.visible = false, C.A = null;
 }
 

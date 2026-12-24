@@ -67,7 +67,7 @@ function andar(t, dt, c) { aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, m
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
 		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
 	}
-	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { const P = varaOcupa() || cata.A ? null : assentoPerto(), C = achadoPerto(); convida(C && (!P || C.d < k(1)) ? C : P || barcoPerto()), olhaAgua(dt), convidaVara(); }
+	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { const P = varaOcupa() || cata.A ? null : assentoPerto(), C = achadoPerto(); const Pt = portaPerto(); convida(C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto()), olhaAgua(dt), convidaVara(); }
 }
 // anda, corre, pula e cai. (dx, dz) = para onde, de 0 a 1 de força
 function caminha(dx, dz, corre, dt) {
@@ -94,11 +94,12 @@ function caminha(dx, dz, corre, dt) {
 }
 const tetoEm = (M) => { const r = k(JEITO.raio) * .8; let y = 99; for (let i = floor((aPe.x - r - M.x0) / CELULA); i <= (aPe.x + r - M.x0) / CELULA; i++) for (let j = floor((aPe.z - r - M.z0) / CELULA); j <= (aPe.z + r - M.z0) / CELULA; j++) if (i >= 0 && j >= 0 && i < M.nx && j < M.nz) y = min(y, M.teto[i * M.nz + j]); return y; };
 // tecla E: levanta, senta no banco mais perto ou volta para o barco
-function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (cata.A) return; if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto) senta(aPe.perto); else trocaDeModo(); }
+function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (cata.A) return; if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
 function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && S.t < 5 ? "Levantar" : "" : P ? P.txt ?? (P.achado ? "Pegar" : "Sentar") : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
 function livreAte(p, az, el, cheio) {
+	if (lar.dentro) return livreNoLar(p, az, el, cheio);
 	const M = aPe.mapa, folga = k(.45), casa = paredeDoBarco(), paredes = casa ? [...M.volumes, casa] : M.volumes, ce = cos(el), d = [sin(az) * ce, sin(el), cos(az) * ce];
 	const bate = (x, y, z) => { if (y < M.alturaEm(x, z) + folga && y < M.terra.chaoEm(x, z) + folga + 2.2 || y < k(.6)) return true; for (const v of paredes) { const u = x - v.x, w = z - v.z; if (y > v.y1 + folga || y < v.y0) continue; if (v.r) { if (Math.hypot(u, w) < v.r + folga) return true; continue; } const c = cos(v.giro), s = sin(v.giro); if (abs(c * u - s * w) < v.w + folga && abs(s * u + c * w) < v.d + folga) return true; } return false; };
 	for (let q = k(.6); q <= cheio; q += .08) if (bate(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q)) return max(k(JEITO.cam.menor), q - .08); return cheio;
@@ -127,13 +128,13 @@ function embarca() {
 	if (!aPe.ligado) return; aPe.ligado = false, aPe.senta = null, convida(null), limpaMaos(), boia.scale.setScalar(1), mostraDePerto(aPe.regiao, false), bordo.perto = false, U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, saiDaVaga(), camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
 }
 let trocando = false;
-function trocaDeModo() { // do barco ou do lado dele, vai com movimento; de longe, atalho: escurece, troca e clareia
+function trocaDeModo() { if (lar.dentro) return; // do barco ou do lado dele, vai com movimento; de longe, atalho: escurece, troca e clareia
 	if (bordo.rota) return apressa(); if (bordo.fase) return; if (!aPe.ligado) return saiDoBarco(); if (!trocando && barcoPerto()) return entraNoBarco();
 	if (trocando || !aPe.ligado && !podeDescer()) return; trocando = true; const v = document.getElementById("veu"); v.classList.add("fechado"); document.activeElement?.blur?.(); if (!aPe.ligado) prendeMouse();
 	setTimeout(() => { aPe.ligado ? embarca() : desce(); setTimeout(() => { v.classList.remove("fechado"), trocando = false; }, 90); }, 280);
 }
 let avisoFim; function avisa() { // a dica de baixo: some sozinha
-	const d = document.querySelector(".dica"), pad = mando.usou === "controle"; d.textContent = aPe.ligado ? pad ? "Analógico anda · RT corre · A pula ou age · LB pega a vara · X lança" : "WASD anda · Shift corre · Espaço pula · V pega a vara · X lança · E senta, pega, entra no barco" : pad ? "RT acelera · LT freia · analógico vira · X lança a linha · B pesca automática" : "W acelera · S freia · A e D viram · X lança a linha · B pesca automática · arraste para girar a câmera";
+	const d = document.querySelector(".dica"), pad = mando.usou === "controle"; d.textContent = lar.dentro ? pad ? "Analógico anda · RT corre · A senta e usa a porta" : "WASD anda · Shift corre · E senta e usa a porta" : aPe.ligado ? pad ? "Analógico anda · RT corre · A pula ou age · LB pega a vara · X lança" : "WASD anda · Shift corre · Espaço pula · V pega a vara · X lança · E senta, pega, entra na casa e no barco" : pad ? "RT acelera · LT freia · analógico vira · X lança a linha · B pesca automática" : "W acelera · S freia · A e D viram · X lança a linha · B pesca automática · arraste para girar a câmera";
 	d.classList.add("vista"), clearTimeout(avisoFim), avisoFim = setTimeout(() => d.classList.remove("vista"), 11000); document.getElementById("bPe").textContent = aPe.ligado ? "Voltar ao barco" : "Andar na ilha";
 }
 function prendeMouse() { if (matchMedia("(pointer:fine)").matches) try { tela.requestPointerLock?.()?.catch?.(() => {}); } catch { } }

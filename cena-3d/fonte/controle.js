@@ -19,7 +19,7 @@ function leControle() { // junta tudo num lugar só e devolve quais botões acab
 const painelAberto = () => PAINEIS.map(([p]) => p).find((p) => !$(p).hidden);
 // o que cada botão faz. Devolve os comandos contínuos deste quadro
 function comandos(dt) {
-	if (comandos.mudo) return { x: 0, y: 0, ox: 0, oy: 0, gas: 0, freio: 0 }; // pausado, só redesenhando
+	if (comandos.mudo || lar.troca) return { x: 0, y: 0, ox: 0, oy: 0, gas: 0, freio: 0 }; // pausado, só redesenhando
 	const n_ = leControle(), aberto = painelAberto(), m = mando, c = { x: 0, y: 0, corre: false, ox: olhar.x, oy: olhar.y, pula: false, gas: 0, freio: 0 }; olhar.x = olhar.y = 0;
 	if (n_.STA) return poePausa(), c; if (aberto) { navegaMenu(n_, dt); if (n_.SEL) abre(aberto === "mapa" ? undefined : "mapa"); if (n_.Y && !pausado) abre(aberto === "mochila" ? undefined : "mochila"); if (n_.B) voltaMenu(); if (!painelAberto()) m.solta = true; }
 	else if (!m.solta) { if (n_.SEL) abre("mapa"), focaMenu(); if (n_.Y) abre("mochila"), focaMenu(); if (n_.B) trocaAuto(); if (n_.X) usaLinha(); if (n_.LB) pegaOuGuarda(); if (n_.A) !aPe.ligado || temConvite() ? acao() : c.pula = true; }
@@ -49,7 +49,7 @@ function rotulos() {
 	for (const k_ of document.querySelectorAll("kbd[data-c]")) k_.textContent = tecla(k_.dataset.t, k_.dataset.c); avisa();
 }
 
-// ---------- mochila: o que ele pescou, catou e carrega. Só desta visita, nada é salvo
+// ---------- mochila: o que ele pescou, catou e carrega. guarda.js é quem salva
 function mostraMochila() {
 	const m = mochila, L = [...m.peixes.values()].sort((a, b) => b.raro - a.raro || b.kg - a.kg), item = (cor, nome, det, n_) => `<li style="--cor:${cor}"><i></i><b>${nome}</b><span>${det}</span><em>${n_}</em></li>`, c = m.conchas;
 	$("mPeixes").innerHTML = L.length ? L.map((p) => item(COR_RARO[p.raro], p.nome, `${RARO[p.raro]} · maior ${pesoTxt(p.kg)}`, "×" + p.n)).join("") : `<p>Nenhum peixe ainda. Lance a linha para começar.</p>`;

@@ -1,7 +1,7 @@
 # Maré Mansa 3D: Mar Aberto (etapas 1 e 2)
 
 **Para testar:** dois cliques em `ABRIR-CENA-3D.html` (Chrome ou Edge). Não precisa de internet nem de instalar nada.
-A cena não lê nem grava o save do jogo.
+A cena lembra mochila, conchas, hora, barco e lugar, só neste navegador e com nome próprio. O save do jogo de hoje não é lido nem tocado. "Começar do zero", na Pausa, apaga.
 
 | Para | Controle | Teclado e mouse |
 |---|---|---|
@@ -14,7 +14,7 @@ A cena não lê nem grava o save do jogo.
 | mochila | Y | Y ou I |
 | mapa | Select | M |
 | pausa | Start | P ou Esc |
-| ação que aparece na tela (atracar, entrar no barco, sentar, pegar) | A | E |
+| ação que aparece na tela (atracar, entrar no barco ou na casa, sentar, pegar) | A | E |
 | pular | A | Espaço |
 | correr | RT ou L3 | Shift |
 | pegar ou guardar a vara a pé | LB | V |
@@ -32,8 +32,8 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Visual Ultra (começa ligado):** texturas e relevo feitos por conta, árvores fractais com folhas recortadas, sombras suaves,
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
-- **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais. A mochila guarda só o que foi pescado desde que a cena abriu.
-- **Não tem (é das próximas etapas):** som, loja, moedas, save, pets, bichos visitantes e lendas.
+- **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais.
+- **Não tem (é das próximas etapas):** som, loja, moedas, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
 
@@ -70,6 +70,8 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `vida.js` | gaivotas, chuva e respingos |
 | `particulas.js` | fumaça, respingos, cachoeira, folhas, vaga-lumes, faíscas e poeira de luz |
 | `filtro.js` | brilho (bloom) e granulado; cada sombreador marca no canal alfa o quanto o ponto brilha |
+| `casa.js` | a casa por dentro: cômodos, móveis, luz, câmera, porta e tela de carregamento |
+| `guarda.js` | salvar e lembrar |
 | `cena.js` | câmera, quadro a quadro, mapa e botões |
 | `pintura.js` | guarda cor e direção das superfícies do barco para a luz ao vivo |
 | `modelo.html` | a página e os botões |
@@ -141,7 +143,13 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Vaga (`vaga.js`), a marca padrão de todo ponto no mar com missão ou parada:** a luz é pintada na água por `vagaLuz` (`comum.js`), usada em `mar.js` e `costa.js`, com uma cortina clara por cima. Lugar e giro vêm de `R.chaoAPe.vaga` e o tamanho vem do barco em uso. `bordo.lado` diz para onde a proa fica (1 mar, -1 areia). Ilha nova precisa deixar a água livre em volta da vaga e um vão na corda do cais.
 
-**Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Eles voltam para a praia quando ele desce do barco de novo.
+**Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Cada um volta para a praia um dia do jogo depois de pego.
+
+**Casa por dentro (`casa.js`):** cenário separado (`lar.cena`), na mesma escala da ilha. Enquanto `lar.dentro` vale, `quadroLar()` desenha o quadro e o mar e as ilhas ficam parados. Cômodos e janelas estão em `LAR`; a porta de fora, em `R.chaoAPe.porta`.
+Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças. Cada parede tem um número (`PAREDES`) e some quando fica entre a câmera e ele; número + 20 é móvel encostado nela. Outro cenário com carregamento usa `trocaCenario(texto, faz)`.
+`?casa=x,z,giro,câmera,altura` abre lá dentro (`?casa` sozinho abre na porta).
+
+**Salvar (`guarda.js`):** grava sozinho a cada 10 segundos, ao pescar, ao pegar concha, ao trocar de cenário e ao fechar. Com qualquer coisa no endereço nada é lido nem gravado, para os testes saírem iguais; `?salvar=nome` usa um guardado à parte. Guardado estragado é ignorado. A escolha dos gráficos ainda não é guardada.
 
 **Boca:** desligada a pedido do dono. Para voltar, `BOCA = true` em `rosto.js`.
 

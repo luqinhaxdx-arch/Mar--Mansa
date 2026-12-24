@@ -88,17 +88,17 @@ const pVolume = new J.ShaderMaterial({
 { const f = pVolume.fragmentShader, [n, m] = nivelInicial === "ultra" ? [30, 40] : [14, 24]; pVolume.fragmentShader = f.replace("PASSOS_N", n).replace("PASSOS_M", m); }
 const pMacia = passe(`void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++) for(int j=0;j<4;j++) c+=texture2D(uDe,vU+(vec2(i,j)-1.5)*uPx.xy*1.25).rgb; gl_FragColor=vec4(c/16.,1.); }`);
 const lente = V3(), solTela = V3();
-function preparaApoio() { // antes da imagem
-	sombreiaIlhas(); if (!apoio.prof) return;
+function preparaApoio(C = cena) { // antes da imagem; C = o cenário que vai aparecer
+	C === cena && sombreiaIlhas(); if (!apoio.prof) return;
 	const h = Math.tan(camera.fov * PI / 360); lente.set(h * camera.aspect, h, 0);
-	motor.setClearColor(0, 0), motor.setRenderTarget(apoio.prof), motor.clear(), U.uPasso.value = 2, camera.layers.set(3), motor.render(cena, camera), U.uPasso.value = 0;
-	cena.overrideMaterial = matProf, camera.layers.set(1), motor.autoClear = false, motor.render(cena, camera), motor.autoClear = true, cena.overrideMaterial = null;
+	motor.setClearColor(0, 0), motor.setRenderTarget(apoio.prof), motor.clear(), U.uPasso.value = 2, camera.layers.set(3), motor.render(C, camera), U.uPasso.value = 0;
+	C.overrideMaterial = matProf, camera.layers.set(1), motor.autoClear = false, motor.render(C, camera), motor.autoClear = true, C.overrideMaterial = null;
 	if (!apoio.ao) return;
 	const m = apoio.prof; pOclusao.uniforms.uLente.value.copy(lente), pOclusao.uniforms.uVista.value.copy(camera.matrixWorldInverse), roda1(pOclusao, m.texture, apoio.ao, m.width, m.height);
 	pAlisa.uniforms.uZ.value = m.texture, roda1(pAlisa, apoio.ao.texture, apoio.ao2, m.width, m.height);
 }
 function iluminaAr(copia) { // depois da imagem, dentro do filtro
-	if (!apoio.vol || !apoio.prof) return null;
+	if (!apoio.vol || !apoio.prof || lar.dentro) return null;
 	const u = pVolume.uniforms; u.uLente.value.copy(lente), u.uMundo.value.copy(camera.matrixWorld);
 	const v = solTela.copy(U.uAstro.value).multiplyScalar(1000).add(camera.position), frente = v.clone().sub(camera.position).dot(camera.getWorldDirection(new J.Vector3())) > 0; v.project(camera);
 	const x = v.x * .5 + .5, y = v.y * .5 + .5, fora = max(0, -x, x - 1, -y, y - 1);
