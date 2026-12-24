@@ -15,7 +15,7 @@ const LAR = {
 	// centro, para que lado ela olha (para dentro), largura, altura e cômodo; mesma conta de janelas da casa por fora
 	janelas: [[-3.6, 1.7, 4.9, 0, -1, 1.3, 1.15, "sala"], [4.2, 1.7, 4.9, 0, -1, 1.3, 1.15, "cozinha"], [-6.5, 1.7, 2.1, 1, 0, 1.25, 1.15, "sala"], [6.5, 1.75, 2, -1, 0, 1.2, 1.1, "cozinha"], [-3, 1.75, -4.9, 0, 1, 1.15, 1.15, "quarto"], [4.2, 2.15, -4.9, 0, 1, .95, .8, "banheiro"]],
 	vista: { sobra: 1.4, longe: 22, perto: .5, porta: 2.75, fora: [3.4, 2.2] }, // janelas vivas: folga em volta do recorte, a que distância fica a paisagem e as medidas da casa por fora
-	quadro: [-3.4, 2.56, 1.26], conchas: [-1.15, 1.45, -.17], relogio: [-6.5, 2.35, 3.5]
+	quadro: [-3.4, 2.56, 1.26], conchas: [-1.15, 1.12, -.17], relogio: [-6.5, 2.35, 3.5]
 };
 // paredes de dentro: eixo em que corre, linha do meio, de onde até onde vai e o vão [centro, largura, altura]
 const DIVISAS = { quarto: ["z", 0, -4.9, -.32, [-2.2, 1.42, 2.45]], banheiro: ["z", 1.94, -4.9, -.9, [-2.3, 1.42, 2.45]], cozinha: ["z", 1.94, -.9, 4.9, [1.9, 2.3, 2.55]], tv: ["x", -.4, -6.5, .08], fogao: ["x", -.9, 1.94, 6.5], passagem: ["x", -.4, .08, 1.86, [.97, 1.78, 2.55]] };

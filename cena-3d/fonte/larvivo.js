@@ -35,7 +35,7 @@ function mexeVistas(t, dt, seco) { // com a câmera já no lugar; as cores de fo
 }
 
 // ---------- espelho do banheiro: a casa vista do outro lado do vidro, no recorte exato dele. Só é pintado quando aparece na tela
-const ESPELHO = [2.95, 1.56, -4.812, .76, 1.04], reflete = { cam: new J.PerspectiveCamera(), alvo: null, conta: 0, visto: false, uTex: { value: null }, uTem: { value: 0 } }, TAM_ESPELHO = { leve: [200, 256, 2], medio: [320, 416, 1], alto: [448, 584, 1], ultra: [640, 832, 1] };
+const ESPELHO = [2.95, 1.42, -4.812, .76, 1.04], reflete = { cam: new J.PerspectiveCamera(), alvo: null, conta: 0, visto: false, uTex: { value: null }, uTem: { value: 0 } }, TAM_ESPELHO = { leve: [200, 256, 2], medio: [320, 416, 1], alto: [448, 584, 1], ultra: [640, 832, 1] };
 function criaEspelho(G) {
 	const [x, y, z, w, h] = ESPELHO, P = [x, y, z], I = []; for (let i = 0; i < 40; i++) { const a = i / 40 * 2 * PI; P.push(x + cos(a) * w / 2, y + sin(a) * h / 2, z), I.push(0, i + 1, (i + 1) % 40 + 1); }
 	reflete.uTex.value = semReflexo.texture; return reflete.vidro = poe(geometria(P, I), material(`varying vec2 vU; void main(){ vU=(position.xy-vec2(${n(x)},${n(y)}))/vec2(${n(w)},${n(h)}); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,

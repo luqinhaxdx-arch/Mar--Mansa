@@ -161,6 +161,8 @@ Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças
 
 **Espelho (`pintaEspelho()` em `larvivo.js`):** desenha a casa de novo, só no recorte do vidro e só quando ele aparece na tela.
 
+**Alturas da casa:** o ombro dele fica em 0,79 e o braço alcança 0,37 (medidas da casa). O que ele pega deve ficar entre 0,5 e 1,05. `m.baixa(f, …)` desenha um móvel mais baixo sem mudar largura nem fundo.
+
 **Salvar (`guarda.js`):** grava sozinho a cada 10 segundos, ao pescar, ao pegar concha, ao trocar de cenário e ao fechar. Com qualquer coisa no endereço nada é lido nem gravado, para os testes saírem iguais; `?salvar=nome` usa um guardado à parte. Guardado estragado é ignorado. A escolha dos gráficos ainda não é guardada.
 
 **Boca:** desligada a pedido do dono. Para voltar, `BOCA = true` em `rosto.js`.

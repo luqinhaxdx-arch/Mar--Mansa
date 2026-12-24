@@ -10,6 +10,8 @@ function massa(semente = 1) {
 		const a = M, [cy, sy, cx, sx, cz, sz] = [cos(ry), sin(ry), cos(rx), sin(rx), cos(rz), sin(rz)];
 		M = mult(M, [(cy * cz + sy * sx * sz) * s, (-cy * sz + sy * sx * cz) * s, sy * cx * s, x, cx * sz * s, cx * cz * s, -sx * s, y, (-sy * cz + cy * sx * sz) * s, (sy * sz + cy * sx * cz) * s, cy * cx * s, z]); faz(); M = a;
 	};
+	// baixa: o que "faz" desenhar fica mais baixo, medido do chão, sem mudar largura nem fundo
+	const baixa = (f, faz) => { const a = P.length; faz(); for (let i = a; i < P.length; i += 3) { P[i + 1] *= f; const y = N[i + 1] / f, l = Math.hypot(N[i], y, N[i + 2]) || 1; N[i] /= l, N[i + 1] = y / l, N[i + 2] /= l; } };
 	const com = (o, faz) => { const a = est; est = { ...est, ...o }; faz(); est = a; };
 	const cor = (c, q = 0) => { const b = typeof c === "string" ? tinta(c) : c, m = 1 + (r() - .5) * 2 * q; return [b[0] * m, b[1] * m * (1 + (r() - .5) * q * .5), b[2] * m]; };
 	const v = (p, n, c, ve = est.vento) => {
@@ -61,7 +63,7 @@ function massa(semente = 1) {
 	const finge = (faz) => { const L = [P, N, C, X, I], n = L.map((a) => a.length); faz(), L.forEach((a, i) => a.length = n[i]); }; // gasta o mesmo sorteio sem desenhar: o resto da ilha não muda de cor nem de forma
 	// marca um lugar de sentar: topo da tábua, frente para +z, folga para os lados
 	const assentos = [], assento = (x, y, z, folga = [0, 0], jeito = {}) => assentos.push({ x: M[0] * x + M[1] * y + M[2] * z + M[3], y: M[4] * x + M[5] * y + M[6] * z + M[7], z: M[8] * x + M[9] * y + M[10] * z + M[11], giro: Math.atan2(M[2], M[10]), folga, ...jeito });
-	return { P, N, C, X, I, assentos, assento, r, vai, finge, em, com, cor, v, f3, f4, bloco, torno, tubo, vara, aro, bola, pedra, pano, recorte, geo };
+	return { P, N, C, X, I, assentos, assento, r, vai, finge, em, com, baixa, cor, v, f3, f4, bloco, torno, tubo, vara, aro, bola, pedra, pano, recorte, geo };
 }
 const um = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, menos = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], soma3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], ponto3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
