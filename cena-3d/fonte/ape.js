@@ -3,7 +3,7 @@
 // Tudo aqui conta nas medidas da ilha, antes da ESCALA: k(x) passa de metros do pescador para elas.
 const k = (metros) => metros / ESCALA;
 const JEITO = { andar: 3.3, correr: 6.8, raio: .55, alto: PESCADOR.alto, degrau: .66, pisa: .32, cam: { dist: 8.6, el: .2, fov: 48, alvo: 2.7, menor: 2.4 }, mouse: .0024, pulo: 7.1, peso: 25, prepara: .07 };
-const aPe = { ligado: false, regiao: null, mapa: null, gente: null, x: 0, y: 0, z: 0, vx: 0, vz: 0, giro: 0, passo: 0, ritmo: 0, corre: 0, az: 0, el: JEITO.cam.el, dist: 99, parado: 9, pivo: V3(), ar: false, vy: 0, prepara: 0, querPular: 0, senta: null, perto: null };
+const aPe = { ligado: false, regiao: null, mapa: null, gente: null, x: 0, y: 0, z: 0, vx: 0, vz: 0, giro: 0, passo: 0, ritmo: 0, corre: 0, az: 0, lado: 0, el: JEITO.cam.el, dist: 99, parado: 9, pivo: V3(), ar: false, vy: 0, prepara: 0, querPular: 0, senta: null, perto: null };
 
 // ---------- mapa de onde dá para pisar, tirado do próprio desenho da ilha: serve para qualquer ilha que preencha R.chaoAPe
 const CELULA = .1;
@@ -63,7 +63,7 @@ const chaoDele = (M) => { const a = k(.24), s = sin(aPe.giro) * a, q = cos(aPe.g
 const volteia = (a) => roda(a + PI, 2 * PI) - PI;
 function andar(t, dt, c) { aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, max(-.12, aPe.el + c.oy)); aPe.parado = c.ox || c.oy ? 0 : aPe.parado + dt;
 	if (bordo.fase) mexeBordo(c, dt); else if (aPe.senta) mexeSenta(c, dt); else if (cata.A) catando(c, dt); else if (varaOcupa()) pescando(c, dt); else {
-		const s = sin(aPe.az), q = cos(aPe.az), forca = Math.hypot(c.x, c.y); aPe.querPular = c.pula ? .14 : max(0, aPe.querPular - dt); caminha(-s * c.y + q * c.x, -q * c.y - s * c.x, c.corre, dt);
+		const ve = aPe.az + aPe.lado, s = sin(ve), q = cos(ve), forca = Math.hypot(c.x, c.y); aPe.querPular = c.pula ? .14 : max(0, aPe.querPular - dt); caminha(-s * c.y + q * c.x, -q * c.y - s * c.x, c.corre, dt);
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
 		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
 	}

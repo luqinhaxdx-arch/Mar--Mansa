@@ -146,7 +146,7 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 **Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Cada um volta para a praia um dia do jogo depois de pego.
 
 **Casa por dentro (`casa.js`):** cenário separado (`lar.cena`), na mesma escala da ilha. Enquanto `lar.dentro` vale, `quadroLar()` desenha o quadro e o mar e as ilhas ficam parados. Cômodos e janelas estão em `LAR`; a porta de fora, em `R.chaoAPe.porta`.
-Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças. A câmera (`cameraLar()`) nunca sai da casa: encolhe antes das paredes (`DIVISAS`) e dos móveis altos (`ALTOS`) e sobe quando falta espaço. Mudou uma parede ou um móvel alto de lugar, mude também nessas listas. Outro cenário com carregamento usa `trocaCenario(texto, faz)`.
+Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças. A câmera (`cameraLar()`) nunca sai da casa: encolhe antes das paredes (`DIVISAS`) e dos móveis altos (`ALTOS`) desliza para o lado mais aberto (`desvioLivre()`) e sobe quando falta espaço. O tamanho da casa está em `LAR.meio`, `LAR.alto`, `caixa` e `DIVISAS`. Mudou uma parede ou um móvel alto de lugar, mude também nessas listas. Outro cenário com carregamento usa `trocaCenario(texto, faz)`.
 `?casa=x,z,giro,câmera,altura` abre lá dentro (`?casa` sozinho abre na porta).
 
 **Salvar (`guarda.js`):** grava sozinho a cada 10 segundos, ao pescar, ao pegar concha, ao trocar de cenário e ao fechar. Com qualquer coisa no endereço nada é lido nem gravado, para os testes saírem iguais; `?salvar=nome` usa um guardado à parte. Guardado estragado é ignorado. A escolha dos gráficos ainda não é guardada.
