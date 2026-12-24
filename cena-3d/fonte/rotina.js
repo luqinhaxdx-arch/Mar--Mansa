@@ -75,7 +75,7 @@ const PONTOS = [ // onde fica, até que distância chama e o que diz (nada = nã
 	{ id: "cama", marca: [-4.6, .98, -3.5], em: [-4.55, .7, -3.5], r: .95, diz: () => "Dormir" }, { id: "cadeira", marca: [CANTO[0], .95, CANTO[1]], em: [CANTO[0], .6, CANTO[1]], r: .92, diz: () => rotina.cadeira.tem ? null : "Pegar a cadeira" }
 ];
 function pontoPerto() {
-	if (!lar.dentro || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || varaOcupa()) return null; let bom = null, md = 9;
+	if (!lar.dentro || lar.porao || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || varaOcupa()) return null; let bom = null, md = 9;
 	for (const P of PONTOS) { const dx = P.em[0] - aPe.x, dz = P.em[2] - aPe.z, d = Math.hypot(dx, dz); if (d > P.r || abs(volteia(Math.atan2(dx, dz) - aPe.giro)) > 1.35) continue; const txt = P.diz(); if (txt && d < md) md = d, bom = { ponto: P, d, txt }; } return bom;
 }
 function usaPonto(P) {
@@ -108,7 +108,7 @@ function descansoNoBarco() { const e = B.tam / ESCALA; return V3(...LUGAR_BARCO[
 const TORCE = [1.4, 1.05, 1.05]; // quanto ele gira o tronco para alcançar
 function itemProBarco() { const R = rotina; if (!R.item) return; if (R.item.resta || R.item.tipo !== "caneca") R.barco = R.item, R.g = 0; R.item = null, R.gole = R.some = 0, R.chao = null, arrumaCasa(); } // pisou no barco: o café já aparece no lugar dele
 function mexeRotina(t, dt) {
-	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
+	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro && !lar.porao) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
 	if (A) { // inclina e estica o braço até a coisa
 		const antes_ = A.t; A.t += dt; const vai = A.faz === "acende" ? suave(.05, .48, A.t) * (1 - suave(1, 1.5, A.t)) : A.faz === "servir" ? max(suave(0, .5, A.t) * (1 - suave(.55, 1.05, A.t)), suave(2.65, 3.15, A.t) * (1 - suave(3.25, 3.7, A.t))) : suave(.05, .5, A.t) * (1 - suave(.62, 1.1, A.t)), d = Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) * ESCALA; w1 = vai; G.tronco.rotation.x += vai * limita(max(0, d - .72) * .85, .5), G.cabeca.rotation.x -= vai * .12;
 		if (antes_ < A.faz_ && A.t >= A.faz_) A.faz === "servir" ? 0 : aconteceu(A.faz); if (A.t >= A.fim) { if (A.faz === "servir") R.nivel = null; R.A = null; }

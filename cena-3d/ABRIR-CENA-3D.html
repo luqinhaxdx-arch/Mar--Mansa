@@ -54,6 +54,7 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 #previsao b { font: 400 18px/1.2 Paytone, Nunito, sans-serif } #previsao ul { list-style: none; padding: 0; margin-top: 8px; display: flex; gap: 8px } #previsao li { width: 96px; border-radius: 10px 6px; padding: 6px 4px; display: grid; justify-items: center; gap: 2px; text-align: center; color: #fff } #previsao em { font: 400 16px/1.1 Paytone, Nunito, sans-serif } #previsao span { font-size: 13px; font-weight: 800; line-height: 1.1; text-shadow: 0 1px 3px #0d2f4b } #previsao em { text-shadow: 0 1px 3px #0d2f4b } #previsao canvas { width: 62px; height: 62px }
 .painel h3 { font: 800 14px Nunito, sans-serif; opacity: .85; margin: 10px 0 4px } #mochila { max-height: calc(100vh - 212px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e2d3a0 transparent } #mochila ul { list-style: none; padding: 0; display: grid; gap: 5px } #mochila p { font-size: 14px; opacity: .9 }
 #mochila li { display: grid; grid-template-columns: 14px 1fr auto; column-gap: 10px; align-items: center; background: #0a2740; border-radius: 9px 5px; padding: 6px 12px } #mochila li i { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; background: var(--cor) } #mochila li span { grid-column: 2; font-size: 13px; opacity: .85 } #mochila li button { grid-column: 3; grid-row: 1 / span 2 } #mochila li em { grid-column: 3; grid-row: 1 / span 2; font: 400 17px Paytone, Nunito, sans-serif }
+#aquario, #mochila { scrollbar-width: thin; scrollbar-color: #e2d3a0 transparent } #aquario { max-height: calc(100vh - 212px); overflow-y: auto } #aquario ul { list-style: none; padding: 0; display: grid; gap: 5px } #aquario p { font-size: 14px; opacity: .92 } #aquario li, #mViveiro li { display: grid; grid-template-columns: 14px 1fr auto; column-gap: 10px; align-items: center; background: #0a2740; border-radius: 9px 5px; padding: 6px 10px 6px 12px } #aquario li i { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; background: var(--cor) } #aquario li span { grid-column: 2; font-size: 13px; opacity: .85 } #aquario li div, #mochila li div { grid-column: 3; grid-row: 1 / span 2; display: flex; gap: 6px } #aquario li button, #mViveiro li button { padding: 6px 11px; font-size: 13px; border-radius: 9px 5px } #aquario button:disabled { opacity: .5; cursor: default } #aqCresce { margin-top: 14px; border-top: 1px solid #e2d3a033; padding-top: 4px } #aqCresce p { margin-bottom: 8px } #aquario .linha { margin-top: 14px }
 #pausa { left: 50%; right: auto; top: 50%; transform: translate(-50%, -50%); width: 620px; max-height: calc(100vh - 40px); overflow-y: auto; z-index: 3 } #pausa table { width: 100%; border-collapse: collapse; font-size: 14.5px } #pausa th { text-align: left; font-weight: 800; opacity: .75; padding: 2px 8px } #pausa td { padding: 3px 8px; border-top: 1px solid #e2d3a033 } #avisoMapa:empty { display: none } #avisoMapa { margin-top: 8px }
 .no-controle .barra { opacity: 0; pointer-events: none } .barra button { padding: 9px 15px; font-size: 14px } .pausado #mar { filter: brightness(.62) saturate(.8) } .pausado .barra, .pausado #acoes, .pausado .dica, .pausado #anel { opacity: 0; pointer-events: none } .foco { outline: 3px solid #ffdc89; outline-offset: 2px } #bAuto { font-size: 14px }
 #erro { display: none; position: fixed; inset: 0; place-content: center; text-align: center; padding: 24px; font-size: 18px }
@@ -71,7 +72,7 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 <div class="topo"><b>Maré Mansa 3D</b><span>Teste · Mar Aberto</span><div id="fps"></div></div>
 <div class="lugar" aria-live="polite"><b id="lugar"></b><span id="quando"></span><span id="dica"></span></div>
 <section class="painel" id="mapa" aria-label="Mapa do Mar Aberto" hidden><h2>Para onde vamos?</h2><div style="position:relative"><div id="rota"></div><div id="barquinho"></div></div><p id="avisoMapa"></p></section>
-<section class="painel" id="mochila" aria-label="Mochila" hidden><h2>Mochila</h2><p id="mTotal"></p><h3>Peixes</h3><ul id="mPeixes"></ul><h3>Da praia</h3><ul id="mConchas"></ul><h3>Equipamento</h3><ul id="mCoisas"></ul></section>
+<section class="painel" id="mochila" aria-label="Mochila" hidden><h2>Mochila</h2><p id="mTotal"></p><h3 id="mVivConta"></h3><ul id="mViveiro"></ul><h3>Peixes que você já pescou</h3><ul id="mPeixes"></ul><h3>Da praia</h3><ul id="mConchas"></ul><h3>Equipamento</h3><ul id="mCoisas"></ul></section>
 <section class="painel" id="pausa" aria-label="Pausa" hidden><h2>Jogo pausado</h2><div class="linha"><button type="button" id="bContinua">Continuar</button><button type="button" data-abre="mapa">Mapa</button><button type="button" data-abre="mochila">Mochila</button><button type="button" id="bClima" aria-expanded="false">Hora e clima</button><button type="button" id="bGraficos" aria-expanded="false">Gráficos</button><button type="button" id="bBarco">Barco: <span></span></button></div>
 <h2>Extras do teste</h2><div class="linha"><button type="button" id="bTela">Tela cheia</button><button type="button" id="bRosto" aria-expanded="false">Rosto</button><button type="button" id="bNormal">Vista normal</button><button type="button" id="bGirar" aria-pressed="false">Girar sozinho</button><button type="button" id="bZera">Começar do zero</button></div>
 <h2>Comandos</h2><table><tr><th></th><th>Controle</th><th>Teclado</th></tr><tr><td>Andar / virar o barco</td><td>Analógico esquerdo</td><td>WASD</td></tr><tr><td>Girar a câmera</td><td>Analógico direito</td><td>Mouse ou setas</td></tr><tr><td>Acelerar o barco</td><td>RT</td><td>W</td></tr><tr><td>Frear e dar ré</td><td>LT</td><td>S</td></tr><tr><td>Lançar e fisgar</td><td>X</td><td>X ou Espaço</td></tr><tr><td>Pesca automática (só no barco)</td><td>B</td><td>B</td></tr><tr><td>Mochila</td><td>Y</td><td>Y ou I</td></tr><tr><td>Mapa</td><td>Select</td><td>M</td></tr><tr><td>Pausa</td><td>Start</td><td>P ou Esc</td></tr><tr><td>Ação da tela (porta, sentar, pegar, café, dormir)</td><td>A</td><td>E</td></tr><tr><td>Pular</td><td>A</td><td>Espaço</td></tr><tr><td>Correr</td><td>RT ou L3</td><td>Shift</td></tr><tr><td>Pegar ou guardar a vara</td><td>LB</td><td>V</td></tr></table></section>
@@ -82,6 +83,7 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 <section class="painel" id="roupas" aria-label="Guarda-roupa" hidden><h2>Guarda-roupa</h2><p>Escolha uma roupa. Ele troca na hora.</p><div id="lRoupas"></div><div class="linha"><button type="button" data-fecha>Pronto</button></div></section>
 <section class="painel" id="dormir" aria-label="Dormir" hidden><h2>Dormir um pouco?</h2><p id="dormeTxt"></p><p>Só o relógio anda. As moedas não aumentam.</p><div class="linha"><button type="button" id="bDorme">Dormir</button><button type="button" id="bAcordado">Agora não</button></div></section>
 <section class="painel" id="armario" aria-label="Armário da cozinha" hidden><h2>Armário da cozinha</h2><p>Aqui vão ficar as melhorias e o que ele leva nas viagens. Ainda está vazio.</p><h3>Melhorias</h3><ul id="aMelhorias"></ul><h3>Para a viagem</h3><ul id="aViagem"></ul><div class="linha"><button type="button" data-fecha>Fechar</button></div></section>
+<section class="painel" id="aquario" aria-label="Aquário" hidden><h2>Aquário</h2><p id="aqConta"></p><h3>Nadando agora</h3><ul id="aqDentro"></ul><h3 id="aqVivConta"></h3><ul id="aqViveiro"></ul><div id="aqCresce"><h3>Aumentar o aquário</h3><p id="aqCresceTxt"></p><button type="button" id="bCresce">Aumentar</button></div><div class="linha"><button type="button" data-fecha>Pronto</button></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
 <div id="sobre"></div><div id="anel" hidden data-nota="0"><i></i><b>X</b><em></em></div><div id="recado" role="status"></div><div id="cartao"></div><div id="previsao" role="status"></div>
 <div id="segue"></div><div id="acoes"><button id="bAuto" type="button" aria-pressed="false"><kbd>B</kbd> <span>Automática: desligada</span></button><button id="bVara" type="button" hidden><kbd>V</kbd> <span></span></button><button id="bAcao" type="button" hidden><kbd data-t="E" data-c="A">E</kbd> <span></span></button></div>
@@ -12132,7 +12134,7 @@ const U = {
 	// noite, entardecer, tempestade, claridade que falta (o "light" do jogo)
 	uHora: { value: V3() }, uEscuro: { value: 0 }, uAgitado: { value: 0 }, uChuva: { value: 0 }, uNevoa: { value: 0 }, uRaio: { value: V3() }, uForcaAgua: { value: 0 },
 	uSombra: { value: null }, uMSombra: { value: new J.Matrix4() }, uReflexo: { value: null }, uTela: { value: V3(1, 1, 1) },
-	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uMVaga: { value: new J.Matrix4() }, uVaga: { value: [4, 2, 0, 0] }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uBrilha: { value: 0 },
+	uBarco: { value: V3() }, uCasco: { value: V3(0, 2.4, .86) }, uBoia: { value: V3() }, uVel: { value: 0 }, uTrilha: { value: new Float32Array(32) }, uDentro: { value: null }, uMDentro: { value: new J.Matrix4() }, uMBote: { value: new J.Matrix4().makeTranslation(0, -999, 0) }, uMVaga: { value: new J.Matrix4() }, uVaga: { value: [4, 2, 0, 0] }, uLamp: { value: V3() }, uForcaLamp: { value: 0 }, uAguaLuz: { value: [0, 0, 0, 0] }, uBrilha: { value: 0 },
 	// uEspelho: -1 enquanto desenha o reflexo. uPasso: 0 imagem, 1 mapa de sombra das ilhas, 2 profundidade
 	uEspelho: { value: 1 }, uPasso: { value: 0 }, uTexto: { value: 0 }, uRelevoOn: { value: 0 }, uOclusao: { value: 0 }, uSuave: { value: 0 }, uSombraOn: { value: 0 }, uTamSombra: { value: 1024 }, uReflexoBom: { value: 0 },
 	// ondas da praia: [fase, -, -, segundos entre ondas]; uCostaOn: 0 sem costa modelada por perto, 1 visto do barco, 2 a pé
@@ -14048,7 +14050,7 @@ const camSombra = new J.OrthographicCamera(-6, 6, 6, -6, .1, 30);
 camSombra.layers.set(1);
 const VS_PELE = `uniform float uEspelho; varying vec3 vP,vN,vCor; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`;
 J.pele.material = material(VS_PELE, `
-	${GLSL_SOMBRA} uniform vec3 uLuz; uniform float uMolhado; uniform mat4 uCabeca; varying vec3 vP,vN,vCor;
+	${GLSL_SOMBRA} uniform vec3 uLuz; uniform vec4 uAguaLuz; uniform float uMolhado; uniform mat4 uCabeca; varying vec3 vP,vN,vCor;
 	void main(){
 		if(uEspelho<0.&&vP.y<.02) discard;
 		vec3 N=normalize(vN), V=normalize(uCam-vP); if(dot(N,V)<0.) N=-N;
@@ -14064,7 +14066,7 @@ J.pele.material = material(VS_PELE, `
 		c+=${hex("#3fd6c4")}*.09*max(0.,-N.y+.2)*smoothstep(1.4,0.,vP.y);
 		// entardecer, noite (o mesmo véu azul do jogo) e a luz quente do lampião
 		c*=mix(vec3(1.),vec3(1.08,.88,.84),uHora.y*(1.-uHora.z)); c=mix(c,${hex("#132449")},uEscuro*.47);
-		vec3 Lp=uLamp-vP; float dl=dot(Lp,Lp); c+=vCor*${hex("#ffb765")}*uForcaLamp*(.25+.75*max(0.,dot(N,normalize(Lp))))*2.6/(1.+dl*.62);
+		vec3 Lp=uLamp-vP; float dl=dot(Lp,Lp); c+=vCor*${hex("#ffb765")}*uForcaLamp*(.25+.75*max(0.,dot(N,normalize(Lp))))*2.6/(1.+dl*.62); if(uAguaLuz.w>0.){ vec3 a=uAguaLuz.xyz-vP; float q=dot(a,a); c+=(vCor*.75+.05)*vec3(.24,.80,.92)*uAguaLuz.w*max(0.,dot(N,a/sqrt(q))*.8+.2)/(1.+q*.16); } // a luz do aquário
 		c+=${hex("#b3cbff")}*uRaio.x*.12; float mb=uMolhado*.55*smoothstep(-.2,.7,N.y); c=mix(c,pow(max(c,0.),vec3(1.2))*.72,mb)+uCeu[1]*mb*.3*pow(1.-abs(dot(N,V)),3.); c=nevoa(c,length(uCam-vP),vP.y);
 		gl_FragColor=vec4(clamp(c,0.,1.),1.);${FIM}}`, { vertexColors: true });
 J.pele.material.uniforms = { ...U, uEspelho };
@@ -14612,12 +14614,15 @@ function criaVara(tronco) {
 }
 // cor, cor das listras, tamanho e peso: 0 = comum, 1 = enorme (ele se joga para trás, treme e demora mais)
 const PEIXES = [["#3f8fb0", "#2f7394", 1, 0], ["#eda63f", "#d0812c", .92, 0], ["#df6150", "#b9453c", 1.12, 0], ["#4f7f8c", "#355f70", 1.6, 1], ["#5aa66a", "#3f8552", 1.02, 0], ["#8f78c4", "#6f59a6", .96, 0], ["#a9bcc4", "#7f98a5", 1.06, 0]], peixesDele = [];
-function criaPeixe(i) { // nadando para +x, com 60 cm
-	const [c, c2, s, peso] = PEIXES[i], m = massa(90 + i), g = J.grupo(), cx = J.grupo(g); m.em(0, 0, 0, () => {
+// o mesmo desenho serve para a mão, para o barco e para o aquário
+function moldaPeixe(m, i) { const [c, c2, s] = PEIXES[i]; m.em(0, 0, 0, () => {
 		m.bola(.27, .135, .085, c, { n: 12, q: 0, onde: (d) => 1 - .18 * max(0, -d[0]) }), m.em(.03, -.028, 0, () => m.bola(.225, .112, .08, "#f6ead2", { n: 11, q: 0 })); m.em(.18, .035, 0, () => { for (const e of [-1, 1]) m.em(0, 0, e * .054, () => { m.bola(.036, .036, .02, "#fffaf0", { n: 7, q: 0 }), m.em(.006, 0, e * .012, () => m.bola(.02, .022, .014, "#20313a", { n: 6, q: 0 })); }); });
 		for (let k = 0; k < 3; k++) m.em(-.02 - k * .075, .02, 0, () => m.bola(.016, .085 - .014 * k, .086 - .014 * k, c2, { n: 7, q: 0 })); m.recorte([[.1, .1], [.02, .21], [-.1, .19], [-.15, .08]], .022, c2), m.recorte([[.02, -.1], [-.05, -.18], [-.09, -.09]], .02, c2); for (const e of [-1, 1]) m.em(.05, -.03, e * .085, () => m.recorte([[.03, .02], [-.1, .05], [-.12, -.03], [0, -.03]], .014, c2), { ry: -e * .5 });
-	}, { s }); solta(cx, m);
-	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); solta(cauda, q); return { g, cx, cauda, s, peso };
+	}, { s }); }
+function moldaCauda(q, i) { const [, c2, s] = PEIXES[i]; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); }
+function criaPeixe(i) { // nadando para +x, com 60 cm
+	const [, , s, peso] = PEIXES[i], m = massa(90 + i), g = J.grupo(), cx = J.grupo(g); moldaPeixe(m, i), solta(cx, m);
+	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; moldaCauda(q, i), solta(cauda, q); return { g, cx, cauda, s, peso };
 }
 const peixesDoBarco = [], peixeDoTipo = (i) => aPe.ligado ? peixesDele[i] ??= criaPeixe(i) : peixesDoBarco[i] ??= criaPeixe(i);
 // achados: { x, z, tipo, cor } em R.chaoAPe.achados. Voltam para a praia um dia do jogo depois (guarda.js)
@@ -15071,7 +15076,7 @@ function sorteiaPescado(nota, praia) {
 	let s = Math.random() * L.reduce((a, p) => a + P[p.raro] / n[p.raro], 0); const p = L.find((q) => (s -= P[q.raro] / n[q.raro]) < 0) || L[0], teto = min(p.ate, max(p.de * 3, praia ? 9 : 45)); return { ...p, kg: p.de + (teto - p.de) * Math.random() ** (nota === 4 ? 1.05 : 1.6) };
 }
 const pesoTxt = (kg) => kg < 1 ? `${Math.max(1, Math.round(kg * 1000))} g` : `${kg.toFixed(kg < 10 ? 2 : 1).replace(".", ",")} kg`;
-function guardaPeixe(p) { const m = mochila.peixes.get(p.nome) || { ...p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p); mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
+function guardaPeixe(p) { const m = mochila.peixes.get(p.nome) || { ...p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p), poeNoViveiro(p); mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
 const COR_PEIXE = (nome) => { let h = 7; for (const c of nome) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
 const corpoDoPeixe = (p) => p.kg > 9 ? 3 : [0, 1, 2, 4, 5, 6][COR_PEIXE(p.nome) % 6]; // modelo de enfeite: a cor é sempre a mesma para cada espécie
 const anotaNota = (nota) => { nota === 4 ? (pescaria.combo++, mochila.perfeitas++) : pescaria.combo = 0; return FALA[nota] + (nota === 4 && pescaria.combo > 1 ? ` ×${pescaria.combo}` : ""); };
@@ -15186,6 +15191,7 @@ function rotulos() {
 // ---------- mochila: o que ele pescou, catou e carrega. guarda.js é quem salva
 function mostraMochila() {
 	const m = mochila, L = [...m.peixes.values()].sort((a, b) => b.raro - a.raro || b.kg - a.kg), item = (cor, nome, det, n_) => `<li data-foca style="--cor:${cor}"><i></i><b>${nome}</b><span>${det}</span><em>${n_}</em></li>`, c = m.conchas;
+	$("mVivConta").textContent = `Viveiro do barco · ${viveiro.length} de ${CABE_VIVEIRO}`, $("mViveiro").innerHTML = viveiro.map((p, i) => linhaDePeixe(p, botaoMarca(p, i))).reverse().join("") || `<p>Vazio. O que você pescar fica aqui até ir para o aquário.</p>`;
 	$("mPeixes").innerHTML = L.length ? L.map((p) => item(COR_RARO[p.raro], p.nome, `${RARO[p.raro]} · maior ${pesoTxt(p.kg)}`, "×" + p.n)).join("") : `<p>Nenhum peixe ainda. Lance a linha para começar.</p>`;
 	$("mConchas").innerHTML = [["estrela", "Estrela-do-mar", "#e8876a"], ["concha", "Concha", "#f0c48c"], ["buzio", "Búzio", "#e2a56c"]].filter(([k_]) => c[k_]).map(([k_, n_, cor]) => item(cor, n_, "da praia", "×" + c[k_])).join("") || `<p>Nada ainda. As conchas ficam espalhadas pela areia.</p>`;
 	$("mCoisas").innerHTML = item("#e2d3a0", "Vara telescópica", "sempre com você", "") + (rotina.cadeira.tem ? `<li data-foca data-cadeira style="--cor:#4a9aa8"><i></i><b>Cadeira de praia</b><span>${cadeiraAberta() ? "aberta" : "abre em lugar plano"}</span><button type="button" tabindex="-1">${cadeiraAberta() ? "Guardar" : "Abrir"}</button></li>` : "") + item("#c8413b", "Barco " + B.nome, qual ? "com cabine" : "a motor, com lampião", ""); $("mTotal").textContent = m.total ? `${m.total} ${m.total === 1 ? "peixe" : "peixes"} · ${m.perfeitas} ${m.perfeitas === 1 ? "fisgada perfeita" : "fisgadas perfeitas"}` : "";
@@ -15260,7 +15266,7 @@ function andar(t, dt, c) { aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, m
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
 		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
 	}
-	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { mexeCadeira(dt); const P = varaOcupa() || cata.A || rotina.A ? null : assentoPerto(), C = achadoPerto(); const Pt = [portaPerto(), tvPerto(), pontoPerto()].reduce((a, b) => !b || a && a.d <= b.d ? a : b, null); convida(rotina.sono ? PULAR : rotina.A ? null : C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto() || podeGole()), olhaAgua(dt), convidaVara(); }
+	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { mexeCadeira(dt); const P = varaOcupa() || cata.A || rotina.A ? null : assentoPerto(), C = achadoPerto(); const Pt = [portaPerto(), tvPerto(), pontoPerto(), tanquePerto()].reduce((a, b) => !b || a && a.d <= b.d ? a : b, null); convida(rotina.sono ? PULAR : rotina.A ? null : C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto() || podeGole()), olhaAgua(dt), convidaVara(); }
 }
 // anda, corre, pula e cai. (dx, dz) = para onde, de 0 a 1 de força
 function caminha(dx, dz, corre, dt) {
@@ -15287,7 +15293,7 @@ function caminha(dx, dz, corre, dt) {
 }
 const tetoEm = (M) => { const r = k(JEITO.raio) * .8; let y = 99; for (let i = floor((aPe.x - r - M.x0) / CELULA); i <= (aPe.x + r - M.x0) / CELULA; i++) for (let j = floor((aPe.z - r - M.z0) / CELULA); j <= (aPe.z + r - M.z0) / CELULA; j++) if (i >= 0 && j >= 0 && i < M.nx && j < M.nz) y = min(y, M.teto[i * M.nz + j]); return y; };
 // tecla E: levanta, senta no banco mais perto ou volta para o barco
-function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado && aPe.perto?.gole) return daGole(); if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (rotina.sono) return apressaSono(); if (cata.A || rotina.A) return; if (aPe.perto?.gole) return daGole(); if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.ponto) usaPonto(aPe.perto); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
+function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado && aPe.perto?.gole) return daGole(); if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (rotina.sono) return apressaSono(); if (cata.A || rotina.A) return; if (aPe.perto?.gole) return daGole(); if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.ponto) usaPonto(aPe.perto); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto?.tanque) cuidaDoTanque(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
 function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && (P?.gole || P?.sono) ? P.txt : S.fase === "fica" && S.t < 5 && !S.A.cama ? "Levantar" : "" : P ? P.txt ?? (P.achado ? "Pegar" : "Sentar") : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
@@ -15389,7 +15395,7 @@ filtro.forcaGrao = pedido.has("graos") ? +pedido.get("graos") : .06; // no jogo 
 // Usa as medidas da ilha (antes da ESCALA): x para a direita, z positivo para a porta da rua. Os cômodos são as faces de dentro das paredes.
 // Parede, chão e teto levam m.com({ vento: 1 }): são sólidos, nunca somem, e a câmera não passa por eles (solidos()). O resto se desmancha perto da câmera.
 const LAR = {
-	alto: 3.75, rodape: .2, meio: [6.5, 4.9], porta: [0, 4.9], chega: [0, 2.3, PI], // meio: do centro até as paredes de fora
+	alto: 3.75, rodape: .2, meio: [6.5, 4.9], porta: [0, 4.9], porao: [.97, -4.87], chega: [0, 2.3, PI], // porao: a porta que desce; meio: do centro até as paredes de fora
 	cam: { dist: 7.8, alvo: 2.5, el: .3, folga: .18, perto: 1.9, fov: [48, 65] }, // folga: distância da parede; perto: o mínimo até ele, subindo se faltar chão
 	comodos: {
 		sala: { nome: "Sala", caixa: [-6.5, 1.86, -.32, 4.9], cor: "#f5e4c0", luz: [-2.7, 2.95, 2.2] },
@@ -15406,9 +15412,11 @@ const LAR = {
 // paredes de dentro: eixo em que corre, linha do meio, de onde até onde vai e o vão [centro, largura, altura]
 const DIVISAS = { quarto: ["z", 0, -4.9, -.32, [-2.2, 1.42, 2.45]], banheiro: ["z", 1.94, -4.9, -.9, [-2.3, 1.42, 2.45]], cozinha: ["z", 1.94, -.9, 4.9, [1.9, 2.3, 2.55]], tv: ["x", -.4, -6.5, .08], fogao: ["x", -.9, 1.94, 6.5], passagem: ["x", -.4, .08, 1.86, [.97, 1.78, 2.55]] };
 const ALTOS = [[-6.34, -5.26, -.32, .1], [3.99, 4.81, -.82, -.03], [5.3, 6.4, -.82, -.2], [-2.2, -.52, -4.9, -4.15]]; // móveis altos, que também seguram a câmera: estante, geladeira, armário e guarda-roupa
-const lar = { dentro: false, troca: false, pronto: false, obra: null, ilha: null, cena: new J.Scene(), regiao: null, comodo: "sala" };
+Object.assign(LAR, { divisas: DIVISAS, altos: ALTOS });
+// dentro: ele está na casa ou no porão; porao: só no porão. planta e aqui são as medidas e o cenário onde ele está agora; regiao, cena e coisas são sempre os da casa
+const lar = { dentro: false, porao: false, troca: false, pronto: false, obra: null, ilha: null, cena: new J.Scene(), regiao: null, comodo: "sala", planta: LAR, aqui: null };
 const uLar = { uAcesa: { value: 0 }, uDia: { value: 1 }, uCorDia: { value: V3(1, 1, 1) }, uSolLar: { value: V3() }, uFora: { value: V3() }, uVista: { value: null }, uOlho: { value: Array.from({ length: 6 }, () => V3()) }, uTvTela: { value: null }, uTv: { value: V3() }, uCorTv: { value: V3() }, uQuadro: { value: null }, uPonteiros: { value: V3() } }; // uFora: neblina, clarão do raio e tempestade do lado de fora
-const comodoEm = (x, z) => { let bom = "sala", md = 1e9; for (const [n_, { caixa: [a, b, c, d] }] of Object.entries(LAR.comodos)) { const q = max(a - x, x - b, 0) + max(c - z, z - d, 0); if (q < md) md = q, bom = n_; } return bom; };
+const comodoEm = (x, z) => { let bom, md = 1e9; for (const [n_, { caixa: [a, b, c, d] }] of Object.entries(lar.planta.comodos)) { const q = max(a - x, x - b, 0) + max(c - z, z - d, 0); if (q < md) md = q, bom = n_; } return bom; };
 
 // ---------- luz de dentro: claridade que entra por cada janela, sol no chão e, no escuro, as lâmpadas
 const v3 = (l) => `vec3(${l.map(n).join()})`, v4 = (l) => `vec4(${l.map(n).join()})`;
@@ -15480,9 +15488,9 @@ function cascaDaCasa(m) {
 	m.com({ vento: 1 }, () => { for (let i = 0; i < 26; i++) m.em(0, H + .05, (i - 12.5) * .38, () => m.bloco(2 * X + .1, .1, .37, i % 2 ? "#e6c391" : "#dcb680", .02)); for (const x of [-4.9, -1.3, 3.1, 5.2]) m.em(x, H - .08, 0, () => m.bloco(.2, .2, 2 * Z, TOM.ripa, .03)); });
 	// forro por trás de tudo: nenhuma fresta entre as peças mostra o vazio
 	m.com({ vento: 1 }, () => { m.em(0, H + .2, 0, () => m.bloco(2 * X + .5, .1, 2 * Z + .5, TOM.escura, .002)); for (const s of [-1, 1]) m.em(s * (X + .16), H / 2, 0, () => m.bloco(.1, H + .6, 2 * Z + .5, TOM.escura, .002)), m.em(0, H / 2, s * (Z + .16), () => m.bloco(2 * X + .5, H + .6, .1, TOM.escura, .002)); });
-	// portas: a da rua fechada, igual à de fora; quarto e banheiro só têm o vão, sem folha; a do porão, no fim do corredor, trancada
+	// portas: a da rua fechada, igual à de fora; quarto e banheiro só têm o vão, sem folha; a do porão fica no fim do corredor
 	m.com({ vento: 1 }, () => m.em(0, 0, Z + .06, () => folhaDePorta(m, 1.34, 2.38, [TOM.porta, "#63b0bd"], true), { ry: PI }));
-	m.em((xq + xb) / 2, 0, .03 - Z, () => m.com({ vento: 1 }, () => { folhaDePorta(m, 1.1, 2.3, ["#a26a44", "#8f5c3b"]); for (const s of [-1, 1]) m.em(s * .6, 1.18, 0, () => m.bloco(.12, 2.36, .12, TOM.escura, .02)); m.em(0, 2.36, 0, () => m.bloco(1.34, .13, .13, TOM.escura, .02)); m.em(.4, 1.25, .07, () => { m.bloco(.13, .15, .05, TOM.latao, .02), m.em(0, .1, 0, () => m.aro(.045, .014, TOM.ferro, { n: 10, lados: 5 })); }); }));
+	m.em((xq + xb) / 2, 0, .03 - Z, () => m.com({ vento: 1 }, () => { folhaDePorta(m, 1.1, 2.3, ["#a26a44", "#8f5c3b"]); for (const s of [-1, 1]) m.em(s * .6, 1.18, 0, () => m.bloco(.12, 2.36, .12, TOM.escura, .02)); m.em(0, 2.36, 0, () => m.bloco(1.34, .13, .13, TOM.escura, .02)); m.em(0, 1.62, .06, () => { m.bloco(.5, .26, .04, TOM.madeiras[0], .02), m.em(.02, 0, .015, () => peixeDePau(m, .42, TOM.porta, TOM.porta2)); }); }));
 	// janelas, com cortina
 	LAR.janelas.forEach(([x, y, z, nx, nz, w, h, c]) => m.em(x, y, z, () => { janela(m, w, h, { venezianas: false, flores: false }); if (c !== "banheiro") { m.vara([-w * .8, h / 2 + .3, .16], [w * .8, h / 2 + .3, .16], .02, TOM.ripa, 6); for (const s of [-1, 1]) m.pano((u, v) => [s * (w * .78 - u * w * .27), h / 2 + .3 - v * (h + .55), .16 + .035 * sin(u * 16)], 14, 2, c === "quarto" ? "#f1d9a0" : c === "cozinha" ? "#e78a6b" : "#f6efdc"); } }, { ry: Math.atan2(nx, nz) }));
 	paredesDaCasa(m);
@@ -15499,9 +15507,9 @@ const montaLarJa = () => { lar.obra ??= montaLar(); while (!lar.pronto && !lar.o
 
 // ---------- câmera: um braço atrás dele que encolhe antes da parede, como nos jogos em terceira pessoa. Ela nunca sai da casa nem atravessa parede.
 // Onde falta chão, ela sobe e olha por cima do chapéu, com a lente mais aberta; se ele fica parado, ela procura sozinha um lado com espaço.
-const solidos = () => lar.solidos ??= [...Object.values(DIVISAS).flatMap(([eixo, meio, a, b, vao]) => (vao ? [[a, vao[0] - vao[1] / 2], [vao[0] + vao[1] / 2, b]] : [[a, b]]).filter(([u, v]) => v - u > .03).map(([u, v]) => eixo === "x" ? [u, v, meio - .08, meio + .08] : [meio - .08, meio + .08, u, v])), ...ALTOS];
+const solidos = () => lar.planta.solidos ??= [...Object.values(lar.planta.divisas).flatMap(([eixo, meio, a, b, vao]) => (vao ? [[a, vao[0] - vao[1] / 2], [vao[0] + vao[1] / 2, b]] : [[a, b]]).filter(([u, v]) => v - u > .03).map(([u, v]) => eixo === "x" ? [u, v, meio - .08, meio + .08] : [meio - .08, meio + .08, u, v])), ...lar.planta.altos];
 function raioNoLar(x, z, dx, dz, cheio, tudo = solidos()) { // quanto dá para andar em linha reta sem chegar perto de nada sólido
-	const f = LAR.cam.folga, [X, Z] = LAR.meio; let q = cheio; if (dx) q = min(q, ((dx > 0 ? X - f : f - X) - x) / dx); if (dz) q = min(q, ((dz > 0 ? Z - f : f - Z) - z) / dz);
+	const f = lar.planta.cam.folga, [X, Z] = lar.planta.meio; let q = cheio; if (dx) q = min(q, ((dx > 0 ? X - f : f - X) - x) / dx); if (dz) q = min(q, ((dz > 0 ? Z - f : f - Z) - z) / dz);
 	for (const [a, b, c, d] of tudo) {
 		const g = min(f, max(a - x, x - b, c - z, z - d) - .01); if (g < 0) continue; // encostado demais: a folga cede para o braço não começar já preso
 		let t0 = 0, t1 = q; for (const [o, v, i, j] of [[x, dx, a - g, b + g], [z, dz, c - g, d + g]]) { if (abs(v) < 1e-6) { if (o <= i || o >= j) t1 = -1; continue; } const p = (i - o) / v, r = (j - o) / v; t0 = max(t0, min(p, r)), t1 = min(t1, max(p, r)); }
@@ -15509,7 +15517,7 @@ function raioNoLar(x, z, dx, dz, cheio, tudo = solidos()) { // quanto dá para a
 	}
 	return max(0, q);
 }
-const presaNaParede = (x, z) => solidos().some(([a, b, c, d]) => max(a - x, x - b, c - z, z - d) < LAR.cam.folga);
+const presaNaParede = (x, z) => solidos().some(([a, b, c, d]) => max(a - x, x - b, c - z, z - d) < lar.planta.cam.folga);
 // olha também para os lados: encolhe aos poucos antes de uma quina, em vez de dar um tranco
 function chaoLivre(p, az, cheio) { let q = cheio; for (let i = -6; i <= 6; i++) { const a = az + i * .07; q = min(q, raioNoLar(p.x, p.z, sin(a), cos(a), cheio) + abs(i) * .9); } return q; }
 const livreNoLar = (p, az, el, cheio) => { const ce = cos(el); return chaoLivre(p, az, cheio * ce) / ce; };
@@ -15517,42 +15525,45 @@ function ladoLivreNoLar(p, az, quer_) { let bom = az, m = 0; for (let i = 0; i <
 // quando a parede aperta, a câmera desliza para o lado mais aberto em vez de grudar nele; quem gira a câmera continua mandando
 function desvioLivre(p, az, agora) { let bom = 0, m = -9; for (let i = -6; i <= 6; i++) { const d = i * .15, v = chaoLivre(p, az + d, 3) - abs(d) * 1.5 - abs(d - agora) * .25; if (v > m) m = v, bom = d; } return bom; }
 function cameraLar(dt) {
-	const C = LAR.cam, p = aPe.pivo, ja = dt >= 1, vai_ = (v) => ja ? 1 : 1 - exp(-dt * v), naCama_ = !!aPe.senta?.A.cama && aPe.senta.fase !== "vai", retrato = $("rosto").hidden && $("roupas").hidden || aPe.ritmo > .2 ? naCama_ ? .62 : 0 : 1; aPe.retrato = entre(aPe.retrato || 0, retrato, vai_(naCama_ ? 2.2 : 7)); const alvoY = aPe.y + k(entre(C.alvo, 2.3, aPe.retrato)) - .3 * rotina.tomba, cheio = k(entre(C.dist, 4.3, aPe.retrato));
-	p.x = aPe.x, p.z = aPe.z - .3 * rotina.tomba, p.y = ja ? alvoY : entre(p.y, alvoY, vai_(aPe.ar ? 3.5 : 9));
+	const L_ = lar.planta, C = L_.cam, p = aPe.pivo, ja = dt >= 1, vai_ = (v) => ja ? 1 : 1 - exp(-dt * v), naCama_ = !!aPe.senta?.A.cama && aPe.senta.fase !== "vai", retrato = $("rosto").hidden && $("roupas").hidden || aPe.ritmo > .2 ? naCama_ ? .62 : 0 : 1; aPe.retrato = entre(aPe.retrato || 0, retrato, vai_(naCama_ ? 2.2 : 7)); const alvoY = aPe.y + k(entre(C.alvo, 2.3, aPe.retrato)) - .3 * rotina.tomba, cheio = k(entre(C.dist, 4.3, aPe.retrato));
+	p.x = aPe.x, p.z = min(aPe.z - .3 * rotina.tomba, L_.meio[1] - .29), p.y = ja ? alvoY : entre(p.y, alvoY, vai_(aPe.ar ? 3.5 : 9));
 	if (!ja && aPe.ritmo < .2 && aPe.parado > 1 && !aPe.senta && !retrato && chaoLivre(p, aPe.az, 2) < 1.6) { const d = volteia(ladoLivreNoLar(p, aPe.az, 2.4) - aPe.az); aPe.az = volteia(aPe.az + limita(d * 3, 1.3) * dt); }
 	const quer_ = retrato || aPe.senta ? 0 : desvioLivre(p, aPe.az, aPe.lado), girou = ja ? 0 : volteia(aPe.az - aPe.azAntes); let anda_ = ja ? quer_ - aPe.lado : limita((quer_ - aPe.lado) * vai_(4), (1.3 + abs(girou) / max(dt, 1e-4) * .8) * dt); if (girou * (girou + anda_) < 0) anda_ = -girou * .7; // desliza sem disparar e nunca vira contra quem está girando
 	aPe.lado += anda_, aPe.azAntes = aPe.az; const az = aPe.az + aPe.lado, ce = cos(aPe.el), dx = sin(az), dz = cos(az), livre = chaoLivre(p, az, cheio * ce); if (ja || livre >= aPe.dist) aPe.dist = ja ? livre : entre(aPe.dist, livre, vai_(4));
 	else { const t = min(entre(aPe.dist, livre, vai_(16)), raioNoLar(p.x, p.z, dx, dz, cheio, [])); aPe.dist = presaNaParede(p.x + dx * t, p.z + dz * t) ? livre : t; } // encolhe depressa, sem tranco, mas nunca para dentro de uma parede
 	
-	const q = aPe.dist, sobe = max(sin(aPe.el) * (q / ce), Math.sqrt(max(0, C.perto ** 2 - q * q))); let teto = LAR.alto - .32; const c = V3(p.x + dx * q, 0, p.z + dz * q);
-	for (const [eixo, meio, , , vao] of Object.values(DIVISAS)) if (vao) { const [u, v] = eixo === "x" ? [c.x, c.z] : [c.z, c.x]; if (abs(u - vao[0]) < vao[1] / 2 + .1) teto = min(teto, vao[2] - .25 + max(0, abs(v - meio) - .33) * 1.3); } // passa por baixo da verga
-	const y = max(.55, min(teto, p.y + sobe)); aPe.camY = ja ? y : min(teto, entre(aPe.camY, y, vai_(12))); c.y = aPe.camY;
-	const aperto = 1 - suave(.5, 1.7, q), W = lar.regiao.modelo.matrixWorld, lado = $("roupas").hidden || innerWidth < 900 ? 0 : .5 * aPe.retrato, olho = V3(p.x - dx * .9 * aperto + dz * lado, p.y + k(.25) - .2 * aperto, p.z - dz * .9 * aperto - dx * lado).applyMatrix4(W); c.applyMatrix4(W);
+	const q = aPe.dist, sobe = max(sin(aPe.el) * (q / ce), Math.sqrt(max(0, C.perto ** 2 - q * q))); let teto = L_.alto - .32; const c = V3(p.x + dx * q, 0, p.z + dz * q);
+	for (const [eixo, meio, , , vao] of Object.values(L_.divisas)) if (vao) { const [u, v] = eixo === "x" ? [c.x, c.z] : [c.z, c.x]; if (abs(u - vao[0]) < vao[1] / 2 + .1) teto = min(teto, vao[2] - .25 + max(0, abs(v - meio) - .33) * 1.3); } // passa por baixo da verga
+	const y = max(.55, min(teto, p.y + sobe)); aPe.camY = ja ? y : min(teto, entre(aPe.camY, y, vai_(12))); if (L_.porCima) aPe.camY = max(aPe.camY, L_.porCima(c.x, c.z)); c.y = aPe.camY; // o aquário não segura a câmera: ela passa por cima dele
+	const aperto = 1 - suave(.5, 1.7, q), W = lar.aqui.modelo.matrixWorld, lado = $("roupas").hidden || innerWidth < 900 ? 0 : .5 * aPe.retrato, olho = V3(p.x - dx * .9 * aperto + dz * lado, p.y + k(.25) - .2 * aperto, p.z - dz * .9 * aperto - dx * lado).applyMatrix4(W); c.applyMatrix4(W); L_.filma?.(c, olho, W, dt);
 	camera.fov = entre(...C.fov, 1 - suave(1.2, 3.3, q)), camera.updateProjectionMatrix(), camera.position.copy(c), camera.lookAt(olho), camera.updateMatrixWorld(), U.uCam.value.copy(c), U.uDono.value.set(aPe.x, aPe.y + k(1.7), aPe.z).applyMatrix4(W);
+}
+function sombraDeDentro(C) { // a sombra dos móveis e dele, com a luz de sempre
+	const q = camSombra, l = U.uLuz.value; q.position.copy(l).multiplyScalar(26).add(V3(0, 3, 0)), q.lookAt(0, 3, 0), q.left = -15.8, q.right = 15.8, q.bottom = -12, q.top = 12, q.far = 60, q.updateProjectionMatrix(), q.updateMatrixWorld(); U.uMSombra.value.multiplyMatrices(q.projectionMatrix, q.matrixWorldInverse).premultiply(VIES);
+	C.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), camSombra.layers.enable(5), motor.render(C, camSombra), camSombra.layers.set(1), C.overrideMaterial = null;
 }
 
 // ---------- um quadro inteiro lá dentro
 function quadroLar(t, dt, seco, c) {
-	U.uT.value = t, mede(), passaTempo(seco ? 0 : dt, seco); const L = tempo.escuro, h = tempo.hora, D = uLar.uCorDia.value;
+	if (lar.porao) return quadroPorao(t, dt, seco, c); U.uT.value = t, mede(), passaTempo(seco ? 0 : dt, seco); const L = tempo.escuro, h = tempo.hora, D = uLar.uCorDia.value;
 	uLar.uDia.value = 1 - .93 * suave(0, 1, L), uLar.uAcesa.value = suave(.22, .55, max(L, tempo.nevoa * .3)); D.copy(U.uCeu.value[1]).lerp(U.uCorAstro.value, .55); { const q = max(D.x, D.y, D.z, .001); D.multiplyScalar(1 / q); } uLar.uSolLar.value.set(entre(-.3, -.75, suave(7, 17, h)), entre(.5, .72, sin(PI * min(1, max(0, (h - 6) / 12)))), .62).normalize();
 	// o pescador usa a pele de sempre: aqui dentro o escuro, a neblina e o raio não chegam nele do mesmo jeito
 	const N_ = U.uHora.value; lar.fora = [L, U.uNevoa.value, U.uRaio.value.x, U.uForcaLamp.value, N_.clone()]; uLar.uFora.value.set(U.uNevoa.value, U.uRaio.value.x, N_.z); U.uEscuro.value = L * .5, N_.set(N_.x * .4, N_.y * .5, N_.z * .3), U.uNevoa.value = 0, U.uRaio.value.x *= .3, U.uEspelho.value = 1, U.uCostaOn.value = 0; lar.comodo = comodoEm(aPe.x, aPe.z);
-	molhaTudo(t, dt, seco); andar(t, seco ? 0 : dt, c); if (!lar.dentro) return; mexeRosto(t, seco ? 0 : dt, seco); cameraLar(seco ? 1 : dt), mexeVistas(t, seco ? 0 : dt, seco), mexeCasaViva(t, seco);
+	molhaTudo(t, dt, seco); andar(t, seco ? 0 : dt, c); if (!lar.dentro || lar.porao) return; mexeRosto(t, seco ? 0 : dt, seco); cameraLar(seco ? 1 : dt), mexeVistas(t, seco ? 0 : dt, seco), mexeCasaViva(t, seco);
 	{ const W = lar.regiao.modelo.matrixWorld, a = V3(...LAR.comodos[lar.comodo].luz).applyMatrix4(W), p = U.uDono.value, q = a.clone().sub(p); q.multiplyScalar(min(1, 2.4 / q.length())), U.uLamp.value.copy(p).add(q), U.uForcaLamp.value = uLar.uAcesa.value * .8; const cb = cabecaDele(); if (cb) cb.updateWorldMatrix(true, false), U.uCabeca.value.copy(cb.matrixWorld).invert(); }
-	{ const q = camSombra, l = U.uLuz.value; q.position.copy(l).multiplyScalar(26).add(V3(0, 3, 0)), q.lookAt(0, 3, 0), q.left = -15.8, q.right = 15.8, q.bottom = -12, q.top = 12, q.far = 60, q.updateProjectionMatrix(), q.updateMatrixWorld(); U.uMSombra.value.multiplyMatrices(q.projectionMatrix, q.matrixWorldInverse).premultiply(VIES); }
-	lar.cena.overrideMaterial = matSombra, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(sombra), motor.clear(), camSombra.layers.enable(5), motor.render(lar.cena, camSombra), camSombra.layers.set(1), lar.cena.overrideMaterial = null;
+	sombraDeDentro(lar.cena);
 	pintaEspelho(), preparaApoio(lar.cena); U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setClearColor(L > .5 ? 0x07141f : 0x12303a, 1), motor.setRenderTarget(null), motor.clear(), motor.render(lar.cena, camera), passaFiltro(t);
 }
 
 // ---------- entrar e sair
 function portaPerto() {
-	if (aPe.ar || aPe.senta || bordo.fase || varaOcupa() || cata.A) return null; if (lar.dentro) { const d = Math.hypot(aPe.x - LAR.porta[0], aPe.z - LAR.porta[1]); return d < k(2.6) ? { porta: true, d, txt: "Sair de casa" } : null; }
+	if (aPe.ar || aPe.senta || bordo.fase || varaOcupa() || cata.A) return null; if (lar.porao) return escadaPerto(); if (lar.dentro) { const d = Math.hypot(aPe.x - LAR.porta[0], aPe.z - LAR.porta[1]), e = Math.hypot(aPe.x - LAR.porao[0], aPe.z - LAR.porao[1]); return d < k(2.6) ? { porta: true, d, txt: "Sair de casa" } : e < k(2.4) ? { porta: true, desce: true, d: e, txt: "Descer ao porão" } : null; }
 	const P = aPe.regiao.chaoAPe.porta; if (!P) return null; const d = Math.hypot(aPe.x - P.x, aPe.z - P.z); return d < k(1.9) && abs(aPe.y - P.y) < k(.5) ? { porta: true, d, txt: "Entrar na casa" } : null;
 }
 function poeEle(R, x, z, giro) { // muda o pescador de cenário, em pé e parado
 	aPe.regiao = R, aPe.mapa = R.chaoAPe.mapa, R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true; Object.assign(aPe, { x, z, giro, vx: 0, vz: 0, ritmo: 0, corre: 0, vy: 0, prepara: 0, querPular: 0, ar: false, senta: null, hAntes: undefined, az: volteia(giro + PI), parado: 9 }); desvia(aPe.mapa), aPe.y = chaoDele(aPe.mapa), comecaSeco(), corpo.gesto = null, convida(null), mexeCorpo(U.uT.value, 0);
 }
-function entraNoLar(x = LAR.chega[0], z = LAR.chega[1], giro = LAR.chega[2]) { montaLarJa(), fechaCadeira(), arrumaCasa(), vara.estado === "segura" && limpaMaos(), lar.ilha = aPe.regiao, lar.dentro = true, U.uAPe.value = 1, poeEle(lar.regiao, x, z, giro), cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02) || poeEle(lar.regiao, ...LAR.chega), aPe.el = LAR.cam.el, camera.near = .12, camera.far = 160, cameraLar(1), vista.nova = true, tv.L = [], arrumaConchas(), avisa(); }
+function entraNoLar(x = LAR.chega[0], z = LAR.chega[1], giro = LAR.chega[2]) { montaLarJa(), fechaCadeira(), arrumaCasa(), vara.estado === "segura" && limpaMaos(), lar.ilha = aPe.regiao, lar.dentro = true, lar.aqui = lar.regiao, U.uAPe.value = 1, poeEle(lar.regiao, x, z, giro), cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02) || poeEle(lar.regiao, ...LAR.chega), aPe.el = LAR.cam.el, camera.near = .12, camera.far = 160, cameraLar(1), vista.nova = true, tv.L = [], arrumaConchas(), avisa(); }
 function saiDoLar() { fechaCadeira(); const R = lar.ilha, P = R.chaoAPe.porta; lar.dentro = false, tv.lendo = 0, mostraPrevisao(null), aPe.lado = 0, camera.near = .3, camera.far = 4000, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), poeEle(R, P.x, P.z, P.giro), voltaAchados(R), aPe.el = JEITO.cam.el, aPe.az = foraDaParede(P.giro + PI), cameraAPe(1), avisa(); }
 // ao sair, a casa está logo atrás dele: a câmera começa de lado, no primeiro ângulo com espaço livre
 function foraDaParede(az) { const p = V3(aPe.x, aPe.y + k(JEITO.cam.alvo), aPe.z), cheio = k(JEITO.cam.dist); let bom = az, m = 0; for (const d of [0, .5, -.5, .8, -.8, 1.1, -1.1, 1.4, -1.4, 1.7, -1.7]) { const l = livreAte(p, az + d, JEITO.cam.el, cheio); if (l > m + .3) m = l, bom = az + d; } return volteia(bom); }
@@ -15562,6 +15573,7 @@ async function trocaCenario(txt, faz) { // tela de carregamento: fecha, prepara 
 	try { await faz(); } catch (e) { console.error(e); } await espera(max(60, 750 - (performance.now() - ini))); v.classList.remove("fechado", "carregando"), trocando = lar.troca = false, guarda();
 }
 function usaPorta() {
+	if (lar.porao) return trocaCenario("Subindo para a casa", async () => saiDoPorao()); if (lar.dentro && aPe.perto?.desce) return descePorao();
 	if (lar.dentro) return trocaCenario("Voltando para a ilha", async () => saiDoLar());
 	trocaCenario("Entrando na casa", async () => { lar.obra ??= montaLar(); while (!lar.pronto) { const fim = performance.now() + 14; while (!lar.pronto && performance.now() < fim) lar.obra.next(); await espera(0); } if (!lar.aquecida) lar.aquecida = true, await motor.compileAsync?.(lar.cena, camera); entraNoLar(); });
 }
@@ -15787,7 +15799,7 @@ function mostraPrevisao(L) { // o mesmo aviso da TV, para ler de perto ou sentad
 	const d = $("previsao"), chave = L ? L.map((p, i) => (i ? relogio(p.hora) : "agora") + p.nome).join("|") : ""; if (chave === tv.cartao) return; tv.cartao = chave, d.classList.toggle("vista", !!L); if (!L) return;
 	d.innerHTML = `<b>Previsão do tempo</b><ul>${L.slice(0, 5).map((p, i) => `<li style="background:linear-gradient(${FUNDO_TEMPO[p.nome].join()})"><em>${i ? relogio(p.hora) : "Agora"}</em><canvas width="76" height="76"></canvas><span>${NOME_CURTO[p.nome] || p.nome}</span></li>`).join("")}</ul>${L.length < 2 ? "<p>Sem mudança por enquanto.</p>" : ""}`; d.querySelectorAll("canvas").forEach((e, i) => icone(e.getContext("2d"), L[i].nome, 38, 38, .72));
 }
-const tvPerto = () => { if (!lar.dentro || aPe.ar || aPe.senta || rotina.A) return null; const d = Math.hypot(aPe.x + 3.4, aPe.z - .8); return d < 1.35 && !tv.lendo ? { tv: true, d, txt: "Ver a previsão" } : null; };
+const tvPerto = () => { if (!lar.dentro || lar.porao || aPe.ar || aPe.senta || rotina.A) return null; const d = Math.hypot(aPe.x + 3.4, aPe.z - .8); return d < 1.35 && !tv.lendo ? { tv: true, d, txt: "Ver a previsão" } : null; };
 
 // ---------- prateleira das conchas: uma tábua para cada tipo, e um lugar novo a cada tanto achado
 const FILAS = [["estrela", ["#e8876a", "#f1bf5b", "#d9694c", "#f2a08a"]], ["concha", ["#f3c9ae", "#e79a8a", "#f1d9a0", "#a9cfd2"]], ["buzio", ["#e9b98a", "#d98d69", "#f0cf9a", "#c9a0b0"]]], LUGARES = [1, 2, 3, 5, 8, 12];
@@ -15906,7 +15918,7 @@ const PONTOS = [ // onde fica, até que distância chama e o que diz (nada = nã
 	{ id: "cama", marca: [-4.6, .98, -3.5], em: [-4.55, .7, -3.5], r: .95, diz: () => "Dormir" }, { id: "cadeira", marca: [CANTO[0], .95, CANTO[1]], em: [CANTO[0], .6, CANTO[1]], r: .92, diz: () => rotina.cadeira.tem ? null : "Pegar a cadeira" }
 ];
 function pontoPerto() {
-	if (!lar.dentro || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || varaOcupa()) return null; let bom = null, md = 9;
+	if (!lar.dentro || lar.porao || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || varaOcupa()) return null; let bom = null, md = 9;
 	for (const P of PONTOS) { const dx = P.em[0] - aPe.x, dz = P.em[2] - aPe.z, d = Math.hypot(dx, dz); if (d > P.r || abs(volteia(Math.atan2(dx, dz) - aPe.giro)) > 1.35) continue; const txt = P.diz(); if (txt && d < md) md = d, bom = { ponto: P, d, txt }; } return bom;
 }
 function usaPonto(P) {
@@ -15939,7 +15951,7 @@ function descansoNoBarco() { const e = B.tam / ESCALA; return V3(...LUGAR_BARCO[
 const TORCE = [1.4, 1.05, 1.05]; // quanto ele gira o tronco para alcançar
 function itemProBarco() { const R = rotina; if (!R.item) return; if (R.item.resta || R.item.tipo !== "caneca") R.barco = R.item, R.g = 0; R.item = null, R.gole = R.some = 0, R.chao = null, arrumaCasa(); } // pisou no barco: o café já aparece no lugar dele
 function mexeRotina(t, dt) {
-	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
+	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro && !lar.porao) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
 	if (A) { // inclina e estica o braço até a coisa
 		const antes_ = A.t; A.t += dt; const vai = A.faz === "acende" ? suave(.05, .48, A.t) * (1 - suave(1, 1.5, A.t)) : A.faz === "servir" ? max(suave(0, .5, A.t) * (1 - suave(.55, 1.05, A.t)), suave(2.65, 3.15, A.t) * (1 - suave(3.25, 3.7, A.t))) : suave(.05, .5, A.t) * (1 - suave(.62, 1.1, A.t)), d = Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) * ESCALA; w1 = vai; G.tronco.rotation.x += vai * limita(max(0, d - .72) * .85, .5), G.cabeca.rotation.x -= vai * .12;
 		if (antes_ < A.faz_ && A.t >= A.faz_) A.faz === "servir" ? 0 : aconteceu(A.faz); if (A.t >= A.fim) { if (A.faz === "servir") R.nivel = null; R.A = null; }
@@ -16107,20 +16119,385 @@ function deitaEle(g, t) {
 	});
 }
 
+// ======================================================== o porão: outro cenário, embaixo da casa, com o aquário no meio (aquario.js)
+// Mesmas medidas da casa: x para a direita, z positivo para a parede da escada. O aquário fica sempre no ponto zero e o cômodo cresce junto com ele.
+// Cantos guardados para os próximos lotes: computador (fundo, à direita), varas (parede da escada) e troféus (parede da esquerda).
+const PLANOS = [ // meio: do centro até as paredes. tanque: metade do comprimento, metade da largura, canto cortado, areia e linha d'água. cabe: quantos peixes; porte: até que tamanho
+	{ meio: [6.2, 4.9], tanque: { a: 1.95, b: 1.18, corte: .64, y0: .5, y1: 1.98 }, cabe: 10, porte: 0 },
+	{ meio: [7.3, 5.7], tanque: { a: 2.85, b: 1.55, corte: .84, y0: .5, y1: 2.24 }, cabe: 20, porte: 1 }
+];
+const VAO_ESCADA = { larga: 1.5, alto: 2.75, degrau: [.235, .28], sai: .62 }; // sai: quanto a escada avança para dentro do cômodo
+const PORAO = { alto: 3.75, cam: { ...LAR.cam, el: .24 }, divisas: {}, altos: [], comodos: {} }, porao = { cena: new J.Scene(), regiao: null, obra: null, pronto: false, nivel: -1, chegando: 0, filme: 0, olha: 0, vistos: 0 };
+const uPor = { uTq: { value: [1, 1, 1, 0] }, uTy: { value: [0, 1] }, uEle: { value: V3() }, uCamL: { value: V3() }, uLamps: { value: Array.from({ length: 4 }, () => V3()) }, uEsc: { value: [0, 5, .75, 2.5] }, uTopo: { value: V3() }, uFogo: { value: V3() }, uInteiro: { value: 0 } };
+function medePorao(nivel) {
+	const { meio: [X, Z], tanque: T } = PLANOS[nivel], xs = -X + 1.75, P = PORAO; T.c = T.a + T.b - T.corte; Object.assign(P, { meio: [X, Z], tanque: T, xs, porta: [xs, Z - .45], chega: [xs, Z - 1.3, PI], marca: [xs, 1.2, Z - .12], solidos: null, comodos: { porao: { nome: "Aquário", caixa: [-X, X, -Z, Z] } } });
+	P.luzes = [[-X + 2.3, 2.98, -Z + 1.6], [X - 1.9, 2.98, -Z + 1.6], [-X + 2.6, 2.98, Z - 1.6], [X - 1.9, 2.98, Z - 1.6]]; uPor.uFogo.value.set(-X + .95, .55, 1.55); P.luzes.forEach((l, i) => uPor.uLamps.value[i].set(...l)); uPor.uTq.value = [T.a, T.b, T.c, 0], uPor.uTy.value = [T.y0, T.y1], uPor.uEsc.value = [xs, Z, VAO_ESCADA.larga / 2, VAO_ESCADA.alto];
+}
+// distância até o vidro, por cima: negativa dentro da água
+const ateOVidro = (x, z) => { const { a, b, c } = PORAO.tanque; x = abs(x), z = abs(z); return max(x - a, z - b, (x + z - c) * .7071); };
+// a câmera pode ficar do outro lado do aquário e olhar através dele; em cima dele, ela sobe
+PORAO.porCima = (x, z) => { const d = ateOVidro(x, z) - .16; return d > 1 ? 0 : entre(PORAO.tanque.y1 + .42, .4, suave(0, 1, d)); };
+
+// ---------- luz do porão: lampiões, claridade da escada e a luz do aquário, que dança nas paredes
+const GLSL_TANQUE = `
+uniform vec4 uTq,uEsc; uniform vec2 uTy; uniform vec3 uEle,uCamL,uLamps[4],uTopo,uFogo;
+// a renda de luz que a água desenha. Repete a cada 1, sem emenda
+float renda(vec2 p,float t){ p=mod(p*6.28318,6.28318)-250.; vec2 i=p; float c=1.; for(int n=0;n<RENDA_N;n++){ float tt=t*(1.-3.5/float(n+1)); i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x)); c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005))); } c=1.17-pow(c/float(RENDA_N),1.4); return min(2.6,pow(abs(c),8.)); }
+void faixa(float p,float v,float h,inout vec2 t){ v=abs(v)<1e-5?1e-5:v; float a=(-h-p)/v, b=(h-p)/v; t=vec2(max(t.x,min(a,b)),min(t.y,max(a,b))); }
+// de onde até onde o olhar passa por dentro da água: os oito lados, a areia e a superfície
+vec2 naAgua(vec3 o,vec3 d){ vec2 t=vec2(0.,1e3); faixa(o.x,d.x,uTq.x,t); faixa(o.z,d.z,uTq.y,t); faixa(o.x+o.z,d.x+d.z,uTq.z,t); faixa(o.x-o.z,d.x-d.z,uTq.z,t); faixa(o.y-(uTy.x+uTy.y)*.5,d.y,(uTy.y-uTy.x)*.5,t); return t; }
+`.replace(/RENDA_N/g, nivelInicial === "leve" ? 3 : 4);
+const pelePorao = material(`attribute vec3 aMais; varying vec3 vP,vL,vN,vCor,vM; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vL=position; vN=mat3(modelMatrix)*normal; vCor=color; vM=aMais; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_SOMBRA + GLSL_TANQUE + `
+	varying vec3 vP,vL,vN,vCor,vM; uniform vec3 uLuz,uDono; uniform float uInteiro;
+	void main(){
+		float dist=length(vP-uCam), pt=sorte(floor(gl_FragCoord.xy)*.017);
+		if(vM.y<.5&&(uPasso<.5||uPasso>1.5)){ // móvel colado na câmera, ou entre ela e ele, abre um buraco
+			if(pt>smoothstep(.75,1.5,dist)) discard;
+			vec3 e=uDono-uCam, r=vP-uCam; float L=length(e), t=dot(r,e)/L; if(uInteiro<.5&&t<L-.9&&pt>max(.1*smoothstep(1.6,2.8,dist),smoothstep(.8,1.5,length(r-e*t/L)))) discard;
+		}
+		vec3 N=normalize(vN), V=normalize(uCam-vP); { vec3 G=cross(dFdx(vP),dFdy(vP)); if(dot(G,V)<0.) G=-G; if(dot(N,G)<0.) N=-N; }
+		APOIO(N,vP)
+		float so=uSombraOn>.5?sombraBarco((uMSombra*vec4(vP+N*.05,1.)).xyz,.0016):1., ao=oclusao(); vec3 luz=vec3(.072,.082,.128)*(.86+.22*N.y); luz+=vec3(.13,.10,.075)*max(0.,dot(N,uLuz))*so;
+		for(int i=0;i<4;i++){ vec3 d=uLamps[i]-vL; float q=dot(d,d); luz+=vec3(1.,.56,.25)*1.42*max(0.,dot(N,d/sqrt(q))*.72+.28)/(1.+q*.58)*mix(.62,1.,so); }
+		{ vec3 d=uFogo-vL; float q=dot(d,d); luz+=vec3(1.,.42,.12)*(1.05+.14*sin(uT*7.)*sin(uT*4.3)+.08*sin(uT*13.))*max(0.,dot(N,d/sqrt(q))*.7+.3)/(1.+q*.85); } // o fogareiro
+		{ // o aquário: a luz sai do ponto do vidro mais perto daqui
+			vec3 L=vec3(clamp(vL.x,-uTq.x,uTq.x),clamp(vL.y,uTy.x+.3,uTy.y),clamp(vL.z,-uTq.y,uTq.y)); float s=abs(L.x)+abs(L.z)-uTq.z; if(s>0.) L.xz-=sign(L.xz)*s*.5;
+			vec3 d=L-vL; float q=dot(d,d); vec3 l=d/sqrt(q+1e-4); vec2 u=abs(N.y)>.7?vL.xz*.31:vec2(atan(vL.x,vL.z)*1.11408,vL.y*.3+length(vL.xz)*.05);
+			float ca=renda(u,uT*.5+3.), g=max(0.,dot(N,l))*.82+.18*step(-.6,dot(N,l)); vec2 k=L.xz-vL.xz, e=uEle.xz-vL.xz; float w=clamp(dot(e,k)/max(dot(k,k),1e-4),0.,1.), y=mix(vL.y,L.y,w)-uEle.y, r=length(e-k*w); // ele passa na frente e faz sombra na parede
+			float som=1.-(1.-smoothstep(.16,.34+.25*(1.-w),r))*smoothstep(1.75,1.45,y)*smoothstep(-.1,.15,y)*smoothstep(.02,.12,w)*.8;
+			luz+=vec3(.10,.68,.84)*1.35*g/(1.+q*.105)*(.20+1.9*ca)*som; }
+		{ vec3 T=vec3(uEsc.x,3.3,uEsc.y+2.2), d=T-vL; float q=dot(d,d), t=(uEsc.y-T.z)/min(-.01,vL.z-T.z), x=mix(T.x,vL.x,t), y=mix(T.y,vL.y,t); // a claridade que desce pela escada só passa pelo vão
+			float v=vL.z>uEsc.y+.02?1.:smoothstep(.12,-.12,abs(x-uEsc.x)-uEsc.z)*smoothstep(.15,-.1,y-uEsc.w); luz+=uTopo*v*max(0.,dot(N,d/sqrt(q))*.8+.2)*2.6/(1.+q*.16); }
+		vec3 cor=vCor*(1.+(ruido(vL.xz*1.7+vL.y*2.1)-.5)*.10+(ruido(vec2(vL.x+vL.z*.8,vL.y)*vec2(9.,12.))-.5)*.07), c=cor*luz*mix(.40,1.,ao);
+		c+=pow(1.-abs(dot(N,V)),4.)*max(0.,N.y+.25)*.03; float a=1.; if(vM.x>.5){ vec3 b=vM.x>4.5?uTopo*1.25:vCor*vec3(1.5,1.15,.72); c=mix(c,b,.92), a=vM.x>4.5?.8:.32+.68*(1.-uBrilha); }
+		gl_FragColor=vec4(c,a);${FIM}}`, { vertexColors: true, blending: 0 }, uPor);
+
+// ---------- paredes de pedra, chão de laje, vigas e a escada
+const PEDRA_PORAO = ["#c2b296", "#b2a489", "#cdbea2", "#a89b84", "#bcaa8c"], LAJE = ["#a8957a", "#b3a086", "#9d8c73", "#bba98d"], VIGA = "#7d573d";
+function cascaDoPorao(m) {
+	const { alto: H, meio: [X, Z], xs } = PORAO, V = VAO_ESCADA, w2 = V.larga / 2, [dy, dz] = V.degrau, z0 = Z - V.sai, fim = Z + 3.3;
+	// fiadas de pedra ao longo de uma parede, com um vão se precisar [centro, meia largura, altura]
+	const muro = (eixo, plano, fora, a, b, vao, topo = H) => { const L_ = .47, bota = (u0, u1, y, h) => u1 - u0 > .05 && m.em(...(eixo === "x" ? [(u0 + u1) / 2, y + h / 2, plano + fora * m.vai(.055, .085)] : [plano + fora * m.vai(.055, .085), y + h / 2, (u0 + u1) / 2]), () => m.bloco(...(eixo === "x" ? [u1 - u0 - .022, h - .022, .17] : [.17, h - .022, u1 - u0 - .022]), um_de(m, PEDRA_PORAO), .045, { q: .07 }));
+		for (let y = 0, i = 0; y < topo - .02; y += L_, i++) { const h = min(L_, topo - y); for (let u = a - (i % 2 ? .35 : 0); u < b;) { const e = u + m.vai(.6, 1.12), p = max(a, u), r = b - e < .3 ? b : e; if (vao && y < vao[2] && r > vao[0] - vao[1] && p < vao[0] + vao[1]) { bota(p, vao[0] - vao[1], y, h), bota(vao[0] + vao[1], r, y, h); if (y + h > vao[2]) bota(max(p, vao[0] - vao[1]), min(r, vao[0] + vao[1]), vao[2], y + h - vao[2]); } else bota(p, r, y, h); u = r === b ? b : e; } } };
+	m.com({ vento: 1 }, () => {
+		muro("x", -Z, -1, -X, X), muro("z", -X, -1, -Z, Z), muro("z", X, 1, -Z, Z), muro("x", Z, 1, -X, X, [xs, w2, V.alto]);
+		const cal = "#8b8070", placa = (x, y, z, w, h, d, c = cal) => m.em(x, y, z, () => m.bloco(w, h, d, c, .002, { q: 0 })); placa(0, H / 2, -Z - .16, 2 * X + .6, H + .5, .1), placa(-X - .16, H / 2, 0, .1, H + .5, 2 * Z + .5), placa(X + .16, H / 2, 0, .1, H + .5, 2 * Z + .5);
+		{ const e = xs - w2, d = xs + w2; placa((-X - .3 + e) / 2, H / 2, Z + .16, e + X + .3, H + .5, .1), placa((d + X + .3) / 2, H / 2, Z + .16, X + .3 - d, H + .5, .1), placa(xs, (V.alto + H + .25) / 2, Z + .16, V.larga, H + .25 - V.alto, .1); }
+		// rodapé de pedra maior e esteios de madeira com mão-francesa, segurando as vigas
+		for (const [x, z, w, d] of [[0, -Z + .02, 2 * X, .1], [-X + .02, 0, .1, 2 * Z], [X - .02, 0, .1, 2 * Z]]) m.em(x, .09, z, () => m.bloco(w, .18, d, "#94876f", .03));
+		const n_ = Math.round(2 * X / 2.45), px = Array.from({ length: n_ + 1 }, (_, i) => -X + .12 + i * (2 * X - .24) / n_); for (const x of px) { for (const s of [-1, 1]) if (s < 0 || abs(x - xs) > w2 + .2) { m.em(x, H / 2, s * (Z - .06), () => m.bloco(.2, H, .2, VIGA, .03)); m.em(x, .12, s * (Z - .06), () => m.bloco(.27, .24, .27, "#94876f", .04)); m.vara([x, H - .85, s * (Z - .1)], [x, H - .22, s * (Z - .72)], .07, VIGA, 6); } m.em(x, H - .13, 0, () => m.bloco(.22, .26, 2 * Z, VIGA, .035)); }
+		for (const s of [-1, 1]) m.em(0, H - .34, s * (Z - .05), () => m.bloco(2 * X, .16, .16, VIGA, .03));
+		const nt = Math.round(2 * Z / .4); for (let i = 0; i < nt; i++) m.em(0, H + .05, -Z + (i + .5) * 2 * Z / nt, () => m.bloco(2 * X + .1, .1, 2 * Z / nt - .012, i % 2 ? "#b28460" : "#a67a57", .02)); placa(0, H + .16, 0, 2 * X + .6, .1, 2 * Z + .5, TOM.escura);
+		// lajes do chão
+		placa(0, -.13, 0, 2 * X + .5, .08, 2 * Z + .5, "#75695a"); const nl = Math.round(2 * Z / .82), lz = 2 * Z / nl; for (let j = 0; j < nl; j++) for (let x = -X - (j % 2) * .5; x < X;) { const e = x + m.vai(.85, 1.25), a = max(-X, x), b = X - e < .35 ? X : min(X, e); if (b - a > .05) m.em((a + b) / 2, -.05, -Z + lz * (j + .5), () => m.bloco(b - a - .025, .1, lz - .025, um_de(m, LAJE), .022, { q: .06 })); x = b === X ? X : e; }
+		// o vão da escada: moldura, paredes, teto inclinado e a claridade da casa lá em cima
+		for (const s of [-1, 1]) m.em(xs + s * (w2 + .07), V.alto / 2, Z - .04, () => m.bloco(.17, V.alto, .24, TOM.ripa, .03)); m.em(xs, V.alto + .09, Z - .04, () => m.bloco(V.larga + .5, .2, .28, TOM.ripa, .035));
+		muro("z", xs - w2 - .02, -1, Z + .1, fim, null, 5.4), muro("z", xs + w2 + .02, 1, Z + .1, fim, null, 5.4); placa(xs - w2 - .2, 2.6, (Z + fim) / 2 + .1, .1, 5.8, fim - Z), placa(xs + w2 + .2, 2.6, (Z + fim) / 2 + .1, .1, 5.8, fim - Z);
+		for (let i = 0; i < 9; i++) { const t = (i + .5) / 9; m.em(xs, entre(V.alto + .2, 5.6, t), entre(Z + .1, fim, t), () => m.bloco(V.larga + .1, .09, .47, i % 2 ? "#b28460" : "#a67a57", .02), { rx: -.725 }); }
+		m.com({ luz: 5 }, () => placa(xs, 4.2, fim + .02, V.larga + .3, 2.9, .04, "#ffffff"));
+		for (let i = 0; i < 13; i++) { const y = (i + 1) * dy, z = z0 + dz * (i + .5); m.em(xs, y - .035, z, () => m.bloco(V.larga - .06, .07, dz + .06, TOM.madeiras[i % 4], .02)), m.em(xs, y - dy / 2 - .03, z + dz / 2, () => m.bloco(V.larga - .1, dy, .04, TOM.escura, .008)); } // degraus
+		for (const s of [-1, 1]) { const p = (i) => [xs + s * (w2 - .06), i * dy - .02, z0 + dz * i]; m.em((p(0)[0]), .16, z0 + .02, () => m.bloco(.11, .32, .16, VIGA, .03)); } // pé da escada
+		for (let i = 0; i < 2; i++) for (const s of [-1, 1]) m.em(xs + s * (w2 - .07), (i + .5) * dy, z0 + dz * (i + .5), () => m.bloco(.09, (i + 1) * dy, dz + .04, VIGA, .02));
+	});
+	m.tubo([[xs + w2 - .1, 1.0, Z + .1], [xs + w2 - .1, 1.0 + .84 * 2.8, Z + 2.9]], .03, TOM.latao, 7), m.vara([xs + w2 - .02, 1.12, Z + .2], [xs + w2 - .1, 1.09, Z + .2], .018, TOM.ferro, 5); // corrimão
+}
+// ---------- monta aos poucos, igual à casa. Chamado de novo quando o aquário aumenta
+function* montaPorao(nivel) {
+	porao.pronto = false; for (const o of [...porao.cena.children]) o.traverse((q) => q.geometry?.dispose()), porao.cena.remove(o); medePorao(nivel);
+	const G = J.grupo(porao.cena), casca = massa(31), dentro = massa(67), [X, Z] = PORAO.meio, { degrau: [dy, dz], sai, larga } = VAO_ESCADA; G.scale.setScalar(ESCALA), G.position.y = 3; cascaDoPorao(casca), yield; moveisDoPorao(dentro), yield; const base = massa(41); moveDoTanque(base), yield;
+	const a = poe(casca.geo(), pelePorao, 2, G), b = poe(dentro.geo(), pelePorao, 2.1, G), c = poe(base.geo(), pelePorao, 2.15, G); for (const q of [a, b, c]) q.layers.enable(3); b.layers.enable(5), c.layers.enable(5); yield* montaTanque(G); porao.cena.updateMatrixWorld(true);
+	const terra = { chaoEm: () => 0, aguaEm: () => 20, areia: () => 0, naTrilha: () => 0, passo: .5 }, z0 = Z - sai, C = { terra, assentos: dentro.assentos, pecas: [[casca.P, casca.I], [dentro.P, dentro.I], [base.P, base.I]], troncos: [], volumes: [], caixa: [-X - .4, X + .4, -Z - .4, Z + 1.3], porta: { x: PORAO.xs, z: Z - .5, y: 0, giro: PI },
+		pisos: [{ x: PORAO.xs, z: 0, giro: 0, y: (u, v) => abs(u) < larga / 2 - .02 && v > z0 && v < Z + 1.3 ? dy * ((v - z0) / dz + .5) : -9 }] };
+	porao.regiao = { nome: "Porão", modelo: G, chaoAPe: C, mato: [] }; C.mapa = yield* mapaDeAndar(porao.regiao); C.mapa.coberto.fill(1), C.pecas = [], C.pronta = true, porao.triangulos = (casca.I.length + dentro.I.length + base.I.length) / 3, porao.nivel = nivel, porao.pronto = true;
+}
+const precisaPorao = () => !porao.pronto || porao.nivel !== aquario.nivel;
+const montaPoraoJa = () => { if (!precisaPorao()) return; const o = montaPorao(aquario.nivel); while (!o.next().done); };
+async function montaPoraoAosPoucos() { if (precisaPorao()) { const o = montaPorao(aquario.nivel); let fim_ = false; while (!fim_) { const ate = performance.now() + 14; while (!fim_ && performance.now() < ate) fim_ = o.next().done; await espera(0); } } if (!porao.aquecido) porao.aquecido = true, await motor.compileAsync?.(porao.cena, camera); }
+
+// ---------- descer, subir e a chegada
+function entraNoPorao(x, z, giro) {
+	montaPoraoJa(), fechaCadeira(), lar.porao = lar.dentro = true, lar.planta = PORAO, lar.aqui = porao.regiao, aPe.lado = 0; const salvo = x !== undefined; poeEle(porao.regiao, ...(salvo ? [x, z, giro] : PORAO.chega)); if (salvo && (abs(aPe.x) > PORAO.meio[0] || abs(aPe.z) > PORAO.meio[1] || !cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02))) poeEle(porao.regiao, ...PORAO.chega);
+	aPe.el = PORAO.cam.el, camera.near = .12, camera.far = 160, porao.olha = 0, porao.filme = 0, porao.chegando = 0, arrumaCardume(); cameraLar(1), avisa();
+}
+function saiDoPorao() { fechaCadeira(), lar.porao = false, lar.planta = LAR, lar.aqui = lar.regiao, aPe.lado = 0, U.uAguaLuz.value[3] = 0, abre(), poeEle(lar.regiao, LAR.porao[0], LAR.porao[1] + 2.05, 0), aPe.el = LAR.cam.el, cameraLar(1), vista.nova = true, avisa(); }
+function descePorao() { return trocaCenario("Descendo ao porão", async () => { await montaPoraoAosPoucos(), entraNoPorao(); aPe.z = PORAO.meio[1] + .3, aPe.y = chaoDele(aPe.mapa), aPe.hAntes = undefined, porao.chegando = 1.35, porao.filme = porao.vistos++ ? 0 : 4.4, cameraLar(1); }); }
+// perto da escada: o botão. Quem sobe os primeiros degraus também vai para a casa
+function escadaPerto() { const d = Math.hypot(aPe.x - PORAO.porta[0], aPe.z - PORAO.porta[1]); return d < k(2.2) && !porao.chegando && !(porao.filme > 0) ? { porta: true, d, txt: "Subir para a casa" } : null; }
+// vistas especiais da câmera: a primeira chegada mostra o porão inteiro, e cuidando do aquário ela enquadra o tanque ao lado do painel
+PORAO.filma = (c, olho, W, dt) => {
+	const F = porao, [X, Z] = PORAO.meio, { y1, a } = PORAO.tanque, liso = dt >= 1 ? 1 : 1 - exp(-dt * 3.4), quer_ = $("aquario").hidden ? 0 : 1; F.olha += (quer_ - F.olha) * liso; if (F.olha < .002) F.olha = 0;
+	if (quer_ && !F.quis) F.lado = Math.atan2(aPe.x, aPe.z) + (sin(aPe.x * aPe.z) < 0 ? -.62 : .62); F.quis = quer_; const poe_ = (p, q, w) => { c.lerp(V3(...p).applyMatrix4(W), w), olho.lerp(V3(...q).applyMatrix4(W), w); };
+	if (F.olha) { const s = sin(F.lado), q = cos(F.lado), R = a + 3.1, x = limita(s * R, X - .4), z = limita(q * R, Z - .4), l = Math.hypot(x, z), d = innerWidth < 900 ? 0 : .28 * a + .45; poe_([x, y1 + .12, z], [z / l * d, 1.18, -x / l * d], suave(0, 1, F.olha)); }
+	if (F.filme > 0) { F.filme = max(0, F.filme - (dt >= 1 ? 0 : dt)); const w = suave(0, 1.7, F.filme), g = (4.4 - F.filme) * .14; poe_([X - 2.5 - g * 1.1, 2.45, -Z + .75 + g * .5], [-.9, .95, .35], w); }
+	uPor.uInteiro.value = F.filme > 0 || F.olha > .3 ? 1 : 0; // nessas vistas nada precisa sumir da frente dele
+};
+
+// ---------- um quadro inteiro no porão
+function quadroPorao(t, dt, seco, c) {
+	U.uT.value = t, mede(), passaTempo(seco ? 0 : dt, seco); const P = porao, D = 1 - .93 * suave(0, 1, tempo.escuro), h = U.uHora.value; uPor.uTopo.value.set(entre(.95, 1.02, D), entre(.60, .93, D), entre(.30, .74, D)).multiplyScalar(entre(.8, 1.1, D)); // de dia desce a claridade da casa; de noite, a luz da lâmpada
+	U.uEscuro.value = .46, h.set(.34, 0, 0), U.uNevoa.value = 0, U.uRaio.value.x = 0, U.uEspelho.value = 1, U.uCostaOn.value = 0, lar.comodo = "porao";
+	if (P.chegando > 0 && !lar.troca) { P.chegando = max(0, P.chegando - dt); const ve = aPe.az - c.ox + aPe.lado; c = { ...c, x: sin(ve) * .62, y: cos(ve) * .62, pula: false, corre: false }; } // desce os últimos degraus sozinho
+	molhaTudo(t, dt, seco), andar(t, seco ? 0 : dt, c); if (!lar.porao) return; if (!P.chegando && !lar.troca && !aPe.senta && aPe.z > PORAO.meio[1] + .16) usaPorta(); mexeRosto(t, seco ? 0 : dt, seco), cameraLar(seco ? 1 : dt); if (!$("aquario").hidden && ateOVidro(aPe.x, aPe.z) > 1.3) abre();
+	const W = lar.aqui.modelo.matrixWorld; uPor.uEle.value.set(aPe.x, aPe.y, aPe.z), uPor.uCamL.value.copy(camera.position).applyMatrix4(W.clone().invert()); mexeTanque(t, seco ? 0 : dt);
+	{ const p = U.uDono.value; let bom = null, md = 1e9; for (const l of PORAO.luzes) { const d = Math.hypot(l[0] - aPe.x, l[2] - aPe.z); if (d < md) md = d, bom = l; } const q = V3(...bom).applyMatrix4(W).sub(p); q.multiplyScalar(min(1, 2.6 / q.length())), U.uLamp.value.copy(p).add(q), U.uForcaLamp.value = .72; const cb = cabecaDele(); if (cb) cb.updateWorldMatrix(true, false), U.uCabeca.value.copy(cb.matrixWorld).invert();
+		const [gx, gz] = noVidro(aPe.x, aPe.z), g = V3(gx, 1.3, gz).applyMatrix4(W); U.uAguaLuz.value = [g.x, g.y, g.z, .62 + .05 * sin(t * 1.3) + .04 * sin(t * 2.9)]; }
+	sombraDeDentro(P.cena), preparaApoio(P.cena); U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setClearColor(0x07141f, 1), motor.setRenderTarget(null), motor.clear(), motor.render(P.cena, camera), passaFiltro(t);
+}
+
+// ======================================================== móveis e tralhas do porão: um canto de pescador em volta do aquário
+// Tudo é medido a partir das paredes (X, Z), então quando o cômodo cresce cada canto continua no seu lugar. O que ele alcança fica entre .5 e 1.05.
+const CORES_ISCA = ["#de624c", "#f1bf5b", "#5aa7b5", "#7fb283", "#e88f6a", "#fbf0d8"];
+const isca = (m, c, s = 1) => m.em(0, 0, 0, () => { m.bola(.028, .05, .02, c, { n: 7, q: 0, onde: (d) => 1 - .3 * max(0, -d[1]) }), m.em(0, .058, 0, () => m.aro(.012, .004, TOM.latao, { n: 7, lados: 4 })), m.em(.008, .018, .016, () => m.bola(.007, .007, .005, "#20313a", { n: 4, q: 0 })); m.tubo([[0, -.05, 0], [0, -.075, 0], [.016, -.086, 0], [.024, -.07, 0]], .0035, TOM.ferro, 4); }, { s });
+const varinha = (m, l, c, c2, bambu) => { // vara de pesca em pé, com carretilha
+	m.vara([0, 0, 0], [0, .34, 0], .024, bambu ? "#c79a63" : "#7a3f30", 8), m.em(0, 0, 0, () => m.bola(.032, .024, .032, TOM.ferro, { n: 6 })); m.tubo([[0, .3, 0], [0, l * .6, 0], [.012, l * .85, 0], [.03, l, 0]], (t) => .017 * (1 - t * .72), c, 7); if (bambu) for (let i = 1; i < 7; i++) m.em(0, .3 + i * (l - .4) / 7, 0, () => m.aro(.015 - i * .0012, .005, "#9a7443", { n: 8, lados: 4 }), { rx: PI / 2 });
+	for (let i = 0; i < 4; i++) m.em(0, .5 + i * (l - .6) / 3.4, .024 - i * .002, () => m.aro(.014 - i * .002, .004, TOM.latao, { n: 8, lados: 4 }), { rx: PI / 2 }); m.em(0, .3, .055, () => { m.em(0, 0, 0, () => cilindro(m, .042, .06, c2, TOM.latao), { rz: PI / 2 }), m.vara([.03, 0, 0], [.06, .03, .012], .006, TOM.ferro, 4), m.em(.062, .032, .012, () => m.bola(.012, .012, .012, c2, { n: 5, q: 0 })); });
+};
+const flutuador = (m, r, c) => { m.bola(r, r, r, c, { n: 10, q: 0 }); for (const g of [0, PI / 2]) m.em(0, 0, 0, () => m.aro(r * 1.02, r * .055, TOM.corda, { n: 18, lados: 4 }), { ry: g }); m.em(0, 0, 0, () => m.aro(r * 1.02, r * .055, TOM.corda, { n: 18, lados: 4 }), { rx: PI / 2 }); m.em(0, r * 1.06, 0, () => m.aro(r * .2, r * .06, TOM.corda, { n: 8, lados: 4 })); }; // boia de vidro com corda
+const redeSolta = (m, pt, nu, nv, c = "#d9c79c", r = .009) => { for (let i = 0; i <= nu; i++) m.tubo(Array.from({ length: nv + 1 }, (_, j) => pt(i / nu, j / nv)), r, c, 3); for (let j = 0; j <= nv; j++) m.tubo(Array.from({ length: nu + 1 }, (_, i) => pt(i / nu, j / nv)), r, c, 3); };
+const cordaoDeLuz = (m, a, b, n_, cai = .32) => { const p = (t) => [entre(a[0], b[0], t), entre(a[1], b[1], t) - cai * sin(PI * t), entre(a[2], b[2], t)]; m.tubo(Array.from({ length: 13 }, (_, i) => p(i / 12)), .008, TOM.ferro, 4); for (let i = 0; i < n_; i++) { const [x, y, z] = p((i + .5) / n_); m.em(x, y - .035, z, () => { m.bloco(.022, .035, .022, TOM.ferro, .004), m.com({ luz: 2 }, () => m.em(0, -.045, 0, () => m.bola(.03, .038, .03, "#ffd98c", { n: 6, q: 0 }))); }); } };
+const lampiaozinho = (m, s = 1) => m.em(0, 0, 0, () => { m.torno([[.001, 0], [.13, 0], [.14, .02], [.11, .06], [.07, .08], [.07, .1]], TOM.vermelho2, 14); m.com({ luz: 2 }, () => m.torno([[.06, .1], [.092, .16], [.092, .24], [.06, .32], [.001, .325]], "#ffdf96", 12)); for (let i = 0; i < 4; i++) { const a = i * PI / 2 + .4; m.tubo([[cos(a) * .1, .08, sin(a) * .1], [cos(a) * .108, .2, sin(a) * .108], [cos(a) * .07, .34, sin(a) * .07]], .008, TOM.latao, 4); } m.torno([[.085, .32], [.09, .345], [.045, .4], [.02, .41], [.001, .412]], TOM.vermelho2, 12); m.em(0, .43, 0, () => m.aro(.055, .008, TOM.latao, { n: 12, lados: 4 })); }, { s });
+const ancora = (m) => { m.vara([0, .1, 0], [0, 1.02, 0], .038, TOM.ferro, 8), m.vara([-.24, .86, 0], [.24, .86, 0], .03, TOM.ferro, 7), m.em(0, 1.1, 0, () => m.aro(.075, .02, TOM.ferro, { n: 12, lados: 6 })); for (const s of [-1, 1]) m.em(s * .24, .86, 0, () => m.bola(.042, .042, .042, TOM.ferro, { n: 6 })), m.tubo([[0, .08, 0], [s * .18, .1, 0], [s * .33, .22, 0], [s * .38, .38, 0]], (t) => .042 - .012 * t, TOM.ferro, 7), m.em(s * .38, .4, 0, () => m.recorte([[-.09, -.04], [0, .13], [.09, -.04]], .035, TOM.ferro), { rz: -s * .3 }); };
+const leme3 = (m, R) => { m.aro(R, R * .085, TOM.madeiras[1], { n: 28, lados: 8 }), m.aro(R * .93, R * .025, TOM.latao, { n: 28, lados: 5 }), m.em(0, 0, 0, () => cilindro(m, R * .2, R * .16, TOM.ripa, TOM.latao), { rx: PI / 2 }); for (let i = 0; i < 8; i++) { const a = i * PI / 4, c = cos(a), s = sin(a); m.tubo([[c * R * .15, s * R * .15, 0], [c * R * .55, s * R * .55, 0], [c * R, s * R, 0], [c * R * 1.1, s * R * 1.1, 0], [c * R * 1.32, s * R * 1.32, 0]], (t) => R * (t > .7 ? .055 : .045), TOM.madeiras[0], 7); } };
+const poltronaDeCouro = (m, w) => { // sofá baixo de couro gasto, com manta
+	const C = "#a5633f", C2 = "#b9744b"; pes(m, w - .1, .82, .14, TOM.escura, .06); m.em(0, .2, 0, () => m.bloco(w - .06, .14, .84, TOM.ripa, .04)); const n_ = Math.round(w / .72), a = (w - .36) / n_; for (let i = 0; i < n_; i++) m.em((i - (n_ - 1) / 2) * a, .335, .06, () => fofo(m, a - .01, .19, .72, i % 2 ? C : C2)), m.em((i - (n_ - 1) / 2) * a, .6, -.27, () => fofo(m, a - .015, .5, .24, i % 2 ? C2 : C), { rx: -.16 }); for (const s of [-1, 1]) m.em(s * (w / 2 - .1), .4, .02, () => fofo(m, .22, .46, .86, C)), m.em(s * (w / 2 - .1), .6, .03, () => fofo(m, .25, .14, .88, C2)); m.em(0, .52, -.4, () => fofo(m, w - .14, .7, .14, C));
+	m.em(-w * .28, .55, -.1, () => almofada(m, .36, .34, .14, TOM.porta), { rx: -.35, rz: .12 }), m.em(w * .3, .55, -.1, () => almofada(m, .34, .32, .14, TOM.amarelo), { rx: -.35, rz: -.2 }); m.assento(0, .43, .1, [-(w / 2 - .5), w / 2 - .5], { vista: .62 });
+};
+const salamandra = (m, H) => { // fogareiro de ferro com vidrinho aceso e chaminé
+	for (const x of [-1, 1]) for (const z of [-1, 1]) m.vara([x * .24, 0, z * .2], [x * .2, .2, z * .17], .03, TOM.ferro, 6); m.em(0, .5, 0, () => fofo(m, .66, .66, .56, "#36464e", { p: 7, n: 12 })), m.em(0, .84, 0, () => m.bloco(.72, .05, .62, "#2c3a42", .02)), m.em(0, .2, 0, () => m.bloco(.7, .05, .6, "#2c3a42", .02)); m.em(0, .5, .28, () => { m.bloco(.44, .4, .04, "#2c3a42", .03), m.com({ luz: 2 }, () => m.em(0, .02, .016, () => m.bloco(.3, .24, .02, "#ff9a3d", .02, { q: 0 }))); for (const x of [-.05, .05]) m.em(x, .02, .03, () => m.bloco(.014, .25, .012, "#2c3a42", .003)); m.em(.17, 0, .045, () => m.bola(.022, .05, .018, TOM.latao, { n: 6, q: 0 })); });
+	m.vara([0, .85, -.08], [0, H, -.08], .085, "#36464e", 12); for (const y of [1.0, 1.9, 2.8]) m.em(0, y, -.08, () => m.aro(.09, .016, "#2c3a42", { n: 14, lados: 5 }), { rx: PI / 2 }); m.em(-.14, .865, .08, () => { m.torno([[.001, 0], [.1, 0], [.12, .05], [.1, .14], [.05, .18], [.05, .2], [.001, .21]], "#4a8f9c", 12), m.tubo([[.1, .07, 0], [.17, .12, 0], [.19, .17, 0]], (t) => .022 - .01 * t, "#4a8f9c", 6), m.em(0, .22, 0, () => m.aro(.075, .009, TOM.escura, { n: 12, lados: 4 })); });
+};
+const achaDeLenha = (m) => { m.torno([[.001, .02], [.26, .02], [.29, .06], [.31, .3], [.285, .3], [.265, .08], [.001, .08]], "#b98a5c", 14); for (let i = 0; i < 7; i++) m.em((i % 3 - 1) * .13, .2 + floor(i / 3) * .1, m.vai(-.03, .03), () => { m.vara([0, 0, -.24], [0, 0, .24], .055, "#7a5a44", 7), m.em(0, 0, .242, () => m.bola(.045, .045, .006, "#d9b98a", { n: 6, q: 0 })); }, { ry: m.vai(-.2, .2), rx: m.vai(-.1, .1) }); };
+
+function moveisDoPorao(m) {
+	const { alto: H, meio: [X, Z], xs, tanque: T, luzes } = PORAO, pX = X - .16, pZ = Z - .16, vaga = X - 6.2;
+	// lampiões pendurados nas vigas
+	for (const [x, y, z] of luzes) m.vara([x, H, z], [x, y + .42, z], .011, TOM.corda, 4), m.em(x, y - .02, z, () => lanterna(m, 1.05));
+	cordaoDeLuz(m, [-X + .25, H - .42, -pZ + .1], [0, H - .42, -pZ + .1], 9), cordaoDeLuz(m, [0, H - .42, -pZ + .1], [X - .25, H - .42, -pZ + .1], 9), cordaoDeLuz(m, [X - .2, H - .42, -pZ + .1], [X - .2, H - .42, .4], 7), cordaoDeLuz(m, [X - .2, H - .42, .4], [X - .2, H - .42, pZ - .1], 7);
+
+	// ---------- sala de ver peixe: sofá de frente para o aquário, tapete, mesinha e o fogareiro aceso atrás
+	const sx = -T.a - 1.75; m.em(sx + .1, 0, 0, () => tapete(m, 2.1, 2.9, "#3f7d8c", "#f0d7a2", { losangos: 3 })); m.em(sx, 0, 0, () => poltronaDeCouro(m, 1.95), { ry: PI / 2 });
+	m.em(sx + .08, 0, -1.42, () => { m.torno([[.001, .42], [.27, .42], [.285, .44], [.27, .465], [.001, .466]], TOM.madeiras[0], 16), m.torno([[.2, 0], [.18, .03], [.05, .07], [.035, .2], [.06, .3], [.05, .42]], TOM.madeiras[2], 10); m.em(-.06, .466, -.05, () => lampiaozinho(m, .92)), m.em(.13, .466, .09, () => caneca(m, TOM.porta)), m.em(.02, .468, .15, () => deitados(m, 1), { s: .7, ry: .5 }); });
+	m.em(-pX + .5, 0, 1.55, () => salamandra(m, H), { ry: PI / 2 }), m.em(-pX + .42, 0, 2.42, () => achaDeLenha(m), { ry: .5 });
+
+	// ---------- lugar dos troféus (lote 6): estante vazia, com almofadinhas esperando
+	m.em(-pX + .19, 0, -Z + 1.95 + vaga * .5, () => { const w = 2.5, d = .4; m.em(0, .3, 0, () => m.bloco(w, .6, d, TOM.madeiras[2], .03)); for (let i = 0; i < 4; i++) m.em((i - 1.5) * .6, .31, d / 2 + .01, () => { portaMoldura(m, .56, .48, TOM.madeiras[1], TOM.porta2), m.em((i % 2 ? -1 : 1) * .2, 0, .03, () => puxador(m), { rx: PI / 2 }); }); m.em(0, .62, .02, () => m.bloco(w + .08, .05, d + .08, TOM.madeiras[0], .02));
+		for (const s of [-1, 1]) m.em(s * (w / 2 - .04), 1.22, -.04, () => m.bloco(.08, 1.2, d - .08, TOM.madeiras[2], .02)); m.em(0, 1.22, -d / 2 + .03, () => m.bloco(w - .1, 1.2, .03, "#2f6573", .004)); for (const y of [1.2]) m.em(0, y, -.03, () => m.bloco(w - .1, .045, d - .1, TOM.madeiras[0], .015)); m.em(0, 1.85, -.02, () => m.bloco(w + .12, .08, d + .04, TOM.madeiras[1], .025)), m.em(0, 1.94, -.03, () => m.recorte([[-.8, -.05], [.8, -.05], [.5, .06], [.18, .13], [-.18, .13], [-.5, .06]], .06, TOM.madeiras[2]));
+		for (let j = 0; j < 2; j++) for (let i = 0; i < 5; i++) m.em((i - 2) * .47, j ? 1.225 : .648, 0, () => { m.torno([[.001, 0], [.13, 0], [.14, .015], [.12, .04], [.1, .05], [.001, .052]], TOM.escura, 14), m.em(0, .056, 0, () => fofo(m, .17, .04, .17, "#b94a45", { p: 3, n: 7 })), m.em(0, .024, .135, () => m.bloco(.09, .026, .012, TOM.latao, .004, { q: 0 })); }); for (const x of [-.8, 0, .8]) m.em(x, 1.79, .08, () => { cilindro(m, .035, .05, TOM.latao), m.com({ luz: 2 }, () => m.em(0, -.03, 0, () => m.bola(.026, .018, .026, "#ffe2a0", { n: 6, q: 0 }))); }); }, { ry: PI / 2 });
+
+	// ---------- parede do fundo: rede com boias, leme antigo e o baú das redes
+	const fx = -.7; redeSolta(m, (u, v) => { const x = entre(-2.9, 2.9, u), c = abs(u - .5) * 2; return [fx + x, 2.95 - v * (1.25 + .35 * sin(u * PI * 3) ** 2) - .3 * (1 - c) * (1 - v), -pZ + .06 + .06 * sin(u * 19 + v * 5) * v]; }, 26, 9);
+	for (const [x, y, r, c] of [[-2.5, 1.72, .17, "#5fb0a6"], [-1.9, 1.5, .13, "#e0a13f"], [2.2, 1.6, .16, "#7cc0b4"], [2.65, 1.95, .12, "#de624c"], [1.65, 1.42, .11, "#4f94a8"]]) m.em(fx + x, y, -pZ + .2, () => flutuador(m, r, c)); m.em(fx, 1.72, -pZ + .1, () => leme3(m, .46)); for (const s of [-1, 1]) m.em(fx + s * 1.18, 1.62, -pZ + .1, () => boiaSalva(m, .27));
+	m.em(fx, 0, -pZ + .4, () => { m.em(0, .26, 0, () => m.bloco(1.5, .46, .66, TOM.madeiras[2], .03)); for (const x of [-.6, 0, .6]) m.em(x, .28, 0, () => m.bloco(.09, .5, .7, TOM.ferro, .015)); m.em(0, .52, 0, () => m.torno([[.35, -.74], [.35, .74], [.001, .741]], TOM.madeiras[1], 14, { arco: PI }), { rz: PI / 2, rx: 0 }); m.em(0, .5, .36, () => m.bloco(.16, .18, .03, TOM.latao, .012)); });
+	m.em(fx - 1.75, 0, -pZ + .42, () => { caixote(m, .66, () => { for (let i = 0; i < 5; i++) m.em((i % 3 - 1) * .17, .05, floor(i / 3) * .2 - .08, () => flutuador(m, .1, CORES_ISCA[i])); }); }, { ry: .12 }), m.em(fx + 1.72, 0, -pZ + .4, () => barril(m, 2)), m.em(fx + 1.72, .72, -pZ + .4, () => rolo(m, .2)), m.em(fx + 2.35, 0, -pZ + .36, () => rolo(m, .3));
+
+	// ---------- canto do computador (lote 5): mesa pronta, e o que está em cima dela ainda fica coberto por um pano
+	const cx = X - 1.42, cz = -pZ + .5; m.em(cx, 0, cz, () => { m.em(0, .68, 0, () => m.bloco(1.9, .06, .84, TOM.madeiras[0], .02)); m.em(.62, 0, -.02, () => gaveteiro(m, .56, .64, .72, 3, 1, TOM.madeiras[1])); for (const z of [-.33, .33]) m.em(-.86, .33, z, () => m.bloco(.08, .66, .08, TOM.madeiras[2], .015)); m.em(-.86, .2, 0, () => m.bloco(.05, .06, .6, TOM.madeiras[2], .012));
+		m.em(-.08, .71, -.06, () => { const W = .37, D = .3, A = .5; m.em(0, A / 2, 0, () => fofo(m, W * 2 - .02, A, D * 2 - .02, "#d9cbb0", { p: 6, n: 9 })); m.pano((u, v) => { const a = u * 2 * PI, q = min(1, v * 1.5), b = max(0, v * 1.5 - 1), ex = Math.sign(cos(a)) * abs(cos(a)) ** .5, ez = Math.sign(sin(a)) * abs(sin(a)) ** .5; return [ex * (W * q + b * .09 * (1 + .5 * sin(a * 7))), A + .02 - .03 * q * q - b * 1.0 * (A + .0), ez * (D * q + b * .09 * (1 + .5 * sin(a * 7 + 1)))]; }, 56, 12, "#e9ddc3", (u, v) => .84 + .16 * sin(u * 44) * v); m.vara([-W - .02, .3, D + .045], [W + .02, .3, D + .045], .009, TOM.vermelho, 4); });
+		m.em(.7, .71, -.2, () => abajur(m, .4), { s: .92 }), m.em(-.74, .713, .16, () => { for (let i = 0; i < 4; i++) m.em(m.vai(-.02, .02), .004 + i * .006, 0, () => m.bloco(.22, .005, .3, i % 2 ? "#fbf3de" : "#f1e3bf", .001, { q: 0 }), { ry: m.vai(-.2, .2) }); }), m.em(.52, .71, .22, () => caneca(m, TOM.amarelo)); });
+	m.em(cx - .1, 0, cz + .86, () => cadeira(m, TOM.vermelho), { ry: PI + .25 });
+	m.em(cx - .1, 1.62, -pZ + .03, () => { m.bloco(1.3, .74, .05, TOM.madeiras[2], .02), m.em(0, 0, .02, () => m.bloco(1.2, .64, .03, "#c99a66", .006)); for (const [x, y, w, h, c, r] of [[-.42, .1, .22, .28, "#fbf3de", .06], [-.12, -.06, .26, .2, "#bfe0d8", -.05], [.2, .12, .2, .26, "#f7e2a6", .04], [.45, -.08, .22, .3, "#fbf3de", -.08], [-.4, -.2, .2, .12, "#f2b8a0", .1]]) m.em(x, y, .04, () => { m.bloco(w, h, .004, c, .001, { q: 0 }), m.em(0, h * .4, .006, () => m.bola(.014, .014, .01, TOM.vermelho, { n: 5, q: 0 })); for (let i = 0; i < 3; i++) m.em(0, h * (.12 - i * .18), .004, () => m.bloco(w * .66, .009, .002, "#7a8d94", .001, { q: 0 })); }, { rz: r }); });
+
+	// ---------- bancada de consertar equipamento, na parede da direita
+	const bz = .35; m.em(pX - .4, 0, bz, () => { m.em(0, .66, 0, () => m.bloco(2.7, .08, .8, TOM.madeiras[0], .02)); for (const x of [-1.22, 1.22]) for (const z of [-.3, .3]) m.em(x, .31, z, () => m.bloco(.11, .62, .11, TOM.madeiras[2], .02)); m.em(0, .16, 0, () => m.bloco(2.5, .05, .64, TOM.madeiras[3], .015)); m.em(-.72, .185, 0, () => caixote(m, .52, () => redeSolta(m, (u, v) => [(u - .5) * .4, .05 + .12 * sin(u * PI) * sin(v * PI) + .02 * sin(u * 17), (v - .5) * .4], 7, 7, "#d9c79c", .012))), m.em(.0, .185, .02, () => pote(m, "#e0a13f", .34, .14)), m.em(.36, .185, .02, () => pote(m, "#5fb0a6", .3, .13)), m.em(.88, .185, 0, () => caixote(m, .5));
+		m.em(-.86, .7, .06, () => { m.em(0, .09, 0, () => m.bloco(.52, .17, .3, TOM.vermelho, .02)), m.em(0, .29, -.15, () => m.bloco(.52, .26, .03, TOM.vermelho2, .012), { rx: -.25 }); m.em(0, .178, .01, () => m.bloco(.47, .012, .26, "#f3dfb4", .004)); for (let i = 0; i < 10; i++) m.em((i % 5 - 2) * .092, .2, floor(i / 5) * .12 - .05, () => m.em(0, 0, 0, () => isca(m, CORES_ISCA[i % 6]), { rx: -PI / 2 })); m.em(0, .43, -.22, () => m.aro(.06, .011, TOM.latao, { n: 10, lados: 5, arco: 1 })); }, { ry: .1 });
+		m.em(-.06, .7, .1, () => { m.em(0, .008, 0, () => m.bloco(.7, .016, .4, "#3f7d8c", .006)), m.em(-.12, .06, 0, () => { m.em(0, 0, 0, () => cilindro(m, .055, .085, "#36464e", TOM.latao), { rz: PI / 2 }), m.vara([.05, 0, 0], [.1, .05, .01], .008, TOM.ferro, 4), m.em(.105, .052, .01, () => m.bola(.016, .016, .016, TOM.vermelho, { n: 5, q: 0 })); }), m.em(.14, .02, .06, () => m.vara([-.12, 0, 0], [.12, 0, 0], .012, TOM.vermelho, 5), { ry: .4 }), m.em(.16, .022, -.08, () => m.aro(.05, .012, TOM.corda, { n: 12, lados: 5 }), { rx: PI / 2 }); });
+		m.em(.62, .7, -.12, () => abajur(m, .36), { s: .85 }), m.em(1.02, .7, .12, () => { m.em(0, .05, 0, () => m.bloco(.16, .1, .12, "#4a6a78", .02)), m.em(0, .14, 0, () => m.bloco(.09, .1, .2, "#4a6a78", .015)), m.vara([0, .13, .1], [0, .13, .26], .014, TOM.ferro, 5), m.vara([-.07, .13, .25], [.07, .13, .25], .01, TOM.ferro, 4); }); }, { ry: -PI / 2 });
+	// quadro de ferramentas e iscas penduradas, na altura da mão
+	m.em(pX - .03, 1.32, bz, () => { m.bloco(2.5, .9, .05, TOM.madeiras[1], .015); for (let j = 0; j < 4; j++) m.em(0, (j - 1.5) * .225, .028, () => m.bloco(2.42, .21, .012, j % 2 ? "#3f7d8c" : "#478b9a", .004)); for (let i = 0; i < 8; i++) m.em(-1.02 + i * .19, .22 - (i % 2) * .05, .07, () => isca(m, CORES_ISCA[i % 6], 1.35)); for (let i = 0; i < 5; i++) m.em(-.95 + i * .33, -.2, .055, () => { m.aro(.075, .022, [TOM.corda, "#e88f6a", "#7fb283", TOM.corda, "#5aa7b5"][i], { n: 14, lados: 5 }); });
+		m.em(.72, .02, .05, () => { m.vara([0, -.26, 0], [0, .02, 0], .02, TOM.madeiras[0], 6), m.em(0, .09, 0, () => m.bloco(.2, .09, .06, "#8a9aa2", .015)); }), m.em(.97, 0, .05, () => { m.vara([0, -.26, 0], [0, -.05, 0], .02, TOM.vermelho, 6), m.recorte([[-.03, -.05], [.03, -.05], [.045, .22], [-.02, .26]], .012, "#b9c6cb"); }), m.em(1.14, .12, .05, () => m.aro(.05, .012, TOM.latao, { n: 12, lados: 5 })); }, { ry: -PI / 2 });
+
+	// ---------- parede das varas (lote 5): suportes prontos, com as duas primeiras, bem velhinhas
+	const vx = xs + 3.05; m.em(vx, 0, pZ - .06, () => { const w = 3.5; for (const y of [.42, 1.42]) { m.em(0, y, 0, () => m.bloco(w, .16, .07, TOM.madeiras[0], .02)); for (const s of [-1, 1]) m.em(s * (w / 2 - .06), y, .02, () => m.bloco(.1, .22, .1, TOM.ripa, .02)); for (let i = 0; i < 9; i++) { const x = (i - 4) * .37; if (y > 1) for (const s of [-1, 1]) m.tubo([[x + s * .038, y, .03], [x + s * .042, y, .09], [x + s * .04, y + .012, .125]], .011, TOM.latao, 5); else m.em(x, y - .02, .075, () => m.torno([[.001, 0], [.044, 0], [.05, .012], [.05, .05], [.036, .05], [.034, .018], [.001, .016]], TOM.latao, 10)); } }
+		m.em(0, 1.78, .02, () => { m.bloco(1.1, .2, .045, TOM.madeiras[2], .03), m.em(0, 0, .03, () => peixeDePau(m, .4, TOM.amarelo, TOM.vermelho)); }); m.em(-1.48, .42, .09, () => varinha(m, 2.0, "#cfa566", TOM.ferro, true), { rx: -.035 }), m.em(-1.11, .42, .09, () => varinha(m, 1.82, "#8e4a3c", "#4a6a78"), { rx: -.035 }); }, { ry: PI });
+
+	// ---------- canto da tralha: barris, caixotes, âncora, remos, capa amarela
+	m.em(pX - .45, 0, pZ - .5, () => barril(m, 0)), m.em(pX - 1.18, 0, pZ - .42, () => barril(m, 3)), m.em(pX - .52, 0, pZ - 1.25, () => caixote(m, .7, () => { m.em(0, .1, 0, () => m.bola(.24, .16, .22, "#cdbb8f", { n: 9, q: .08 })), m.em(.08, .24, .06, () => flutuador(m, .09, TOM.vermelho)); }), { ry: .1 }), m.em(pX - .48, .74, pZ - .52, () => lampiaozinho(m, .9)), m.em(pX - 1.18, .72, pZ - .42, () => { for (let i = 0; i < 3; i++) m.em(cos(i * 2.1) * .1, .07, sin(i * 2.1) * .1, () => flutuador(m, .085, CORES_ISCA[i + 1])); });
+	m.em(pX - 2.0, 0, pZ - .1, () => ancora(m), { rx: -.14, ry: PI }); for (const [x, r] of [[pX - 2.62, .05], [pX - 2.78, -.03]]) m.em(x, 0, pZ - .16, () => { m.vara([0, .1, 0], [0, 2.0, 0], .028, TOM.madeiras[0], 7), m.em(0, 2.2, 0, () => m.bola(.09, .32, .018, TOM.madeiras[1], { n: 9, q: 0 })), m.em(0, 2.36, 0, () => m.bola(.075, .12, .02, TOM.vermelho, { n: 7, q: 0 })); }, { rz: r, rx: .06 });
+	m.em(pX, 0, pZ - 2.05, () => { m.em(0, 1.44, .03, () => m.bloco(.9, .12, .05, TOM.madeiras[2], .02)); for (const x of [-.26, .26]) m.tubo([[x, 1.44, .05], [x, 1.43, .13], [x, 1.49, .15]], .013, TOM.latao, 5); m.em(-.26, 1.42, .13, () => { m.pano((u, v) => { const a = (u - .5) * 2.7, r = .1 + .15 * max(0, v) ** .7; return [sin(a) * r * 1.1, -.02 - v * .78, cos(a) * r * .55 - .05 + .015 * sin(u * 26) * v]; }, 20, 8, "#f0b63c", (u, v) => .82 + .2 * sin(u * 22) ** 2); m.em(0, -.02, .01, () => m.bola(.115, .1, .08, "#e5a72e", { n: 8, q: 0 })); }); m.em(.26, 1.38, .13, () => { m.torno([[.001, 0], [.13, -.01], [.2, -.05], [.21, -.065], [.12, -.05], [.001, -.03]], "#e2c07a", 16), m.em(0, .01, 0, () => m.bola(.11, .08, .11, "#dcb566", { n: 8, q: 0 })); }, { rx: 1.2 }); }, { ry: -PI / 2 });
+	for (const x of [0, .2]) m.em(pX - .3 + x * .1, 0, pZ - 2.2 + x, () => { m.em(0, .035, .05, () => m.bola(.055, .035, .11, "#4a6a48", { n: 7, q: 0 })), m.tubo([[0, .03, 0], [0, .16, 0], [0, .3, -.005]], (t) => .05 + .008 * t, "#567a53", 8), m.em(0, .3, -.005, () => m.aro(.055, .01, "#e2d3a0", { n: 10, lados: 4 }), { rx: PI / 2 }); }, { ry: -PI / 2 });
+
+	// rede com boias de vidro pendurada nas vigas, num canto do teto
+	redeSolta(m, (u, v) => [X - .3 - u * 2.3, H - .3 - (.42 * sin(u * PI) + .3) * sin(v * PI), pZ - .2 - v * 2.0], 12, 11); for (const [x, y, z, r, c] of [[1.2, .78, 1.1, .15, "#5fb0a6"], [1.55, .72, .85, .11, "#e0a13f"], [.95, .74, 1.4, .12, "#4f94a8"], [1.35, .7, 1.45, .1, "#de624c"]]) m.em(X - .3 - x, H - y, pZ - .2 - z, () => flutuador(m, r, c));
+	if (vaga > .5) { m.em(fx + 3.15, 0, -pZ + .4, () => caixote(m, .62), { ry: -.15 }), m.em(vx + 2.35, 0, pZ - .42, () => caixote(m, .7, () => { for (let i = 0; i < 4; i++) m.em((i % 2 - .5) * .24, .08, floor(i / 2) * .22 - .1, () => flutuador(m, .11, CORES_ISCA[i + 1])); }), { ry: .2 }); }
+}
+
+// ======================================================== o aquário: o tanque no meio do porão, os peixes nadando e o viveiro do barco
+// Todo peixe pescado vai para o viveiro. No porão, o jogador escolhe quais passam para o tanque. A pesca nunca para: com o viveiro cheio, sai o mais comum.
+// Os corpos são os mesmos da pesca (moldaPeixe, em vara.js). O tamanho é encolhido para o grande caber perto do pequeno.
+const PORTES = [["Pequeno", 2, "pequenos"], ["Médio", 10, "médios"], ["Grande", 45, "grandes"], ["Gigante", Infinity, "gigantes"]], porteDe = (kg) => PORTES.findIndex(([, ate]) => kg <= ate);
+const CABE_VIVEIRO = 20, viveiro = [], aquario = { nivel: 0, peixes: [], pronto: false }; // viveiro: [{ nome, raro, kg, marcado }]; aquario.peixes: { info, x, y, z, ... }
+const tamanhoNoTanque = (kg) => min(1.2, max(.17, .34 * kg ** .2));
+const peixeSalvo = (p) => ({ nome: p.nome, kg: p.kg, ...(p.marcado ? { marcado: 1 } : {}) });
+const doGuardado = (l) => (Array.isArray(l) ? l : []).filter((p) => p && PEIXES_CONHECIDOS.has(p.nome) && Number.isFinite(p.kg) && p.kg > 0).map((p) => ({ nome: p.nome, raro: PEIXES_CONHECIDOS.get(p.nome).raro, kg: min(p.kg, PEIXES_CONHECIDOS.get(p.nome).ate), marcado: !!p.marcado }));
+const PRESENTE = [["Peixe-palhaço", .14], ["Donzela-azul", .09], ["Sardinha", .24]]; // o tanque já vem com três, para nunca estar vazio
+function lembraAquario(g) {
+	viveiro.push(...doGuardado(g.viveiro).slice(0, CABE_VIVEIRO)); const a = g.aquario; if (a) aquario.nivel = Number.isInteger(a.nivel) ? min(PLANOS.length - 1, max(0, a.nivel)) : 0, aquario.peixes = doGuardado(a.peixes).slice(0, PLANOS[aquario.nivel].cabe).map((info) => ({ info })); else presenteia();
+	if (!g.viveiro) for (const p of [...mochila.peixes.values()].sort((x, y) => y.raro - x.raro).slice(0, 12)) p.kg > 0 && viveiro.push({ nome: p.nome, raro: p.raro, kg: min(p.kg, p.ate), marcado: false }); // quem já pescou antes do viveiro existir começa com um de cada
+}
+function presenteia() { aquario.peixes = doGuardado(PRESENTE.map(([nome, kg]) => ({ nome, kg }))).map((info) => ({ info })); }
+// entra um peixe no viveiro. Cheio, sai o mais comum e mais leve; raro e marcado ficam
+function poeNoViveiro(p) {
+	viveiro.push({ nome: p.nome, raro: p.raro, kg: p.kg, marcado: false }); if (viveiro.length <= CABE_VIVEIRO) return; let pior = -1; viveiro.forEach((q, i) => { if (q.marcado || q.raro > 1) return; const o = viveiro[pior]; if (!o || q.raro < o.raro || q.raro === o.raro && q.kg < o.kg) pior = i; });
+	if (pior < 0) viveiro.forEach((q, i) => { if (!q.marcado && (pior < 0 || q.raro < viveiro[pior].raro || q.raro === viveiro[pior].raro && q.kg < viveiro[pior].kg)) pior = i; }); viveiro.splice(pior < 0 ? viveiro.length - 1 : pior, 1);
+}
+
+// ---------- o móvel, a armação de latão e o vidro de oito lados
+const cantosDoTanque = (sobra = 0, T = PORAO.tanque) => { const a = T.a + sobra, b = T.b + sobra, q = T.corte + sobra * .586; return [[a, b - q], [a - q, b], [q - a, b], [-a, b - q], [-a, q - b], [q - a, -b], [a - q, -b], [a, q - b]]; };
+const ladosDoTanque = (sobra, faz) => cantosDoTanque(sobra).forEach((p, i, L) => { const q = L[(i + 1) % 8], x = (p[0] + q[0]) / 2, z = (p[1] + q[1]) / 2, l = Math.hypot(q[0] - p[0], q[1] - p[1]); faz(x, z, Math.atan2(p[1] - q[1], q[0] - p[0]) + PI, l, i); });
+const noVidro = (x, z) => { const { a, b, c } = PORAO.tanque; x = limita(x, a), z = limita(z, b); const s = abs(x) + abs(z) - c; return s > 0 ? [x - Math.sign(x) * s / 2, z - Math.sign(z) * s / 2] : [x, z]; };
+function moveDoTanque(m) {
+	const { y0, y1 } = PORAO.tanque; m.com({ vento: 1 }, () => {
+		const tampo = (y, sobra, h, c) => m.em(0, y, 0, () => m.recorte(cantosDoTanque(sobra), h, c), { rx: PI / 2 }); tampo(.05, -.03, .1, TOM.escura), tampo(.26, .0, .36, TOM.madeiras[3]), tampo(y0 - .03, .055, .07, TOM.madeiras[0]);
+		ladosDoTanque(0, (x, z, g, l) => m.em(x, 0, z, () => { const n_ = max(1, Math.round(l / .72)), w = (l - .1) / n_; for (let i = 0; i < n_; i++) m.em((i - (n_ - 1) / 2) * w, .265, .012, () => { portaMoldura(m, w - .03, .31, TOM.madeiras[1], TOM.porta2); if (n_ > 1 || l > .8) m.em((i % 2 ? -1 : 1) * w * .36, .02, .04, () => puxador(m), { rx: PI / 2 }); }); m.em(0, .455, .045, () => m.bloco(l + .05, .075, .07, TOM.madeiras[0], .025)), m.em(0, .1, .025, () => m.bloco(l + .02, .05, .05, TOM.ripa, .015)); }, { ry: g }));
+		// colunas e cinta de latão, com moldura de madeira em cima
+		for (const [x, z] of cantosDoTanque(.012)) m.vara([x, y0 - .02, z], [x, y1 + .1, z], .03, TOM.latao, 10), m.em(x, y1 + .19, z, () => m.bola(.045, .05, .045, TOM.latao, { n: 8, q: 0 })), m.em(x, y0 + .02, z, () => m.torno([[.05, 0], [.05, .03], [.034, .05]], TOM.latao, 10));
+		ladosDoTanque(.012, (x, z, g, l) => m.em(x, 0, z, () => { m.em(0, y1 + .115, 0, () => m.bloco(l + .07, .1, .1, TOM.madeiras[0], .025)), m.em(0, y1 + .06, .012, () => m.bloco(l + .02, .022, .07, TOM.latao, .006)), m.em(0, y0 + .015, .0, () => m.bloco(l, .03, .05, TOM.latao, .008)); }, { ry: g }));
+		// plaquinha com um peixe, de frente para o sofá
+		m.em(-PORAO.tanque.a - .075, .3, 0, () => { m.bloco(.34, .17, .03, TOM.latao, .02), m.em(.02, 0, .02, () => peixeDePau(m, .3, TOM.escura, TOM.ripa)); }, { ry: -PI / 2 });
+	});
+	// luminária comprida pendurada em cima da água
+	{ const { a } = PORAO.tanque, y = y1 + .78, H = PORAO.alto; for (const s of [-1, 1]) m.vara([s * a * .62, H, 0], [s * a * .62, y + .05, 0], .012, TOM.corda, 5); m.em(0, y, 0, () => { m.vara([-a * .74, .05, 0], [a * .74, .05, 0], .045, TOM.madeiras[0], 9); const n_ = Math.round(a * 1.6); for (let i = 0; i < n_; i++) m.em((i - (n_ - 1) / 2) * a * 1.3 / (n_ - 1), -.17, 0, () => { m.vara([0, .2, 0], [0, .13, 0], .02, TOM.latao, 6), m.torno([[.19, 0], [.195, .012], [.17, .05], [.1, .11], [.045, .14], [.001, .145]], TOM.porta2, 18), m.torno([[.186, .004], [.1, .1], [.001, .12]], TOM.cal, 18), m.em(0, .003, 0, () => m.aro(.19, .01, TOM.latao, { n: 20, lados: 5 }), { rx: PI / 2 }); m.com({ luz: 2 }, () => m.em(0, .02, 0, () => m.bola(.062, .06, .062, "#cfeee4", { n: 8, q: 0 }))); }); }); }
+}
+
+// ---------- luz de dentro da água
+const COR_TANQUE = hex("#0f8ea8"), GLSL_DENTRO = GLSL_SOMBRA + GLSL_TANQUE + `
+uniform float uSobe;
+vec3 dentroDaAgua(vec3 cor,vec3 N,vec3 P,vec3 mundo,float ao){
+	float fundo=clamp((uTy.y-P.y)/(uTy.y-uTy.x),0.,1.), ca=renda(P.xz*.52+vec2(P.y*.10,0.),uT*.62), cima=max(0.,N.y*.72+.28);
+	vec3 luz=vec3(.20,.36,.44)*(.86+.2*N.y)+vec3(.92,.98,.90)*cima*mix(1.05,.60,fundo)*(.50+1.05*ca*max(0.,.35+.65*N.y));
+	luz+=vec3(.42,.27,.13)*max(0.,dot(N,normalize(uCamL-P)))*.55; // o calor da sala entra pelo vidro
+	vec3 o=uCamL, d=normalize(P-o); float L=max(0.,length(P-o)-naAgua(o,d).x); vec3 V=-d; vec3 c=cor*luz*mix(.5,1.,ao)*exp(-L*vec3(.26,.045,.035)); c+=vec3(.5,.75,.8)*pow(max(0.,dot(N,normalize(V+vec3(0.,1.4,0.)))),40.)*.16;
+	return mix(c,${COR_TANQUE}*mix(1.15,.55,fundo),1.-exp(-L*.15)); }
+`;
+const peleTanque = material(`attribute vec3 aMais; uniform vec2 uTy; varying vec3 vP,vL,vN,vCor,vM; void main(){ vec3 q=position; float h=max(0.,q.y-uTy.x-.05), s=aMais.y*h*(1.+h*.6); q.x+=s*(sin(uT*.9+q.x*2.3+q.z*1.7+h*2.4)+.35*sin(uT*1.7+h*5.)), q.z+=s*.7*cos(uT*.75+q.x*1.9+h*2.1); vL=q; vec4 p=modelMatrix*vec4(q,1.); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; vM=aMais; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_DENTRO + `
+	varying vec3 vP,vL,vN,vCor,vM; void main(){ vec3 N=normalize(vN), G=cross(dFdx(vP),dFdy(vP)); if(dot(G,uCam-vP)<0.) G=-G; if(dot(N,G)<0.) N=-N; APOIO(N,vP) vec3 c=vCor*(1.+(ruido(vL.xz*9.)-.5)*.10+(ruido(vL.xz*46.+vL.y*31.)-.5)*.10); c=dentroDaAgua(c,N,vL,vP,oclusao()); if(vM.x>.5) c=mix(c,vCor*1.3,.6); gl_FragColor=vec4(c,1.);${FIM} }`, { vertexColors: true, blending: 0 }, uPor);
+// peixes: um corpo repetido, com o rabo balançando. aLugar: lugar e tamanho; aJeito: giro, inclinação, fase e força da nadada
+const pelePeixe = material(`attribute vec4 aLugar,aJeito; varying vec3 vP,vL,vN,vCor; void main(){ vec3 q=position, n=normal; float r=clamp((.27-q.x)/.67,0.,1.), w=aJeito.w*r*r, o=aJeito.z-q.x*5.2; q.z+=sin(o)*w; n.x+=cos(o)*w*5.2*n.z; q*=aLugar.w; float ci=cos(aJeito.y), si=sin(aJeito.y), cg=cos(aJeito.x), sg=sin(aJeito.x);
+	q=vec3(q.x*ci-q.y*si,q.x*si+q.y*ci,q.z); n=vec3(n.x*ci-n.y*si,n.x*si+n.y*ci,n.z); q=vec3(q.x*cg+q.z*sg,q.y,q.z*cg-q.x*sg); n=vec3(n.x*cg+n.z*sg,n.y,n.z*cg-n.x*sg); vL=q+aLugar.xyz; vec4 p=modelMatrix*vec4(vL,1.); vP=p.xyz; vN=n; vCor=color; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_DENTRO + `
+	varying vec3 vP,vL,vN,vCor; void main(){ vec3 N=normalize(vN), G=cross(dFdx(vP),dFdy(vP)); if(dot(G,uCam-vP)<0.) G=-G; if(dot(N,G)<0.) N=-N; APOIO(N,vP) vec3 c=vCor; if(vL.y>uTy.y) c=c*vec3(.95,.86,.76); else c=dentroDaAgua(c*1.12,N,vL,vP,1.); gl_FragColor=vec4(c,1.);${FIM} }`, { vertexColors: true, blending: 0 }, uPor);
+// a água: pinta o que está atrás do tanque, com fachos de luz descendo. Só a parede de trás é desenhada, então cada ponto soma uma vez
+const VS_AGUA = `varying vec3 vP,vL,vN; void main(){ vL=position; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=normal; gl_Position=projectionMatrix*viewMatrix*p; }`;
+const peleAgua = material(VS_AGUA, GLSL_DENTRO + `
+	varying vec3 vP,vL,vN; void main(){ vec3 o=uCamL, d=normalize(vL-o); if(dot(d,vN)<0.) discard; vec2 t=naAgua(o,d); float L=max(0.,t.y-t.x), r=0., g=granulo(); for(int i=0;i<FACHOS;i++){ vec3 p=o+d*(t.x+L*(float(i)+g)/float(FACHOS)); float al=clamp((p.y-uTy.x)/(uTy.y-uTy.x),0.,1.); r+=smoothstep(.52,.86,ruido(vec2(p.x*1.9+p.y*.35,p.z*1.9)+vec2(uT*.10,-uT*.07)))*al*al; } r*=L/float(max(FACHOS,1));
+		float al=clamp((vL.y-uTy.x)/(uTy.y-uTy.x),0.,1.); vec3 c=${COR_TANQUE}*mix(.55,1.25,al)+vec3(.30,.62,.62)*r*.42; gl_FragColor=vec4(c,clamp(1.-exp(-L*.27)+r*.10,0.,.9));${FIM} }`.replace(/FACHOS/g, { leve: 1, medio: 4, alto: 6, ultra: 9 }[nivelInicial] ?? 6), { depthWrite: false }, uPor);
+const ONDINHA = `vec2 h=vec2(0.); for(int i=0;i<4;i++){ float a=float(i)*1.9+.4, f=5.+3.3*float(i); vec2 k=vec2(cos(a),sin(a)); h+=k*cos(dot(vL.xz,k)*f+uT*(1.1+.45*float(i)))*(.050-.008*float(i)); }`;
+const peleSuperficie = material(`uniform vec4 uTombo; varying vec3 vP,vL,vN; void main(){ vec3 q=position; q.y+=.006*sin(q.x*5.+uT*1.4)+.005*sin(q.z*6.3-uT*1.1); float r=length(q.xz-uTombo.xy); q.y+=uTombo.w*.05*sin(r*16.-uTombo.z*9.)*exp(-r*1.7); vL=q; vec4 p=modelMatrix*vec4(q,1.); vP=p.xyz; vN=normal; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_DENTRO + `
+	uniform vec4 uTombo; varying vec3 vP,vL,vN; void main(){ ${ONDINHA} { vec2 e=vL.xz-uTombo.xy; float r=length(e)+1e-3; h+=e/r*cos(r*16.-uTombo.z*9.)*exp(-r*1.7)*.8*uTombo.w; } vec3 N=normalize(vec3(-h.x,1.,-h.y)), V=normalize(uCamL-vL); float ca=renda(vL.xz*.52,uT*.62); vec3 c; float a;
+		if(V.y>0.){ float f=.03+.97*pow(1.-max(0.,dot(N,V)),5.); vec3 R=reflect(-V,N); float br=0.; for(int i=0;i<4;i++) br+=pow(max(0.,dot(R,normalize(uLamps[i]-vL))),160.); br+=.5*pow(max(0.,dot(R,normalize(vec3(clamp(vL.x,-uTq.x*.7,uTq.x*.7),uTy.y+.75,0.)-vL))),60.); c=mix(${COR_TANQUE}*1.35+.10*ca,vec3(.50,.36,.24),f)+vec3(1.,.86,.62)*br*1.3; a=clamp(.16+.62*f+.16*ca+br,0.,.95); }
+		else { c=mix(vec3(.10,.42,.50),vec3(.62,.95,.96),.25+.6*ca); a=.5+.32*ca; } gl_FragColor=vec4(c,a);${FIM} }`, { depthWrite: false }, { ...uPor, uTombo: { value: [0, 0, 9, 0] } });
+const peleVidro = material(VS_AGUA, GLSL_DENTRO + `
+	varying vec3 vP,vL,vN; void main(){ vec3 V=normalize(uCamL-vL); float nv=dot(vN,V); if(nv<0.) discard; vec3 R=reflect(-V,vN); float f=pow(1.-nv,4.), br=0.; for(int i=0;i<4;i++) br+=pow(max(0.,dot(R,normalize(uLamps[i]-vL))),260.);
+		float u=dot(vL,vec3(vN.z,0.,-vN.x)), s=u*1.1+vL.y*1.5, faixa_=smoothstep(.06,.0,abs(fract(s*.33+.2)-.5)-.10)*.5+smoothstep(.02,.0,abs(fract(s*.33+.36)-.5)-.022)*.5; float linha=smoothstep(.018,.004,abs(vL.y-uTy.y))*.5; vec3 c=mix(vec3(.75,.93,.95),vec3(1.,.8,.55),min(1.,br)); gl_FragColor=vec4(c,clamp(f*.42+faixa_*.05+br*.8+linha,0.,.9));${FIM} }`, { depthWrite: false }, uPor);
+const peleBolha = material(`attribute vec4 aLugar,aJeito; uniform vec2 uTy; uniform float uSolta; varying vec3 vN,vL,vP; varying float vA; void main(){ float u=fract(uT*aJeito.y+aJeito.x), s=aLugar.w*mix(.55,1.25,u); vec3 c=aLugar.xyz; c.y=mix(aLugar.y,uTy.y-.01,u); c.x+=sin(uT*2.1+aJeito.x*40.+u*9.)*.035*u, c.z+=cos(uT*1.8+aJeito.x*31.+u*8.)*.03*u; vA=aJeito.z>.5?uSolta:1.; vA*=smoothstep(0.,.04,u)*smoothstep(1.,.97,u); vL=c+position*s; vN=position; vec4 p=modelMatrix*vec4(vL,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_DENTRO + `
+	varying vec3 vN,vL,vP; varying float vA; void main(){ if(vA<.02) discard; vec3 V=normalize(uCamL-vL), N=normalize(vN); float n=dot(N,V); if(n<0.) discard; float f=pow(1.-n,2.2), b=pow(max(0.,dot(N,normalize(V+vec3(.2,1.2,.3)))),24.); gl_FragColor=vec4(vec3(.80,.97,1.),clamp(f*.75+b,.05,1.)*vA);${FIM} }`, { depthWrite: false }, { ...uPor, uSolta: { value: 0 } });
+
+// ---------- o fundo do mar em miniatura
+const ESTORVO = []; // [x, z, raio, altura]: pedras e enfeites que os peixes contornam
+const chaoDoTanque = (x, z) => PORAO.tanque.y0 + .07 + .035 * sin(x * 2.3 + 1) * cos(z * 3.1) + .05 * suave(.5, 0, -ateOVidro(x, z)) + .02 * sin(x * 6.1 - z * 4.7);
+function paisagem(m) {
+	const T = PORAO.tanque, r = m.r, vai = m.vai, ch = chaoDoTanque, ix = T.a / 1.95, iz = T.b / 1.18, estorva = (x, z, raio, h) => ESTORVO.push([x, z, raio, h]); ESTORVO.length = 0;
+	{ const N_ = 48, A = 9, C = cantosDoTanque(-.004), borda = (t) => { t *= 8; const i = floor(t) % 8, u = t - floor(t), a = C[i], b = C[(i + 1) % 8]; return [entre(a[0], b[0], u), entre(a[1], b[1], u)]; }, id = []; const alt = (x, z) => ch(x, z), cor_ = m.cor("#efdcae"); // areia
+		for (let i = 0; i <= A; i++) for (let j = 0; j <= N_; j++) { const [bx, bz] = borda(j % N_ / N_), s = i / A, x = bx * s, z = bz * s, e = .03, n = um([alt(x - e, z) - alt(x + e, z), 2 * e, alt(x, z - e) - alt(x, z + e)]), t = .94 + .12 * r(); id.push(m.v([x, alt(x, z), z], n, cor_.map((c) => c * t))); } for (let i = 0; i < A; i++) for (let j = 0; j < N_; j++) { const a = i * (N_ + 1) + j; m.f4(a, a + 1, a + N_ + 2, a + N_ + 1); } }
+	for (let i = 0; i < 90 * ix * iz; i++) { const x = vai(-T.a, T.a) * .95, z = vai(-T.b, T.b) * .95; if (ateOVidro(x, z) > -.05) continue; m.em(x, ch(x, z) + .004, z, () => m.bola(vai(.012, .034), vai(.01, .02), vai(.012, .03), um_de(m, ["#d8c39a", "#b9a98c", "#8fa3a0", "#e7c7a8", "#c58f74"]), { n: 5 }), { ry: vai(0, 6) }); }
+	const pedra = (x, z, w, h, d, c, g = 0) => { m.em(x, ch(x, z) + h * .32, z, () => m.pedra(w, h, d, c, 12), { ry: g }); estorva(x, z, max(w, d) * .92, ch(x, z) + h * 1.2); };
+	const alga = (x, z, n_, alto, c, larg_ = .028) => { for (let i = 0; i < n_; i++) { const a = r() * 6.3, d = .03 + .09 * r(), px = x + cos(a) * d, pz = z + sin(a) * d, h = alto * vai(.65, 1.05), g = r() * 6.3, y = ch(px, pz) - .02, cc = m.cor(c, .16), fi = r() * 6; m.com({ vento: .11 }, () => m.pano((u, v) => { const w = (u - .5) * 2 * larg_ * (1 - .8 * max(0, v) ** 2.2) * (1 + .25 * sin(v * 20)), t = g + .9 * sin(v * 3 + fi); return [px + cos(t) * w + .05 * sin(v * 4 + fi) * v, y + v * h, pz + sin(t) * w + .04 * cos(v * 3.4 + fi) * v]; }, 2, 9, cc, (u, v) => .62 + .62 * v)); } };
+	const capim_ = (x, z, n_, alto, c) => { for (let i = 0; i < n_; i++) { const px = x + vai(-.2, .2), pz = z + vai(-.14, .14), h = alto * vai(.5, 1.1), a = r() * 6.3, y = ch(px, pz) - .01; m.com({ vento: .16 }, () => m.tubo([[px, y, pz], [px + cos(a) * h * .12, y + h * .55, pz + sin(a) * h * .12], [px + cos(a) * h * .38, y + h, pz + sin(a) * h * .38]], (t) => .011 * (1 - t * .85), c, 4, { q: .12 })); } };
+	const coral = (x, z, alto, c, n_ = 5) => { const y = ch(x, z) - .02; for (let i = 0; i < n_; i++) { const a = i / n_ * 6.28 + r(), v = vai(.18, .5), h = alto * vai(.6, 1), p1 = [x + cos(a) * v * h * .45, y + h * .5, z + sin(a) * v * h * .45], p2 = [x + cos(a) * v * h, y + h, z + sin(a) * v * h]; m.tubo([[x, y, z], p1, p2], (t) => .034 * (1 - .45 * t), c, 7, { q: .05 }), m.em(...p2, () => m.bola(.027, .027, .027, "#fff0dc", { n: 6, q: 0 })); for (const s of [-1, 1]) { const b = a + s * .9, q = [p1[0] + cos(b) * h * .22, p1[1] + h * .3, p1[2] + sin(b) * h * .22]; m.tubo([p1, soma3(p1, [cos(b) * h * .12, h * .13, sin(b) * h * .12]), q], (t) => .024 * (1 - .4 * t), c, 6, { q: .05 }), m.em(...q, () => m.bola(.02, .02, .02, "#fff0dc", { n: 5, q: 0 })); } } estorva(x, z, alto * .42, y + alto); };
+	const leque = (x, z, R, c, g) => { const y = ch(x, z); m.com({ vento: .035 }, () => m.em(x, y - .02, z, () => { for (let i = 0; i < 11; i++) { const a = -1.05 + i * .21, l = R * (.82 + .18 * cos(a * 1.6)); m.tubo([[0, 0, 0], [sin(a) * l * .5, cos(a) * l * .5, .015 * sin(i)], [sin(a) * l, cos(a) * l, .03 * sin(i * 2)]], (t) => .012 * (1 - .5 * t), c, 5); } for (let j = 2; j < 6; j++) m.tubo(Array.from({ length: 13 }, (_, i) => { const a = -1.05 + i * .175, l = R * (.82 + .18 * cos(a * 1.6)) * j / 5.6; return [sin(a) * l, cos(a) * l, .02 * sin(i * 2)]; }), .007, c, 4); }, { ry: g })); };
+	const anemona = (x, z, R, c, c2) => { const y = ch(x, z); m.em(x, y, z, () => m.torno([[R * .5, -.02], [R * .42, R * .4], [R * .52, R * .7], [.001, R * .72]], c2, 12)); for (let i = 0; i < 34; i++) { const a = i * 2.4, q = R * .5 * sqrt(i / 34), l = R * vai(.55, .85), ca = cos(a), sa = sin(a); m.com({ vento: .2 }, () => m.tubo([[x + ca * q, y + R * .68, z + sa * q], [x + ca * (q + l * .25), y + R * .68 + l * .6, z + sa * (q + l * .25)], [x + ca * (q + l * .55), y + R * .68 + l * .85, z + sa * (q + l * .55)]], (t) => .015 + .008 * (t > .8 ? 1 : 0), t_(i), 5)); } function t_(i) { return i % 3 ? c : "#fff0dc"; } };
+	const cerebro = (x, z, R, c) => { m.em(x, ch(x, z) + R * .3, z, () => m.bola(R, R * .72, R, c, { n: 16, q: 0, onde: (d) => 1 + .045 * sin(d[0] * 13 + sin(d[2] * 9) * 2.2) * sin(d[1] * 6 + d[2] * 11), tom: (d) => .82 + .26 * sin(d[0] * 13 + sin(d[2] * 9) * 2.2) * sin(d[1] * 6 + d[2] * 11) })); estorva(x, z, R, ch(x, z) + R); };
+	// à esquerda o recife alto, com um arco; à direita o farolzinho e o baú; no meio, areia livre para eles nadarem
+	const L = -1.08 * ix, R_ = 1.12 * ix; pedra(L - .22, -.38 * iz, .34, .44, .28, "#8f9fa0"), pedra(L + .26, -.52 * iz, .22, .26, .2, "#a3aca2", 1), pedra(L - .42, .12 * iz, .2, .2, .18, "#93a5a8", 2);
+	for (let i = 0; i < 9; i++) { const t = i / 8, a = PI * (.98 - t * .98), q = .15 + .035 * sin(i * 2.7), x = L + .1 + cos(a) * .42, y = T.y0 + .1 + sin(a) * .66, z = -.24 * iz + t * .34 * iz; m.em(x, y, z, () => m.pedra(q * 1.12, q, q * .95, i % 2 ? "#8f9fa0" : "#a3aca2", 10), { ry: i * 1.3 }); } estorva(L + .52, .1 * iz, .17, T.y0 + .8);
+	coral(L + .02, .36 * iz, .46, "#ef7f6d", 6), coral(L - .3, -.05, .34, "#f0a24e", 5), cerebro(L + .5, .52 * iz, .15, "#e79a86"), cerebro(L - .55, -.42 * iz, .12, "#8fc08a"), leque(L + .1, -.66 * iz, .52, "#b5679f", .2), leque(L - .5, .42 * iz, .36, "#e0709a", .9), anemona(L + .28, -.22 * iz, .15, "#f3a7b4", "#c9607c");
+	alga(L - .62, -.1, 7, .95, "#5fae5c"), alga(L + .02, -.62 * iz, 8, 1.12, "#3f9a63"), alga(R_ + .42, -.42 * iz, 8, 1.05, "#58ab58"), alga(R_ + .08, -.72 * iz, 6, .8, "#7cbf55"), alga(R_ + .52, .24 * iz, 6, .62, "#4aa06f"), capim_(0, -.62 * iz, 34, .3, "#6fbb5e"), capim_(.45, .66 * iz, 30, .2, "#8acb62"), capim_(-.35 * ix, .74 * iz, 24, .17, "#6fbb5e"), capim_(R_ - .3, .72 * iz, 22, .2, "#5fae5c");
+	pedra(R_ + .34, -.06, .24, .24, .22, "#9aa9a6", .6), cerebro(R_ - .5, -.5 * iz, .13, "#e7b56b"), coral(R_ + .42, .5 * iz, .3, "#a97fc9", 5);
+	{ const x = R_ - .02, z = -.3 * iz, y = ch(x, z); m.em(x, y, z, () => { m.em(0, .04, 0, () => m.pedra(.25, .12, .23, "#a3aca2", 10)); const F = [[.13, .1], [.12, .24], [.112, .38], [.104, .52], [.096, .66]]; for (let i = 0; i + 1 < F.length; i++) m.torno([F[i], F[i + 1]], i % 2 ? "#fbf0d8" : "#d9543f", 16); m.torno([[.096, .66], [.135, .66], [.135, .685], [.07, .69]], TOM.ferro, 16), m.com({ luz: 2 }, () => m.torno([[.066, .69], [.066, .8]], "#ffdf8a", 12)); m.torno([[.095, .8], [.09, .82], [.02, .9], [.001, .92]], "#d9543f", 14), m.em(0, .1, .124, () => m.bloco(.06, .1, .02, TOM.escura, .008)); }); estorva(x, z, .24, y + .95); } // o farolzinho
+	{ const x = .28 * ix, z = .1 * iz; m.em(x, ch(x, z) - .01, z, () => { m.em(0, .085, 0, () => m.bloco(.34, .17, .22, "#8a5a3c", .015)); for (const s of [-1, 0, 1]) m.em(s * .14, .085, 0, () => m.bloco(.03, .18, .235, TOM.latao, .006)); m.em(0, .172, 0, () => m.bloco(.3, .012, .18, "#3a2a22", .003)); for (let i = 0; i < 16; i++) m.em(m.vai(-.12, .12), .185 + m.vai(0, .015), m.vai(-.07, .07), () => m.torno([[.001, 0], [.02, 0], [.02, .006], [.001, .006]], "#f4c851", 8), { rx: m.vai(-.5, .5), rz: m.vai(-.5, .5) }); }, { ry: -.35 }); aquario.bau = [x, ch(x, z) + .165, z, -.35]; estorva(x, z, .24, ch(x, z) + .36); } // o baú, com a tampa à parte
+	for (let i = 0; i < 9; i++) { const x = vai(-T.a, T.a) * .8, z = vai(-T.b, T.b) * .8, y = ch(x, z) + .012; m.em(x, y, z, () => i % 3 ? m.em(0, 0, 0, () => { for (let k = 0; k < 5; k++) { const a = (k - 2) * .34; m.tubo([[0, .004, 0], [sin(a) * .03, .014, cos(a) * .03], [sin(a) * .055, .004, cos(a) * .055]], (t) => .004 + .006 * t, k % 2 ? "#f2b8a0" : "#fff1de", 5, { q: 0 }); } }) : m.em(0, 0, 0, () => { for (let k = 0; k < 5; k++) m.em(0, 0, 0, () => m.em(.035, 0, 0, () => m.bola(.04, .012, .017, "#e8876a", { n: 6, q: 0 })), { ry: k * 1.2566 }); }), { ry: vai(0, 6) }); }
+}
+
+// ---------- monta o tanque dentro do porão
+const pecasDoTanque = {};
+function prismaDeAgua() { const { y0, y1 } = PORAO.tanque, p = [], n = [], id = []; ladosDoTanque(0, (x, z, g, l) => { const s = sin(g), c = cos(g), i = p.length / 3; for (const [u, y] of [[-1, y0], [1, y0], [1, y1], [-1, y1]]) p.push(x + c * u * l / 2, y, z - s * u * l / 2), n.push(s, 0, c); id.push(i, i + 1, i + 2, i, i + 2, i + 3); }); return geometria(p, id, { normal: [n, 3] }); }
+function peliculaDeAgua() { const { y1 } = PORAO.tanque, p = [0, y1, 0], n = [0, 1, 0], id = [], A = 14, N_ = 64, C = cantosDoTanque(-.002); for (let i = 1; i <= A; i++) for (let j = 0; j < N_; j++) { const t = j / N_ * 8, q = floor(t), u = t - q, a = C[q], b = C[(q + 1) % 8]; p.push(entre(a[0], b[0], u) * i / A, y1, entre(a[1], b[1], u) * i / A), n.push(0, 1, 0); } for (let j = 0; j < N_; j++) { const k_ = (j + 1) % N_; id.push(0, 1 + j, 1 + k_); for (let i = 1; i < A; i++) { const a = 1 + (i - 1) * N_, b = a + N_; id.push(a + j, b + j, b + k_, a + j, b + k_, a + k_); } } return geometria(p, id, { normal: [n, 3] }); }
+function repetidos(modelo, cabe_, pele, ordem, G) { const g = new J.BufferGeometry(); for (const k_ of Object.keys(modelo.attributes)) g.setAttribute(k_, modelo.attributes[k_]); g.setIndex(modelo.index); for (const k_ of ["aLugar", "aJeito"]) { const t = new Atributo(new Float32Array(cabe_ * 4), 4); t.isInstancedBufferAttribute = true, t.meshPerAttribute = 1, g.setAttribute(k_, t); } g.isInstancedBufferGeometry = true, g.instanceCount = 0; return poe(g, pele, ordem, G); }
+function* montaTanque(G) {
+	const p = pecasDoTanque, T = PORAO.tanque, fundo = massa(93); paisagem(fundo), yield; p.fundo = poe(fundo.geo(), peleTanque, 2.3, G), p.fundo.layers.enable(3); p.tampa = J.grupo(G); { const [x, y, z, g] = aquario.bau, m = massa(94), s = sin(g), c = cos(g); p.tampa.position.set(x - s * .11, y, z - c * .11), p.tampa.rotation.set(0, g, 0), p.dobra = J.grupo(p.tampa); m.em(0, 0, .11, () => { m.torno([[.108, -.17], [.108, .17], [.001, .171]], "#9a6844", 12, { arco: PI }); }, { rz: PI / 2 }); for (const u of [-.14, 0, .14]) m.em(u, 0, .11, () => m.torno([[.114, -.015], [.114, .015]], TOM.latao, 12, { arco: PI }), { rz: PI / 2 }); p.tampinha = poe(m.geo(), peleTampa, 2.31, p.dobra); }
+	p.agua = poe(prismaDeAgua(), peleAgua, 6, G), p.pelicula = poe(peliculaDeAgua(), peleSuperficie, 6.1, G), p.vidro = poe(prismaDeAgua(), peleVidro, 6.4, G); yield;
+	// bolhas: três fios que nunca param e o sopro do baú
+	{ const m = massa(95); m.bola(1, 1, 1, "#ffffff", { n: 6, q: 0 }); const b = p.bolhas = repetidos(m.geo(), 70, peleBolha, 6.2, G), L = b.geometry.attributes.aLugar.array, A = b.geometry.attributes.aJeito.array, ix = T.a / 1.95, iz = T.b / 1.18, fios = [[-1.5 * ix, -.5 * iz], [1.52 * ix, -.34 * iz], [-.7 * ix, .5 * iz]]; for (let i = 0; i < 70; i++) { const doBau = i >= 40, [x, z] = doBau ? [aquario.bau[0], aquario.bau[2]] : fios[i % 3], s = doBau ? .13 : .025; L.set([x + m.vai(-s, s), doBau ? aquario.bau[1] + .03 : chaoDoTanque(x, z), z + m.vai(-s, s) * .6, m.vai(.008, doBau ? .026 : .017)], i * 4), A.set([m.r(), m.vai(.17, .26) * (doBau ? 1.5 : 1), doBau ? 1 : 0, 0], i * 4); } b.geometry.instanceCount = 70; }
+	p.corpos ??= PEIXES.map((_, i) => { const m = massa(90 + i); moldaPeixe(m, i); m.em(-.235 * PEIXES[i][2], 0, 0, () => moldaCauda(m, i)); const g = m.geo(), s = 1 / PEIXES[i][2]; for (const k_ of ["position"]) { const a = g.attributes[k_].array; for (let j = 0; j < a.length; j++) a[j] *= s; } return g; }); // todos do mesmo comprimento: o tamanho vem de cada peixe
+	p.peixes = p.corpos.map((g) => { const q = repetidos(g, max(...PLANOS.map((P) => P.cabe)), pelePeixe, 2.35, G); q.layers.enable(3); return q; }); aquario.pronto = true; yield;
+}
+// a tampa do baú gira: o lugar de cada ponto é refeito com a matriz dela, para a luz da água continuar certa
+const peleTampa = material(`uniform mat4 uMTampa; varying vec3 vP,vL,vN,vCor; void main(){ vL=(uMTampa*vec4(position,1.)).xyz; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=mat3(uMTampa)*normal; vCor=color; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_DENTRO + `varying vec3 vP,vL,vN,vCor; void main(){ vec3 N=normalize(vN), G=cross(dFdx(vP),dFdy(vP)); if(dot(G,uCam-vP)<0.) G=-G; if(dot(N,G)<0.) N=-N; APOIO(N,vP) gl_FragColor=vec4(dentroDaAgua(vCor,N,vL,vP,1.),1.);${FIM} }`, { vertexColors: true, blending: 0 }, { ...uPor, uMTampa: { value: new J.Matrix4() } });
+
+// ---------- os peixes nadam: cada um escolhe um ponto, desvia dos outros, das pedras e do vidro, e às vezes dispara
+const cardume = { t: 0, chama: 0 };
+function sorteiaRumo(p) { const T = PORAO.tanque; for (let i = 0; i < 12; i++) { const x = (Math.random() * 2 - 1) * T.a, z = (Math.random() * 2 - 1) * T.b; if (ateOVidro(x, z) > -.22 - p.l * .35) continue; const y = entre(T.y0 + .28, T.y1 - .16, min(1, max(0, p.faixa + (Math.random() - .5) * .5))); if (ESTORVO.some(([a, b, r, h]) => y < h && Math.hypot(x - a, z - b) < r + p.l * .5)) continue; p.vai = [x, y, z], p.prazo = 5 + Math.random() * 9; return; } p.vai = [0, T.y1 - .3, 0], p.prazo = 4; }
+function nasceNoTanque(p, deCima) { // põe um peixe para nadar: espalhado, ou caindo da superfície
+	const T = PORAO.tanque, h = COR_PEIXE(p.info.nome); Object.assign(p, { modelo: corpoDoPeixe(p.info), l: tamanhoNoTanque(p.info.kg), faixa: (h % 97) / 97, giro: Math.random() * 6.28, sobe: 0, v: .15, fase: Math.random() * 6, forca: .1, pressa: 0, curioso: Math.random(), cai: 0 }); if (aquario.pronto === false) return; sorteiaRumo(p); [p.x, p.y, p.z] = p.vai; sorteiaRumo(p);
+	if (deCima) { const [x, z] = noVidro(aPe.x, aPe.z), q = 1 - .5 / max(.6, Math.hypot(x, z)); p.x = x * q, p.z = z * q, p.y = T.y1 + .5, p.cai = 1, p.vy = -.2, p.giro = Math.atan2(p.z, -p.x); }
+}
+function arrumaCardume() { if (aquario.nivel >= 0 && aquario.pronto) for (const p of aquario.peixes) nasceNoTanque(p); }
+function nadaPeixe(p, dt, t) {
+	const T = PORAO.tanque; if (p.cai) { p.vy -= dt * 3.4, p.y += p.vy * dt, p.giro += dt * 1.5; if (p.y < T.y1 && p.cai === 1) p.cai = 2, tomba(p.x, p.z); if (p.cai === 2) { p.vy *= exp(-dt * 7); if (p.y < T.y1 - .28 || p.vy > -.12) p.cai = 0, p.pressa = 1; } p.fase += dt * 16, p.forca = .16; return; }
+	if ((p.prazo -= dt) <= 0) sorteiaRumo(p); let [ax, ay, az] = p.vai; const perto_ = ateOVidro(aPe.x, aPe.z), vem = p.curioso < .4 && perto_ < 1 && aPe.ritmo < .2 && p.l < .5 && lar.porao; // os curiosos vêm ver quem está no vidro
+	if (vem) { const [gx, gz] = noVidro(aPe.x, aPe.z), l = Math.hypot(gx, gz) || 1, lado = (p.curioso - .2) * 2.4, q = 1 - (.2 + p.l * .55) / l; ax = gx * q + gz / l * lado, az = gz * q - gx / l * lado, ay = min(T.y1 - .2, 1.18 + .22 * sin(p.fase * .13 + p.curioso * 20)); }
+	let dx = ax - p.x, dy = ay - p.y, dz = az - p.z; const d = Math.hypot(dx, dy, dz) || 1; if (!vem && d < .22) sorteiaRumo(p); dx /= d, dy /= d, dz /= d;
+	for (const q of aquario.peixes) { if (q === p || q.cai) continue; const x = p.x - q.x, y = p.y - q.y, z = p.z - q.z, r = Math.hypot(x, y, z) || .01, m = (p.l + q.l) * .62 + .06; if (r < m) { const f = (m - r) / m * 2.2 / r; dx += x * f, dy += y * f, dz += z * f; } }
+	for (const [a, b, r, h] of ESTORVO) { const x = p.x - a, z = p.z - b, q = Math.hypot(x, z) || .01, m = r + p.l * .5 + .06; if (p.y < h + .08 && q < m) { const f = (m - q) / m * 3 / q; dx += x * f, dz += z * f, dy += (m - q) * 3; } }
+	{ const s = ateOVidro(p.x, p.z) + p.l * .4 + .16; if (s > 0) { const [gx, gz] = noVidro(p.x * 3, p.z * 3), l = Math.hypot(gx, gz) || 1; dx -= gx / l * s * 7, dz -= gz / l * s * 7; } }
+	if (p.pressa > 0) p.pressa -= dt * .8; else if (Math.random() < dt * .035) p.pressa = 1; const parado = vem && d < .12, quer_ = parado ? .02 : (.13 + .16 * min(1, d)) * (1 + .5 * p.l) * (1 + 2.1 * max(0, p.pressa)); p.v += (quer_ - p.v) * (1 - exp(-dt * 2.2));
+	let alvo_ = Math.atan2(-dz, dx); if (parado) alvo_ = Math.atan2(-(aPe.z - p.z), aPe.x - p.x); const vira_ = volteia(alvo_ - p.giro), gira_ = limita(vira_ * 2.4, 2.6 - 1.2 * min(1, p.l)); p.giro = volteia(p.giro + gira_ * dt); const s_ = limita(dy, .8) * .6; p.sobe += (s_ - p.sobe) * (1 - exp(-dt * 2.4));
+	const freia = max(.25, 1 - abs(vira_) * .35); p.x += cos(p.giro) * p.v * freia * dt, p.z -= sin(p.giro) * p.v * freia * dt, p.y += (p.sobe * max(p.v, .09) + .012 * sin(t * 1.1 + p.fase * .1) * (parado ? 1 : 0)) * dt;
+	const m_ = -.05 - p.l * .28, s = ateOVidro(p.x, p.z) - m_; if (s > 0) { const [gx, gz] = noVidro(p.x, p.z), l = Math.hypot(p.x, p.z) || 1; p.x -= p.x / l * s, p.z -= p.z / l * s; } p.y = min(T.y1 - .06 - p.l * .2, max(chaoDoTanque(p.x, p.z) + .05 + p.l * .2, p.y));
+	p.fase += dt * (3.2 + 26 * p.v / (.5 + p.l) + abs(gira_) * 1.6), p.forca = entre(p.forca, .055 + .22 * min(.5, p.v) + abs(gira_) * .022, 1 - exp(-dt * 5));
+}
+const tomba = (x, z) => { const u = peleSuperficie.uniforms.uTombo.value; u[0] = x, u[1] = z, u[2] = 0, u[3] = 1; };
+function mexeTanque(t, dt) {
+	const p = pecasDoTanque, c = cardume; if (!aquario.pronto) return; c.t += dt; for (const q of aquario.peixes) q.vai || nasceNoTanque(q); for (const q of aquario.peixes) dt && nadaPeixe(q, dt, t);
+	const n = p.peixes.map(() => 0); for (const q of aquario.peixes) { const g = p.peixes[q.modelo].geometry, i = n[q.modelo]++; g.attributes.aLugar.array.set([q.x, q.y, q.z, q.l / .67], i * 4), g.attributes.aJeito.array.set([q.giro, q.cai ? -.5 : q.sobe * .7, q.fase, q.forca], i * 4); } p.peixes.forEach((q, i) => { q.geometry.instanceCount = n[i], q.visible = n[i] > 0, q.geometry.attributes.aLugar.needsUpdate = q.geometry.attributes.aJeito.needsUpdate = true; });
+	// o baú abre de vez em quando e solta bolhas
+	const u = c.t % 11, a = suave(0, .9, u) * (1 - suave(3.6, 4.4, u)); p.dobra.rotation.x = -a * (.95 + .05 * sin(c.t * 7)), peleBolha.uniforms.uSolta.value = suave(.4, 1, a) * (1 - suave(3.4, 4.4, u)); p.dobra.updateWorldMatrix(true, false); peleTampa.uniforms.uMTampa.value.copy(lar.aqui.modelo.matrixWorld).invert().multiply(p.dobra.matrixWorld);
+	const w = peleSuperficie.uniforms.uTombo.value; w[2] += dt, w[3] = max(0, 1 - w[2] / 2.2);
+}
+
+// ---------- cuidar do aquário: o painel com quem está nadando e quem espera no viveiro
+function tanquePerto() {
+	if (!lar.porao || aPe.ar || aPe.senta || !aquario.pronto || painelAberto() || varaOcupa()) return null; const d = ateOVidro(aPe.x, aPe.z); if (d > .78) return null; const [x, z] = noVidro(aPe.x, aPe.z); if (abs(volteia(Math.atan2(x - aPe.x, z - aPe.z) - aPe.giro)) > 1.2) return null;
+	let bom, md = 1e9; ladosDoTanque(.02, (u, v) => { const q = Math.hypot(u - aPe.x, v - aPe.z); if (q < md) md = q, bom = [u, 1.02, v]; }); return { tanque: true, d, txt: "Cuidar do aquário", marca: bom };
+}
+function cuidaDoTanque() { porao.olha = max(porao.olha, .003), abre("aquario"), focaMenu(); }
+const linhaDePeixe = (p, botoes) => `<li style="--cor:${COR_RARO[p.raro]}"><i></i><b>${p.nome}</b><span>${RARO[p.raro]} · ${PORTES[porteDe(p.kg)][0].toLowerCase()} · ${pesoTxt(p.kg)}</span><div>${botoes}</div></li>`, botaoMarca = (p, i) => `<button type="button" data-marca="${i}" aria-pressed="${p.marcado}" aria-label="${p.marcado ? "Desmarcar" : "Marcar para não sair do viveiro"}">★</button>`;
+function pintaAquario() {
+	const P = PLANOS[aquario.nivel], cheio = aquario.peixes.length >= P.cabe, prox = PLANOS[aquario.nivel + 1]; $("aqConta").textContent = `${aquario.peixes.length} de ${P.cabe} peixes · cabem ${P.porte ? "até os " : "os "}${PORTES[P.porte][2]}`;
+	$("aqDentro").innerHTML = aquario.peixes.map((p, i) => linhaDePeixe(p.info, `<button type="button" data-tira="${i}">Tirar</button>`)).join("") || "<p>Nenhum peixe ainda. Escolha um do viveiro.</p>"; $("aqVivConta").textContent = `No viveiro do barco · ${viveiro.length} de ${CABE_VIVEIRO}`;
+	$("aqViveiro").innerHTML = viveiro.map((p, i) => [p, i]).sort(([a], [b]) => b.raro - a.raro || b.kg - a.kg).map(([p, i]) => { const nao = porteDe(p.kg) > P.porte; return linhaDePeixe(p, botaoMarca(p, i) + `<button type="button" data-poe="${i}"${nao || cheio ? " disabled" : ""}>${nao ? "Grande demais" : cheio ? "Cheio" : "Pôr"}</button>`); }).join("") || "<p>Vazio. Tudo que você pescar aparece aqui.</p>";
+	$("aqCresce").hidden = !prox; if (prox) $("aqCresceTxt").textContent = `Maior: ${prox.cabe} peixes, até os ${PORTES[prox.porte][2]}. No teste é de graça; o preço ainda vai ser combinado.`;
+}
+function mexeNoAquario(e) {
+	const b = e.target.closest("button"); if (!b || b.disabled) return; const d = b.dataset, muda_ = () => { pintaAquario(), mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); }, onde = [...$("aquario").querySelectorAll("button")].indexOf(b);
+	if (d.poe !== undefined) { const [info] = viveiro.splice(+d.poe, 1), p = { info }; aquario.peixes.push(p), nasceNoTanque(p, lar.porao), muda_(); } else if (d.tira !== undefined) { if (viveiro.length >= CABE_VIVEIRO) return recado("O viveiro do barco está cheio"); const [p] = aquario.peixes.splice(+d.tira, 1); viveiro.push(p.info), muda_(); } else if (d.marca !== undefined) viveiro[+d.marca].marcado = !viveiro[+d.marca].marcado, muda_(); else if (b.id === "bCresce") return aumentaAquario(); else return;
+	if (mando.usou === "controle") { const l = botoesDe("aquario"); foca(l[min(l.length - 1, onde)]); }
+}
+function aumentaAquario() { if (!PLANOS[aquario.nivel + 1] || trocando) return; const az = aPe.az; abre(), trocaCenario("Aumentando o aquário", async () => { aquario.nivel++, aquario.pronto = false, await montaPoraoAosPoucos(); for (const p of aquario.peixes) p.vai = null; const [x, z] = [PORAO.xs + 1.4, PORAO.meio[1] - 1.5]; entraNoPorao(x, z, Math.atan2(-x, -z)), porao.filme = 3.6, cameraLar(1); }); }
+
 // ======================================================== chama: o botão da ação fica em cima da coisa (fogão, porta, banco) e acompanha a câmera
 // De longe aparece só uma bolinha; chegando perto e de frente, ela vira o botão com o nome da ação. O que não tem lugar no cenário (tomar um gole, levantar) continua no rodapé.
 const chama = { onde: V3(), preso: null, bolas: [] };
 function lugarDaAcao(P) { // ponto da ação, nas medidas da ilha ou da casa
 	if (!P || !aPe.ligado || aPe.senta) return null; if (P.ponto) return P.ponto.marca; if (P.achado) return [P.achado.x, P.achado.y + .24, P.achado.z]; if (P.tv) return MARCA_TV; if (P.A) return [P.A.x, P.A.y + .4, P.A.z];
-	if (P.porta) { if (lar.dentro) return MARCA_PORTA; const D = aPe.regiao.chaoAPe.porta; return [D.x - sin(D.giro) * .55, D.y + 1, D.z - cos(D.giro) * .55]; } if (P.barco) { const [x, z, y] = portaDe(); return [x, y + .6, z]; } return null;
+	if (P.tanque) return P.marca; if (P.porta) { if (lar.porao) return PORAO.marca; if (lar.dentro) return P.desce ? MARCA_DESCE : MARCA_PORTA; const D = aPe.regiao.chaoAPe.porta; return [D.x - sin(D.giro) * .55, D.y + 1, D.z - cos(D.giro) * .55]; } if (P.barco) { const [x, z, y] = portaDe(); return [x, y + .6, z]; } return null;
 }
-const MARCA_PORTA = [LAR.porta[0], 1.25, 4.8], MARCA_TV = [-3.5, 1.42, .3];
+const MARCA_PORTA = [LAR.porta[0], 1.25, 4.8], MARCA_DESCE = [LAR.porao[0], 1.15, -4.78], MARCA_TV = [-3.5, 1.42, .3];
 function naTela([x, y, z]) { const p = chama.onde.set(x, y, z).applyMatrix4(aPe.regiao.modelo.matrixWorld), d = p.distanceTo(camera.position), f = p.clone().applyMatrix4(camera.matrixWorldInverse).z; p.project(camera); return f > -.2 ? null : [(p.x * .5 + .5) * innerWidth, (.5 - p.y * .5) * innerHeight, d]; }
 function segueAcao() {
 	const b = $("bAcao"), O = lugarDaAcao(b.hidden ? null : aPe.perto), q = O && naTela(O), solto = !q; if (solto !== chama.solto) chama.solto = solto, solto ? $("acoes").append(b) : $("segue").append(b), b.classList.toggle("segue", !solto), solto && (b.style.transform = "");
 	if (q) { if (chama.preso !== aPe.perto?.txt + O) { chama.preso = aPe.perto?.txt + O, b.classList.remove("nasce"), b.offsetWidth, b.classList.add("nasce"); } const w = b.offsetWidth; b.style.transform = `translate(${limita2(q[0] - 24, 12, innerWidth - w - 12).toFixed(1)}px,${limita2(q[1] - 24, 84, innerHeight - 150).toFixed(1)}px)`; } else chama.preso = null;
 	// bolinhas do que está perto, no mesmo cômodo. A cadeira escondida não ganha bolinha: é para achar
-	let L = []; if (lar.dentro && !aPe.senta && !rotina.A && !rotina.sono && !lar.troca && !varaOcupa() && !painelAberto()) { const add = (m, d, longe) => { if (O && Math.hypot(O[0] - m[0], O[2] - m[2]) < .3) return; const a = suave(longe, longe - .7, d); if (a > .03) L.push([m, a]); }; for (const P of PONTOS) if (P.id !== "cadeira" && comodoEm(P.em[0], P.em[2]) === lar.comodo && P.diz()) add(P.marca, Math.hypot(P.em[0] - aPe.x, P.em[2] - aPe.z), 2.7); if (lar.comodo === "sala") add(MARCA_PORTA, Math.hypot(LAR.porta[0] - aPe.x, LAR.porta[1] - aPe.z), 3.2); }
+	let L = []; if (lar.dentro && !(lar.porao && porao.filme > 0) && !aPe.senta && !rotina.A && !rotina.sono && !lar.troca && !varaOcupa() && !painelAberto()) { const add = (m, d, longe) => { if (O && Math.hypot(O[0] - m[0], O[2] - m[2]) < .3) return; const a = suave(longe, longe - .7, d); if (a > .03) L.push([m, a]); }; if (lar.porao) add(PORAO.marca, Math.hypot(PORAO.porta[0] - aPe.x, PORAO.porta[1] - aPe.z), 3.4); else for (const P of PONTOS) if (P.id !== "cadeira" && comodoEm(P.em[0], P.em[2]) === lar.comodo && P.diz()) add(P.marca, Math.hypot(P.em[0] - aPe.x, P.em[2] - aPe.z), 2.7); if (!lar.porao && lar.comodo === "sala") add(MARCA_PORTA, Math.hypot(LAR.porta[0] - aPe.x, LAR.porta[1] - aPe.z), 3.2); if (!lar.porao && lar.comodo === "corredor") add(MARCA_DESCE, Math.hypot(LAR.porao[0] - aPe.x, LAR.porao[1] - aPe.z), 3.2); }
 	while (chama.bolas.length < L.length) { const i = document.createElement("i"); $("segue").append(i), chama.bolas.push(i); }
 	chama.bolas.forEach((i, n_) => { const p = L[n_] && naTela(L[n_][0]); i.style.opacity = p ? L[n_][1].toFixed(2) : 0; if (p) i.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; });
 }
@@ -16136,11 +16513,11 @@ const horaTotal = () => tempo.dia * 24 + tempo.hora;
 function voltaAchados(R) { (R.chaoAPe.achados || []).forEach((A, i) => { const ch = R.id + ":" + i, q = levados.get(ch), falta_ = q !== undefined && horaTotal() - q < GUARDA.volta; if (!falta_) levados.delete(ch); if (A.g) falta_ ? (A.foi = true, A.g.visible = false) : poeNaAreia(A); }); }
 const levouAchado = (A) => { const R = aPe.regiao, i = R.chaoAPe.achados.indexOf(A); if (i >= 0) levados.set(R.id + ":" + i, horaTotal()); guarda(); };
 function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio do pulo, nem atracando
-	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
+	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;
-	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva() })); } catch { }
+	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva(), viveiro: viveiro.map(peixeSalvo), aquario: { nivel: aquario.nivel, peixes: aquario.peixes.map((p) => peixeSalvo(p.info)) } })); } catch { }
 }
 // a foto fica à parte: só é gravada quando muda
 function guardaFoto(f) { if (!GUARDA.liga || GUARDA.apagou) return; try { f ? localStorage.setItem(GUARDA.nome + "-foto", f) : localStorage.removeItem(GUARDA.nome + "-foto"); } catch { } }
@@ -16151,13 +16528,13 @@ function lembra() { // lê e confere: guardado estragado é ignorado, sem travar
 		tempo.hora = num_(g.hora, 0, 23.999, tempo.hora), tempo.dia = floor(num_(g.dia, 0, 1e6, 0)), tempo.seg = num_(g.seg, 0, 1e9, 0); mochila.total = floor(num_(g.total, 0, 1e9, 0)), mochila.perfeitas = floor(num_(g.perfeitas, 0, 1e9, 0));
 		for (const c in mochila.conchas) mochila.conchas[c] = floor(num_(g.conchas?.[c], 0, 1e9, 0)); for (const p of g.peixes || []) if (typeof p?.nome === "string" && PEIXES_CONHECIDOS.has(p.nome)) mochila.peixes.set(p.nome, { ...PEIXES_CONHECIDOS.get(p.nome), kg: num_(p.kg, 0, 1e5, 0), n: floor(num_(p.n, 1, 1e9, 1)) }); for (const l of g.levados || []) if (Array.isArray(l) && Number.isFinite(l[1])) levados.set(String(l[0]), l[1]);
 		{ let M = null; for (const p of mochila.peixes.values()) if (!M || p.kg > M.kg) M = { nome: p.nome, kg: p.kg, raro: p.raro, dia: 0, foto: null }; const q = g.maior; if (M && q?.nome === M.nome && abs(q.kg - M.kg) < 1e-6) { M.dia = floor(num_(q.dia, 0, 1e6, 0)); const f = localStorage.getItem(GUARDA.nome + "-foto"); if (f?.startsWith("data:image/jpeg;base64,")) M.foto = f; } mochila.maior = M; }
-		lembraRotina(g.rotina); const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
+		lembraRotina(g.rotina), lembraAquario(g); const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
 	} catch { return null; }
 }
 const PEIXES_CONHECIDOS = new Map(CARDUME.flat().map((p) => [p.nome, p]));
 function voltaAoLugar(l) { // depois que a cena está de pé
 	viagem.S = roda(l.S, VOLTA_MAR), viagem.L = min(LEME.limite, max(-LEME.limite, l.L)), bordo.g = l.g, quer.az = cam.az = bordo.g - RUMO_PESCA; if (l.onde === "barco") return; mexeRegioes(12), cena.updateMatrixWorld(true); if (!regiaoAgora.chaoAPe || ![l.x, l.z, l.giro].every(Number.isFinite)) return;
-	if (l.onde === "casa" && regiaoAgora.chaoAPe.porta) { desce(), entraNoLar(l.x, l.z, l.giro); } else desce(l.x, l.z, l.giro);
+	if ((l.onde === "casa" || l.onde === "porao") && regiaoAgora.chaoAPe.porta) { desce(); l.onde === "casa" ? entraNoLar(l.x, l.z, l.giro) : (entraNoLar(), entraNoPorao(l.x, l.z, l.giro)); } else desce(l.x, l.z, l.giro);
 }
 addEventListener("pagehide", guarda), document.addEventListener("visibilitychange", () => document.hidden && guarda());
 { let certeza = 0; const b = document.getElementById("bZera"); b.hidden = !GUARDA.liga; b.onclick = () => { if (Date.now() - certeza > 5000) { certeza = Date.now(), b.textContent = "Apagar tudo mesmo?"; setTimeout(() => { b.textContent = "Começar do zero"; }, 5000); return; } GUARDA.apagou = true; try { localStorage.removeItem(GUARDA.nome), localStorage.removeItem(GUARDA.nome + "-foto"); } catch { } location.reload(); }; }
@@ -16272,10 +16649,10 @@ function quadro(t, dt, seco) {
 
 // ======================================================== mapa, hora e clima
 const $ = (id) => document.getElementById(id), HORAS = { amanhecer: 6.1, dia: 9.35, tarde: 14, entardecer: 17.75, noite: 21 };
-const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"], ["roupas"], ["dormir"], ["armario"]];
-function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); let algum = false; for (const [p, b] of PAINEIS) { const v = p === id && $(p).hidden; algum ||= v; $(p).hidden = !v, $(b)?.setAttribute("aria-expanded", v); } if (algum && id === "mochila") mostraMochila(); if (algum && id === "roupas") pintaRoupas(); if (algum && id === "armario") pintaArmario(); pausado = algum && (id === "pausa" || pausado), redesenha = 3, document.body.classList.toggle("pausado", pausado); if (!algum) foca(); }
+const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"], ["roupas"], ["dormir"], ["armario"], ["aquario"]];
+function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); let algum = false; for (const [p, b] of PAINEIS) { const v = p === id && $(p).hidden; algum ||= v; $(p).hidden = !v, $(b)?.setAttribute("aria-expanded", v); } if (algum && id === "mochila") mostraMochila(); if (algum && id === "roupas") pintaRoupas(); if (algum && id === "armario") pintaArmario(); if (algum && id === "aquario") pintaAquario(); pausado = algum && (id === "pausa" || pausado), redesenha = 3, document.body.classList.toggle("pausado", pausado); if (!algum) foca(); }
 $("lRoupas").onclick = (e) => { const b = e.target.closest("[data-roupa]"); if (!b) return; veste(+b.dataset.roupa), corpo.estica.v += 1.1, sente("feliz", 1.8), GUARDA.falta = min(GUARDA.falta, .5); for (const q of $("lRoupas").children) q.setAttribute("aria-pressed", q === b); };
-for (const b of document.querySelectorAll("[data-fecha]")) b.onclick = () => abre(); $("bDorme").onclick = dorme, $("bAcordado").onclick = () => { abre(), levanta(); }, $("mochila").addEventListener("click", (e) => { const b = e.target.closest("[data-cadeira]"); if (b) cadeiraAberta() ? fechaCadeira() : abreCadeira() && abre(); });
+for (const b of document.querySelectorAll("[data-fecha]")) b.onclick = () => abre(); $("aquario").addEventListener("click", mexeNoAquario); $("bDorme").onclick = dorme, $("bAcordado").onclick = () => { abre(), levanta(); }, $("mochila").addEventListener("click", (e) => { const s_ = e.target.closest("[data-marca]"), b = e.target.closest("[data-cadeira]"); if (s_) viveiro[+s_.dataset.marca].marcado = !viveiro[+s_.dataset.marca].marcado, mostraMochila(), focaMenu(), GUARDA.falta = min(GUARDA.falta, .5); if (b) cadeiraAberta() ? fechaCadeira() : abreCadeira() && abre(); });
 $("bPausa").onclick = () => abre("pausa"), $("bMochila").onclick = () => abre("mochila"), $("bContinua").onclick = () => abre(); for (const b of document.querySelectorAll("[data-abre]")) b.onclick = () => { abre(b.dataset.abre), focaMenu(); }; document.addEventListener("click", () => { redesenha = 3; });
 $("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima"), $("bGraficos").onclick = () => abre("graficos");
 $("rota").innerHTML = REGIOES.map((R, i) => { const a = i / 12 * 2 * PI - PI / 2; return `<button type="button" data-r="${i}" style="left:${50 + Math.sign(cos(a)) * abs(cos(a)) ** .72 * 38}%;top:${50 + Math.sign(sin(a)) * abs(sin(a)) ** 1.8 * 43}%"><i style="background:${R.agua?.[0] || "#0b8a91"}"></i>${R.nome}</button>`; }).join("");
@@ -16303,13 +16680,13 @@ let guardado; const filtraOuNao = () => { guardado ? (Object.assign(Q, guardado)
 painelRosto();
 let placa = "";
 function letreiro() {
-	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = lar.dentro ? [lar.regiao.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, LAR.comodos[lar.comodo].nome].join("|") : [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");
+	const m = floor(tempo.hora * 60), indo = viagem.etapa === "navega" || viagem.etapa === "recolhe", txt = lar.dentro ? [lar.aqui.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, lar.planta.comodos[lar.comodo].nome].join("|") : [indo ? "Navegando para " + REGIOES[viagem.alvo].nome : regiaoAgora.nome, `${String(floor(m / 60)).padStart(2, "0")}:${String(floor(m % 60 / 5) * 5).padStart(2, "0")} · ${tempo.nome}`, indo ? "" : regiaoAgora.dica].join("|");
 	$("bPe").hidden = !aPe.ligado || lar.dentro, $("bAuto").hidden = aPe.ligado; const chave = txt + aPe.ligado + viagem.etapa + bordo.fase; pinta_mapa(), segueAcao(); if (chave === placa) return; placa = chave; const [a, b, c] = txt.split("|"); $("lugar").textContent = a, $("quando").textContent = b, $("dica").textContent = c;
 	for (const b of $("rota").children) b.toggleAttribute("aria-current", +b.dataset.r === regiaoAgora.id), b.disabled = viagem.etapa !== "pesca" || aPe.ligado || !!bordo.fase; $("avisoMapa").textContent = lar.dentro ? "Saia de casa e entre no barco para viajar." : aPe.ligado ? "Entre no barco para viajar." : viagem.etapa === "pesca" ? "" : "O barco já está a caminho.";
 }
 function pinta_mapa() { if ($("mapa").hidden) return; const f = viagem.S / VOLTA_MAR * 2 * PI - PI / 2, r = 1 - viagem.L / LEME.limite * .3, b = $("barquinho").style; b.left = 50 + cos(f) * 27 * r + "%", b.top = 50 + sin(f) * 29 * r + "%"; }
 
-const lembrado = lembra(); aPe.gente = criaPescador(), mede_roupa(aPe.gente), rotina.roupa && veste(rotina.roupa), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
+const lembrado = lembra(); lembrado || presenteia(), aPe.gente = criaPescador(), mede_roupa(aPe.gente), rotina.roupa && veste(rotina.roupa), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
 if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (pedido.has("lado")) viagem.L = num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= &lado= &rumo= põem o barco num ponto certo
@@ -16319,6 +16696,7 @@ if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (p
 }
 if (lembrado?.lugar) voltaAoLugar(lembrado.lugar);
 if (pedido.has("ape")) { const [x, z, g, az, el] = pedido.get("ape").split(",").map(Number); mexeRegioes(12), cena.updateMatrixWorld(true), pedido.get("ape") ? desce(x, z, (g || 0) * GRAU) : desce(); if (az !== undefined) aPe.az = az * GRAU; if (el !== undefined) aPe.el = el * GRAU; aPe.ritmo = num("ritmo", 0), aPe.corre = num("corre", 0), aPe.passo = num("passo", 0), mexeCorpo(12, 0), globalThis.aPe = aPe, globalThis.comoAnda = { teclas, cameraAPe, camera, mapaDeAndar, andar, embarca, desce, tempo, tecidos, mexeRoupas, corpo, senta, levanta, assentoPerto, acao, mexeCorpo, cabe, cara, sente, humor, mexeRosto, viagem, abre, molha, uRoupa, uBota, U, vara, cata, usaVara, pegaOuGuarda, achaAgua, achadoPerto, cataIsso, varaOcupa, boia, muda, bordo, barcoPerto, entraNoBarco, saiDoBarco, quadro, viagem, tracaRota, pontoDaRota, berco, apressa, boiando, barco: () => barco, cam, quer }; } // ?ape=x,z,giro,câmera para testar num ponto certo
+if (pedido.has("porao")) { const [x, z, g, az, el] = (pedido.get("porao") || "").split(",").map(Number); if (pedido.has("nivel")) aquario.nivel = num("nivel", 0); lar.dentro || (aPe.ligado || (mexeRegioes(12), cena.updateMatrixWorld(true), desce()), entraNoLar()), pedido.get("porao") ? entraNoPorao(x, z, g * GRAU) : entraNoPorao(), Number.isFinite(az) && (aPe.az = az * GRAU), Number.isFinite(el) && (aPe.el = el * GRAU), cameraLar(1); } // ?porao=x,z,giro,câmera,altura &nivel=1
 if (pedido.has("retrato")) $("rosto").hidden = false, aPe.ligado && cameraAPe(1);
 const fps = document.getElementById("fps");
 let antes, conta = 0, desde;

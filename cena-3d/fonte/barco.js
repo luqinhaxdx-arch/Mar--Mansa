@@ -7,7 +7,7 @@ const camSombra = new J.OrthographicCamera(-6, 6, 6, -6, .1, 30);
 camSombra.layers.set(1);
 const VS_PELE = `uniform float uEspelho; varying vec3 vP,vN,vCor; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`;
 J.pele.material = material(VS_PELE, `
-	${GLSL_SOMBRA} uniform vec3 uLuz; uniform float uMolhado; uniform mat4 uCabeca; varying vec3 vP,vN,vCor;
+	${GLSL_SOMBRA} uniform vec3 uLuz; uniform vec4 uAguaLuz; uniform float uMolhado; uniform mat4 uCabeca; varying vec3 vP,vN,vCor;
 	void main(){
 		if(uEspelho<0.&&vP.y<.02) discard;
 		vec3 N=normalize(vN), V=normalize(uCam-vP); if(dot(N,V)<0.) N=-N;
@@ -23,7 +23,7 @@ J.pele.material = material(VS_PELE, `
 		c+=${hex("#3fd6c4")}*.09*max(0.,-N.y+.2)*smoothstep(1.4,0.,vP.y);
 		// entardecer, noite (o mesmo véu azul do jogo) e a luz quente do lampião
 		c*=mix(vec3(1.),vec3(1.08,.88,.84),uHora.y*(1.-uHora.z)); c=mix(c,${hex("#132449")},uEscuro*.47);
-		vec3 Lp=uLamp-vP; float dl=dot(Lp,Lp); c+=vCor*${hex("#ffb765")}*uForcaLamp*(.25+.75*max(0.,dot(N,normalize(Lp))))*2.6/(1.+dl*.62);
+		vec3 Lp=uLamp-vP; float dl=dot(Lp,Lp); c+=vCor*${hex("#ffb765")}*uForcaLamp*(.25+.75*max(0.,dot(N,normalize(Lp))))*2.6/(1.+dl*.62); if(uAguaLuz.w>0.){ vec3 a=uAguaLuz.xyz-vP; float q=dot(a,a); c+=(vCor*.75+.05)*vec3(.24,.80,.92)*uAguaLuz.w*max(0.,dot(N,a/sqrt(q))*.8+.2)/(1.+q*.16); } // a luz do aquário
 		c+=${hex("#b3cbff")}*uRaio.x*.12; float mb=uMolhado*.55*smoothstep(-.2,.7,N.y); c=mix(c,pow(max(c,0.),vec3(1.2))*.72,mb)+uCeu[1]*mb*.3*pow(1.-abs(dot(N,V)),3.); c=nevoa(c,length(uCam-vP),vP.y);
 		gl_FragColor=vec4(clamp(c,0.,1.),1.);${FIM}}`, { vertexColors: true });
 J.pele.material.uniforms = { ...U, uEspelho };

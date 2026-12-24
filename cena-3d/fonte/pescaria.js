@@ -26,7 +26,7 @@ function sorteiaPescado(nota, praia) {
 	let s = Math.random() * L.reduce((a, p) => a + P[p.raro] / n[p.raro], 0); const p = L.find((q) => (s -= P[q.raro] / n[q.raro]) < 0) || L[0], teto = min(p.ate, max(p.de * 3, praia ? 9 : 45)); return { ...p, kg: p.de + (teto - p.de) * Math.random() ** (nota === 4 ? 1.05 : 1.6) };
 }
 const pesoTxt = (kg) => kg < 1 ? `${Math.max(1, Math.round(kg * 1000))} g` : `${kg.toFixed(kg < 10 ? 2 : 1).replace(".", ",")} kg`;
-function guardaPeixe(p) { const m = mochila.peixes.get(p.nome) || { ...p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p); mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
+function guardaPeixe(p) { const m = mochila.peixes.get(p.nome) || { ...p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p), poeNoViveiro(p); mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
 const COR_PEIXE = (nome) => { let h = 7; for (const c of nome) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
 const corpoDoPeixe = (p) => p.kg > 9 ? 3 : [0, 1, 2, 4, 5, 6][COR_PEIXE(p.nome) % 6]; // modelo de enfeite: a cor é sempre a mesma para cada espécie
 const anotaNota = (nota) => { nota === 4 ? (pescaria.combo++, mochila.perfeitas++) : pescaria.combo = 0; return FALA[nota] + (nota === 4 && pescaria.combo > 1 ? ` ×${pescaria.combo}` : ""); };

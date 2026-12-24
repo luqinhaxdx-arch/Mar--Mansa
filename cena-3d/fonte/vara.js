@@ -32,12 +32,15 @@ function criaVara(tronco) {
 }
 // cor, cor das listras, tamanho e peso: 0 = comum, 1 = enorme (ele se joga para trás, treme e demora mais)
 const PEIXES = [["#3f8fb0", "#2f7394", 1, 0], ["#eda63f", "#d0812c", .92, 0], ["#df6150", "#b9453c", 1.12, 0], ["#4f7f8c", "#355f70", 1.6, 1], ["#5aa66a", "#3f8552", 1.02, 0], ["#8f78c4", "#6f59a6", .96, 0], ["#a9bcc4", "#7f98a5", 1.06, 0]], peixesDele = [];
-function criaPeixe(i) { // nadando para +x, com 60 cm
-	const [c, c2, s, peso] = PEIXES[i], m = massa(90 + i), g = J.grupo(), cx = J.grupo(g); m.em(0, 0, 0, () => {
+// o mesmo desenho serve para a mão, para o barco e para o aquário
+function moldaPeixe(m, i) { const [c, c2, s] = PEIXES[i]; m.em(0, 0, 0, () => {
 		m.bola(.27, .135, .085, c, { n: 12, q: 0, onde: (d) => 1 - .18 * max(0, -d[0]) }), m.em(.03, -.028, 0, () => m.bola(.225, .112, .08, "#f6ead2", { n: 11, q: 0 })); m.em(.18, .035, 0, () => { for (const e of [-1, 1]) m.em(0, 0, e * .054, () => { m.bola(.036, .036, .02, "#fffaf0", { n: 7, q: 0 }), m.em(.006, 0, e * .012, () => m.bola(.02, .022, .014, "#20313a", { n: 6, q: 0 })); }); });
 		for (let k = 0; k < 3; k++) m.em(-.02 - k * .075, .02, 0, () => m.bola(.016, .085 - .014 * k, .086 - .014 * k, c2, { n: 7, q: 0 })); m.recorte([[.1, .1], [.02, .21], [-.1, .19], [-.15, .08]], .022, c2), m.recorte([[.02, -.1], [-.05, -.18], [-.09, -.09]], .02, c2); for (const e of [-1, 1]) m.em(.05, -.03, e * .085, () => m.recorte([[.03, .02], [-.1, .05], [-.12, -.03], [0, -.03]], .014, c2), { ry: -e * .5 });
-	}, { s }); solta(cx, m);
-	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); solta(cauda, q); return { g, cx, cauda, s, peso };
+	}, { s }); }
+function moldaCauda(q, i) { const [, c2, s] = PEIXES[i]; q.em(0, 0, 0, () => { q.recorte([[.03, .035], [-.17, .15], [-.13, 0], [-.17, -.15], [.03, -.035]], .026, c2); }, { s }); }
+function criaPeixe(i) { // nadando para +x, com 60 cm
+	const [, , s, peso] = PEIXES[i], m = massa(90 + i), g = J.grupo(), cx = J.grupo(g); moldaPeixe(m, i), solta(cx, m);
+	const q = massa(94), cauda = J.grupo(cx); cauda.position.x = -.235 * s; moldaCauda(q, i), solta(cauda, q); return { g, cx, cauda, s, peso };
 }
 const peixesDoBarco = [], peixeDoTipo = (i) => aPe.ligado ? peixesDele[i] ??= criaPeixe(i) : peixesDoBarco[i] ??= criaPeixe(i);
 // achados: { x, z, tipo, cor } em R.chaoAPe.achados. Voltam para a praia um dia do jogo depois (guarda.js)

@@ -8,11 +8,11 @@ const horaTotal = () => tempo.dia * 24 + tempo.hora;
 function voltaAchados(R) { (R.chaoAPe.achados || []).forEach((A, i) => { const ch = R.id + ":" + i, q = levados.get(ch), falta_ = q !== undefined && horaTotal() - q < GUARDA.volta; if (!falta_) levados.delete(ch); if (A.g) falta_ ? (A.foi = true, A.g.visible = false) : poeNaAreia(A); }); }
 const levouAchado = (A) => { const R = aPe.regiao, i = R.chaoAPe.achados.indexOf(A); if (i >= 0) levados.set(R.id + ":" + i, horaTotal()); guarda(); };
 function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio do pulo, nem atracando
-	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
+	if (trocando || bordo.fase || bordo.rota || viagem.etapa !== "pesca") return; const S = aPe.senta, o = GUARDA.lugar = { S: viagem.S, L: viagem.L, g: bordo.g, onde: lar.porao ? "porao" : lar.dentro ? "casa" : aPe.ligado ? "ilha" : "barco" }; if (aPe.ligado) o.x = S?.fx ?? aPe.x, o.z = S?.fz ?? aPe.z, o.giro = aPe.giro;
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;
-	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva() })); } catch { }
+	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva(), viveiro: viveiro.map(peixeSalvo), aquario: { nivel: aquario.nivel, peixes: aquario.peixes.map((p) => peixeSalvo(p.info)) } })); } catch { }
 }
 // a foto fica à parte: só é gravada quando muda
 function guardaFoto(f) { if (!GUARDA.liga || GUARDA.apagou) return; try { f ? localStorage.setItem(GUARDA.nome + "-foto", f) : localStorage.removeItem(GUARDA.nome + "-foto"); } catch { } }
@@ -23,13 +23,13 @@ function lembra() { // lê e confere: guardado estragado é ignorado, sem travar
 		tempo.hora = num_(g.hora, 0, 23.999, tempo.hora), tempo.dia = floor(num_(g.dia, 0, 1e6, 0)), tempo.seg = num_(g.seg, 0, 1e9, 0); mochila.total = floor(num_(g.total, 0, 1e9, 0)), mochila.perfeitas = floor(num_(g.perfeitas, 0, 1e9, 0));
 		for (const c in mochila.conchas) mochila.conchas[c] = floor(num_(g.conchas?.[c], 0, 1e9, 0)); for (const p of g.peixes || []) if (typeof p?.nome === "string" && PEIXES_CONHECIDOS.has(p.nome)) mochila.peixes.set(p.nome, { ...PEIXES_CONHECIDOS.get(p.nome), kg: num_(p.kg, 0, 1e5, 0), n: floor(num_(p.n, 1, 1e9, 1)) }); for (const l of g.levados || []) if (Array.isArray(l) && Number.isFinite(l[1])) levados.set(String(l[0]), l[1]);
 		{ let M = null; for (const p of mochila.peixes.values()) if (!M || p.kg > M.kg) M = { nome: p.nome, kg: p.kg, raro: p.raro, dia: 0, foto: null }; const q = g.maior; if (M && q?.nome === M.nome && abs(q.kg - M.kg) < 1e-6) { M.dia = floor(num_(q.dia, 0, 1e6, 0)); const f = localStorage.getItem(GUARDA.nome + "-foto"); if (f?.startsWith("data:image/jpeg;base64,")) M.foto = f; } mochila.maior = M; }
-		lembraRotina(g.rotina); const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
+		lembraRotina(g.rotina), lembraAquario(g); const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
 	} catch { return null; }
 }
 const PEIXES_CONHECIDOS = new Map(CARDUME.flat().map((p) => [p.nome, p]));
 function voltaAoLugar(l) { // depois que a cena está de pé
 	viagem.S = roda(l.S, VOLTA_MAR), viagem.L = min(LEME.limite, max(-LEME.limite, l.L)), bordo.g = l.g, quer.az = cam.az = bordo.g - RUMO_PESCA; if (l.onde === "barco") return; mexeRegioes(12), cena.updateMatrixWorld(true); if (!regiaoAgora.chaoAPe || ![l.x, l.z, l.giro].every(Number.isFinite)) return;
-	if (l.onde === "casa" && regiaoAgora.chaoAPe.porta) { desce(), entraNoLar(l.x, l.z, l.giro); } else desce(l.x, l.z, l.giro);
+	if ((l.onde === "casa" || l.onde === "porao") && regiaoAgora.chaoAPe.porta) { desce(); l.onde === "casa" ? entraNoLar(l.x, l.z, l.giro) : (entraNoLar(), entraNoPorao(l.x, l.z, l.giro)); } else desce(l.x, l.z, l.giro);
 }
 addEventListener("pagehide", guarda), document.addEventListener("visibilitychange", () => document.hidden && guarda());
 { let certeza = 0; const b = document.getElementById("bZera"); b.hidden = !GUARDA.liga; b.onclick = () => { if (Date.now() - certeza > 5000) { certeza = Date.now(), b.textContent = "Apagar tudo mesmo?"; setTimeout(() => { b.textContent = "Começar do zero"; }, 5000); return; } GUARDA.apagou = true; try { localStorage.removeItem(GUARDA.nome), localStorage.removeItem(GUARDA.nome + "-foto"); } catch { } location.reload(); }; }

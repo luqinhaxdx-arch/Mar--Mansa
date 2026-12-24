@@ -33,6 +33,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
 - **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais.
+- **Porão e aquário:** a porta do corredor da casa desce. Todo peixe pescado cai no viveiro do barco; perto do vidro, o botão abre a lista para escolher quais vão nadar.
 - **Não tem (é das próximas etapas):** som, loja, moedas, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
@@ -73,6 +74,9 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `casa.js` | a casa por dentro: cômodos, móveis, luz, câmera, porta e tela de carregamento |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
 | `sono.js` | deitar, dormir e levantar da cama |
+| `porao.js` | o porão: tamanhos, paredes, escada, luz da água, descer e subir |
+| `moveisporao.js` | móveis e enfeites do porão |
+| `aquario.js` | o tanque, os peixes nadando, o viveiro do barco e o painel |
 | `chama.js` | botão da ação em cima do objeto e as bolinhas do que está perto |
 | `guarda.js` | salvar e lembrar |
 | `cena.js` | câmera, quadro a quadro, mapa e botões |
@@ -94,7 +98,7 @@ node cena-3d/fonte/fotos.mjs                        # refaz as fotos de cena-3d/
 - Para ligar a viagem do jogo (etapa 3): `viaja(número da região)` começa e `viagem.etapa` diz em que pé está.
 
 No endereço: `?r=6` região (0 a 11), `&h=21` hora, `&clima=tempestade`, `&indo=10` já navegando há 10 s, `&az=180&el=20&dist=17`
-câmera, `&barco=1`, `&brilho=nao` (ou `suave`, `forte`), `&grao=nao`, `&q=leve` (ou `medio`, `alto`, `ultra`) e cada ajuste pelo nome que está em `qualidade.js` (ex.: `&volume=nao`), `&luneta=-18&fov=9` olha as ilhas de perto, `&parado&limpo` para fotos iguais, `&raio` e `?medir` (tempo de cada quadro no título da aba).
+câmera, `&barco=1`, `&brilho=nao` (ou `suave`, `forte`), `&grao=nao`, `&q=leve` (ou `medio`, `alto`, `ultra`) e cada ajuste pelo nome que está em `qualidade.js` (ex.: `&volume=nao`), `&luneta=-18&fov=9` olha as ilhas de perto, `?porao=x,z,giro` já dentro do porão (`&nivel=1` com o aquário maior), `&parado&limpo` para fotos iguais, `&raio` e `?medir` (tempo de cada quadro no título da aba).
 
 **Só a superfície (decisão do dono, 22/12/2026):** o jogo 3D não mostra embaixo d'água, em nenhum ângulo. Sem linha de
 corte e sem vista do fundo; a câmera desce até quase a horizontal, mas fica sempre acima das ondas. Os peixes
