@@ -12,10 +12,11 @@ const ROSTOS = {
 	concentrado: { olho: .74, sob: -.022, bravo: .24, torta: .03, larg: .05, abre: .013, curva: -.2, lado: .035, big: .012, ponta: -.07, larga: .93, cx: .06, cz: -.05 },
 	decepcionado: { olho: .72, sob: .012, bravo: -.46, larg: .088, abre: .014, curva: -1.25, big: -.022, ponta: -.36, larga: .97, boch: .9, cx: .2, cz: .04 },
 	frio: { olho: .6, sob: .004, bravo: -.34, larg: .105, abre: .05, curva: -.3, dente: .94, big: .018, ponta: -.12, larga: .9, boch: 1.16, treme: 1.5, cx: .14 },
-	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.014, ponta: -.2, cx: .24, cz: .1 }
+	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.014, ponta: -.2, cx: .24, cz: .1 },
+	delicia: { arco: 1, sob: .062, bravo: -.24, big: .034, ponta: .16, larga: 1.02, boch: 1.42, cx: -.06, cz: .09 }
 };
 const BOCA = false; // o dono preferiu sem boca: a emoção vem do bigode, dos olhos e das sobrancelhas. Para voltar com ela, troque por true
-const NOME_ROSTO = { tranquilo: "Tranquilo", feliz: "Feliz", surpreso: "Surpreso", esforco: "Esforço", concentrado: "Concentrado", decepcionado: "Decepcionado", frio: "Com frio", sono: "Com sono" };
+const NOME_ROSTO = { tranquilo: "Tranquilo", feliz: "Feliz", surpreso: "Surpreso", esforco: "Esforço", concentrado: "Concentrado", decepcionado: "Decepcionado", frio: "Com frio", sono: "Com sono", delicia: "Que delícia" };
 const cara = { v: { ...CALMO }, agora: "tranquilo", manual: pedido.get("rosto") in ROSTOS ? pedido.get("rosto") : null, pedido: null, ate: 0, t: 0, parado: 0, correndo: 0, subindo: 0, pesca: 0, raio: false, susto: -99, seco: true, desde: 0 };
 const sente = (nome, seg = 1.5) => { cara.pedido = nome, cara.ate = cara.t + seg; };
 
@@ -89,7 +90,7 @@ function mexeRosto(t, dt, seco) {
 		const x = e * .239 + ox, y = .037 + oy, zz = frenteDoRosto(x, y) + .007; olho.position.set(x, y, zz); const ab = max(.09, v.olho * (1 - .94 * suave(0, .7, pisca))) * (1 - fechado); olho.visible = fechado < .97; olho.scale.set(entre(1, 1.12, suave(1, 1.4, v.olho)) * (ab < .3 ? 1.12 : 1), max(.02, ab), 1);
 		arco.visible = fechado > .03; arco.position.set(x, .03 + (v.arco < 0 ? -.012 : 0), frenteDoRosto(x, .04) + .012); arco.scale.set(1, v.arco < 0 ? -.62 : 1, 1).multiplyScalar(max(.01, fechado)); arco.rotation.y = e * .32;
 		const sy = w.sob + (e > 0 ? w.torta : -w.torta * .4) + .02 * max(0, v.olho - 1) - pisca * .008; sob.position.set(e * (.24 - .02 * abs(w.bravo)), .165 + sy, frenteDoRosto(e * .24, .165 + sy) + .015); sob.rotation.z = e * w.bravo;
-		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo, bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e)), bigode.scale.x = w.larga;
+		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo + min(1, rotina.mastiga * 3) * .016 * sin(t * 15), bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e)), bigode.scale.x = w.larga;
 		bochecha.scale.set(w.boch, w.boch * entre(1, 1.12, max(0, v.arco)), w.boch), bochecha.position.y = -.083 + (w.boch - 1) * .11;
 	}
 	if (F.boca) moldaBoca(F.boca, w, t);

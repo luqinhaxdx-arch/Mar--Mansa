@@ -1,6 +1,6 @@
 # Plano: interior da casa e porão do aquário
 
-Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. O lote 1 foi construído em 24/12/2026. Depois do teste do dono: câmera sempre dentro da casa, sem portas no quarto e no banheiro, móveis de abrir sempre com a frente livre, cômodos e teto maiores com os mesmos móveis. O lote 2 foi construído em 24/12/2026, com mais detalhe nas formas dos móveis; o quadro do maior peixe ficou na parede da televisão. Falta o teste do dono.
+Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. O lote 1 foi construído em 24/12/2026. Depois do teste do dono: câmera sempre dentro da casa, sem portas no quarto e no banheiro, móveis de abrir sempre com a frente livre, cômodos e teto maiores com os mesmos móveis. O lote 2 foi construído em 24/12/2026, com mais detalhe nas formas dos móveis; o quadro do maior peixe ficou na parede da televisão. O dono aprovou. O lote 3 foi construído em 24/12/2026, junto com a rotina. Falta o teste do dono.
 
 ## O que o dono definiu
 - A casa é um cenário separado. Perto da porta aparece "Entrar na casa", o botão A abre e a tela de carregamento leva para dentro. Descer para o porão tem outro carregamento.
@@ -33,6 +33,8 @@ Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugest
 
 - **Peixes do aquário são modelos 3D**, os mesmos que ele pesca, nadando de verdade no tanque. Nada de desenho 2D como no jogo anterior. Vale para todos, até o tubarão-baleia. Hoje a cena só tem poucos modelos genéricos, repetidos com cores diferentes; cada espécie precisa ganhar o seu, usado na pesca e no aquário.
 - **Quantos peixes:** nada de 300 como no jogo anterior. Por enquanto, cerca de 100 peixes de modelagem única, começando pelo Mar Aberto; quantos por região será pensado junto com o dono. Cada um tem variações (albino, colorido e outras) feitas só com textura, sem remodelar. Os modelos saem em lotes, quando chegar a hora, talvez no Blender.
+
+- **Rotina (pedido depois do lote 2):** coisas simples do dia para um jogo calmo: fazer café, comer maçã ou banana. O copinho sai da cozinha; se ele levar café para o barco, fica lá para tomar. Também dá para tomar no sofá ou lá fora. Não deve virar mecânica pesada.
 
 ## Como resolver (o dono liberou o plano)
 - **Troféus no porão**, numa estante de madeira com luz. O porão cresce com o aquário, então sobra parede. Na sala fica uma prateleira pequena com três troféus que o jogador escolhe para exibir.

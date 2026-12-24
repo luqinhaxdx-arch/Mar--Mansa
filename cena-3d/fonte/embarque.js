@@ -41,7 +41,7 @@ function poeBarco(t, dt) { // na viagem curta; amarrado no cais quem cuida é am
 
 // ---------- quem manda nele: a ilha ou o barco
 function assumeBarco() { // ele acabou de sentar e pegar a vara: a viagem começa
-	const b = bordo; aPe.ligado = false, aPe.senta = null, b.piso = null, b.casa = 0, vara.agua = null, uForcaAnel.value = 0, convidaVara(); boia.visible = true, boia.scale.setScalar(1), document.pointerLockElement && document.exitPointerLock();
+	const b = bordo; guardaNoBarco(), aPe.ligado = false, aPe.senta = null, b.piso = null, b.casa = 0, vara.agua = null, uForcaAnel.value = 0, convidaVara(); boia.visible = true, boia.scale.setScalar(1), document.pointerLockElement && document.exitPointerLock();
 	Object.assign(b, { rota: tracaRota(true), fase: "navega", t: 0, s: 0, v: 0, preso: 1, cam: 1, pressa: 1, perto: true, camNova: false }), viagem.etapa = "manobra", viagem.alvo = regiaoAgora.id; leme.seg = 0, cam.az = quer.az = volteia(aPe.az), cam.el = quer.el = max(LIM.el[0], aPe.el), cam.dist = quer.dist = NORMAL.dist, olhou.ha = 99, poeNaRota();
 }
 function saiDaVaga() { rebase(), bordo.cais = 999, leme.wx = leme.wz = leme.w = leme.v = 0, pescaria.e = "livre", viagem.etapa = "pesca"; bordo.lado = 1; const V = berco(), S = lado_(V.g), q = SAI + (B.meia[1] - 1.12) * 1.5; bordo.g = V.g, deslizaMundo(V.x + S[0] * q, V.z + S[1] * q), mexeRegioes(U.uT.value), cam.az = quer.az = volteia(V.g - PI / 2); } // atalho "Voltar ao barco": aparece ao lado do cais
@@ -52,7 +52,7 @@ function entregaLeme() { // saiu do cais: daqui para a frente quem dirige é o j
 let olhouCais = 0;
 function vigiaCais(dt) { // navegando: perto do cais liga os detalhes da praia e convida para descer
 	const b = bordo; if (aPe.ligado || b.fase) return; const R = REGIOES.find((r) => r.chaoAPe?.pronta && abs(ladoDe(r)) < 420), d = R ? (aPe.regiao = R, b.cais = Math.hypot(berco().x, berco().z)) : b.cais = 999, perto = d < (b.perto ? 105 : 95); if (perto !== b.perto) b.perto = perto, mostraDePerto(aPe.regiao, perto), U.uAPe.value = perto ? 1 : 0;
-	if ((olhouCais -= dt) > 0) return; olhouCais = .1; convida(R && R === regiaoAgora && noLeme() && pescaria.e !== "puxa" && podeAtracar(R) ? { txt: "Atracar", cais: true } : null);
+	if ((olhouCais -= dt) > 0) return; olhouCais = .1; convida(R && R === regiaoAgora && noLeme() && pescaria.e !== "puxa" && podeAtracar(R) ? { txt: "Atracar", cais: true } : podeGole());
 }
 const podeAtracar = (R) => naVaga(R) && abs(leme.v) < VAGA.rapido;
 function saiDoBarco() { // só de dentro da vaga

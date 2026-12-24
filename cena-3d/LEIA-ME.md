@@ -71,6 +71,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `particulas.js` | fumaça, respingos, cachoeira, folhas, vaga-lumes, faíscas e poeira de luz |
 | `filtro.js` | brilho (bloom) e granulado; cada sombreador marca no canal alfa o quanto o ponto brilha |
 | `casa.js` | a casa por dentro: cômodos, móveis, luz, câmera, porta e tela de carregamento |
+| `rotina.js` | o dia dele: café, frutas, cama, roupas, armário da cozinha e a cadeira de praia |
 | `guarda.js` | salvar e lembrar |
 | `cena.js` | câmera, quadro a quadro, mapa e botões |
 | `pintura.js` | guarda cor e direção das superfícies do barco para a luz ao vivo |
@@ -152,6 +153,8 @@ Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças
 **Móveis (`moveis.js`):** `moveisDaCasa()` tem o que fica no chão e `paredesDaCasa()` o que fica pendurado. Peça baixa vira obstáculo sozinha. Deixe livre a frente do que abre.
 
 **Casa viva (`larvivo.js`):** as janelas são desenhadas com a cena de fora, por `pintaJanela()`, cada uma no recorte exato de quem olha; `TAM_VISTA` tem o tamanho e o ritmo por qualidade. A televisão usa `previsao()`, com a mesma conta do clima. As conchas mudam em `LUGARES`. A foto do recorde sai de `tiraFoto()`; o quadro, a prateleira e o relógio têm o lugar em `LAR`. A foto é guardada à parte, com `-foto` no nome.
+
+**Rotina (`rotina.js`):** `PONTOS` lista os lugares da casa que aceitam a ação da tela. O que está na mão é `rotina.item` e o que ficou no barco é `rotina.barco`; `mexeRotina()` põe a peça na mão esquerda, no chão (durante a briga com o peixe) ou ao lado do banco (`LUGAR_BARCO`). Roupas são só cores em `ROUPAS`: `mede_roupa()` descobre uma vez a que parte cada vértice pertence e `veste()` repinta. A cadeira aberta entra nos assentos da ilha ou da casa com `cadeira: true` e sai com `fechaCadeira()`. Itens do armário entram em `ARMARIO`.
 
 **Salvar (`guarda.js`):** grava sozinho a cada 10 segundos, ao pescar, ao pegar concha, ao trocar de cenário e ao fechar. Com qualquer coisa no endereço nada é lido nem gravado, para os testes saírem iguais; `?salvar=nome` usa um guardado à parte. Guardado estragado é ignorado. A escolha dos gráficos ainda não é guardada.
 

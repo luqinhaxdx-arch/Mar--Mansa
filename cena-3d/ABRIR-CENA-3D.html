@@ -53,10 +53,13 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 #previsao { position: fixed; left: 24px; top: 128px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .3s; background: #0d2f4bf0; border: 1.5px solid #e2d3a0; border-radius: 14px 8px; padding: 10px 14px 12px } #previsao.vista { opacity: 1; transform: none } .admira #previsao, .painel:not([hidden]) ~ #previsao { opacity: 0 } .limpo #previsao { display: none }
 #previsao b { font: 400 18px/1.2 Paytone, Nunito, sans-serif } #previsao ul { list-style: none; padding: 0; margin-top: 8px; display: flex; gap: 8px } #previsao li { width: 96px; border-radius: 10px 6px; padding: 6px 4px; display: grid; justify-items: center; gap: 2px; text-align: center; color: #fff } #previsao em { font: 400 16px/1.1 Paytone, Nunito, sans-serif } #previsao span { font-size: 13px; font-weight: 800; line-height: 1.1; text-shadow: 0 1px 3px #0d2f4b } #previsao em { text-shadow: 0 1px 3px #0d2f4b } #previsao canvas { width: 62px; height: 62px }
 .painel h3 { font: 800 14px Nunito, sans-serif; opacity: .85; margin: 10px 0 4px } #mochila { max-height: calc(100vh - 212px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e2d3a0 transparent } #mochila ul { list-style: none; padding: 0; display: grid; gap: 5px } #mochila p { font-size: 14px; opacity: .9 }
-#mochila li { display: grid; grid-template-columns: 14px 1fr auto; column-gap: 10px; align-items: center; background: #0a2740; border-radius: 9px 5px; padding: 6px 12px } #mochila li i { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; background: var(--cor) } #mochila li span { grid-column: 2; font-size: 13px; opacity: .85 } #mochila li em { grid-column: 3; grid-row: 1 / span 2; font: 400 17px Paytone, Nunito, sans-serif }
+#mochila li { display: grid; grid-template-columns: 14px 1fr auto; column-gap: 10px; align-items: center; background: #0a2740; border-radius: 9px 5px; padding: 6px 12px } #mochila li i { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; background: var(--cor) } #mochila li span { grid-column: 2; font-size: 13px; opacity: .85 } #mochila li button { grid-column: 3; grid-row: 1 / span 2 } #mochila li em { grid-column: 3; grid-row: 1 / span 2; font: 400 17px Paytone, Nunito, sans-serif }
 #pausa { left: 50%; right: auto; top: 50%; transform: translate(-50%, -50%); width: 620px; max-height: calc(100vh - 40px); overflow-y: auto; z-index: 3 } #pausa table { width: 100%; border-collapse: collapse; font-size: 14.5px } #pausa th { text-align: left; font-weight: 800; opacity: .75; padding: 2px 8px } #pausa td { padding: 3px 8px; border-top: 1px solid #e2d3a033 } #avisoMapa:empty { display: none } #avisoMapa { margin-top: 8px }
 .no-controle .barra { opacity: 0; pointer-events: none } .barra button { padding: 9px 15px; font-size: 14px } .pausado #mar { filter: brightness(.62) saturate(.8) } .pausado .barra, .pausado #acoes, .pausado .dica, .pausado #anel { opacity: 0; pointer-events: none } button.foco { outline: 3px solid #ffdc89; outline-offset: 2px } #bAuto { font-size: 14px }
 #erro { display: none; position: fixed; inset: 0; place-content: center; text-align: center; padding: 24px; font-size: 18px }
+#lRoupas { display: grid; gap: 8px; margin: 10px 0 14px } #lRoupas button { display: flex; align-items: center; gap: 12px; text-align: left } #lRoupas i { display: flex; border-radius: 7px 4px; overflow: hidden; border: 1.5px solid #0a263c } #lRoupas u { width: 15px; height: 24px }
+#roupas, #armario { max-height: calc(100vh - 212px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e2d3a0 transparent }
+#dormir p, #roupas p, #armario p { font-size: 15px; margin-bottom: 8px } #dormir #dormeTxt { font-size: 17px; font-weight: 800 } #armario ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #armario .vaga { border: 1.5px dashed #e2d3a088; border-radius: 10px 6px; padding: 14px 8px; text-align: center; font-size: 13px; opacity: .75 } #armario .linha { margin-top: 14px }
 </style>
 </head>
 <body>
@@ -67,11 +70,14 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 <section class="painel" id="mochila" aria-label="Mochila" hidden><h2>Mochila</h2><p id="mTotal"></p><h3>Peixes</h3><ul id="mPeixes"></ul><h3>Da praia</h3><ul id="mConchas"></ul><h3>Equipamento</h3><ul id="mCoisas"></ul></section>
 <section class="painel" id="pausa" aria-label="Pausa" hidden><h2>Jogo pausado</h2><div class="linha"><button type="button" id="bContinua">Continuar</button><button type="button" data-abre="mapa">Mapa</button><button type="button" data-abre="mochila">Mochila</button><button type="button" id="bClima" aria-expanded="false">Hora e clima</button><button type="button" id="bGraficos" aria-expanded="false">Gráficos</button><button type="button" id="bBarco">Barco: <span></span></button></div>
 <h2>Extras do teste</h2><div class="linha"><button type="button" id="bTela">Tela cheia</button><button type="button" id="bRosto" aria-expanded="false">Rosto</button><button type="button" id="bNormal">Vista normal</button><button type="button" id="bGirar" aria-pressed="false">Girar sozinho</button><button type="button" id="bZera">Começar do zero</button></div>
-<h2>Comandos</h2><table><tr><th></th><th>Controle</th><th>Teclado</th></tr><tr><td>Andar / virar o barco</td><td>Analógico esquerdo</td><td>WASD</td></tr><tr><td>Girar a câmera</td><td>Analógico direito</td><td>Mouse ou setas</td></tr><tr><td>Acelerar o barco</td><td>RT</td><td>W</td></tr><tr><td>Frear e dar ré</td><td>LT</td><td>S</td></tr><tr><td>Lançar e fisgar</td><td>X</td><td>X ou Espaço</td></tr><tr><td>Pesca automática (só no barco)</td><td>B</td><td>B</td></tr><tr><td>Mochila</td><td>Y</td><td>Y ou I</td></tr><tr><td>Mapa</td><td>Select</td><td>M</td></tr><tr><td>Pausa</td><td>Start</td><td>P ou Esc</td></tr><tr><td>Ação da tela (cais, porta, sentar, pegar)</td><td>A</td><td>E</td></tr><tr><td>Pular</td><td>A</td><td>Espaço</td></tr><tr><td>Correr</td><td>RT ou L3</td><td>Shift</td></tr><tr><td>Pegar ou guardar a vara</td><td>LB</td><td>V</td></tr></table></section>
+<h2>Comandos</h2><table><tr><th></th><th>Controle</th><th>Teclado</th></tr><tr><td>Andar / virar o barco</td><td>Analógico esquerdo</td><td>WASD</td></tr><tr><td>Girar a câmera</td><td>Analógico direito</td><td>Mouse ou setas</td></tr><tr><td>Acelerar o barco</td><td>RT</td><td>W</td></tr><tr><td>Frear e dar ré</td><td>LT</td><td>S</td></tr><tr><td>Lançar e fisgar</td><td>X</td><td>X ou Espaço</td></tr><tr><td>Pesca automática (só no barco)</td><td>B</td><td>B</td></tr><tr><td>Mochila</td><td>Y</td><td>Y ou I</td></tr><tr><td>Mapa</td><td>Select</td><td>M</td></tr><tr><td>Pausa</td><td>Start</td><td>P ou Esc</td></tr><tr><td>Ação da tela (porta, sentar, pegar, café, dormir)</td><td>A</td><td>E</td></tr><tr><td>Pular</td><td>A</td><td>Espaço</td></tr><tr><td>Correr</td><td>RT ou L3</td><td>Shift</td></tr><tr><td>Pegar ou guardar a vara</td><td>LB</td><td>V</td></tr></table></section>
 <section class="painel" id="clima" aria-label="Hora e clima" hidden><h2>Hora do dia</h2><div class="linha"><button type="button" data-hora="amanhecer">Amanhecer</button><button type="button" data-hora="dia">Manhã</button><button type="button" data-hora="tarde">Tarde</button><button type="button" data-hora="entardecer">Entardecer</button><button type="button" data-hora="noite">Noite</button><button type="button" id="bRapido">Tempo acelerado</button></div>
 <h2>Clima</h2><div class="linha"><button type="button" data-tempo="auto">Automático</button><button type="button" data-tempo="limpo">Céu limpo</button><button type="button" data-tempo="agitado">Mar agitado</button><button type="button" data-tempo="tempestade">Tempestade</button><button type="button" data-tempo="neblina">Neblina</button></div></section>
 <section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Qualidade</h2><div class="linha" id="niveis"></div><p>Leve para notebook simples, Ultra para placa de vídeo forte.</p><h2>Ajustes finos</h2><div id="opcoes"></div></section>
 <section class="painel" id="rosto" aria-label="Expressões do rosto" hidden><h2>Que cara ele faz?</h2><div class="linha" id="rostos"></div></section>
+<section class="painel" id="roupas" aria-label="Guarda-roupa" hidden><h2>Guarda-roupa</h2><p>Escolha uma roupa. Ele troca na hora.</p><div id="lRoupas"></div><div class="linha"><button type="button" data-fecha>Pronto</button></div></section>
+<section class="painel" id="dormir" aria-label="Dormir" hidden><h2>Dormir um pouco?</h2><p id="dormeTxt"></p><p>Só o relógio anda. As moedas não aumentam.</p><div class="linha"><button type="button" id="bDorme">Dormir</button><button type="button" id="bAcordado">Agora não</button></div></section>
+<section class="painel" id="armario" aria-label="Armário da cozinha" hidden><h2>Armário da cozinha</h2><p>Aqui vão ficar as melhorias e o que ele leva nas viagens. Ainda está vazio.</p><h3>Melhorias</h3><ul id="aMelhorias"></ul><h3>Para a viagem</h3><ul id="aViagem"></ul><div class="linha"><button type="button" data-fecha>Fechar</button></div></section>
 <div class="dica">Arraste para girar · suba o ângulo para ver de cima · role o mouse para aproximar</div>
 <div id="sobre"></div><div id="anel" hidden data-nota="0"><i></i><b>X</b><em></em></div><div id="recado" role="status"></div><div id="cartao"></div><div id="previsao" role="status"></div>
 <div id="acoes"><button id="bAuto" type="button" aria-pressed="false"><kbd>B</kbd> <span>Automática: desligada</span></button><button id="bVara" type="button" hidden><kbd>V</kbd> <span></span></button><button id="bAcao" type="button" hidden><kbd data-t="E" data-c="A">E</kbd> <span></span></button></div>
@@ -14077,7 +14083,7 @@ function trocaBarco(i) {
 	if (bordo.fase) return; pescaria.e = "livre";
 	qual = i % BARCOS.length, B = BARCOS[qual];
 	if (barco) saiDoConves(), boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
-	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), barco.homem = barco.boat.getObjectByName("fisher-head").parent, barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
+	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), barco.lanche = ["coffee-mug", "galley-coffee", "galley-apple"].map((q) => barco.boat.getObjectByName(q)).filter(Boolean), barco.homem = barco.boat.getObjectByName("fisher-head").parent, barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
 	lampiao = null;
 	if (!qual) { // lampião de vidro pendurado no mastro, como no desenho de hoje
 		lampiao = J.grupo(barco.boat); const g = J.grupo(lampiao);
@@ -14091,7 +14097,7 @@ function trocaBarco(i) {
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
 // o boneco que vem no modelo do barco é só um guia invisível (veja tripula.js)
-const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; const a = barco.boat.getObjectByName("hold-hatch"); if (a) a.rotation.x = 0; }; // o alçapão fica fechado: ele agora está atrás do pescador // o jogo religa ele a cada quadro
+const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; for (const q of barco.lanche) q.visible = false; /* a caneca e a maçã do modelo saem: agora ele leva de casa (rotina.js) */ const a = barco.boat.getObjectByName("hold-hatch"); if (a) a.rotation.x = 0; }; // o alçapão fica fechado: ele agora está atrás do pescador // o jogo religa ele a cada quadro
 // quando a vara vai para trás (lançamento, espera em pé), braços e vara abrem para o lado direito dele e passam longe do rosto e da aba.
 // O jogo refaz a pose a cada quadro: soltaVara devolve a pose dele antes da conta, abreVara abre depois e leva a ponta (e a linha) junto
 const ABRE = { junta: null, vara: null, q1: new J.Group().quaternion, q2: new J.Group().quaternion, antes: new J.Matrix4(), de: .95, ate: 1.5, gira: .46, tomba: .22, aba: .46 };
@@ -14357,10 +14363,11 @@ const ROSTOS = {
 	concentrado: { olho: .74, sob: -.022, bravo: .24, torta: .03, larg: .05, abre: .013, curva: -.2, lado: .035, big: .012, ponta: -.07, larga: .93, cx: .06, cz: -.05 },
 	decepcionado: { olho: .72, sob: .012, bravo: -.46, larg: .088, abre: .014, curva: -1.25, big: -.022, ponta: -.36, larga: .97, boch: .9, cx: .2, cz: .04 },
 	frio: { olho: .6, sob: .004, bravo: -.34, larg: .105, abre: .05, curva: -.3, dente: .94, big: .018, ponta: -.12, larga: .9, boch: 1.16, treme: 1.5, cx: .14 },
-	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.014, ponta: -.2, cx: .24, cz: .1 }
+	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.014, ponta: -.2, cx: .24, cz: .1 },
+	delicia: { arco: 1, sob: .062, bravo: -.24, big: .034, ponta: .16, larga: 1.02, boch: 1.42, cx: -.06, cz: .09 }
 };
 const BOCA = false; // o dono preferiu sem boca: a emoção vem do bigode, dos olhos e das sobrancelhas. Para voltar com ela, troque por true
-const NOME_ROSTO = { tranquilo: "Tranquilo", feliz: "Feliz", surpreso: "Surpreso", esforco: "Esforço", concentrado: "Concentrado", decepcionado: "Decepcionado", frio: "Com frio", sono: "Com sono" };
+const NOME_ROSTO = { tranquilo: "Tranquilo", feliz: "Feliz", surpreso: "Surpreso", esforco: "Esforço", concentrado: "Concentrado", decepcionado: "Decepcionado", frio: "Com frio", sono: "Com sono", delicia: "Que delícia" };
 const cara = { v: { ...CALMO }, agora: "tranquilo", manual: pedido.get("rosto") in ROSTOS ? pedido.get("rosto") : null, pedido: null, ate: 0, t: 0, parado: 0, correndo: 0, subindo: 0, pesca: 0, raio: false, susto: -99, seco: true, desde: 0 };
 const sente = (nome, seg = 1.5) => { cara.pedido = nome, cara.ate = cara.t + seg; };
 
@@ -14434,7 +14441,7 @@ function mexeRosto(t, dt, seco) {
 		const x = e * .239 + ox, y = .037 + oy, zz = frenteDoRosto(x, y) + .007; olho.position.set(x, y, zz); const ab = max(.09, v.olho * (1 - .94 * suave(0, .7, pisca))) * (1 - fechado); olho.visible = fechado < .97; olho.scale.set(entre(1, 1.12, suave(1, 1.4, v.olho)) * (ab < .3 ? 1.12 : 1), max(.02, ab), 1);
 		arco.visible = fechado > .03; arco.position.set(x, .03 + (v.arco < 0 ? -.012 : 0), frenteDoRosto(x, .04) + .012); arco.scale.set(1, v.arco < 0 ? -.62 : 1, 1).multiplyScalar(max(.01, fechado)); arco.rotation.y = e * .32;
 		const sy = w.sob + (e > 0 ? w.torta : -w.torta * .4) + .02 * max(0, v.olho - 1) - pisca * .008; sob.position.set(e * (.24 - .02 * abs(w.bravo)), .165 + sy, frenteDoRosto(e * .24, .165 + sy) + .015); sob.rotation.z = e * w.bravo;
-		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo, bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e)), bigode.scale.x = w.larga;
+		bigode.position.y = -.19 + w.big + .006 * sin(t * 1.7) * vivo + min(1, rotina.mastiga * 3) * .016 * sin(t * 15), bigode.rotation.z = e * (w.ponta + fung + tr * .03 * sin(t * 34 + e)), bigode.scale.x = w.larga;
 		bochecha.scale.set(w.boch, w.boch * entre(1, 1.12, max(0, v.arco)), w.boch), bochecha.position.y = -.083 + (w.boch - 1) * .11;
 	}
 	if (F.boca) moldaBoca(F.boca, w, t);
@@ -14487,7 +14494,7 @@ function escolheGesto(dt, livre) {
 function ladoDoMar() { const T = aPe.mapa.terra, e = 2.5, gx = T.aguaEm(aPe.x - e, aPe.z) - T.aguaEm(aPe.x + e, aPe.z), gz = T.aguaEm(aPe.x, aPe.z - e) - T.aguaEm(aPe.x, aPe.z + e); return volteia(Math.atan2(gx, gz) - aPe.giro); }
 
 function mexeCorpo(t, dt) {
-	const g = aPe.gente, K = corpo, M = bordo.piso || aPe.mapa, a = aPe.ritmo, c = aPe.corre, s = sin(aPe.giro), q = cos(aPe.giro), l = (v) => dt ? 1 - exp(-dt * v) : 1, Pz = bordo.pose, sw = Pz ? Pz.senta : aPe.senta ? aPe.senta.w : 0, sentado = Pz ? Pz.senta : suave(.25, .85, sw), rec = aPe.senta?.A.reclina ? sentado : 0;
+	const g = aPe.gente, K = corpo, M = bordo.piso || aPe.mapa, a = aPe.ritmo, c = aPe.corre, s = sin(aPe.giro), q = cos(aPe.giro), l = (v) => dt ? 1 - exp(-dt * v) : 1, Pz = bordo.pose, sw = Pz ? Pz.senta : aPe.senta ? aPe.senta.w * (1 - suave(.1, .8, rotina.deita)) : 0, sentado = Pz ? Pz.senta : suave(.25, .85, sw), rec = aPe.senta?.A.reclina ? sentado : 0;
 	// o que o corpo sente: ladeira, arrancada e curva
 	const re = .32, rampa = limita((M.lisoEm(aPe.x + s * re, aPe.z + q * re) - M.lisoEm(aPe.x - s * re, aPe.z - q * re)) / (2 * re), 1.1); K.rampa += ((aPe.ar || sw ? 0 : rampa) - K.rampa) * l(7);
 	const vf = (aPe.vx * s + aPe.vz * q) * ESCALA; if (dt) K.acel += (limita((vf - K.vf) / dt, 32) - K.acel) * l(13), K.vira += (limita(volteia(aPe.giro - K.giro) / dt, 7) - K.vira) * l(10); else K.acel = K.vira = 0; K.vf = vf, K.giro = aPe.giro;
@@ -14512,7 +14519,7 @@ function mexeCorpo(t, dt) {
 	const bate = entre(-cos(4 * PI * f0), -cos(4 * PI * (f0 - .17)), c), respira = sin(t * 2.1) * (1 - a), alto = entre(entre(.765 + .005 * respira, entre(.712 + .024 * bate, .7 + .06 * bate, c) - .05 * sobe - .035 * desce_, W), .74, K.ar) + K.baixa + aga * (1 - sentado), H_ = Pz ? Pz.h + aga * .5 * (1 - sentado) : entre(max(.4, alto), ASSENTO + .24, sentado);
 	const bal = (i) => (1 - bordo.casa) * sentado * .2 * sin(t * 1.9 + i * 2.5) * suave(-.3, .5, sin(t * .23 + 1)); g.pernas.forEach((par, i) => { const p = pes[i], y = K.ar > .01 && aPe.ar ? max(p.y, p.piso) : p.y; dobraPerna(par, p.z, y, p.gira, p.inc, H_, { w: sentado, x: entre(-1.42, -1.36, rec), j: entre(1.02 + bal(i), .16, rec), pe: entre(.12 + .5 * bal(i), -.15 + .5 * bal(i), rec) }); par[0].rotation.z = (i ? -1 : 1) * .1 * sentado; });
 	// tronco: balança para o pé de apoio e gira contra as pernas
-	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !bordo.fase && !cata.A && vara.estado === "costas" && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
+	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !bordo.fase && !cata.A && !rotina.A && !rotina.gole && vara.estado === "costas" && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
 	const mar = G === "mar" ? ges : 0, cha = G === "chapeu" ? ges * suave(0, .22, u) * (1 - suave(.78, 1, u)) : 0, puxao = cha * sin(PI * suave(.38, .62, u)), olha = mar * (K.mar || 0) + sentado * .3 * sin(t * .21) * suave(.9, 1, sw);
 	g.quadril.position.set(0, H_ - .08, 0), g.quadril.rotation.set(0, -.07 * vem, 0);
 	g.pernas.forEach((par) => { par[0].rotation.y = .07 * vem; });
@@ -14526,14 +14533,14 @@ function mexeCorpo(t, dt) {
 		if (Pz) { par[0].rotation.x -= Pz.abre * .25, par[0].rotation.z += e * Pz.abre * (i === Pz.braco ? .75 : .45), par[1].rotation.x -= Pz.abre * .35; levaMao(par, V3(e * entre(.29, .5, Pz.apoia), entre(.27, .05, Pz.apoia), entre(.36, -.02, Pz.apoia)), V3(e, 0, -.6), Pz.mao); }
 		else if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
 	});
-	g.raiz.position.set(aPe.x, Pz ? Pz.y : aPe.y, aPe.z), g.raiz.rotation.set(0, aPe.giro, 0), aPe.ligado && bordo.casa > 0 && tombaComBarco(), g.raiz.scale.setScalar(bordo.tam / ESCALA); encaixaCabeca(), mexeVara(t, dt);
+	g.raiz.position.set(aPe.x, Pz ? Pz.y : aPe.y, aPe.z), g.raiz.rotation.set(0, aPe.giro, 0), rotina.deita && deitaEle(g.raiz), aPe.ligado && bordo.casa > 0 && tombaComBarco(), g.raiz.scale.setScalar(bordo.tam / ESCALA); encaixaCabeca(), mexeVara(t, dt), mexeRotina(t, dt);
 }
 // chegou no chão depois de um pulo ou queda: amassa conforme a pancada
 function pousa(v) { corpo.agacha.v -= min(4.2, v * .42), corpo.estica.v -= min(1.5, v * .15); corpo.pes.forEach((p, i) => { const e = i ? -LADO : LADO; pisou(i, aPe.x + cos(aPe.giro) * e / ESCALA, aPe.z - sin(aPe.giro) * e / ESCALA, molha.t, true); }); }
 
 // ======================================================== sentar: em banco, cadeira ou qualquer assento da ilha (nunca no chão)
 // Quem desenha marca o assento no próprio desenho: m.assento(x, y, z, folga), com y no topo da tábua, a frente para +z e "folga" para os lados. R.chaoAPe.assentos guarda todos.
-// Um assento solto (a futura cadeira de mochila) é só mais um na lista: { x, y, z, giro, folga }.
+// Um assento solto (a cadeira de praia, em rotina.js) é só mais um na lista: { x, y, z, giro, folga }.
 const ASSENTO = .75, SENTAR = { alcance: 2.6, sobe: .72, desce: .55 };
 // cabe em pé aqui, sem encostar em nada?
 function cabe(M, x, z, y, r = k(JEITO.raio)) { for (let i = floor((x - r - M.x0) / CELULA); i <= (x + r - M.x0) / CELULA; i++) for (let j = floor((z - r - M.z0) / CELULA); j <= (z + r - M.z0) / CELULA; j++) { if (i < 0 || j < 0 || i >= M.nx || j >= M.nz) return false; const q = i * M.nz + j; if (!(M.tipo[q] & 1 || M.tipo[q] & 2 && M.chao[q] > y + k(JEITO.degrau))) continue; const cx = M.x0 + i * CELULA, cz = M.z0 + j * CELULA; if (Math.hypot(x - min(cx + CELULA, max(cx, x)), z - min(cz + CELULA, max(cz, z))) < r) return false; } return true; }
@@ -14554,13 +14561,13 @@ function levanta() { const S = aPe.senta; if (!S) return; if (S.fase === "vai" |
 // de que lado a câmera mostra ele e a vista ao mesmo tempo, sem parede no meio
 function vistaDoBanco(S) { if (lar.dentro) { const p = V3(S.x, S.A.y + k(1.2), S.z), a = S.giro + PI + (S.A.vista || .2), b = ladoLivreNoLar(p, a, 2.2), c = b + Math.sign(volteia(b - a)) * .3; return chaoLivre(p, c, 2.2) > 2 ? c : b; } let melhor = S.giro + PI, m = 0; const p = V3(S.x, S.A.y + k(1.2), S.z), cheio = k(JEITO.cam.dist); for (const d of [...(S.A.vista ? [S.A.vista] : []), .5, -.5, .85, -.85, 1.2, -1.2, 0, 1.6, -1.6]) { const l = livreAte(p, S.giro + PI + d, .13, cheio); if (l > m + .15) m = l, melhor = S.giro + PI + d; } return melhor; }
 function mexeSenta(c, dt) {
-	const S = aPe.senta, forca = Math.hypot(c.x, c.y), mexeu_ = c.ox || c.oy || forca > .05 || c.pula; S.t += dt; S.quieto = mexeu_ || S.fase !== "fica" ? 0 : S.quieto + dt;
+	if (rotina.sono) c = { x: 0, y: 0, ox: c.ox, oy: c.oy }; const S = aPe.senta, forca = Math.hypot(c.x, c.y), mexeu_ = c.ox || c.oy || forca > .05 || c.pula; S.t += dt; S.quieto = mexeu_ || S.fase !== "fica" ? 0 : S.quieto + dt;
 	if (S.fase === "vai") { const x = S.fx - aPe.x, z = S.fz - aPe.z, d = Math.hypot(x, z); if (forca > .4 || c.pula || S.t > 3.5) { aPe.senta = null; return; } if (d < .05) S.fase = "vira", S.t = 0; else { const v = min(1, .25 + d * 2.2) / d; caminha(x * v, z * v, false, dt); } return; }
 	if (S.fase === "vira") { if (forca > .4) { aPe.senta = null; return; } const d = volteia(S.giro - aPe.giro); aPe.giro = volteia(aPe.giro + limita(d * (1 - exp(-dt * 9)), dt * 7)); caminha(0, 0, false, dt); aPe.x += (S.fx - aPe.x) * (1 - exp(-dt * 10)), aPe.z += (S.fz - aPe.z) * (1 - exp(-dt * 10)); if (abs(d) < .06 && aPe.ritmo < .1 && S.t > .25) S.fase = "sobe", S.t = 0, S.y0 = aPe.y, S.az = vistaDoBanco(S); return; }
 	const alto = S.A.y - k(ASSENTO), sobe = S.fase === "sobe", u = S.fase === "fica" ? 1 : min(1, S.t / (sobe ? SENTAR.sobe : SENTAR.desce)), w = S.w = sobe ? suave(.18, 1, u) : S.fase === "fica" ? 1 : 1 - suave(.05, .9, u);
 	aPe.prepara = sobe && u < .2 ? 1 : 0, aPe.vx = aPe.vz = 0, aPe.ritmo = aPe.corre = 0; const v = suave(.1, .8, w); aPe.x = entre(S.fx, S.x, v), aPe.z = entre(S.fz, S.z, v), aPe.giro = S.giro, aPe.y = entre(S.y0, alto, w) + k(.2) * sin(PI * w);
 	if (S.az !== null) { if (c.ox || c.oy) S.az = null; else if (!S.solta) aPe.az = volteia(aPe.az + volteia(S.az - aPe.az) * (1 - exp(-dt * 2.4))), aPe.el += (.13 - aPe.el) * (1 - exp(-dt * 2.4)); }
-	if (sobe && u >= 1) S.fase = "fica", S.t = 0, corpo.estica.v -= .5; else if (S.fase === "fica" && (forca > .4 || c.pula)) levanta(); else if (S.fase === "desce" && u >= 1) aPe.y = S.y0, aPe.senta = null, aPe.hAntes = undefined, pousa(3);
+	if (sobe && u >= 1) S.fase = "fica", S.t = 0, corpo.estica.v -= .5; else if (S.fase === "fica" && (forca > .4 || c.pula)) varaOcupa() ? vara.estado === "espera" && muda("recolhe") : levanta(); else if (S.fase === "desce" && u >= 1) aPe.y = S.y0, aPe.senta = null, aPe.hAntes = undefined, pousa(3);
 	if (S.fase === "fica" && S.quieto > 8 && S.az !== null) S.solta = true, aPe.az = volteia(aPe.az + .03 * sin((S.quieto - 8) * .1) * dt); // parado há um tempo: a vista passeia bem devagar
 }
 
@@ -14634,7 +14641,7 @@ const naTabua = () => { const y = aPe.mapa ? aPe.mapa.altoDoPiso(aPe.x, aPe.z) :
 function pegaVara() { if (lar.dentro) recado("Dentro de casa não dá para pescar"); else if (naTabua()) recado("No cais não dá para pescar. Vá até a beira da ilha"); else if (!achaAgua()) recado("Chegue mais perto da água para pescar"); else muda("pega"); }
 function achaAgua() {
 	const M = aPe.mapa, T = M.terra, b = U.uBarco.value; if (aPe.y > k(3.6) || !T || naTabua()) return null;
-	for (const base of [aPe.az + PI, aPe.giro]) for (const o of [0, .22, -.22, .45, -.45, .75, -.75]) {
+	const preso_ = pescaSentado(); for (const base of preso_ ? [aPe.giro] : [aPe.az + PI, aPe.giro]) for (const o of [0, .22, -.22, .45, -.45, .75, -.75]) { if (preso_ && abs(o) > .5) continue; // da cadeira ele só lança para a frente
 		const a = base + o, s = sin(a), q = cos(a), livre = livreAte(V3(aPe.x, aPe.y + k(2.3), aPe.z), a, 0, k(8.6)) * ESCALA;
 		for (const d of [8.6, 7.8, 7, 6.2, 5.4, 4.6]) { if (d > livre + .3) continue; const x = aPe.x + s * k(d), z = aPe.z + q * k(d); if (T.aguaEm(x, z) > -.7 || M.altoDoPiso(x, z) > -1 || M.altoDoPiso(x + .4, z) > -1 || M.altoDoPiso(x - .4, z) > -1 || M.altoDoPiso(x, z + .4) > -1 || M.altoDoPiso(x, z - .4) > -1) continue; const w = noMundo(x, 0, z); if (Math.hypot(w.x - b.x, w.z - b.y) < B.meia[0] + 1) continue;
 			let u = d; while (u > 1.7 && T.aguaEm(aPe.x + s * k(u - .3), aPe.z + q * k(u - .3)) < -.25 && M.altoDoPiso(aPe.x + s * k(u - .5), aPe.z + q * k(u - .5)) < -1) u -= .3; return { x, z, giro: volteia(a), d, bx: aPe.x + s * k(u), bz: aPe.z + q * k(u) }; }
@@ -14642,12 +14649,12 @@ function achaAgua() {
 	return null;
 }
 // tecla V: tira das costas ou guarda. Clique (ou o botão da tela): lança, recolhe, fisga
-function pegaOuGuarda() { if (!aPe.ligado || bordo.fase || aPe.senta || cata.A) return; if (vara.estado === "costas") pegaVara(); else if (vara.estado === "segura") muda("guarda"); else if (vara.estado === "espera") muda("recolhe"); }
+function pegaOuGuarda() { if (!aPe.ligado || bordo.fase || sentouPreso() || cata.A || rotina.A) return; if (vara.estado === "costas") pegaVara(); else if (vara.estado === "segura") muda("guarda"); else if (vara.estado === "espera") muda("recolhe"); }
 function usaVara() {
-	if (!aPe.ligado || bordo.fase || aPe.senta || aPe.ar || cata.A) return; const V = vara;
+	if (!aPe.ligado || bordo.fase || sentouPreso() || aPe.ar || cata.A || rotina.A) return; const V = vara;
 	if (V.estado === "costas") return pegaVara(); if (V.estado === "espera" && V.t > .6) return muda("recolhe");
 	if (V.estado === "belisca") { const nota = notaDe(V.t / V.prazo); voa(anotaNota(nota), nota, boia.position), V.info = sorteiaPescado(nota, true), V.vez++; muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = peixeDoTipo(corpoDoPeixe(V.info)), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
-	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5); }
+	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = pescaSentado() ? aPe.giro : A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5); }
 }
 function limpaMaos() { const V = vara; V.estado = "costas", V.t = V.tira = V.colo = 0, Object.assign(V.v, POSES.segura, { abre: 0 }), V.alvo = V.mira = V.agua = null; for (const p of peixesDele) if (p) p.g.visible = false; V.peixe = null, uForcaAnel.value = 0, uGotaT.value = 9; cata.A = null; aPe.regiao?.chaoAPe.achados && voltaAchados(aPe.regiao); convidaVara(); }
 const humorDaVara = () => ({ arma: "concentrado", lanca: "esforco", belisca: "surpreso", fisga: "esforco", briga: "esforco", puxa: "surpreso", mostra: "feliz" })[vara.estado] || (vara.estado === "espera" ? roda(vara.t, 13) < 8 ? "concentrado" : "tranquilo" : null);
@@ -14674,11 +14681,11 @@ function mexeVara(t, dt) {
 	// a pose da frente vai atrás da pose do momento
 	const P = POSES[e === "sacola" ? "mostra" : e === "recolhe" || e === "belisca" ? "espera" : POSES[e] ? e : "segura"], v = V.v, corre_ = aPe.ar ? 1 : suave(.2, .7, aPe.ritmo), l = dt ? 1 - exp(-dt * (e === "lanca" && u > .3 ? 6 : P.r)) : 1; for (const k_ in P) if (k_ !== "r") v[k_] += (P[k_] - v[k_]) * l;
 	const abre = (e === "pega" || e === "guarda" || e === "costas" ? 0 : 1) * entre(v.abre, .42, e === "segura" ? corre_ : 0) * (1 - suave(.02, .3, V.colo)); V.abre = dt ? entre(V.abre || 0, abre, 1 - exp(-dt * 13)) : abre;
-	V.colo = S ? S.w * (1 - bordo.casa) : 0; const colo = suave(.1, .85, V.colo), tira = suave(0, 1, V.tira), passo_ = sin(aPe.passo * 2) * aPe.ritmo;
+	V.livre = entre(V.livre || 0, pescaSentado() && e !== "costas" && e !== "guarda" ? 1 : 0, dt ? 1 - exp(-dt * 7) : 1), V.colo = S ? S.w * (1 - bordo.casa) * (1 - V.livre) : 0; const colo = suave(.1, .85, V.colo), tira = suave(0, 1, V.tira), passo_ = sin(aPe.passo * 2) * aPe.ritmo;
 	let p = V3(v.px + treme, v.py + .02 * passo_ + .012 * sin(t * 1.7) + treme * .7 - .06 * pesa * briga, v.pz), q = giroDe(v.rx + .05 * passo_ + .015 * sin(t * 1.3) + .09 * puxao + (e === "lanca" ? -.0 : 0), v.ry + briga * .28 * sin(u * 2.2), v.rz + (e === "lanca" ? .3 * sin(PI * min(1, u / .3)) : 0));
 	const desloca = (A, qa, w, meio) => { if (w <= 0) return; if (w >= 1) { p = A, q = qa; return; } const a = (1 - w) ** 2, b = 2 * w * (1 - w), c = w * w; p = V3(p.x * a + meio.x * b + A.x * c, p.y * a + meio.y * b + A.y * c, p.z * a + meio.z * b + A.z * c), q = q.slerp(qa, w); };
 	desloca(V3(-.37, .4, -.47), giroDe(0, PI, 1.02), 1 - tira, V3(-1.0, .62, -.05)); desloca(V3(-.29, .31, .42), giroDe(0, 0, -PI / 2), colo, V3(tira > .5 ? -.6 : -1.15, .5, tira > .5 ? .5 : 0));
-	if (bordo.casa > 0) { const [pb, qb] = varaDoBarco(); desloca(pb, qb, bordo.casa, V3(-.75, .75, .55)); } V.g.scale.setScalar(1 + .22 * bordo.casa);
+	if (bordo.casa > 0) { const [pb, qb] = varaDoBarco(); desloca(pb, qb, bordo.casa, V3(-.75, .75, .55)); } V.g.scale.setScalar(max(.01, (1 + .22 * bordo.casa) * (1 - rotina.deita)));
 	V.g.position.copy(p), V.g.quaternion.copy(q);
 	// a vara verga com o peso na ponta e chicoteia no lançamento
 	const verga = molaVai(V.verga, e === "fisga" ? 1.2 : briga ? .95 + .4 * puxao + .5 * pesa : e === "puxa" ? .5 : e === "belisca" ? .2 + .3 * max(0, sin(u * 17)) : e === "arma" ? -.1 : .07 * V.abre + .42 * bordo.casa + (aPe.ligado ? 0 : vergaDoBarco(t)), 3.1, .3, dt); V.gomos.forEach((s, i) => { s.position.y = i ? entre(.045, GOMO - .02, V.abre) : CABO; s.rotation.x = verga * V.abre * (.35 + i * .26) / 6; });
@@ -14686,7 +14693,7 @@ function mexeVara(t, dt) {
 	// tronco acompanha; as mãos agarram
 	const fora = V.tira * (1 - colo), lean = (v.lean - pesa * (briga ? .2 + .1 * puxao : .08)) * fora, gira = v.gira * fora; G.tronco.rotation.x += lean, G.tronco.rotation.y += gira, G.cabeca.rotation.x -= lean * .7, G.cabeca.rotation.y -= gira * .8; V.baixa = v.baixa * fora - .05 * puxao - pesa * (briga ? .1 : .04);
 	if (e === "espera" || e === "belisca" || briga) G.cabeca.rotation.x += .1;
-	const naMao = e === "pega" ? suave(0, .3, V.tira) + 0 : e === "guarda" ? suave(0, .25, V.tira) : e === "costas" ? 0 : 1, dir = max(naMao, sin(PI * colo) * (V.colo > 0 && V.colo < 1 ? 1 : 0)), solta_ = aPe.ligado ? 1 : 1 - aBordo.larga, esq = max(v.esq * (1 - colo), suave(.4, 1, bordo.casa)) * V.tira * solta_;
+	const naMao = e === "pega" ? suave(0, .3, V.tira) + 0 : e === "guarda" ? suave(0, .25, V.tira) : e === "costas" ? 0 : 1, dir = max(naMao, sin(PI * colo) * (V.colo > 0 && V.colo < 1 ? 1 : 0)), solta_ = aPe.ligado ? 1 : 1 - aBordo.larga, esq = max(v.esq * (1 - colo), suave(.4, 1, bordo.casa)) * V.tira * solta_ * (1 - seguraItem());
 	if (dir * solta_ > 0) levaMao(G.bracos[1], p, V3(-1, -.35, -.55), dir * solta_, .22);
 	if (esq > .01) { const m_ = V3(.125, .2, .14); m_.y += .075 * cos(V.manivela), m_.z += .075 * sin(V.manivela); levaMao(G.bracos[0], m_.applyQuaternion(q).add(p), V3(1, -.5, -.4), esq, .26); }
 	if (!aPe.ligado) return; // no barco quem cuida da linha e do peixe é pescaria.js
@@ -14718,7 +14725,7 @@ function mostraPeixe(t, dt, e, u) {
 
 // ---------- pegar do chão: chega perto, agacha, pega, levanta para ver e guarda no bolso
 const cata = { A: null, t: 0, fase: "", baixa: 0, lean: 0 };
-function achadoPerto() { let melhor = null, md = k(1.75); if (aPe.senta || aPe.ar || varaOcupa() || cata.A) return null; for (const A of aPe.regiao.chaoAPe.achados || []) { if (A.foi) continue; const d = Math.hypot(A.x - aPe.x, A.z - aPe.z); if (d < md && abs(A.y - aPe.y) < k(.8)) md = d, melhor = { achado: A, d }; } return melhor; }
+function achadoPerto() { let melhor = null, md = k(1.75); if (aPe.senta || aPe.ar || varaOcupa() || cata.A || rotina.A || rotina.item) return null; for (const A of aPe.regiao.chaoAPe.achados || []) { if (A.foi) continue; const d = Math.hypot(A.x - aPe.x, A.z - aPe.z); if (d < md && abs(A.y - aPe.y) < k(.8)) md = d, melhor = { achado: A, d }; } return melhor; }
 function cataIsso(P) { if (!P || cata.A || aPe.senta || aPe.ar || varaOcupa()) return; cata.A = P.achado, cata.fase = "vai", cata.t = 0; }
 const LONGE = .78; // distância entre os pés e o objeto na hora de pegar
 function catando(c, dt) { // no lugar do andar, enquanto pega
@@ -14737,7 +14744,7 @@ function mexeCata(t, dt) {
 
 // ---------- o botão da vara na tela
 function convidaVara() {
-	const V = vara, e = V.estado, b = $("bVara"); if (!b) return; let tc = "", txt = ""; if (aPe.ligado && !bordo.fase && !aPe.senta && !aPe.ar && !cata.A) { if (e === "costas") V.agua && ([tc, txt] = [tecla("V", "LB"), "Pegar a vara"]); else if (e === "segura") [tc, txt] = V.agua ? [tecla("X", "X"), "Lançar"] : [tecla("V", "LB"), "Guardar a vara"]; else if (e === "espera") [tc, txt] = ["X", "Recolher"]; else if (e === "belisca" && !pescaria.auto) [tc, txt] = ["X", "Fisgar!"]; } else if (noLeme()) { const p = pescaria.e; if (p === "livre" && leme.parado > .4) [tc, txt] = ["X", "Lançar a linha"]; else if (p === "espera") [tc, txt] = ["X", "Recolher"]; else if (p === "morde" && !pescaria.auto) [tc, txt] = ["X", "Fisgar!"]; }
+	const V = vara, e = V.estado, b = $("bVara"); if (!b) return; let tc = "", txt = ""; if (aPe.ligado && !bordo.fase && !sentouPreso() && !aPe.ar && !cata.A && !rotina.A) { if (e === "costas") V.agua && ([tc, txt] = [tecla("V", "LB"), "Pegar a vara"]); else if (e === "segura") [tc, txt] = V.agua ? [tecla("X", "X"), "Lançar"] : [tecla("V", "LB"), "Guardar a vara"]; else if (e === "espera") [tc, txt] = ["X", "Recolher"]; else if (e === "belisca" && !pescaria.auto) [tc, txt] = ["X", "Fisgar!"]; } else if (noLeme()) { const p = pescaria.e; if (p === "livre" && leme.parado > .4) [tc, txt] = ["X", "Lançar a linha"]; else if (p === "espera") [tc, txt] = ["X", "Recolher"]; else if (p === "morde" && !pescaria.auto) [tc, txt] = ["X", "Fisgar!"]; }
 	if (txt === convidaVara.txt) return; convidaVara.txt = txt, b.hidden = !txt; if (txt) b.querySelector("kbd").textContent = tc, b.querySelector("span").textContent = txt; b.classList.toggle("ja", txt === "Fisgar!");
 }
 function olhaAgua(dt) { const V = vara; V.olha = (V.olha || 0) - dt; if (V.olha > 0) return; V.olha = .2; V.agua = V.estado === "costas" || V.estado === "segura" ? achaAgua() : null; }
@@ -14785,7 +14792,7 @@ function poeBarco(t, dt) { // na viagem curta; amarrado no cais quem cuida é am
 
 // ---------- quem manda nele: a ilha ou o barco
 function assumeBarco() { // ele acabou de sentar e pegar a vara: a viagem começa
-	const b = bordo; aPe.ligado = false, aPe.senta = null, b.piso = null, b.casa = 0, vara.agua = null, uForcaAnel.value = 0, convidaVara(); boia.visible = true, boia.scale.setScalar(1), document.pointerLockElement && document.exitPointerLock();
+	const b = bordo; guardaNoBarco(), aPe.ligado = false, aPe.senta = null, b.piso = null, b.casa = 0, vara.agua = null, uForcaAnel.value = 0, convidaVara(); boia.visible = true, boia.scale.setScalar(1), document.pointerLockElement && document.exitPointerLock();
 	Object.assign(b, { rota: tracaRota(true), fase: "navega", t: 0, s: 0, v: 0, preso: 1, cam: 1, pressa: 1, perto: true, camNova: false }), viagem.etapa = "manobra", viagem.alvo = regiaoAgora.id; leme.seg = 0, cam.az = quer.az = volteia(aPe.az), cam.el = quer.el = max(LIM.el[0], aPe.el), cam.dist = quer.dist = NORMAL.dist, olhou.ha = 99, poeNaRota();
 }
 function saiDaVaga() { rebase(), bordo.cais = 999, leme.wx = leme.wz = leme.w = leme.v = 0, pescaria.e = "livre", viagem.etapa = "pesca"; bordo.lado = 1; const V = berco(), S = lado_(V.g), q = SAI + (B.meia[1] - 1.12) * 1.5; bordo.g = V.g, deslizaMundo(V.x + S[0] * q, V.z + S[1] * q), mexeRegioes(U.uT.value), cam.az = quer.az = volteia(V.g - PI / 2); } // atalho "Voltar ao barco": aparece ao lado do cais
@@ -14796,7 +14803,7 @@ function entregaLeme() { // saiu do cais: daqui para a frente quem dirige é o j
 let olhouCais = 0;
 function vigiaCais(dt) { // navegando: perto do cais liga os detalhes da praia e convida para descer
 	const b = bordo; if (aPe.ligado || b.fase) return; const R = REGIOES.find((r) => r.chaoAPe?.pronta && abs(ladoDe(r)) < 420), d = R ? (aPe.regiao = R, b.cais = Math.hypot(berco().x, berco().z)) : b.cais = 999, perto = d < (b.perto ? 105 : 95); if (perto !== b.perto) b.perto = perto, mostraDePerto(aPe.regiao, perto), U.uAPe.value = perto ? 1 : 0;
-	if ((olhouCais -= dt) > 0) return; olhouCais = .1; convida(R && R === regiaoAgora && noLeme() && pescaria.e !== "puxa" && podeAtracar(R) ? { txt: "Atracar", cais: true } : null);
+	if ((olhouCais -= dt) > 0) return; olhouCais = .1; convida(R && R === regiaoAgora && noLeme() && pescaria.e !== "puxa" && podeAtracar(R) ? { txt: "Atracar", cais: true } : podeGole());
 }
 const podeAtracar = (R) => naVaga(R) && abs(leme.v) < VAGA.rapido;
 function saiDoBarco() { // só de dentro da vaga
@@ -15174,7 +15181,7 @@ function mostraMochila() {
 	const m = mochila, L = [...m.peixes.values()].sort((a, b) => b.raro - a.raro || b.kg - a.kg), item = (cor, nome, det, n_) => `<li style="--cor:${cor}"><i></i><b>${nome}</b><span>${det}</span><em>${n_}</em></li>`, c = m.conchas;
 	$("mPeixes").innerHTML = L.length ? L.map((p) => item(COR_RARO[p.raro], p.nome, `${RARO[p.raro]} · maior ${pesoTxt(p.kg)}`, "×" + p.n)).join("") : `<p>Nenhum peixe ainda. Lance a linha para começar.</p>`;
 	$("mConchas").innerHTML = [["estrela", "Estrela-do-mar", "#e8876a"], ["concha", "Concha", "#f0c48c"], ["buzio", "Búzio", "#e2a56c"]].filter(([k_]) => c[k_]).map(([k_, n_, cor]) => item(cor, n_, "da praia", "×" + c[k_])).join("") || `<p>Nada ainda. As conchas ficam espalhadas pela areia.</p>`;
-	$("mCoisas").innerHTML = item("#e2d3a0", "Vara telescópica", "sempre com você", "") + item("#c8413b", "Barco " + B.nome, qual ? "com cabine" : "a motor, com lampião", ""); $("mTotal").textContent = m.total ? `${m.total} ${m.total === 1 ? "peixe" : "peixes"} · ${m.perfeitas} ${m.perfeitas === 1 ? "fisgada perfeita" : "fisgadas perfeitas"}` : "";
+	$("mCoisas").innerHTML = item("#e2d3a0", "Vara telescópica", "sempre com você", "") + (rotina.cadeira.tem ? `<li style="--cor:#4a9aa8"><i></i><b>Cadeira de praia</b><span>${cadeiraAberta() ? "aberta" : "abre em lugar plano"}</span><button type="button" data-cadeira>${cadeiraAberta() ? "Guardar" : "Abrir"}</button></li>` : "") + item("#c8413b", "Barco " + B.nome, qual ? "com cabine" : "a motor, com lampião", ""); $("mTotal").textContent = m.total ? `${m.total} ${m.total === 1 ? "peixe" : "peixes"} · ${m.perfeitas} ${m.perfeitas === 1 ? "fisgada perfeita" : "fisgadas perfeitas"}` : "";
 }
 
 // ======================================================== a pé: o pescador sai do barco e anda na ilha
@@ -15241,12 +15248,12 @@ function criaPescador() {
 const chaoDele = (M) => { const a = k(.24), s = sin(aPe.giro) * a, q = cos(aPe.giro) * a; return M.lisoEm(aPe.x, aPe.z) + (M.sobreEm(aPe.x, aPe.z) * 2 + M.sobreEm(aPe.x + s, aPe.z + q) + M.sobreEm(aPe.x - s, aPe.z - q)) / 4; };
 const volteia = (a) => roda(a + PI, 2 * PI) - PI;
 function andar(t, dt, c) { aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, max(-.12, aPe.el + c.oy)); aPe.parado = c.ox || c.oy ? 0 : aPe.parado + dt;
-	if (bordo.fase) mexeBordo(c, dt); else if (aPe.senta) mexeSenta(c, dt); else if (cata.A) catando(c, dt); else if (varaOcupa()) pescando(c, dt); else {
+	if (bordo.fase) mexeBordo(c, dt); else if (aPe.senta) mexeSenta(c, dt); else if (cata.A) catando(c, dt); else if (rotina.A) rotinando(c, dt); else if (varaOcupa()) pescando(c, dt); else {
 		const ve = aPe.az + aPe.lado, s = sin(ve), q = cos(ve), forca = Math.hypot(c.x, c.y); aPe.querPular = c.pula ? .14 : max(0, aPe.querPular - dt); caminha(-s * c.y + q * c.x, -q * c.y - s * c.x, c.corre, dt);
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
 		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
 	}
-	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { const P = varaOcupa() || cata.A ? null : assentoPerto(), C = achadoPerto(); const Pt = portaPerto() || tvPerto(); convida(C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto()), olhaAgua(dt), convidaVara(); }
+	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { mexeCadeira(dt); const P = varaOcupa() || cata.A || rotina.A ? null : assentoPerto(), C = achadoPerto(); const Pt = [portaPerto(), tvPerto(), pontoPerto()].reduce((a, b) => !b || a && a.d <= b.d ? a : b, null); convida(rotina.A || rotina.sono ? null : C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto() || podeGole()), olhaAgua(dt), convidaVara(); }
 }
 // anda, corre, pula e cai. (dx, dz) = para onde, de 0 a 1 de força
 function caminha(dx, dz, corre, dt) {
@@ -15273,8 +15280,8 @@ function caminha(dx, dz, corre, dt) {
 }
 const tetoEm = (M) => { const r = k(JEITO.raio) * .8; let y = 99; for (let i = floor((aPe.x - r - M.x0) / CELULA); i <= (aPe.x + r - M.x0) / CELULA; i++) for (let j = floor((aPe.z - r - M.z0) / CELULA); j <= (aPe.z + r - M.z0) / CELULA; j++) if (i >= 0 && j >= 0 && i < M.nx && j < M.nz) y = min(y, M.teto[i * M.nz + j]); return y; };
 // tecla E: levanta, senta no banco mais perto ou volta para o barco
-function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (cata.A) return; if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
-function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && S.t < 5 ? "Levantar" : "" : P ? P.txt ?? (P.achado ? "Pegar" : "Sentar") : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
+function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado && aPe.perto?.gole) return daGole(); if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (cata.A || rotina.A || rotina.sono) return; if (aPe.perto?.gole) return daGole(); if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.ponto) usaPonto(aPe.perto); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
+function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && P?.gole ? P.txt : S.fase === "fica" && S.t < 5 && !S.A.cama ? "Levantar" : "" : P ? P.txt ?? (P.achado ? "Pegar" : "Sentar") : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
 function livreAte(p, az, el, cheio) {
@@ -15304,7 +15311,7 @@ function desce(x, z, giro) {
 	desvia(aPe.mapa), U.uAPe.value = 1, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), mexeCorpo(0, 0), cameraAPe(1); document.body.classList.add("aterra"), avisa(); abre();
 }
 function embarca() {
-	if (!aPe.ligado) return; aPe.ligado = false, aPe.senta = null, convida(null), limpaMaos(), boia.scale.setScalar(1), mostraDePerto(aPe.regiao, false), bordo.perto = false, U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, saiDaVaga(), camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
+	if (!aPe.ligado) return; guardaNoBarco(), aPe.ligado = false, aPe.senta = null, convida(null), limpaMaos(), boia.scale.setScalar(1), mostraDePerto(aPe.regiao, false), bordo.perto = false, U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, saiDaVaga(), camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
 }
 let trocando = false;
 function trocaDeModo() { if (lar.dentro) return; // do barco ou do lado dele, vai com movimento; de longe, atalho: escurece, troca e clareia
@@ -15476,9 +15483,9 @@ function cascaDaCasa(m) {
 }
 // ---------- monta tudo aos poucos; o mapa de andar é o mesmo da ilha, tirado das próprias peças
 function* montaLar() {
-	const G = J.grupo(lar.cena), casca = massa(23), dentro = massa(57); G.scale.setScalar(ESCALA), G.position.y = 3; cascaDaCasa(casca), yield; moveisDaCasa(dentro), yield;
+	const G = J.grupo(lar.cena), casca = massa(23), dentro = massa(57); G.scale.setScalar(ESCALA), G.position.y = 3; cascaDaCasa(casca), yield; moveisDaCasa(dentro), yield; const coisas_ = coisasDaCasa(); yield;
 	const a = poe(casca.geo(), peleLar, 2, G), b = poe(dentro.geo(), peleLar, 2.1, G); a.layers.enable(3), b.layers.enable(3), b.layers.enable(5); lar.cena.updateMatrixWorld(true);
-	const terra = { chaoEm: () => 0, aguaEm: () => 20, areia: () => 0, naTrilha: () => 0, passo: .5 }, C = { terra, assentos: dentro.assentos, pecas: [[casca.P, casca.I], [dentro.P, dentro.I]], pisos: [], troncos: [], volumes: [], caixa: [-6.9, 6.9, -5.3, 5.3] };
+	const terra = { chaoEm: () => 0, aguaEm: () => 20, areia: () => 0, naTrilha: () => 0, passo: .5 }, C = { terra, assentos: dentro.assentos, pecas: [[casca.P, casca.I], [dentro.P, dentro.I], ...coisas_], pisos: [], troncos: [], volumes: [], caixa: [-6.9, 6.9, -5.3, 5.3] };
 	lar.regiao = { nome: "Casa do pescador", modelo: G, chaoAPe: C, mato: [] }; C.mapa = yield* mapaDeAndar(lar.regiao); C.mapa.coberto.fill(1), C.pecas = [], C.pronta = true, lar.triangulos = (casca.I.length + dentro.I.length) / 3, lar.pronto = true;
 }
 const montaLarJa = () => { lar.obra ??= montaLar(); while (!lar.pronto && !lar.obra.next().done); };
@@ -15503,7 +15510,7 @@ function ladoLivreNoLar(p, az, quer_) { let bom = az, m = 0; for (let i = 0; i <
 // quando a parede aperta, a câmera desliza para o lado mais aberto em vez de grudar nele; quem gira a câmera continua mandando
 function desvioLivre(p, az, agora) { let bom = 0, m = -9; for (let i = -6; i <= 6; i++) { const d = i * .15, v = chaoLivre(p, az + d, 3) - abs(d) * 1.5 - abs(d - agora) * .25; if (v > m) m = v, bom = d; } return bom; }
 function cameraLar(dt) {
-	const C = LAR.cam, p = aPe.pivo, ja = dt >= 1, vai_ = (v) => ja ? 1 : 1 - exp(-dt * v), retrato = $("rosto").hidden || aPe.ritmo > .2 ? 0 : 1; aPe.retrato = entre(aPe.retrato || 0, retrato, vai_(7)); const alvoY = aPe.y + k(entre(C.alvo, 2.3, aPe.retrato)), cheio = k(entre(C.dist, 4.3, aPe.retrato));
+	const C = LAR.cam, p = aPe.pivo, ja = dt >= 1, vai_ = (v) => ja ? 1 : 1 - exp(-dt * v), retrato = $("rosto").hidden && $("roupas").hidden || aPe.ritmo > .2 ? 0 : 1; aPe.retrato = entre(aPe.retrato || 0, retrato, vai_(7)); const alvoY = aPe.y + k(entre(C.alvo, 2.3, aPe.retrato)), cheio = k(entre(C.dist, 4.3, aPe.retrato));
 	p.x = aPe.x, p.z = aPe.z, p.y = ja ? alvoY : entre(p.y, alvoY, vai_(aPe.ar ? 3.5 : 9));
 	if (!ja && aPe.ritmo < .2 && aPe.parado > 1 && !aPe.senta && !retrato && chaoLivre(p, aPe.az, 2) < 1.6) { const d = volteia(ladoLivreNoLar(p, aPe.az, 2.4) - aPe.az); aPe.az = volteia(aPe.az + limita(d * 3, 1.3) * dt); }
 	const quer_ = retrato || aPe.senta ? 0 : desvioLivre(p, aPe.az, aPe.lado), girou = ja ? 0 : volteia(aPe.az - aPe.azAntes); let anda_ = ja ? quer_ - aPe.lado : limita((quer_ - aPe.lado) * vai_(4), (1.3 + abs(girou) / max(dt, 1e-4) * .8) * dt); if (girou * (girou + anda_) < 0) anda_ = -girou * .7; // desliza sem disparar e nunca vira contra quem está girando
@@ -15513,7 +15520,7 @@ function cameraLar(dt) {
 	const q = aPe.dist, sobe = max(sin(aPe.el) * (q / ce), Math.sqrt(max(0, C.perto ** 2 - q * q))); let teto = LAR.alto - .32; const c = V3(p.x + dx * q, 0, p.z + dz * q);
 	for (const [eixo, meio, , , vao] of Object.values(DIVISAS)) if (vao) { const [u, v] = eixo === "x" ? [c.x, c.z] : [c.z, c.x]; if (abs(u - vao[0]) < vao[1] / 2 + .1) teto = min(teto, vao[2] - .25 + max(0, abs(v - meio) - .33) * 1.3); } // passa por baixo da verga
 	const y = max(.55, min(teto, p.y + sobe)); aPe.camY = ja ? y : min(teto, entre(aPe.camY, y, vai_(12))); c.y = aPe.camY;
-	const aperto = 1 - suave(.5, 1.7, q), W = lar.regiao.modelo.matrixWorld, olho = V3(p.x - dx * .9 * aperto, p.y + k(.25) - .2 * aperto, p.z - dz * .9 * aperto).applyMatrix4(W); c.applyMatrix4(W);
+	const aperto = 1 - suave(.5, 1.7, q), W = lar.regiao.modelo.matrixWorld, lado = $("roupas").hidden || innerWidth < 900 ? 0 : .5 * aPe.retrato, olho = V3(p.x - dx * .9 * aperto + dz * lado, p.y + k(.25) - .2 * aperto, p.z - dz * .9 * aperto - dx * lado).applyMatrix4(W); c.applyMatrix4(W);
 	camera.fov = entre(...C.fov, 1 - suave(1.2, 3.3, q)), camera.updateProjectionMatrix(), camera.position.copy(c), camera.lookAt(olho), camera.updateMatrixWorld(), U.uCam.value.copy(c), U.uDono.value.set(aPe.x, aPe.y + k(1.7), aPe.z).applyMatrix4(W);
 }
 
@@ -15538,8 +15545,8 @@ function portaPerto() {
 function poeEle(R, x, z, giro) { // muda o pescador de cenário, em pé e parado
 	aPe.regiao = R, aPe.mapa = R.chaoAPe.mapa, R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true; Object.assign(aPe, { x, z, giro, vx: 0, vz: 0, ritmo: 0, corre: 0, vy: 0, prepara: 0, querPular: 0, ar: false, senta: null, hAntes: undefined, az: volteia(giro + PI), parado: 9 }); desvia(aPe.mapa), aPe.y = chaoDele(aPe.mapa), comecaSeco(), corpo.gesto = null, convida(null), mexeCorpo(U.uT.value, 0);
 }
-function entraNoLar(x = LAR.chega[0], z = LAR.chega[1], giro = LAR.chega[2]) { montaLarJa(), lar.ilha = aPe.regiao, lar.dentro = true, U.uAPe.value = 1, poeEle(lar.regiao, x, z, giro), cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02) || poeEle(lar.regiao, ...LAR.chega), aPe.el = LAR.cam.el, camera.near = .12, camera.far = 160, cameraLar(1), vista.nova = true, tv.L = [], arrumaConchas(), avisa(); }
-function saiDoLar() { const R = lar.ilha, P = R.chaoAPe.porta; lar.dentro = false, tv.lendo = 0, mostraPrevisao(null), aPe.lado = 0, camera.near = .3, camera.far = 4000, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), poeEle(R, P.x, P.z, P.giro), voltaAchados(R), aPe.el = JEITO.cam.el, aPe.az = foraDaParede(P.giro + PI), cameraAPe(1), avisa(); }
+function entraNoLar(x = LAR.chega[0], z = LAR.chega[1], giro = LAR.chega[2]) { montaLarJa(), fechaCadeira(), arrumaCasa(), vara.estado === "segura" && limpaMaos(), lar.ilha = aPe.regiao, lar.dentro = true, U.uAPe.value = 1, poeEle(lar.regiao, x, z, giro), cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02) || poeEle(lar.regiao, ...LAR.chega), aPe.el = LAR.cam.el, camera.near = .12, camera.far = 160, cameraLar(1), vista.nova = true, tv.L = [], arrumaConchas(), avisa(); }
+function saiDoLar() { fechaCadeira(); const R = lar.ilha, P = R.chaoAPe.porta; lar.dentro = false, tv.lendo = 0, mostraPrevisao(null), aPe.lado = 0, camera.near = .3, camera.far = 4000, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), poeEle(R, P.x, P.z, P.giro), voltaAchados(R), aPe.el = JEITO.cam.el, aPe.az = foraDaParede(P.giro + PI), cameraAPe(1), avisa(); }
 // ao sair, a casa está logo atrás dele: a câmera começa de lado, no primeiro ângulo com espaço livre
 function foraDaParede(az) { const p = V3(aPe.x, aPe.y + k(JEITO.cam.alvo), aPe.z), cheio = k(JEITO.cam.dist); let bom = az, m = 0; for (const d of [0, .5, -.5, .8, -.8, 1.1, -1.1, 1.4, -1.4, 1.7, -1.7]) { const l = livreAte(p, az + d, JEITO.cam.el, cheio); if (l > m + .3) m = l, bom = az + d; } return volteia(bom); }
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -15599,7 +15606,7 @@ function paredesDaCasa(m) {
 	m.em(-1.75, 2.2, Z - .09, () => boiaSalva(m, .3), { ry: PI }); m.em(-5.6, 2.35, Z - .06, () => peixeDePau(m, 1.15, "#e8a94a", "#b94a45"), { ry: PI });
 	m.em(-X + .06, 2.45, .45, () => moldura(m, .62, .5, TOM.madeiras[1], (w, h) => marinha(m, w, h)), { ry: PI / 2 });
 	// canecas nos ganchos e, do lado da porta, a capa e o chapéu
-	m.em(xb + .12, 1.7, 3.95, () => { m.bloco(.9, .07, .1, TOM.ripa, .02), m.em(0, .1, -.02, () => m.bloco(1, .05, .16, TOM.madeiras[0], .015)); for (const x of [-.3, 0, .3]) m.tubo([[x, 0, .04], [x, -.03, .1], [x, .02, .13]], .01, TOM.latao, 5), m.em(x - .06, -.18, .085, () => caneca(m, um_de(m, [TOM.vermelho, TOM.cal, TOM.porta]))); m.em(-.3, .125, 0, () => pote(m, "#e6b64c", .2)), m.em(-.08, .125, 0, () => pote(m, "#8a5a42", .17)), m.em(.14, .125, 0, () => pote(m, "#d98d69", .22)), m.em(.36, .125, 0, () => vaso(m, "folhas"), { s: .5 }); }, { ry: PI / 2 });
+	m.em(xb + .12, GANCHOS[1], 3.95, () => { m.bloco(.9, .07, .1, TOM.ripa, .02), m.em(0, .1, -.02, () => m.bloco(1, .05, .16, TOM.madeiras[0], .015)); for (const x of [-.3, 0, .3]) m.tubo([[x, 0, .04], [x, -.03, .1], [x, .02, .13]], .01, TOM.latao, 5), um_de(m, [1]); m.em(-.3, .125, 0, () => pote(m, "#e6b64c", .2)), m.em(-.08, .125, 0, () => pote(m, "#8a5a42", .17)), m.em(.14, .125, 0, () => pote(m, "#d98d69", .22)), m.em(.36, .125, 0, () => vaso(m, "folhas"), { s: .5 }); }, { ry: PI / 2 });
 	m.em(xb - .1, 1.75, 3.95, () => { m.bloco(.8, .14, .05, TOM.madeiras[2], .02); for (const x of [-.27, 0, .27]) m.tubo([[x, 0, .02], [x, -.03, .11], [x, .05, .14]], .017, TOM.latao, 6); m.em(-.27, -.42, .1, () => { m.bola(.17, .42, .09, TOM.amarelo, { n: 12, onde: (d) => 1 + .12 * max(0, -d[1]) + .035 * sin(Math.atan2(d[2], d[0]) * 7) * max(0, .4 - d[1]) }); for (const y of [.12, 0, -.12]) m.em(0, y, .092, () => m.bola(.016, .016, .01, TOM.escura, { n: 5, q: 0 })); m.em(0, .32, .03, () => m.bola(.1, .1, .08, "#e2ab43", { n: 8 })); }); m.em(.2, -.1, .13, () => { m.torno([[.22, -.006], [.21, .01], [.1, .03], [.09, .11], [.001, .13]], "#e6c26a", 18), m.torno([[.103, .03], [.1, .06]], TOM.vermelho, 18); }, { rx: 1.35 }); }, { ry: -PI / 2 });
 	// cozinha: panelas penduradas ao lado do fogão, azulejo atrás dele, alho e pimenta na viga
 	for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) m.em(2.4 + i * .275, 1.12 + j * .275, zf + .012, () => m.bloco(.265, .265, .03, (i + j) % 2 ? "#79b4b8" : "#f4f1e6", .01, { q: .03 }));
@@ -15616,6 +15623,12 @@ function paredesDaCasa(m) {
 	m.em(4.85, 1.35, .1 - Z, () => { m.vara([-.12, 0, .06], [.12, 0, .06], .012, TOM.latao, 5), m.em(0, 0, .06, () => cilindro(m, .06, .15, "#fffaf0", "#b98a5c"), { rz: PI / 2 }), m.pano((u, v) => [(u - .5) * .14, -.02 - v * .16, .12], 2, 2, "#fffaf0"); });
 }
 
+const portaDoRoupeiro = (m, s) => { m.bloco(.7, 1.78, .045, TOM.madeiras[1], .018); m.em(0, -.46, .02, () => portaMoldura(m, .56, .72, TOM.madeiras[0], TOM.porta)); m.em(0, .4, .02, () => { portaMoldura(m, .56, .86, TOM.madeiras[0], TOM.porta2); for (let i = 0; i < 9; i++) m.em(0, (i - 4) * .075, .032, () => m.bloco(.4, .05, .02, TOM.porta, .006), { rx: -.45 }); }); m.em(-s * .29, -.03, .03, () => { m.bloco(.05, .18, .02, TOM.latao, .006), m.em(0, 0, .015, () => puxador(m), { rx: PI / 2 }); }); };
+function roupeiroPorDentro(m) { // caixa aberta na frente, com varão, roupas no cabide e uma prateleira
+	const c = TOM.madeiras[2]; m.em(0, 1.06, -.27, () => m.bloco(1.5, 1.94, .06, TOM.escura, .02)); for (const s of [-1, 1]) m.em(s * .725, 1.06, 0, () => m.bloco(.05, 1.94, .6, c, .02)); m.em(0, 1.06, .02, () => m.bloco(.035, 1.9, .5, c, .01)); for (const y of [.12, 1.72, 2.0]) m.em(0, y, 0, () => m.bloco(1.46, .05, .56, c, .015));
+	m.vara([-.7, 1.6, 0], [.7, 1.6, 0], .016, TOM.latao, 6); ROUPAS.forEach((r, i) => m.em([-.56, -.34, -.12, .2, .48][i], 1.6, .02, () => { m.tubo([[0, .02, 0], [0, -.05, 0], [0, -.09, 0]], .008, TOM.ferro, 5), m.em(0, -.26, 0, () => fofo(m, .15, .36, .44, r.camisa, { p: 4, n: 10 })), m.em(0, -.62, 0, () => fofo(m, .14, .52, .36, r.macacao, { p: 5, n: 10 })), m.em(0, -.14, .02, () => m.bola(.09, .05, .13, r.lenco, { n: 8 })); }));
+	for (const [x, c1] of [[-.45, "#6b4534"], [.4, "#3f7a72"]]) for (const s of [-1, 1]) m.em(x + s * .1, .15, .08, () => { m.torno([[.001, 0], [.065, 0], [.07, .18], [.06, .28], [.001, .28]], c1, 10), m.em(0, .05, .08, () => m.bola(.066, .055, .11, c1, { n: 8 })); }); m.em(-.36, 1.75, 0, () => { for (let i = 0; i < 3; i++) m.em(0, .035 + i * .06, 0, () => fofo(m, .46, .06, .34, ["#f3dfb0", TOM.porta, TOM.vermelho][i], { p: 5, n: 8 })); });
+}
 function moveisDaCasa(m) {
 	const L = (x, z, ry, faz) => m.em(x, 0, z, faz, { ry });
 	// ---------- sala: ele senta de frente para a televisão
@@ -15647,14 +15660,14 @@ function moveisDaCasa(m) {
 	L(2.95, -.45, 0, () => { m.em(0, .44, 0, () => m.bloco(1.15, .8, .7, "#e9dcc2", .05)), m.em(0, .87, 0, () => m.bloco(1.22, .06, .76, TOM.ferro, .02)); pes(m, 1.1, .66, .08, TOM.ferro, .08);
 		m.em(-.22, .4, .35, () => { m.bloco(.56, .48, .04, "#cfe0da", .03), m.em(0, -.02, .02, () => m.bloco(.38, .24, .03, "#22333c", .05)); m.com({ luz: 2 }, () => m.em(0, -.06, .032, () => m.bloco(.3, .06, .01, "#c96a3a", .004))); m.vara([-.2, .19, .07], [.2, .19, .07], .016, TOM.latao, 6); for (const s of [-1, 1]) m.vara([s * .17, .19, .02], [s * .17, .19, .07], .01, TOM.latao, 5); m.pano((u, v) => [(u - .5) * .2 + .06, .2 - v * .3, .088 + .008 * sin(u * 9)], 8, 4, (u, v) => floor(v * 4 + .01) % 2 ? TOM.vermelho : TOM.cal); }); m.em(.34, .4, .35, () => { m.bloco(.38, .48, .04, "#cfe0da", .03), m.em(0, 0, .022, () => m.bloco(.26, .34, .02, "#dfeae4", .02)), m.em(-.13, .1, .04, () => m.bola(.02, .02, .02, TOM.latao, { n: 6 })); });
 		for (let i = 0; i < 4; i++) m.em(-.4 + i * .27, .75, .355, () => { m.torno([[.036, 0], [.034, .02], [.001, .024]], TOM.vermelho2, 10), m.em(0, .026, 0, () => m.bloco(.01, .008, .06, TOM.cal, .002)); }, { rx: PI / 2 });
-		for (const x of [-.28, .28]) m.em(x, .905, .03, () => { m.torno([[.2, 0], [.2, .015], [.001, .018]], "#2c434d", 16); for (let i = 0; i < 4; i++) m.em(0, .024, 0, () => m.bloco(.36, .014, .018, TOM.ferro, .004), { ry: i * PI / 4 }); }); m.em(.28, .935, .03, () => { m.torno([[.001, 0], [.15, 0], [.18, .03], [.19, .09], [.16, .2], [.06, .26], [.001, .265]], TOM.vermelho, 18), m.em(0, .27, 0, () => m.bola(.026, .026, .026, TOM.escura, { n: 6 })), m.tubo([[.15, .1, 0], [.24, .16, 0], [.29, .26, 0]], (t) => .032 - .014 * t, TOM.vermelho, 8), m.tubo([[-.13, .22, 0], [-.1, .36, 0], [0, .41, 0], [.1, .36, 0], [.13, .22, 0]], .014, TOM.ferro, 6), m.vara([-.05, .41, 0], [.05, .41, 0], .024, TOM.madeiras[1], 7); });
+		for (const x of [-.28, .28]) m.em(x, .905, .03, () => { m.torno([[.2, 0], [.2, .015], [.001, .018]], "#2c434d", 16); for (let i = 0; i < 4; i++) m.em(0, .024, 0, () => m.bloco(.36, .014, .018, TOM.ferro, .004), { ry: i * PI / 4 }); });
 		m.em(-.28, .935, .03, () => { m.torno([[.001, 0], [.16, 0], [.17, .02], [.17, .17], [.18, .18], [.16, .18]], "#7fb4b4", 18), m.torno([[.172, .178], [.1, .215], [.001, .225]], "#8fc4c2", 18), m.em(0, .24, 0, () => m.bola(.025, .02, .025, TOM.escura, { n: 6 })); for (const s of [-1, 1]) m.em(s * .19, .13, 0, () => m.aro(.035, .011, "#7fb4b4", { n: 9, lados: 5 })); }); m.torno([[.1, .9], [.1, 1.62]], TOM.ferro, 14), m.torno([[.1, 1.62], [.1, LAR.alto]], TOM.ferro, 14); for (const y of [1.3, 2.1, 2.9]) m.torno([[.1, y - .03], [.118, y - .02], [.118, y + .02], [.1, y + .03]], TOM.latao, 14); });
 	L(5.85, -.52, 0, () => { gaveteiro(m, 1.05, .86, .54, 1, 2); m.em(0, .88, -.08, () => { gaveteiro(m, 1, 1.1, .36, 1, 2, TOM.madeiras[2]); m.em(0, 1.17, .02, () => m.bloco(1.12, .05, .46, TOM.madeiras[0], .02)); m.em(-.28, 1.195, 0, () => { m.em(0, .1, 0, () => m.pano((u, v) => { const a = u * 2 * PI, r = .15 + .05 * v; return [cos(a) * r, -.1 + v * .17, sin(a) * r * .8]; }, 18, 4, (u, v) => (floor(u * 18) + floor(v * 4)) % 2 ? "#d9a766" : "#c48f52")); m.em(0, .07, 0, () => m.bola(.17, .09, .13, "#e8c48c", { n: 8 })); }); m.em(.12, 1.195, 0, () => pote(m, "#7fa86a", .26, .085)), m.em(.34, 1.195, 0, () => pote(m, "#e6b64c", .21, .085)); }); });
 	L(4.4, -.43, 0, () => { const c = PANO.geladeira, c2 = "#9ed2cb"; m.em(0, .95, -.03, () => m.bloco(.8, 1.76, .64, c, .11)); m.em(0, .74, .32, () => { fofo(m, .77, 1.18, .12, c2, { p: 9, n: 18 }); }), m.em(0, 1.57, .32, () => fofo(m, .77, .44, .12, c2, { p: 8, n: 16 })); for (const [y, h] of [[1.06, .3], [1.5, .18]]) { m.vara([-.29, y - h / 2, .42], [-.29, y + h / 2, .42], .02, TOM.latao, 7); for (const s of [-1, 1]) m.vara([-.29, y + s * h * .42, .37], [-.29, y + s * h * .42, .42], .014, TOM.latao, 5); } pes(m, .7, .56, .1); m.em(.16, 1.57, .383, () => m.bloco(.2, .05, .012, TOM.latao, .004));
 		m.em(.12, 1.12, .384, () => { m.bloco(.2, .16, .006, "#fff8e6", .001, { q: 0 }), m.em(-.02, -.02, .005, () => m.bola(.05, .022, .003, "#3f8fb0", { n: 7, q: 0 })), m.em(.06, .05, .005, () => m.bola(.016, .016, .003, TOM.amarelo, { n: 6, q: 0 })), m.em(0, .075, .008, () => m.bola(.016, .016, .01, TOM.vermelho, { n: 6, q: 0 })); }, { rz: .07 }); for (const [x, y, k_] of [[.27, .88, TOM.amarelo], [.02, .84, TOM.vermelho]]) m.em(x, y, .385, () => m.bola(.026, .026, .012, k_, { n: 6, q: 0 })); });
 	L(6.16, 2.05, -PI / 2, () => { gaveteiro(m, 2.3, .82, .6, 1, 4); m.em(0, .86, .02, () => { m.bloco(.86, .05, .5, "#eef3ee", .03), m.em(0, .014, .02, () => m.bloco(.7, .04, .36, "#9fbcbd", .05)), m.em(0, .036, .02, () => m.bola(.04, .004, .04, TOM.ferro, { n: 8, q: 0 })); }); m.em(0, .88, -.19, () => { m.torno([[.05, 0], [.045, .03], [.025, .04]], TOM.latao, 12), m.tubo([[0, .03, 0], [0, .22, 0], [0, .3, .04], [0, .31, .11], [0, .26, .17], [0, .22, .18]], .02, TOM.latao, 8); for (const s of [-1, 1]) m.em(s * .16, 0, 0, () => { m.torno([[.026, 0], [.016, .05]], TOM.latao, 8); for (let i = 0; i < 4; i++) m.em(0, .065, 0, () => m.em(.026, 0, 0, () => m.bola(.026, .013, .013, i % 2 ? TOM.cal : TOM.latao, { n: 5, q: 0 })), { ry: i * PI / 2 }); }); });
 		m.em(-.85, .87, 0, () => caixote(m, .34, () => { for (let i = 0; i < 6; i++) m.em((i % 3 - 1) * .1, .05, (i > 2) * .12 - .06, () => fruta(m, um_de(m, [TOM.vermelho, TOM.amarelo, "#e98f4a", "#8fb56a"]), .06)); })); m.em(.62, .87, .04, () => { m.bloco(.34, .025, .26, TOM.madeiras[0], .012), m.em(-.03, .045, 0, () => m.bola(.11, .05, .06, "#d99a55", { n: 9, onde: (d) => 1 + .03 * sin(d[0] * 16) })), m.vara([.09, .024, -.08], [.12, .024, .02], .012, TOM.escura, 5), m.em(.13, .02, .07, () => m.bloco(.03, .006, .12, "#e2ecec", .002), { ry: -.3 }); }); for (let i = 0; i < 4; i++) m.em(.98, .875 + i * .022, 0, () => m.torno([[.001, 0], [.09, .004], [.14, .026], [.13, .028], [.001, .012]], i === 3 ? "#9fcccd" : PANO.louca, 16)); m.em(.42, .87, -.16, () => garrafa(m, "#7fb58a", .26)); });
-	L(3.95, 3.35, 0, () => { m.torno([[.001, 0], [.3, 0], [.31, .03], [.27, .06], [.09, .1], [.05, .2], [.085, .34], [.05, .5], [.09, .64], [.12, .675]], TOM.madeiras[2], 18), m.torno([[.001, .672], [.58, .675], [.62, .69], [.625, .71], [.61, .73], [.001, .735]], TOM.madeiras[0], 26); m.em(0, .738, 0, () => { m.pano((u, v) => { const a = u * 2 * PI, r = v * (.42 + .018 * sin(a * 12)); return [cos(a) * r, .003, sin(a) * r]; }, 48, 3, (u, v) => v > .7 ? TOM.porta : "#fbf3e0"); m.em(0, .004, 0, () => vaso(m), { s: .72 }); m.em(.33, .004, .22, () => { m.torno([[.001, 0], [.08, .003], [.12, .02], [.11, .022], [.001, .01]], PANO.louca, 16), m.em(0, .015, 0, () => m.bola(.055, .016, .03, "#e2a565", { n: 7 })); }), m.em(.1, .004, .34, () => caneca(m, TOM.porta), { ry: 2 }); m.em(-.32, .004, .14, () => { m.torno([[.001, 0], [.022, 0], [.026, .05], [.001, .07]], TOM.cal, 8), m.em(.06, 0, .02, () => m.torno([[.001, 0], [.022, 0], [.026, .05], [.001, .07]], TOM.escura, 8)); }); }); }); L(3.85, 2.5, .12, () => cadeira(m)); L(4.85, 3.55, -PI / 2 - .15, () => cadeira(m, TOM.amarelo));
+	L(3.95, 3.35, 0, () => { m.torno([[.001, 0], [.3, 0], [.31, .03], [.27, .06], [.09, .1], [.05, .2], [.085, .34], [.05, .5], [.09, .64], [.12, .675]], TOM.madeiras[2], 18), m.torno([[.001, .672], [.58, .675], [.62, .69], [.625, .71], [.61, .73], [.001, .735]], TOM.madeiras[0], 26); m.em(0, .738, 0, () => { m.pano((u, v) => { const a = u * 2 * PI, r = v * (.42 + .018 * sin(a * 12)); return [cos(a) * r, .003, sin(a) * r]; }, 48, 3, (u, v) => v > .7 ? TOM.porta : "#fbf3e0"); m.em(0, .004, 0, () => vaso(m), { s: .72 }); m.em(-.33, .004, -.15, () => cacho(m), { ry: .5, s: 1.25 }); m.em(.33, .004, .22, () => { m.torno([[.001, 0], [.08, .003], [.12, .02], [.11, .022], [.001, .01]], PANO.louca, 16), m.em(0, .015, 0, () => m.bola(.055, .016, .03, "#e2a565", { n: 7 })); }), m.em(.1, .004, .34, () => caneca(m, TOM.porta), { ry: 2 }); m.em(.02, .004, -.34, () => { m.torno([[.001, 0], [.022, 0], [.026, .05], [.001, .07]], TOM.cal, 8), m.em(.06, 0, .02, () => m.torno([[.001, 0], [.022, 0], [.026, .05], [.001, .07]], TOM.escura, 8)); }); }); }); L(3.85, 2.5, .12, () => cadeira(m)); L(4.85, 3.55, -PI / 2 - .15, () => cadeira(m, TOM.amarelo));
 	// ---------- quarto
 	L(-5, -3.82, 0, () => { m.em(0, .24, 0, () => m.bloco(1.46, .2, 2.08, TOM.madeiras[2], .04)); pes(m, 1.44, 2.04, .16, TOM.madeiras[2], .1);
 		for (const [z, h] of [[-1.03, 1.05], [1.03, .56]]) { m.em(0, h * .5, z, () => m.bloco(1.42, h * .82, .05, TOM.madeiras[1], .02)); for (let i = 0; i < 5; i++) m.em((i - 2) * .27, h * .52, z, () => m.bloco(.2, h * .6, .075, TOM.madeiras[0], .025)); m.em(0, h - .02, z, () => cilindro(m, .055, 1.44, TOM.madeiras[1]), { rz: PI / 2 }); for (const s of [-1, 1]) m.em(s * .74, 0, z, () => { m.torno([[.001, 0], [.05, 0], [.065, .1], [.05, .18], [.065, h * .5], [.05, h * .82], [.068, h * .9], [.04, h + .02], [.001, h + .03]], TOM.madeiras[2], 10), m.em(0, h + .07, 0, () => m.bola(.07, .07, .07, TOM.madeiras[0], { n: 8 })); }); }
@@ -15662,8 +15675,7 @@ function moveisDaCasa(m) {
 		for (const s of [-1, 1]) m.pano((u, v) => [s * (.745 + .012 * sin(u * 38) * v), .54 - v * .32, -.42 + u * 1.42], 34, 3, (u, v) => v > .7 ? TOM.vermelho2 : "#f0d7a2"); m.em(0, .545, -.45, () => fofo(m, 1.49, .1, .26, PANO.lencol, { p: 6, n: 10 })); for (const s of [-1, 1]) m.em(s * .35, .63, -.77, () => fofo(m, .62, .2, .4, "#fffaf0", { p: 3, n: 10 }), { rx: .22, rz: s * .04 }); });
 	L(-3.88, -4.58, 0, () => { gaveteiro(m, .52, .58, .46, 2, 1); m.em(-.06, .63, -.05, () => abajur(m, .5)); m.em(.13, .63, .11, () => deitados(m, 2), { s: .62, ry: .4 }), m.em(.13, .695, .11, () => { for (const s of [-1, 1]) m.em(s * .032, .012, 0, () => m.aro(.024, .004, TOM.ferro, { n: 10, lados: 4 }), { rx: PI / 2 }); m.vara([-.008, .012, 0], [.008, .012, 0], .004, TOM.ferro, 4); }); });
 	for (const s of [-1, 1]) L(-3.98 + s * .075, -3.55, PI / 2 + s * .12, () => chinelo(m));
-	L(-1.36, -4.54, 0, () => { m.em(0, 1.06, 0, () => m.bloco(1.5, 1.94, .6, TOM.madeiras[2], .04)), pes(m, 1.44, .56, .11), m.em(0, .13, .01, () => m.bloco(1.56, .08, .64, TOM.madeiras[1], .02)); m.em(0, 2.05, .02, () => m.bloco(1.58, .06, .66, TOM.madeiras[1], .02)), m.em(0, 2.11, .03, () => m.bloco(1.68, .07, .74, TOM.madeiras[0], .03)); m.em(0, 2.2, .3, () => m.recorte([[-.6, -.06], [.6, -.06], [.4, .03], [.16, .1], [0, .12], [-.16, .1], [-.4, .03]], .05, TOM.madeiras[1]));
-		for (const s of [-1, 1]) m.em(s * .37, 1.08, .315, () => { m.bloco(.7, 1.78, .045, TOM.madeiras[1], .018); m.em(0, -.46, .02, () => portaMoldura(m, .56, .72, TOM.madeiras[0], TOM.porta)); m.em(0, .4, .02, () => { portaMoldura(m, .56, .86, TOM.madeiras[0], TOM.porta2); for (let i = 0; i < 9; i++) m.em(0, (i - 4) * .075, .032, () => m.bloco(.4, .05, .02, TOM.porta, .006), { rx: -.45 }); }); m.em(-s * .29, -.03, .03, () => { m.bloco(.05, .18, .02, TOM.latao, .006), m.em(0, 0, .015, () => puxador(m), { rx: PI / 2 }); }); });
+	L(-1.36, -4.54, 0, () => { roupeiroPorDentro(m), pes(m, 1.44, .56, .11), m.em(0, .13, .01, () => m.bloco(1.56, .08, .64, TOM.madeiras[1], .02)); m.em(0, 2.05, .02, () => m.bloco(1.58, .06, .66, TOM.madeiras[1], .02)), m.em(0, 2.11, .03, () => m.bloco(1.68, .07, .74, TOM.madeiras[0], .03)); m.em(0, 2.2, .3, () => m.recorte([[-.6, -.06], [.6, -.06], [.4, .03], [.16, .1], [0, .12], [-.16, .1], [-.4, .03]], .05, TOM.madeiras[1]));
 		m.em(-.35, 2.15, .02, () => { m.bloco(.62, .24, .38, "#a5673f", .04); for (const x of [-.2, .2]) m.bloco(.62, .06, .39, TOM.escura, .01), m.em(x, 0, 0, () => m.bloco(.05, .25, .39, TOM.escura, .01)); m.em(0, .02, .2, () => m.aro(.05, .012, TOM.latao, { n: 10, lados: 5 })); }, {}), m.em(.42, 2.15, .02, () => { m.torno([[.2, 0], [.21, .02], [.21, .18], [.001, .19]], "#e9c9a0", 18), m.torno([[.214, .13], [.222, .14], [.222, .19], [.001, .2]], TOM.vermelho, 18); }); });
 	L(-5, -2.35, 0, () => { m.em(0, .22, 0, () => m.bloco(1.05, .36, .5, "#8f5c3b", .03)); for (const y of [.13, .3]) m.em(0, y, .25, () => m.bloco(1, .012, .012, "#6b4128", .003)); m.em(0, .4, 0, () => cilindro(m, .27, 1.09, "#a26a44"), { rz: PI / 2 }); for (const x of [-.36, .36]) { m.em(x, .22, 0, () => m.bloco(.075, .4, .53, TOM.ferro, .012)), m.em(x, .4, 0, () => m.torno([[.274, -.037], [.285, -.03], [.285, .03], [.274, .037]], TOM.ferro, 20), { rz: PI / 2 }); for (const y of [.1, .3]) m.em(x, y, .27, () => m.bola(.016, .016, .01, TOM.latao, { n: 5, q: 0 })); } m.em(0, .36, .28, () => { m.bloco(.14, .17, .035, TOM.latao, .015), m.em(0, -.02, .02, () => m.bloco(.018, .06, .01, TOM.escura, .003)); }); for (const s of [-1, 1]) m.em(s * .55, .26, 0, () => m.aro(.07, .014, TOM.corda, { n: 12, lados: 6 }), { ry: PI / 2 }); });
 	L(-2.6, -2.75, 0, () => tapete(m, 2.4, 1.7, TOM.porta2, "#e8d8ab", { losangos: 3 })); L(-2.4, -.75, PI, () => { gaveteiro(m, 1.15, .82, .46, 3, 1); m.em(.4, .87, 0, () => vaso(m), { s: .8 }); m.em(-.32, .87, 0, () => livros(m, .32)); m.em(.06, .87, -.02, () => { m.em(0, .14, 0, () => moldura(m, .24, .28, TOM.latao, (w, h) => { m.bloco(w, h, .01, "#cfe6e0", .002, { q: 0 }), m.em(0, -.03, .008, () => m.bola(.055, .065, .01, "#e9b58f", { n: 8, q: 0 })), m.em(0, .035, .012, () => m.bola(.07, .025, .01, TOM.amarelo, { n: 7, q: 0 })); }), { rx: -.16 }); }); });
@@ -15749,7 +15761,7 @@ function mostraPrevisao(L) { // o mesmo aviso da TV, para ler de perto ou sentad
 	const d = $("previsao"), chave = L ? L.map((p, i) => (i ? relogio(p.hora) : "agora") + p.nome).join("|") : ""; if (chave === tv.cartao) return; tv.cartao = chave, d.classList.toggle("vista", !!L); if (!L) return;
 	d.innerHTML = `<b>Previsão do tempo</b><ul>${L.slice(0, 5).map((p, i) => `<li style="background:linear-gradient(${FUNDO_TEMPO[p.nome].join()})"><em>${i ? relogio(p.hora) : "Agora"}</em><canvas width="76" height="76"></canvas><span>${NOME_CURTO[p.nome] || p.nome}</span></li>`).join("")}</ul>${L.length < 2 ? "<p>Sem mudança por enquanto.</p>" : ""}`; d.querySelectorAll("canvas").forEach((e, i) => icone(e.getContext("2d"), L[i].nome, 38, 38, .72));
 }
-const tvPerto = () => { if (!lar.dentro || aPe.ar || aPe.senta) return null; const d = Math.hypot(aPe.x + 3.4, aPe.z - .8); return d < 1.35 && !tv.lendo ? { tv: true, d, txt: "Ver a previsão" } : null; };
+const tvPerto = () => { if (!lar.dentro || aPe.ar || aPe.senta || rotina.A) return null; const d = Math.hypot(aPe.x + 3.4, aPe.z - .8); return d < 1.35 && !tv.lendo ? { tv: true, d, txt: "Ver a previsão" } : null; };
 
 // ---------- prateleira das conchas: uma tábua para cada tipo, e um lugar novo a cada tanto achado
 const FILAS = [["estrela", ["#e8876a", "#f1bf5b", "#d9694c", "#f2a08a"]], ["concha", ["#f3c9ae", "#e79a8a", "#f1d9a0", "#a9cfd2"]], ["buzio", ["#e9b98a", "#d98d69", "#f0cf9a", "#c9a0b0"]]], LUGARES = [1, 2, 3, 5, 8, 12];
@@ -15791,6 +15803,205 @@ function desenhaQuadro() {
 document.fonts?.load(`20px Paytone`).then(() => { tv.pagina = -1, foto.desenhada = "", redesenha = 3; }, () => { }); // a letra do jogo pode chegar depois do primeiro desenho
 function mexeCasaViva(t, seco) { mexeTv(t), seco && (uLar.uTv.value.y = t - 9), desenhaQuadro(); uLar.uPonteiros.value.set(roda(tempo.hora, 12) / 12 * 2 * PI, roda(tempo.hora, 1) * 2 * PI, 0); }
 
+// ======================================================== rotina: as pequenas coisas do dia. Café, fruta, cama, guarda-roupa, armário e a cadeira de praia
+// Nada disto dá vantagem no jogo: é para viver com calma. Não há botão novo: tudo sai pela ação da tela (A no controle, E no teclado) ou pela mochila.
+// Medidas: pontos da casa nas medidas da ilha; pose das mãos em metros do pescador, no espaço do tronco (+x = esquerda dele, +z = frente).
+const GOLES = { caneca: 6, maca: 4, banana: 3 }, CORES_CANECA = ["#c8413b", "#f3ead6", "#4a9aa8"], FERVE = 7, DOSES = 3;
+const NOME_ITEM = { caneca: ["Tomar um gole", "Café na mão"], maca: ["Morder a maçã", "Maçã"], banana: ["Morder a banana", "Banana"] };
+// item: o que está na mão; barco: o que ele deixou no barco. { tipo, resta, cor }; caneca com resta 0 está vazia
+const rotina = { item: null, barco: null, A: null, g: 0, chao: null, gole: 0, some: 0, quieto: 0, vez: 0, doses: 0, ferve: 0, nivel: null, mastiga: 0, roupa: 0, deita: 0, sono: null, porta: 0, cadeira: { tem: false, g: null, A: null, M: null, muda: [] }, x: null, xb: null };
+
+// ---------- modelos
+const bule = (m) => { m.torno([[.001, 0], [.15, 0], [.18, .03], [.19, .09], [.16, .2], [.06, .26], [.001, .265]], TOM.vermelho, 18), m.em(0, .27, 0, () => m.bola(.026, .026, .026, TOM.escura, { n: 6 })), m.tubo([[.15, .1, 0], [.24, .16, 0], [.29, .26, 0]], (t) => .032 - .014 * t, TOM.vermelho, 8), m.tubo([[-.13, .22, 0], [-.1, .36, 0], [0, .41, 0], [.1, .36, 0], [.13, .22, 0]], .014, TOM.ferro, 6), m.vara([-.05, .41, 0], [.05, .41, 0], .024, TOM.madeiras[1], 7); };
+function maca(m, n_) { // n_ = quantas mordidas já levou
+	const D = [[.75, .15, .65], [-.7, .1, .7], [.5, -.1, -.85]].slice(0, n_).map((d) => { const l = Math.hypot(...d); return d.map((v) => v / l); }), fundo = (d) => D.reduce((a, e) => max(a, suave(.74, .9, d[0] * e[0] + d[1] * e[1] + d[2] * e[2])), 0);
+	m.bola(.074, .07, .074, n_ ? "#f6e6b8" : "#c8372f", { n: 14, q: 0, onde: (d) => 1 - .16 * max(0, d[1]) ** 8 - .36 * fundo(d) - (n_ ? .02 : 0) }); if (n_) m.bola(.074, .07, .074, "#c8372f", { n: 14, q: 0, onde: (d) => (1 - .16 * max(0, d[1]) ** 8) * (fundo(d) > .3 ? .3 : 1) });
+	m.vara([0, .055, 0], [.012, .098, 0], .006, TOM.escura, 5), m.em(.032, .09, 0, () => m.bola(.03, .006, .014, "#6fa35a", { n: 5, q: 0 }), { rz: .4 });
+}
+function banana(m, n_) { // em pé, curva para a frente; a casca aberta cai em volta
+	const c = (u) => [0, -.1 + .23 * u, -.035 * sin(PI * u)], ate = [1, .74, .5][n_], F = (de, a, r, cor_) => m.tubo(Array.from({ length: 9 }, (_, i) => c(entre(de, a, i / 8))), r, cor_, 8, { q: 0 });
+	F(0, .4, (t) => .012 + .024 * sin(PI * min(1, .12 + t * .5)), "#f2c63d"), F(.36, ate, (t) => .031 * (n_ ? 1 : 1 - .75 * t ** 5), "#fff0c4"), m.em(0, -.105, 0, () => m.bola(.012, .016, .012, "#6b4a2a", { n: 5, q: 0 }));
+	for (let i = 0; i < 3; i++) m.em(0, c(.4)[1], c(.4)[2], () => m.pano((u, v) => [(u - .5) * .05 * (1 - v * .7), .012 + .035 * sin(v * 2.6) - .1 * v * v, .028 + .062 * v], 2, 6, (u, v) => u > .3 && u < .7 && v > .1 ? "#f7dc7a" : "#efc23a"), { ry: i * 2.09 + .5 });
+}
+const cacho = (m) => { for (let i = 0; i < 5; i++) m.em((i - 2) * .034, .03, 0, () => m.tubo(Array.from({ length: 8 }, (_, j) => { const u = j / 7; return [(i - 2) * .02 * u, .085 - .1 * sin(PI * (.12 + .8 * u)) + .035 * u, -.1 + .24 * u]; }), (t) => .008 + .021 * sin(PI * min(1, .1 + t * .9)) ** .6, i % 2 ? "#f2c63d" : "#eebb34", 7, { q: 0 })); m.em(0, .1, -.1, () => m.bola(.045, .022, .022, "#8a6a34", { n: 6 })); };
+// cadeira de praia: dois pares de pés em X, lona listrada e braços de madeira. Assento na altura certa dele
+function cadeiraDePraia(m) {
+	const W = .3, H = k(ASSENTO) + .015, lona = (u) => floor(u * 6 + .01) % 2 ? TOM.cal : TOM.porta; for (const s of [-1, 1]) { m.vara([s * W, 0, .3], [s * W, .56, -.2], .02, TOM.madeiras[0], 7), m.vara([s * (W - .045), 0, -.3], [s * (W - .045), H + .02, .27], .02, TOM.madeiras[1], 7), m.vara([s * W, H - .06, -.2], [s * W, 1.12, -.46], .02, TOM.madeiras[0], 7), m.em(s * W, .575, .02, () => m.bloco(.075, .028, .52, TOM.madeiras[0], .012)), m.vara([s * W, H, .24], [s * W, .565, .22], .016, TOM.madeiras[1], 6), m.em(s * (W + .005), .27, .045, () => m.bola(.022, .022, .022, TOM.latao, { n: 6 })), m.em(s * W, 1.13, -.462, () => m.bola(.03, .03, .03, TOM.latao, { n: 6 })); }
+	for (const [y, z, w] of [[H + .02, .27, W], [H - .05, -.2, W], [1.09, -.45, W], [.06, .25, W], [.06, -.24, W - .045]]) m.vara([-w, y, z], [w, y, z], .017, TOM.madeiras[2], 6);
+	m.pano((u, v) => [(u - .5) * (2 * W - .06), H + .02 - .055 * v - .05 * sin(PI * v), .27 - .47 * v], 12, 6, (u) => lona(u)), m.pano((u, v) => [(u - .5) * (2 * W - .06), H - .04 + (1.09 - H + .04) * v, -.2 - .25 * v - .035 * sin(PI * v)], 12, 6, (u) => lona(u)), m.em(0, 1.0, -.4, () => fofo(m, .4, .13, .07, TOM.vermelho, { p: 4, n: 9 }), { rx: -.34 });
+}
+const cadeiraFechada = (m) => { const lona = (u) => floor(u * 6 + .01) % 2 ? TOM.cal : TOM.porta; for (const s of [-1, 1]) m.vara([s * .19, 0, 0], [s * .19, 1.12, 0], .02, TOM.madeiras[0], 7), m.vara([s * .155, .03, .045], [s * .155, .84, .045], .018, TOM.madeiras[1], 7), m.em(s * .19, 1.13, 0, () => m.bola(.028, .028, .028, TOM.latao, { n: 6 })); for (const y of [.08, .5, 1.08]) m.vara([-.19, y, 0], [.19, y, 0], .016, TOM.madeiras[2], 6); m.pano((u, v) => [(u - .5) * .35, .12 + v * .94, .022 + .02 * sin(PI * v) + .008 * sin(v * 20)], 12, 9, (u) => lona(u)); };
+
+// vaporzinho do café: um retalho que sempre olha para a câmera
+const vapor = (tam) => { const uSobe = { value: 0 }, q = poe(quadrado, material(`varying vec2 vU; uniform vec3 uTam; void main(){ vU=uv; vec4 p=modelMatrix*vec4(0.,0.,0.,1.); vec3 f=uCam-p.xyz; vec3 l=normalize(vec3(f.z,0.,-f.x)); p.xyz+=l*uv.x*uTam.x+vec3(0.,(uv.y*.5+.5)*uTam.y,0.); gl_Position=projectionMatrix*viewMatrix*p; }`,
+	`varying vec2 vU; uniform float uSobe; void main(){ float y=vU.y*.5+.5, a=0.; for(int i=0;i<2;i++){ float f=float(i), x=vU.x+(f-.5)*.45*(1.-y*.4)+.3*y*sin(y*5.5-uT*1.7+f*2.4); a+=smoothstep(.34+.16*y,.0,abs(x))*(.45+.55*ruido(vec2(x*1.6+f*7.,y*3.2-uT*1.25))); } a*=smoothstep(0.,.14,y)*pow(1.-y,1.25)*uSobe*.5; if(a<.004) discard; gl_FragColor=vec4(mix(vec3(1.,.985,.95),vec3(.62,.7,.84),uEscuro*.75),a);${FIM}}`, { depthWrite: false }, { uSobe, uTam: { value: V3(...tam) } }), 6.6, J.grupo()); q.sobe = uSobe; return q; };
+function criaItem() { // um jogo de peças: três canecas, café, maçã e banana em cada mordida
+	const g = J.grupo(), nova = (faz, i) => { const m = massa(300 + i); faz(m); const q = solta(g, m); q.visible = false; return q; }, X = { g, caneca: CORES_CANECA.map((c, i) => nova((m) => caneca(m, c), i)), maca: [0, 1, 2, 3].map((n_) => nova((m) => maca(m, n_), 5 + n_)), banana: [0, 1, 2].map((n_) => nova((m) => banana(m, n_), 10 + n_)) };
+	X.cafe = nova((m) => m.torno([[.001, .001], [.066, 0]], "#4b2715", 14), 14), X.vapor = vapor([.085, .5, 0]), g.add(X.vapor), g.visible = false; return X;
+}
+function mostraItem(X, I) {
+	X.g.visible = !!I; if (!I) return; for (const c in GOLES) X[c].forEach((q, i) => { q.visible = I.tipo === c && i === (c === "caneca" ? I.cor : min(X[c].length - 1, GOLES[c] - I.resta)); });
+	const cheio = I.tipo !== "caneca" ? 0 : rotina.nivel !== null && X === rotina.x ? rotina.nivel : I.resta / GOLES.caneca; X.cafe.visible = cheio > .01, X.cafe.position.y = .03 + .078 * cheio; X.vapor.visible = cheio > .01, X.vapor.position.y = X.cafe.position.y + .01, X.vapor.sobe.value += ((cheio > .01 ? .55 + .45 * cheio : 0) - X.vapor.sobe.value) * .06;
+}
+
+// ---------- o que fica na casa e muda: canecas dos ganchos, bule, chama, portas do guarda-roupa e a cadeira escondida
+const FOGAO = [3.23, .935, -.42], GANCHOS = [2.06, 1.42, 3.95], ROUPEIRO = [-1.36, -4.54], CANTO = [-.31, -4.52], BANANAS = [3.62, .755, 3.2], CAIXOTE = [6.16, .87, 1.2];
+function coisasDaCasa() { // devolve as peças que o mapa de andar precisa conhecer
+	const G = lar.regiao?.modelo ?? lar.cena.children[0], nova = (sem, faz) => { const m = massa(sem); faz(m); const q = poe(m.geo(), peleLar, 2.12, G); q.layers.enable(3), q.layers.enable(5); return Object.assign(q, { massa: m }); }, [bx, by, bz] = FOGAO, C = lar.coisas = {};
+	C.canecas = CORES_CANECA.map((c, i) => nova(310 + i, (m) => m.em(GANCHOS[0], GANCHOS[1], GANCHOS[2], () => m.em((i - 1) * .3 - .06, -.18, .085, () => caneca(m, c)), { ry: PI / 2 })));
+	C.bule = nova(314, (m) => m.em(bx, by, bz, () => bule(m))); C.vapor = vapor([.2, 1.25, 0]), G.add(C.vapor), C.vapor.position.set(bx + .2, by + .24, bz);
+	C.fogo = poe(geometria([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], [0, 2, 1, 0, 3, 2]), material(`varying vec2 vU; void main(){ vU=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`, `varying vec2 vU; uniform float uFogo; void main(){ float r=length(vU), a=atan(vU.x,vU.y), l=.62+.1*sin(a*14.)*sin(uT*11.+a*3.), k=smoothstep(.34,.0,abs(r-l))*uFogo; if(k<.02) discard; gl_FragColor=vec4(mix(vec3(.25,.5,1.),vec3(1.,.55,.15),smoothstep(.55,.95,r)+.25*sin(uT*17.+a*5.))*k,k);${FIM}}`, { depthWrite: false, blending: 2 }, { uFogo: C.uFogo = { value: 0 } }), 6.5, G), C.fogo.position.set(bx, by + .012, bz), C.fogo.scale.setScalar(.27);
+	C.portas = [-1, 1].map((s) => { const q = nova(316 + s, (m) => m.em(ROUPEIRO[0] + s * .37, 1.08, ROUPEIRO[1] + .315, () => portaDoRoupeiro(m, s))); q.matrixAutoUpdate = false, q.s = s; return q; });
+	C.cadeira = nova(319, (m) => m.em(CANTO[0], .02, CANTO[1], () => cadeiraFechada(m), { ry: .1, rx: -.16 })); { const g = C.mao = J.grupo(G), m = massa(320); bule(m), solta(g, m), g.visible = false; const f = massa(321); f.torno([[.011, 0], [.008, -1]], "#5a2f18", 7), C.fio = solta(G, f), C.fio.visible = false; } rotina.x ??= criaItem(), arrumaCasa();
+	return C.portas.map((q) => [q.massa.P, q.massa.I]);
+}
+const usada = (i) => [rotina.item, rotina.barco].some((I) => I?.tipo === "caneca" && I.cor === i), canecaLivre = () => [0, 1, 2].find((i) => !usada(i));
+function arrumaCasa() { const C = lar.coisas; if (!C) return; C.canecas.forEach((q, i) => { q.visible = !usada(i); }), C.cadeira.visible = !rotina.cadeira.tem; }
+function mexePortas(dt) { // as duas folhas do guarda-roupa giram na dobradiça; a geometria está no lugar da casa, por isso a matriz é feita à mão
+	const C = lar.coisas, quer_ = $("roupas").hidden ? 0 : 1; if (!C || rotina.porta === quer_ && C.porta === quer_) return; rotina.porta = dt ? rotina.porta + limita(quer_ - rotina.porta, dt * 2.2) : quer_, C.porta = rotina.porta; const w = suave(0, 1, rotina.porta) * 1.95;
+	for (const q of C.portas) { const a = q.s * w, c = cos(a), s = sin(a), x = ROUPEIRO[0] + q.s * .72, z = ROUPEIRO[1] + .3; q.matrix.set(c, 0, s, x - c * x - s * z, 0, 1, 0, 0, -s, 0, c, z + s * x - c * z, 0, 0, 0, 1), q.matrixWorldNeedsUpdate = true; }
+}
+
+// ---------- lugares da casa que aceitam a ação da tela
+const vazia = () => rotina.item?.tipo === "caneca" && !rotina.item.resta;
+const PONTOS = [ // onde fica, até que distância chama e o que diz (nada = não aparece)
+	{ id: "gancho", em: [2.18, 1.27, 3.95], r: .98, diz: () => vazia() ? "Guardar a caneca" : !rotina.item && canecaLivre() !== undefined ? "Pegar uma caneca" : null },
+	{ id: "fogao", em: [3.23, 1.2, -.42], r: 1.02, diz: () => rotina.ferve > 0 ? null : rotina.doses ? vazia() ? "Servir o café" : rotina.item ? null : "Servir o café" : rotina.item && !vazia() ? null : "Fazer café" },
+	{ id: "maca", em: [6.0, 1.12, 1.2], r: .95, diz: () => rotina.item ? null : "Pegar uma maçã" }, { id: "banana", em: [3.55, .84, 3.2], r: .85, diz: () => rotina.item ? null : "Pegar uma banana" },
+	{ id: "armario", em: [5.85, 1.3, -.42], r: .95, diz: () => "Abrir o armário" }, { id: "roupas", em: [-1.36, 1.2, -4.3], r: .95, diz: () => "Abrir o guarda-roupa" },
+	{ id: "cama", em: [-4.55, .7, -3.5], r: .95, diz: () => "Dormir" }, { id: "cadeira", em: [CANTO[0], .6, CANTO[1]], r: .92, diz: () => rotina.cadeira.tem ? null : "Pegar a cadeira" }
+];
+function pontoPerto() {
+	if (!lar.dentro || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || varaOcupa()) return null; let bom = null, md = 9;
+	for (const P of PONTOS) { const dx = P.em[0] - aPe.x, dz = P.em[2] - aPe.z, d = Math.hypot(dx, dz); if (d > P.r || abs(volteia(Math.atan2(dx, dz) - aPe.giro)) > 1.35) continue; const txt = P.diz(); if (txt && d < md) md = d, bom = { ponto: P, d, txt }; } return bom;
+}
+function usaPonto(P) {
+	const id = P.ponto.id, R = rotina; if (vara.estado === "segura") muda("guarda");
+	if (id === "roupas") return R.vira = aPe.az, abre("roupas"), focaMenu(); if (id === "armario") return R.olha = P.ponto.em, abre("armario"), focaMenu();
+	if (id === "cama") return deitaPerto(); if (id === "fogao" && R.doses && !vazia()) return recado("Pegue uma caneca nos ganchos primeiro");
+	const faz = id === "fogao" ? R.doses ? "servir" : "acende" : id === "gancho" && R.item ? "devolve" : id; R.A = { faz, t: 0, em: V3(...(faz === "acende" ? [3.09, .76, -.09] : faz === "servir" ? [FOGAO[0], FOGAO[1] + .41, FOGAO[2]] : P.ponto.em)), mao: faz === "acende" || faz === "servir" ? 1 : 0, fim: faz === "servir" ? 3.75 : 1.15 }, corpo.gesto = null;
+}
+// no lugar do andar, enquanto a mão trabalha
+function rotinando(c, dt) { const A = rotina.A; aPe.querPular = 0; if (A.t < .3 && Math.hypot(c.x, c.y) > .6) { rotina.A = null; return; } caminha(0, 0, false, dt); const a = Math.atan2(A.em.x - aPe.x, A.em.z - aPe.z); aPe.giro = volteia(aPe.giro + limita(volteia(a - aPe.giro) * (1 - exp(-dt * 11)), dt * 9)); }
+const novoItem = (tipo, cor = 0) => ({ tipo, resta: tipo === "caneca" ? 0 : GOLES[tipo], cor });
+function aconteceu(faz) { // a mão chegou lá
+	const R = rotina; if (faz === "gancho") R.item = novoItem("caneca", canecaLivre()); else if (faz === "devolve") R.item = null; else if (faz === "maca" || faz === "banana") R.item = novoItem(faz); else if (faz === "acende") R.ferve = FERVE, recado("Passando o café…"); else if (faz === "cadeira") R.cadeira.tem = true, sente("feliz", 2.6), recado("Você achou a cadeira de praia! Ela está na mochila"), mostraMochila();
+	if (R.item && faz !== "acende") R.g = 1, R.gole = R.some = 0, R.quieto = 0, R.nivel = null; arrumaCasa(), GUARDA.falta = min(GUARDA.falta, .5);
+}
+
+// ---------- tomar e morder
+const DURA_GOLE = { caneca: 2.3, maca: 1.5, banana: 1.5 }, seguraItem = () => aPe.ligado ? rotina.item ? rotina.g * (rotina.chao ? 0 : 1) : 0 : 0;
+const LARGA_ITEM = new Set(["fisga", "briga", "puxa", "mostra", "sacola"]); // nessas horas ele precisa das duas mãos: o café espera no chão
+function podeGole() {
+	const R = rotina, I = aPe.ligado ? R.item : R.barco; if (!I?.resta || R.gole || R.some || R.A || R.sono || bordo.fase || bordo.rota) return null;
+	if (aPe.ligado) { if (R.chao || aPe.ar || cata.A || varaOcupa() && vara.estado !== "espera" || aPe.senta && aPe.senta.fase !== "fica") return null; } else if (leme.dentro > .02 || !(pescaria.e === "espera" || pescaria.e === "livre" && leme.parado > .4)) return null;
+	return { gole: true, d: 9, txt: NOME_ITEM[I.tipo][0] };
+}
+function daGole() { if (podeGole()) rotina.gole = 1e-4, rotina.quieto = 0; }
+const LUGAR_BARCO = [[-.24, .62, 0], [-.24, .6, 0], [-.24, .6, 0]]; // onde a caneca descansa: para a frente e para a esquerda dele, em metros, a partir do banco; altura acima do banco
+function descansoNoBarco() { const [sx, sy, sz] = B.bordo.banco, S = B.tam, [f, l, y] = LUGAR_BARCO[qual], e = S / ESCALA; return V3(sx * e + k(f), sy * e + k(y), sz * e - k(l)); }
+function mexeRotina(t, dt) {
+	const R = rotina, G = aPe.gente, V = vara, noBarco_ = !aPe.ligado, A = R.A; mexeSono(t, dt); if (lar.dentro) mexeFogao(t, dt); R.x ??= criaItem(), R.xb ??= criaItem(); const I = noBarco_ ? R.barco : R.item, X = noBarco_ ? R.xb : R.x, br = G.bracos[0]; let w1 = 0;
+	if (A) { // inclina e estica o braço até a coisa
+		const antes_ = A.t; A.t += dt; const vai = A.faz === "servir" ? max(suave(0, .5, A.t) * (1 - suave(.55, 1.05, A.t)), suave(2.65, 3.15, A.t) * (1 - suave(3.25, 3.7, A.t))) : suave(.05, .5, A.t) * (1 - suave(.62, 1.1, A.t)), d = Math.hypot(A.em.x - aPe.x, A.em.z - aPe.z) * ESCALA; w1 = vai; G.tronco.rotation.x += vai * limita(max(0, d - .72) * .85, .5), G.cabeca.rotation.x -= vai * .12;
+		if (antes_ < .54 && A.t >= .54) A.faz === "servir" ? 0 : aconteceu(A.faz); if (A.t >= A.fim) { if (A.faz === "servir") R.nivel = null; R.A = null; }
+	}
+	const Y = noBarco_ ? R.barco : R.item; mostraItem(X, Y); if (!noBarco_ && R.xb.g.visible !== !!R.barco) mostraItem(R.xb, R.barco); if (noBarco_) R.x.g.visible = false;
+	G.raiz.updateWorldMatrix(true, true); const noTronco = (p) => G.tronco.worldToLocal((G.raiz.parent || cena).localToWorld(p.clone())); if (A?.faz === "servir") sirva(t, A, noTronco);
+	if (!Y) { R.g = 0, R.chao = null, R.gole = R.some = 0; if (A && !A.mao) levaMao(br, noTronco(A.em), V3(1, -.5, -.5), w1, .32); return; }
+	const c = Y.tipo === "caneca", anda_ = sin(aPe.passo * 2) * aPe.ritmo; let mao = V3(.42, c ? .56 : .66, c ? .47 : .5), w = 1, u = R.gole, leva = 0; mao.y += .02 * anda_ + .008 * sin(t * 1.7);
+	// no chão, na mão ou descansando no barco
+	const larga = aPe.ligado && LARGA_ITEM.has(V.estado); if (larga && !R.chao) { const s = sin(aPe.giro), q = cos(aPe.giro), l = k(aPe.senta ? .95 : .66), f = k(.18), x = aPe.x + q * l + s * f, z = aPe.z - s * l + q * f; R.chao = V3(x, aPe.mapa.alturaEm(x, z) + (c ? .01 : .07), z), R.gole = u = 0; } if (R.chao && !larga && V.estado !== "recolhe") R.volta = true, R.chao = null; if (dt) R.g += ((R.chao || noBarco_ && !u ? 0 : 1) - R.g) * (1 - exp(-dt * (R.chao ? 16 : 9)));
+	if (u) { // um gole ou uma mordida
+		const T = DURA_GOLE[Y.tipo], a = noBarco_ ? .55 : 0, antes_ = u; R.gole = u += dt; const p = u - a; leva = suave(0, .55, p) * (1 - suave(T - .6, T, p)); if (noBarco_) { const vai = suave(0, .42, u); w = vai * (1 - suave(T + a + .35, T + a + .8, u)), R.g = suave(.4, .52, u) * (1 - suave(T + a + .18, T + a + .3, u)); mao = noTronco(descansoNoBarco()).add(V3(c ? .16 : 0, c ? .13 : 0, 0)).lerp(mao, suave(.5, .95, u) * (1 - suave(T + a - .2, T + a + .2, u))); if (pescaria.e !== "espera" && pescaria.e !== "livre" && p < T - .6) R.gole = a + T - .6 + .01; }
+		const meio = a + (c ? 1.05 : .62); if (antes_ < meio && u >= meio) { Y.resta--, R.mastiga = c ? 0 : 1.3, sente(c ? "delicia" : "feliz", c ? 2.1 : 1.5), GUARDA.falta = min(GUARDA.falta, .5); } if (u >= T + a + (noBarco_ ? .8 : 0)) { R.gole = 0; if (!Y.resta && (!c || noBarco_ || !lar.dentro)) R.some = 1e-4; }
+	} else { // quieto, ele toma sozinho de vez em quando
+		const quieto_ = noBarco_ ? pescaria.e === "espera" && leme.dentro < .02 : aPe.senta ? aPe.senta.quieto > 3 : V.estado === "espera" || corpo.parado > 5; R.quieto = quieto_ ? R.quieto + dt : 0; if (R.quieto > 6 + 6 * acaso(R.vez)) R.vez++, daGole(), R.quieto = 0;
+	}
+	if (noBarco_ && !u) w = R.g; if (R.chao) w = R.g; R.mastiga = max(0, R.mastiga - dt);
+	if (A?.faz === "servir") mao.lerp(V3(.27, .4, .6), suave(.6, 1.1, A.t) * (1 - suave(2.6, 3.1, A.t))); else if (A && !A.mao) mao.lerp(noTronco(A.em), w1);
+	mao.lerp(c ? V3(.2, 1.0, .72) : V3(.13, .94, .8), leva); if (leva) G.cabeca.rotation.x -= (c ? .1 : -.05) * leva; let some = 0;
+	if (R.some) { R.some += dt; some = suave(0, .5, R.some); mao.lerp(V3(.26, .42, .4), some); if (R.some > .6) { noBarco_ ? R.barco = null : R.item = null, R.some = 0, arrumaCasa(), GUARDA.falta = min(GUARDA.falta, .5); return mostraItem(X, null); } }
+	levaMao(br, mao, V3(1, -.55, -.35), w, .26);
+	// a peça acompanha a mão, sempre em pé, e só se inclina no gole
+	G.raiz.updateWorldMatrix(true, true); const pai = G.raiz.parent; if (!pai) return; if (X.g.parent !== pai) pai.add(X.g); const esc = G.raiz.scale.x, m = pai.worldToLocal(br[1].localToWorld(V3(0, -.36, .13))), incl = c ? -(.1 + (.3 + .5 * (1 - Y.resta / GOLES.caneca)) * leva) : -.5 * leva, q = giroDe(incl, 0, c ? .03 * anda_ : -.1).premultiply(G.raiz.quaternion), off = (c ? V3(-.157, -.12, .0) : V3(-.03, .12, .06)).multiplyScalar(esc).applyQuaternion(q);
+	const na = m.add(off), pouso = R.chao || (noBarco_ ? descansoNoBarco() : null), g_ = pouso ? R.g : 1; if (pouso) R.pouso = pouso.clone(); const de = pouso || R.g < .98 && R.pouso; X.g.position.copy(de ? de.clone().lerp(na, pouso ? g_ : suave(0, 1, R.g)) : na), X.g.quaternion.copy(q), X.g.scale.setScalar(esc * ESCALA * (c ? .92 : 1.12) * (1 - .97 * some)); if (!c) X.vapor.visible = false;
+	if (A && A.faz !== "servir" && !A.mao && A.t < .9) X.g.position.lerp(A.em.clone().add(V3(0, c ? -.06 : 0, 0)), 1 - suave(.54, .85, A.t));
+}
+
+// ---------- fogão: acende, ferve, serve
+function mexeFogao(t, dt) {
+	const R = rotina, C = lar.coisas; if (!C) return; mexePortas(dt); if (R.ferve > 0 && (R.ferve -= dt) <= 0) R.ferve = 0, R.doses = DOSES, recado("O café está pronto"), sente("feliz", 1.6); const fogo = R.ferve > 0 ? 1 : 0; C.uFogo.value += (fogo * (.85 + .15 * sin(t * 23)) - C.uFogo.value) * (dt ? 1 - exp(-dt * 6) : 1); C.fogo.visible = C.uFogo.value > .02;
+	const v = R.ferve > 0 ? .25 + .75 * (1 - R.ferve / FERVE) : R.doses ? .4 : 0; C.vapor.sobe.value += (v - C.vapor.sobe.value) * (dt ? 1 - exp(-dt * 1.5) : 1), C.vapor.visible = C.vapor.sobe.value > .02 && C.bule.visible; if (R.A?.faz !== "servir") C.bule.visible = true, C.mao.visible = C.fio.visible = false;
+	if (R.vira !== undefined && !$("roupas").hidden) aPe.giro = volteia(aPe.giro + volteia(R.vira - aPe.giro) * (1 - exp(-dt * 7))); if (!$("roupas").hidden && aPe.ritmo > .3 || !$("armario").hidden && aPe.ritmo > .3 || !$("dormir").hidden && aPe.senta?.fase !== "fica") abre();
+}
+function sirva(t, A, noTronco) { // braço direito: pega o bule, traz, vira na caneca e devolve
+	const R = rotina, C = lar.coisas, G = aPe.gente, u = A.t, tem = u > .5 && u < 3.2, traz = suave(.55, 1.15, u) * (1 - suave(2.6, 3.15, u)), vira = suave(1.15, 1.45, u) * (1 - suave(2.3, 2.55, u)), alca = noTronco(A.em), mao = alca.clone().lerp(V3(-.3, 1.2 + .02 * sin(t * 3), .6), traz); levaMao(G.bracos[1], mao, V3(-1, -.4, -.5), suave(0, .45, u) * (1 - suave(3.25, 3.7, u)), .32); G.cabeca.rotation.x += .16 * traz;
+	C.bule.visible = !tem, C.mao.visible = tem; if (!tem) { C.fio.visible = false; return; } G.raiz.updateWorldMatrix(true, true); const pai = G.raiz.parent, h = pai.worldToLocal(G.bracos[1][1].localToWorld(V3(0, -.36, .05))), q = giroDe(0, 0, -.62 * vira).premultiply(G.raiz.quaternion), naMao = h.clone().add(V3(0, -.4, 0).multiplyScalar(.9).applyQuaternion(q)), w = max(1 - suave(.5, .85, u), suave(2.85, 3.18, u));
+	C.mao.position.copy(naMao).lerp(V3(...FOGAO), w), C.mao.quaternion.copy(q).slerp(giroDe(0, 0, 0), w), C.mao.scale.setScalar(entre(.9, 1, w)); const cai = vira > .7 && u > 1.36 && u < 2.36; if (u > 1.36) R.nivel = suave(1.36, 2.4, u); C.fio.visible = cai; if (cai) { const bico = V3(.295, .265, 0).multiplyScalar(.9).applyQuaternion(q).add(naMao), fundo = R.x.g.position.y + .05 + .07 * R.nivel; C.fio.position.copy(bico), C.fio.scale.set(1, max(.02, bico.y - fundo), 1); }
+	if (u > 2.4 && R.item && !R.item.resta) R.item.resta = GOLES.caneca, R.doses--, sente("feliz", 2), GUARDA.falta = min(GUARDA.falta, .5);
+}
+
+// ---------- cama: ele senta na beirada, pergunta a hora e deita
+const CAMA = { x: -4.42, y: .6, z: -3.5, giro: PI / 2, folga: [0, 0], cama: true, vista: .7 }, horaTxt = (h) => { const m = floor(roda(h, 24) * 60 / 5) * 5; return `${String(floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+function deitaPerto() { senta({ A: CAMA, x: CAMA.x, z: CAMA.z, fx: -3.82, fz: CAMA.z, giro: CAMA.giro }); }
+function perguntaCama() { const h = tempo.hora + 12; $("dormeTxt").textContent = `Agora são ${horaTxt(tempo.hora)}. Você vai acordar às ${horaTxt(h)}${h >= 24 ? " de amanhã" : ""}.`, abre("dormir"), focaMenu(); }
+function passaHoras(n_) { tempo.hora += n_, tempo.seg += n_ * 150; while (tempo.hora >= 24) tempo.hora -= 24, tempo.dia++; } // só o relógio e o clima andam: dormir não rende nada
+function dorme() { const R = rotina; abre(); if (R.sono || !aPe.senta?.A.cama) return; R.item = null, arrumaCasa(), R.sono = { f: "deita", t: 0 }; }
+function mexeSono(t, dt) {
+	const R = rotina, S = aPe.senta, s = R.sono; if (!s) { if (S?.A.cama && S.fase === "fica" && !S.perguntou) S.perguntou = true, perguntaCama(); else if (S?.A.cama && S.fase === "fica" && $("dormir").hidden) levanta(); return; } s.t += dt;
+	if (s.f === "deita") { R.deita = min(1, R.deita + dt / 1.4), sente("sono", .5); if (s.t > 2.7) s.f = "dorme", trocaCenario("Dormindo até " + horaTxt(tempo.hora + 12), async () => { await espera(700), passaHoras(12), R.doses = R.ferve = 0, vista.nova = true, await espera(1100); }).then(() => { s.f = "acorda", s.t = 0; }); }
+	else if (s.f === "dorme") sente("sono", .5); else { if (s.t < 1) sente("sono", .4); else if ((R.deita = max(0, R.deita - dt / 1.3)) <= 0) R.sono = null, sente("feliz", 2.4), recado(tempo.hora < 5 || tempo.hora >= 18 ? "Boa noite! Hora boa para pescar" : tempo.hora < 12 ? "Bom dia!" : "Boa tarde!"), levanta(), guarda(); }
+}
+function deitaEle(r) { const w = suave(0, 1, rotina.deita); if (w) r.quaternion.slerp(giroDe(-PI / 2, 0, 0), w), r.position.lerp(V3(-5, .8, -3.2), w), r.position.y += .2 * sin(PI * w); }
+
+// ---------- roupas: as mesmas peças, com outras cores. Cada vértice sabe a que parte da roupa pertence
+const ROUPAS = [
+	{ nome: "Pescador", macacao: "#24485a", macacao2: "#1d3c4c", camisa: "#e3a43f", manga: "#cf8f30", lenco: "#c8413b", bota: "#6b4534", botao: "#f1c76a", chapeu: null },
+	{ nome: "Marinheiro", macacao: "#2d4f86", macacao2: "#233f6e", camisa: "#f4ecd9", manga: "#dcd2bb", lenco: "#3f7fb5", bota: "#33343c", botao: "#f4ecd9", chapeu: "#efe6d2" },
+	{ nome: "Capa de chuva", macacao: "#f0bd35", macacao2: "#d79f22", camisa: "#f0bd35", manga: "#d79f22", lenco: "#3f7a72", bota: "#3f7a72", botao: "#fff3cf", chapeu: "#f0bd35" },
+	{ nome: "Fim de tarde", macacao: "#6d3a4c", macacao2: "#572c3c", camisa: "#e98a6a", manga: "#cf7152", lenco: "#f0c25a", bota: "#4a2f2b", botao: "#f0c25a", chapeu: "#e9d3a4" },
+	{ nome: "Mata do norte", macacao: "#566b45", macacao2: "#455738", camisa: "#efe3c4", manga: "#d8c9a4", lenco: "#c8713b", bota: "#5b4030", botao: "#e2b85a", chapeu: "#a98a5c" }
+];
+let costura = null;
+function mede_roupa(G) { // chamado uma vez, com o boneco recém-feito
+	const base = ROUPAS[0], partes = [["macacao", base.macacao], ["macacao2", base.macacao2], ["camisa", base.camisa], ["manga", base.manga], ["lenco", base.lenco], ["lenco", "#b53630"], ["bota", base.bota], ["bota", "#3d2a26"], ["botao", base.botao], [null, "#c98a66"]].map(([p, c]) => [p, tinta(c), tinta(base[p] || c)]); costura = [];
+	const cb = G.cabeca.children[0]?.children[0]; G.raiz.traverse((o) => { if (!o.isMesh) return; let n_ = o; while (n_ && n_ !== G.cabeca) n_ = n_.parent; if (n_ && o !== cb) return; const a = o.geometry.attributes.color, pos = o.geometry.attributes.position, L = []; for (let i = 0; i < a.count; i++) { const c = [a.getX(i), a.getY(i), a.getZ(i)];
+		if (n_) { if (pos.getY(i) > .2 && c[0] > .2 && c[2] / c[0] < .22 && c[1] / c[0] > .24 && c[1] / c[0] < .72) L.push([i, "chapeu", c]); continue; } // o chapéu é tudo que é amarelo e laranja acima da testa
+		let bom = null, m = 9; for (const [p, b, ref] of partes) { const q = c.map((v, j) => (v + .004) / (b[j] + .004)), s = max(...q) / min(...q) + abs(Math.log((q[0] + q[1] + q[2]) / 3)) * .6; if (s < m) m = s, bom = [p, ref]; } if (bom[0]) L.push([i, bom[0], c.map((v, j) => v / bom[1][j]), c]); } if (L.length) costura.push([a, L]); });
+}
+function veste(i) {
+	const r = ROUPAS[rotina.roupa = roda(i, ROUPAS.length)], T = {}; for (const p in r) if (p !== "nome" && r[p]) T[p] = tinta(r[p]); for (const [a, L] of costura) { for (const [i_, p, f, c] of L) { if (p === "chapeu") { if (!T.chapeu) a.setXYZ(i_, ...f); else { const l = min(1.1, .45 + .62 * f[0] / .81 * (.55 + .45 * min(1, f[1] / f[0] / .55))); a.setXYZ(i_, ...T.chapeu.map((v) => v * l)); } } else rotina.roupa ? a.setXYZ(i_, ...T[p].map((v, j) => v * min(1.6, p === "lenco" || p === "bota" ? (f[0] + f[1] + f[2]) / 3 : f[j]))) : a.setXYZ(i_, ...c); } a.needsUpdate = true; }
+}
+function pintaRoupas() { $("lRoupas").innerHTML = ROUPAS.map((r, i) => `<button type="button" data-roupa="${i}" aria-pressed="${i === rotina.roupa}"><i>${["chapeu", "camisa", "macacao", "lenco"].map((p) => `<u style="background:${r[p] || "#e8b13c"}"></u>`).join("")}</i>${r.nome}</button>`).join(""); }
+
+// ---------- armário da cozinha: a tela já espera os itens de melhoria e de viagem; eles chegam em outro lote
+const ARMARIO = { melhorias: [], viagem: [], vagas: 4 };
+function pintaArmario() { for (const [id, L] of [["aMelhorias", ARMARIO.melhorias], ["aViagem", ARMARIO.viagem]]) $(id).innerHTML = Array.from({ length: max(ARMARIO.vagas, L.length) }, (_, i) => L[i] ? `<li style="--cor:${L[i].cor}"><i></i><b>${L[i].nome}</b><span>${L[i].det}</span></li>` : `<li class="vaga">Lugar vazio</li>`).join(""); }
+
+// ---------- cadeira de praia: abre em qualquer chão plano com espaço, serve de banco e deixa pescar sentado na beira
+const cadeiraAberta = () => !!rotina.cadeira.A, pescaSentado = () => aPe.senta?.A.cadeira && aPe.senta.fase === "fica", sentouPreso = () => !!aPe.senta && !pescaSentado();
+function lugarDaCadeira() { // primeiro logo atrás dele, depois em volta. Devolve onde e por que não deu
+	const M = aPe.mapa, T = M.terra; for (const [d, f] of [[0, -1.15], [.5, -1.1], [-.5, -1.1], [1.25, -.2], [-1.25, -.2], [0, 1.5]]) {
+		const s = sin(aPe.giro), q = cos(aPe.giro), x = aPe.x + k(q * d + s * f), z = aPe.z + k(q * f - s * d), h = M.alturaEm(x, z); if (abs(h - aPe.y) > k(.5) || T.aguaEm(x, z) < .1 && M.altoDoPiso(x, z) < -1 || !cabe(M, x, z, h, k(.62)) || (aPe.regiao.chaoAPe.assentos || []).some((A) => Math.hypot(A.x - x, A.z - z) < .75)) continue;
+		const P = aPe.regiao.chaoAPe.porta || lar.dentro && { x: LAR.porta[0], z: LAR.porta[1] }; if (P && Math.hypot(P.x - x, P.z - z) < 1.1) continue; const cantos = [[-.3, -.3], [.3, -.3], [-.3, .3], [.3, .3]].map(([a, b]) => M.alturaEm(x + q * a + s * b, z + q * b - s * a)); if (max(...cantos) - min(...cantos) > .24) continue;
+		const fx = x + s * k(1.3), fz = z + q * k(1.3); if (!cabe(M, fx, fz, M.alturaEm(fx, fz))) continue; return { x, z, y: (cantos[0] + cantos[1] + cantos[2] + cantos[3]) / 4, giro: aPe.giro };
+	} return null;
+}
+function abreCadeira() {
+	const C = rotina.cadeira; if (!C.tem || !aPe.ligado || aPe.senta || aPe.ar || bordo.fase || cata.A || varaOcupa()) return recado(aPe.ligado ? "Agora não dá para abrir a cadeira" : "Desça do barco para abrir a cadeira"); fechaCadeira(); const L = lugarDaCadeira(); if (!L) return recado("Aqui não cabe a cadeira. Procure um lugar plano");
+	if (!C.g) { C.g = J.grupo(); const m = massa(330); cadeiraDePraia(m), solta(C.g, m); } aPe.regiao.modelo.add(C.g), C.g.visible = true, C.g.position.set(L.x, L.y, L.z), C.g.rotation.set(0, L.giro, 0), C.abre = 0, C.dono = aPe.regiao; C.A = { x: L.x, y: L.y + k(ASSENTO), z: L.z, giro: L.giro, folga: [0, 0], cadeira: true, vista: .5 }, aPe.regiao.chaoAPe.assentos.push(C.A);
+	const M = C.M = aPe.mapa; C.muda = []; for (let i = floor((L.x - .24 - M.x0) / CELULA); i <= (L.x + .24 - M.x0) / CELULA; i++) for (let j = floor((L.z - .24 - M.z0) / CELULA); j <= (L.z + .24 - M.z0) / CELULA; j++) { const q = i * M.nz + j; if (Math.hypot(M.x0 + (i + .5) * CELULA - L.x, M.z0 + (j + .5) * CELULA - L.z) < .24 && !(M.tipo[q] & 1)) M.tipo[q] |= 1, C.muda.push(q); }
+	corpo.agacha.v -= 1.6, sente("feliz", 1.6), mostraMochila(); return true;
+}
+function fechaCadeira() { const C = rotina.cadeira; if (!C.A) return; for (const q of C.muda) C.M.tipo[q] &= ~1; const L = C.dono.chaoAPe.assentos, i = L.indexOf(C.A); if (i >= 0) L.splice(i, 1); if (aPe.senta?.A === C.A) aPe.senta = null, aPe.hAntes = undefined; C.g.removeFromParent(), C.A = null, C.muda = [], mostraMochila(); }
+function mexeCadeira(dt) { const C = rotina.cadeira; if (!C.A || C.abre >= 1) return; C.abre = min(1, C.abre + dt / .45); const u = C.abre, w = 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2; C.g.scale.set(1, max(.05, entre(.75, 1, w)), max(.05, w)); } // desdobra com um pulinho
+
+// ---------- troca de lugar: o que estava na mão entra no barco com ele e fica lá
+function guardaNoBarco() { const R = rotina; fechaCadeira(); if (R.item && (R.item.resta || R.item.tipo !== "caneca")) R.barco = R.item, R.g = 1; R.item = null, R.gole = R.some = 0, R.chao = null, R.A = null, arrumaCasa(); }
+function rotinaSalva() { const R = rotina, q = (I) => I && { tipo: I.tipo, resta: I.resta, cor: I.cor }; return { item: q(R.item), barco: q(R.barco), doses: R.doses, roupa: R.roupa, cadeira: R.cadeira.tem }; }
+function lembraRotina(g) { if (!g || typeof g !== "object") return; const R = rotina, q = (I) => I && Object.hasOwn(GOLES, I.tipo) && Number.isInteger(I.resta) && I.resta >= 0 && I.resta <= GOLES[I.tipo] ? { tipo: I.tipo, resta: I.resta, cor: [0, 1, 2].includes(I.cor) ? I.cor : 0 } : null; R.item = q(g.item), R.barco = q(g.barco); if (R.item && R.barco && R.item.tipo === "caneca" && R.barco.tipo === "caneca" && R.item.cor === R.barco.cor) R.item.cor = (R.barco.cor + 1) % 3; if (R.barco && !R.barco.resta) R.barco = null; R.doses = Number.isInteger(g.doses) ? min(DOSES, max(0, g.doses)) : 0, R.roupa = Number.isInteger(g.roupa) && ROUPAS[g.roupa] ? g.roupa : 0, R.cadeira.tem = g.cadeira === true; }
+
 // ======================================================== guardar: a cena lembra a mochila, a hora, o clima, o barco e o lugar
 // Fica só neste navegador, com um nome próprio: o save do jogo de hoje não é lido nem tocado.
 // Com qualquer coisa no endereço (?h=21, ?ape...) nada é lido nem gravado, para os testes e as fotos saírem sempre iguais; ?salvar=nome usa um guardado à parte.
@@ -15805,7 +16016,7 @@ function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio d
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;
-	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados] })); } catch { }
+	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva() })); } catch { }
 }
 // a foto fica à parte: só é gravada quando muda
 function guardaFoto(f) { if (!GUARDA.liga || GUARDA.apagou) return; try { f ? localStorage.setItem(GUARDA.nome + "-foto", f) : localStorage.removeItem(GUARDA.nome + "-foto"); } catch { } }
@@ -15816,7 +16027,7 @@ function lembra() { // lê e confere: guardado estragado é ignorado, sem travar
 		tempo.hora = num_(g.hora, 0, 23.999, tempo.hora), tempo.dia = floor(num_(g.dia, 0, 1e6, 0)), tempo.seg = num_(g.seg, 0, 1e9, 0); mochila.total = floor(num_(g.total, 0, 1e9, 0)), mochila.perfeitas = floor(num_(g.perfeitas, 0, 1e9, 0));
 		for (const c in mochila.conchas) mochila.conchas[c] = floor(num_(g.conchas?.[c], 0, 1e9, 0)); for (const p of g.peixes || []) if (typeof p?.nome === "string" && PEIXES_CONHECIDOS.has(p.nome)) mochila.peixes.set(p.nome, { ...PEIXES_CONHECIDOS.get(p.nome), kg: num_(p.kg, 0, 1e5, 0), n: floor(num_(p.n, 1, 1e9, 1)) }); for (const l of g.levados || []) if (Array.isArray(l) && Number.isFinite(l[1])) levados.set(String(l[0]), l[1]);
 		{ let M = null; for (const p of mochila.peixes.values()) if (!M || p.kg > M.kg) M = { nome: p.nome, kg: p.kg, raro: p.raro, dia: 0, foto: null }; const q = g.maior; if (M && q?.nome === M.nome && abs(q.kg - M.kg) < 1e-6) { M.dia = floor(num_(q.dia, 0, 1e6, 0)); const f = localStorage.getItem(GUARDA.nome + "-foto"); if (f?.startsWith("data:image/jpeg;base64,")) M.foto = f; } mochila.maior = M; }
-		const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
+		lembraRotina(g.rotina); const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
 	} catch { return null; }
 }
 const PEIXES_CONHECIDOS = new Map(CARDUME.flat().map((p) => [p.nome, p]));
@@ -15937,8 +16148,10 @@ function quadro(t, dt, seco) {
 
 // ======================================================== mapa, hora e clima
 const $ = (id) => document.getElementById(id), HORAS = { amanhecer: 6.1, dia: 9.35, tarde: 14, entardecer: 17.75, noite: 21 };
-const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"]];
-function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); let algum = false; for (const [p, b] of PAINEIS) { const v = p === id && $(p).hidden; algum ||= v; $(p).hidden = !v, $(b).setAttribute("aria-expanded", v); } if (algum && id === "mochila") mostraMochila(); pausado = algum && (id === "pausa" || pausado), redesenha = 3, document.body.classList.toggle("pausado", pausado); if (!algum) foca(); }
+const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"], ["roupas"], ["dormir"], ["armario"]];
+function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); let algum = false; for (const [p, b] of PAINEIS) { const v = p === id && $(p).hidden; algum ||= v; $(p).hidden = !v, $(b)?.setAttribute("aria-expanded", v); } if (algum && id === "mochila") mostraMochila(); if (algum && id === "roupas") pintaRoupas(); if (algum && id === "armario") pintaArmario(); pausado = algum && (id === "pausa" || pausado), redesenha = 3, document.body.classList.toggle("pausado", pausado); if (!algum) foca(); }
+$("lRoupas").onclick = (e) => { const b = e.target.closest("[data-roupa]"); if (!b) return; veste(+b.dataset.roupa), corpo.estica.v += 1.1, sente("feliz", 1.8), GUARDA.falta = min(GUARDA.falta, .5); for (const q of $("lRoupas").children) q.setAttribute("aria-pressed", q === b); };
+for (const b of document.querySelectorAll("[data-fecha]")) b.onclick = () => abre(); $("bDorme").onclick = dorme, $("bAcordado").onclick = () => { abre(), levanta(); }, $("mochila").addEventListener("click", (e) => { const b = e.target.closest("[data-cadeira]"); if (b) cadeiraAberta() ? fechaCadeira() : abreCadeira() && abre(); });
 $("bPausa").onclick = () => abre("pausa"), $("bMochila").onclick = () => abre("mochila"), $("bContinua").onclick = () => abre(); for (const b of document.querySelectorAll("[data-abre]")) b.onclick = () => { abre(b.dataset.abre), focaMenu(); }; document.addEventListener("click", () => { redesenha = 3; });
 $("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima"), $("bGraficos").onclick = () => abre("graficos");
 $("rota").innerHTML = REGIOES.map((R, i) => { const a = i / 12 * 2 * PI - PI / 2; return `<button type="button" data-r="${i}" style="left:${50 + Math.sign(cos(a)) * abs(cos(a)) ** .72 * 38}%;top:${50 + Math.sign(sin(a)) * abs(sin(a)) ** 1.8 * 43}%"><i style="background:${R.agua?.[0] || "#0b8a91"}"></i>${R.nome}</button>`; }).join("");
@@ -15972,7 +16185,7 @@ function letreiro() {
 }
 function pinta_mapa() { if ($("mapa").hidden) return; const f = viagem.S / VOLTA_MAR * 2 * PI - PI / 2, r = 1 - viagem.L / LEME.limite * .3, b = $("barquinho").style; b.left = 50 + cos(f) * 27 * r + "%", b.top = 50 + sin(f) * 29 * r + "%"; }
 
-const lembrado = lembra(); aPe.gente = criaPescador(), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
+const lembrado = lembra(); aPe.gente = criaPescador(), mede_roupa(aPe.gente), rotina.roupa && veste(rotina.roupa), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
 if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (pedido.has("lado")) viagem.L = num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= &lado= &rumo= põem o barco num ponto certo

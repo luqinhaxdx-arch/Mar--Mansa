@@ -62,12 +62,12 @@ function criaPescador() {
 const chaoDele = (M) => { const a = k(.24), s = sin(aPe.giro) * a, q = cos(aPe.giro) * a; return M.lisoEm(aPe.x, aPe.z) + (M.sobreEm(aPe.x, aPe.z) * 2 + M.sobreEm(aPe.x + s, aPe.z + q) + M.sobreEm(aPe.x - s, aPe.z - q)) / 4; };
 const volteia = (a) => roda(a + PI, 2 * PI) - PI;
 function andar(t, dt, c) { aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, max(-.12, aPe.el + c.oy)); aPe.parado = c.ox || c.oy ? 0 : aPe.parado + dt;
-	if (bordo.fase) mexeBordo(c, dt); else if (aPe.senta) mexeSenta(c, dt); else if (cata.A) catando(c, dt); else if (varaOcupa()) pescando(c, dt); else {
+	if (bordo.fase) mexeBordo(c, dt); else if (aPe.senta) mexeSenta(c, dt); else if (cata.A) catando(c, dt); else if (rotina.A) rotinando(c, dt); else if (varaOcupa()) pescando(c, dt); else {
 		const ve = aPe.az + aPe.lado, s = sin(ve), q = cos(ve), forca = Math.hypot(c.x, c.y); aPe.querPular = c.pula ? .14 : max(0, aPe.querPular - dt); caminha(-s * c.y + q * c.x, -q * c.y - s * c.x, c.corre, dt);
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
 		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
 	}
-	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { const P = varaOcupa() || cata.A ? null : assentoPerto(), C = achadoPerto(); const Pt = portaPerto() || tvPerto(); convida(C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto()), olhaAgua(dt), convidaVara(); }
+	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { mexeCadeira(dt); const P = varaOcupa() || cata.A || rotina.A ? null : assentoPerto(), C = achadoPerto(); const Pt = [portaPerto(), tvPerto(), pontoPerto()].reduce((a, b) => !b || a && a.d <= b.d ? a : b, null); convida(rotina.A || rotina.sono ? null : C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto() || podeGole()), olhaAgua(dt), convidaVara(); }
 }
 // anda, corre, pula e cai. (dx, dz) = para onde, de 0 a 1 de força
 function caminha(dx, dz, corre, dt) {
@@ -94,8 +94,8 @@ function caminha(dx, dz, corre, dt) {
 }
 const tetoEm = (M) => { const r = k(JEITO.raio) * .8; let y = 99; for (let i = floor((aPe.x - r - M.x0) / CELULA); i <= (aPe.x + r - M.x0) / CELULA; i++) for (let j = floor((aPe.z - r - M.z0) / CELULA); j <= (aPe.z + r - M.z0) / CELULA; j++) if (i >= 0 && j >= 0 && i < M.nx && j < M.nz) y = min(y, M.teto[i * M.nz + j]); return y; };
 // tecla E: levanta, senta no banco mais perto ou volta para o barco
-function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (cata.A) return; if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
-function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && S.t < 5 ? "Levantar" : "" : P ? P.txt ?? (P.achado ? "Pegar" : "Sentar") : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
+function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado && aPe.perto?.gole) return daGole(); if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (cata.A || rotina.A || rotina.sono) return; if (aPe.perto?.gole) return daGole(); if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.ponto) usaPonto(aPe.perto); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
+function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && P?.gole ? P.txt : S.fase === "fica" && S.t < 5 && !S.A.cama ? "Levantar" : "" : P ? P.txt ?? (P.achado ? "Pegar" : "Sentar") : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
 function livreAte(p, az, el, cheio) {
@@ -125,7 +125,7 @@ function desce(x, z, giro) {
 	desvia(aPe.mapa), U.uAPe.value = 1, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), mexeCorpo(0, 0), cameraAPe(1); document.body.classList.add("aterra"), avisa(); abre();
 }
 function embarca() {
-	if (!aPe.ligado) return; aPe.ligado = false, aPe.senta = null, convida(null), limpaMaos(), boia.scale.setScalar(1), mostraDePerto(aPe.regiao, false), bordo.perto = false, U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, saiDaVaga(), camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
+	if (!aPe.ligado) return; guardaNoBarco(), aPe.ligado = false, aPe.senta = null, convida(null), limpaMaos(), boia.scale.setScalar(1), mostraDePerto(aPe.regiao, false), bordo.perto = false, U.uAPe.value = 0, boiando.rotation.set(0, 0, 0), boia.visible = true, saiDaVaga(), camera.fov = 26, camera.updateProjectionMatrix(), document.pointerLockElement && document.exitPointerLock(); document.body.classList.remove("aterra"), avisa();
 }
 let trocando = false;
 function trocaDeModo() { if (lar.dentro) return; // do barco ou do lado dele, vai com movimento; de longe, atalho: escurece, troca e clareia

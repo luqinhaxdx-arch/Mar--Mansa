@@ -71,7 +71,7 @@ function mostraPrevisao(L) { // o mesmo aviso da TV, para ler de perto ou sentad
 	const d = $("previsao"), chave = L ? L.map((p, i) => (i ? relogio(p.hora) : "agora") + p.nome).join("|") : ""; if (chave === tv.cartao) return; tv.cartao = chave, d.classList.toggle("vista", !!L); if (!L) return;
 	d.innerHTML = `<b>Previsão do tempo</b><ul>${L.slice(0, 5).map((p, i) => `<li style="background:linear-gradient(${FUNDO_TEMPO[p.nome].join()})"><em>${i ? relogio(p.hora) : "Agora"}</em><canvas width="76" height="76"></canvas><span>${NOME_CURTO[p.nome] || p.nome}</span></li>`).join("")}</ul>${L.length < 2 ? "<p>Sem mudança por enquanto.</p>" : ""}`; d.querySelectorAll("canvas").forEach((e, i) => icone(e.getContext("2d"), L[i].nome, 38, 38, .72));
 }
-const tvPerto = () => { if (!lar.dentro || aPe.ar || aPe.senta) return null; const d = Math.hypot(aPe.x + 3.4, aPe.z - .8); return d < 1.35 && !tv.lendo ? { tv: true, d, txt: "Ver a previsão" } : null; };
+const tvPerto = () => { if (!lar.dentro || aPe.ar || aPe.senta || rotina.A) return null; const d = Math.hypot(aPe.x + 3.4, aPe.z - .8); return d < 1.35 && !tv.lendo ? { tv: true, d, txt: "Ver a previsão" } : null; };
 
 // ---------- prateleira das conchas: uma tábua para cada tipo, e um lugar novo a cada tanto achado
 const FILAS = [["estrela", ["#e8876a", "#f1bf5b", "#d9694c", "#f2a08a"]], ["concha", ["#f3c9ae", "#e79a8a", "#f1d9a0", "#a9cfd2"]], ["buzio", ["#e9b98a", "#d98d69", "#f0cf9a", "#c9a0b0"]]], LUGARES = [1, 2, 3, 5, 8, 12];

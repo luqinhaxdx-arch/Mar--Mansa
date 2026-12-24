@@ -108,8 +108,10 @@ function quadro(t, dt, seco) {
 
 // ======================================================== mapa, hora e clima
 const $ = (id) => document.getElementById(id), HORAS = { amanhecer: 6.1, dia: 9.35, tarde: 14, entardecer: 17.75, noite: 21 };
-const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"]];
-function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); let algum = false; for (const [p, b] of PAINEIS) { const v = p === id && $(p).hidden; algum ||= v; $(p).hidden = !v, $(b).setAttribute("aria-expanded", v); } if (algum && id === "mochila") mostraMochila(); pausado = algum && (id === "pausa" || pausado), redesenha = 3, document.body.classList.toggle("pausado", pausado); if (!algum) foca(); }
+const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"], ["roupas"], ["dormir"], ["armario"]];
+function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); let algum = false; for (const [p, b] of PAINEIS) { const v = p === id && $(p).hidden; algum ||= v; $(p).hidden = !v, $(b)?.setAttribute("aria-expanded", v); } if (algum && id === "mochila") mostraMochila(); if (algum && id === "roupas") pintaRoupas(); if (algum && id === "armario") pintaArmario(); pausado = algum && (id === "pausa" || pausado), redesenha = 3, document.body.classList.toggle("pausado", pausado); if (!algum) foca(); }
+$("lRoupas").onclick = (e) => { const b = e.target.closest("[data-roupa]"); if (!b) return; veste(+b.dataset.roupa), corpo.estica.v += 1.1, sente("feliz", 1.8), GUARDA.falta = min(GUARDA.falta, .5); for (const q of $("lRoupas").children) q.setAttribute("aria-pressed", q === b); };
+for (const b of document.querySelectorAll("[data-fecha]")) b.onclick = () => abre(); $("bDorme").onclick = dorme, $("bAcordado").onclick = () => { abre(), levanta(); }, $("mochila").addEventListener("click", (e) => { const b = e.target.closest("[data-cadeira]"); if (b) cadeiraAberta() ? fechaCadeira() : abreCadeira() && abre(); });
 $("bPausa").onclick = () => abre("pausa"), $("bMochila").onclick = () => abre("mochila"), $("bContinua").onclick = () => abre(); for (const b of document.querySelectorAll("[data-abre]")) b.onclick = () => { abre(b.dataset.abre), focaMenu(); }; document.addEventListener("click", () => { redesenha = 3; });
 $("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima"), $("bGraficos").onclick = () => abre("graficos");
 $("rota").innerHTML = REGIOES.map((R, i) => { const a = i / 12 * 2 * PI - PI / 2; return `<button type="button" data-r="${i}" style="left:${50 + Math.sign(cos(a)) * abs(cos(a)) ** .72 * 38}%;top:${50 + Math.sign(sin(a)) * abs(sin(a)) ** 1.8 * 43}%"><i style="background:${R.agua?.[0] || "#0b8a91"}"></i>${R.nome}</button>`; }).join("");
@@ -143,7 +145,7 @@ function letreiro() {
 }
 function pinta_mapa() { if ($("mapa").hidden) return; const f = viagem.S / VOLTA_MAR * 2 * PI - PI / 2, r = 1 - viagem.L / LEME.limite * .3, b = $("barquinho").style; b.left = 50 + cos(f) * 27 * r + "%", b.top = 50 + sin(f) * 29 * r + "%"; }
 
-const lembrado = lembra(); aPe.gente = criaPescador(), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
+const lembrado = lembra(); aPe.gente = criaPescador(), mede_roupa(aPe.gente), rotina.roupa && veste(rotina.roupa), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
 if (pedido.has("r")) viagem.S = roda(+pedido.get("r") * PASSO, VOLTA_MAR); if (pedido.has("lado")) viagem.L = num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= &lado= &rumo= põem o barco num ponto certo

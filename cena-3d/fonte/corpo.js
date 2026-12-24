@@ -37,7 +37,7 @@ function escolheGesto(dt, livre) {
 function ladoDoMar() { const T = aPe.mapa.terra, e = 2.5, gx = T.aguaEm(aPe.x - e, aPe.z) - T.aguaEm(aPe.x + e, aPe.z), gz = T.aguaEm(aPe.x, aPe.z - e) - T.aguaEm(aPe.x, aPe.z + e); return volteia(Math.atan2(gx, gz) - aPe.giro); }
 
 function mexeCorpo(t, dt) {
-	const g = aPe.gente, K = corpo, M = bordo.piso || aPe.mapa, a = aPe.ritmo, c = aPe.corre, s = sin(aPe.giro), q = cos(aPe.giro), l = (v) => dt ? 1 - exp(-dt * v) : 1, Pz = bordo.pose, sw = Pz ? Pz.senta : aPe.senta ? aPe.senta.w : 0, sentado = Pz ? Pz.senta : suave(.25, .85, sw), rec = aPe.senta?.A.reclina ? sentado : 0;
+	const g = aPe.gente, K = corpo, M = bordo.piso || aPe.mapa, a = aPe.ritmo, c = aPe.corre, s = sin(aPe.giro), q = cos(aPe.giro), l = (v) => dt ? 1 - exp(-dt * v) : 1, Pz = bordo.pose, sw = Pz ? Pz.senta : aPe.senta ? aPe.senta.w * (1 - suave(.1, .8, rotina.deita)) : 0, sentado = Pz ? Pz.senta : suave(.25, .85, sw), rec = aPe.senta?.A.reclina ? sentado : 0;
 	// o que o corpo sente: ladeira, arrancada e curva
 	const re = .32, rampa = limita((M.lisoEm(aPe.x + s * re, aPe.z + q * re) - M.lisoEm(aPe.x - s * re, aPe.z - q * re)) / (2 * re), 1.1); K.rampa += ((aPe.ar || sw ? 0 : rampa) - K.rampa) * l(7);
 	const vf = (aPe.vx * s + aPe.vz * q) * ESCALA; if (dt) K.acel += (limita((vf - K.vf) / dt, 32) - K.acel) * l(13), K.vira += (limita(volteia(aPe.giro - K.giro) / dt, 7) - K.vira) * l(10); else K.acel = K.vira = 0; K.vf = vf, K.giro = aPe.giro;
@@ -62,7 +62,7 @@ function mexeCorpo(t, dt) {
 	const bate = entre(-cos(4 * PI * f0), -cos(4 * PI * (f0 - .17)), c), respira = sin(t * 2.1) * (1 - a), alto = entre(entre(.765 + .005 * respira, entre(.712 + .024 * bate, .7 + .06 * bate, c) - .05 * sobe - .035 * desce_, W), .74, K.ar) + K.baixa + aga * (1 - sentado), H_ = Pz ? Pz.h + aga * .5 * (1 - sentado) : entre(max(.4, alto), ASSENTO + .24, sentado);
 	const bal = (i) => (1 - bordo.casa) * sentado * .2 * sin(t * 1.9 + i * 2.5) * suave(-.3, .5, sin(t * .23 + 1)); g.pernas.forEach((par, i) => { const p = pes[i], y = K.ar > .01 && aPe.ar ? max(p.y, p.piso) : p.y; dobraPerna(par, p.z, y, p.gira, p.inc, H_, { w: sentado, x: entre(-1.42, -1.36, rec), j: entre(1.02 + bal(i), .16, rec), pe: entre(.12 + .5 * bal(i), -.15 + .5 * bal(i), rec) }); par[0].rotation.z = (i ? -1 : 1) * .1 * sentado; });
 	// tronco: balança para o pé de apoio e gira contra as pernas
-	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !bordo.fase && !cata.A && vara.estado === "costas" && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
+	const vai = sin(2 * PI * f0) * a * chao_, vem = cos(2 * PI * f0) * a * chao_, peso = (1 - a) * chao_ * (1 - sentado) * sin(t * .43), ges = escolheGesto(dt, a < .08 && !aPe.ar && !aPe.senta && !bordo.fase && !cata.A && !rotina.A && !rotina.gole && vara.estado === "costas" && !!dt), G = K.gesto, u = G ? K.gt / GESTOS[G] : 0; if (G === "mar" && !K.gt) K.mar = limita(ladoDoMar(), 1.15);
 	const mar = G === "mar" ? ges : 0, cha = G === "chapeu" ? ges * suave(0, .22, u) * (1 - suave(.78, 1, u)) : 0, puxao = cha * sin(PI * suave(.38, .62, u)), olha = mar * (K.mar || 0) + sentado * .3 * sin(t * .21) * suave(.9, 1, sw);
 	g.quadril.position.set(0, H_ - .08, 0), g.quadril.rotation.set(0, -.07 * vem, 0);
 	g.pernas.forEach((par) => { par[0].rotation.y = .07 * vem; });
@@ -76,7 +76,7 @@ function mexeCorpo(t, dt) {
 		if (Pz) { par[0].rotation.x -= Pz.abre * .25, par[0].rotation.z += e * Pz.abre * (i === Pz.braco ? .75 : .45), par[1].rotation.x -= Pz.abre * .35; levaMao(par, V3(e * entre(.29, .5, Pz.apoia), entre(.27, .05, Pz.apoia), entre(.36, -.02, Pz.apoia)), V3(e, 0, -.6), Pz.mao); }
 		else if (sw > .01) { const apoia = suave(0, .3, sw) * (1 - suave(.75, 1, sw)); levaMao(par, V3(e * entre(.29, .55, apoia), entre(.27, .02, apoia), entre(.36, -.06, apoia)), V3(e, 0, -.6), suave(.08, .4, sw)); }
 	});
-	g.raiz.position.set(aPe.x, Pz ? Pz.y : aPe.y, aPe.z), g.raiz.rotation.set(0, aPe.giro, 0), aPe.ligado && bordo.casa > 0 && tombaComBarco(), g.raiz.scale.setScalar(bordo.tam / ESCALA); encaixaCabeca(), mexeVara(t, dt);
+	g.raiz.position.set(aPe.x, Pz ? Pz.y : aPe.y, aPe.z), g.raiz.rotation.set(0, aPe.giro, 0), rotina.deita && deitaEle(g.raiz), aPe.ligado && bordo.casa > 0 && tombaComBarco(), g.raiz.scale.setScalar(bordo.tam / ESCALA); encaixaCabeca(), mexeVara(t, dt), mexeRotina(t, dt);
 }
 // chegou no chão depois de um pulo ou queda: amassa conforme a pancada
 function pousa(v) { corpo.agacha.v -= min(4.2, v * .42), corpo.estica.v -= min(1.5, v * .15); corpo.pes.forEach((p, i) => { const e = i ? -LADO : LADO; pisou(i, aPe.x + cos(aPe.giro) * e / ESCALA, aPe.z - sin(aPe.giro) * e / ESCALA, molha.t, true); }); }

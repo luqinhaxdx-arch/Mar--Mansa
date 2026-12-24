@@ -48,7 +48,7 @@ function trocaBarco(i) {
 	if (bordo.fase) return; pescaria.e = "livre";
 	qual = i % BARCOS.length, B = BARCOS[qual];
 	if (barco) saiDoConves(), boiando.remove(barco.boat), barco.boat.traverse((o) => o.geometry?.dispose());
-	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), barco.homem = barco.boat.getObjectByName("fisher-head").parent, barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
+	barco = J.criarBarco(B.tipo), boiando.add(barco.boat), barco.lanche = ["coffee-mug", "galley-coffee", "galley-apple"].map((q) => barco.boat.getObjectByName(q)).filter(Boolean), barco.homem = barco.boat.getObjectByName("fisher-head").parent, barco.varaDele = barco.boat.getObjectByName("fisher-forearm").parent.children.find((o) => !o.isMesh && !o.name);
 	lampiao = null;
 	if (!qual) { // lampião de vidro pendurado no mastro, como no desenho de hoje
 		lampiao = J.grupo(barco.boat); const g = J.grupo(lampiao);
@@ -62,7 +62,7 @@ function trocaBarco(i) {
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
 // o boneco que vem no modelo do barco é só um guia invisível (veja tripula.js)
-const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; const a = barco.boat.getObjectByName("hold-hatch"); if (a) a.rotation.x = 0; }; // o alçapão fica fechado: ele agora está atrás do pescador // o jogo religa ele a cada quadro
+const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; for (const q of barco.lanche) q.visible = false; /* a caneca e a maçã do modelo saem: agora ele leva de casa (rotina.js) */ const a = barco.boat.getObjectByName("hold-hatch"); if (a) a.rotation.x = 0; }; // o alçapão fica fechado: ele agora está atrás do pescador // o jogo religa ele a cada quadro
 // quando a vara vai para trás (lançamento, espera em pé), braços e vara abrem para o lado direito dele e passam longe do rosto e da aba.
 // O jogo refaz a pose a cada quadro: soltaVara devolve a pose dele antes da conta, abreVara abre depois e leva a ponta (e a linha) junto
 const ABRE = { junta: null, vara: null, q1: new J.Group().quaternion, q2: new J.Group().quaternion, antes: new J.Matrix4(), de: .95, ate: 1.5, gira: .46, tomba: .22, aba: .46 };
