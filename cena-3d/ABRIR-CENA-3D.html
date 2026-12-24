@@ -14853,10 +14853,14 @@ function mexeBordo(c, dt) {
 // ---------- no banco do barco (bordo.casa de 0 a 1) ele balança com o barco, e a cabeça e a vara seguem o guia do modelo
 const EIXOS = new J.Matrix4();
 function tombaComBarco() { const r = aPe.gente.raiz, b = barco.boat; r.parent.updateWorldMatrix(true, false), b.updateWorldMatrix(true, false); const q = (o) => { const e = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((v) => V3(...v).transformDirection(o.matrixWorld)); return ANTES.quaternion.setFromRotationMatrix(EIXOS.makeBasis(...e)).clone(); }; r.quaternion.slerp(q(r.parent).invert().multiply(q(b)).multiply(giroDe(0, PI / 2, 0)), bordo.casa); }
+// o guia olha para trás sem limite quando o peixe sobe; aqui o pescoço vai até onde o de uma pessoa iria, freando macio no fim
+const PESCOCO = J.grupo(); PESCOCO.rotation.order = "YXZ";
+const freia = (a, livre, resto) => { const f = abs(a) - livre; return f <= 0 ? a : Math.sign(a) * (livre + resto * (1 - exp(-f / resto))); };
+function pescocoDeGente(q) { PESCOCO.quaternion.copy(q); const r = PESCOCO.rotation; r.set(r.x > 0 ? freia(r.x, .33, .16) : freia(r.x, .16, .14), freia(r.y, .7, .22), freia(r.z, .14, .1)); return PESCOCO.quaternion; }
 function encaixaCabeca() {
 	const g = aPe.gente, w = bordo.casa * (aPe.ligado ? 1 : 1 - aBordo.anda); if (w <= 0) return; g.tronco.rotation.x += (.06 - barco.homem.rotation.z) * w; const c = barco.boat.getObjectByName("fisher-head"); c.updateWorldMatrix(true, false), g.raiz.updateWorldMatrix(true, true);
 	const inv = g.tronco.matrixWorld.clone().invert(), y = V3(0, 1, 0).transformDirection(c.matrixWorld).transformDirection(inv), z = V3(0, 0, 1).transformDirection(c.matrixWorld).transformDirection(inv), x = y.clone().cross(z);
-	ANTES.quaternion.setFromRotationMatrix(EIXOS.makeBasis(x, y, z)); g.cabeca.quaternion.slerp(ANTES.quaternion.clone().multiply(giroDe(0, -.08, 0)), w);
+	ANTES.quaternion.setFromRotationMatrix(EIXOS.makeBasis(x, y, z)); g.cabeca.quaternion.slerp(pescocoDeGente(ANTES.quaternion.clone().multiply(giroDe(0, -.08, 0))), w);
 }
 function varaDoBarco(T = aPe.gente.tronco) { // onde o guia segura a vara, no espaço do tronco dele (ou de outra peça)
 	const v = barco.varaDele; v.updateWorldMatrix(true, false), T.updateWorldMatrix(true, false); const inv = T.matrixWorld.clone().invert(), eixo = (x, y, z) => V3(x, y, z).transformDirection(v.matrixWorld).transformDirection(inv);
