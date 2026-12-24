@@ -99,7 +99,7 @@ function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
 function livreAte(p, az, el, cheio) {
-	const M = aPe.mapa, folga = k(.45), casa = bordo.fase ? null : paredeDoBarco(), paredes = casa ? [...M.volumes, casa] : M.volumes, ce = cos(el), d = [sin(az) * ce, sin(el), cos(az) * ce];
+	const M = aPe.mapa, folga = k(.45), casa = paredeDoBarco(), paredes = casa ? [...M.volumes, casa] : M.volumes, ce = cos(el), d = [sin(az) * ce, sin(el), cos(az) * ce];
 	const bate = (x, y, z) => { if (y < M.alturaEm(x, z) + folga && y < M.terra.chaoEm(x, z) + folga + 2.2 || y < k(.6)) return true; for (const v of paredes) { const u = x - v.x, w = z - v.z; if (y > v.y1 + folga || y < v.y0) continue; if (v.r) { if (Math.hypot(u, w) < v.r + folga) return true; continue; } const c = cos(v.giro), s = sin(v.giro); if (abs(c * u - s * w) < v.w + folga && abs(s * u + c * w) < v.d + folga) return true; } return false; };
 	for (let q = k(.6); q <= cheio; q += .08) if (bate(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q)) return max(k(JEITO.cam.menor), q - .08); return cheio;
 }

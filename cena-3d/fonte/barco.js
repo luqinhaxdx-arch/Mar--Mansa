@@ -32,14 +32,14 @@ const matSombra = material(`varying float vZ; void main(){ gl_Position=projectio
 
 // tam: quanto o barco cresce em relação ao desenho do jogo. A régua é a porta: a do Farol e a da Chalana ficam do tamanho da porta da casa (4,4 m de altura para um pescador de 3,1 m).
 // casco, meia, centro e olho já são contados com o barco crescido; cabine (de, até, meia largura, altura), luz e bordo são medidas do desenho (antes de crescer).
-// bordo: onde ele cai do pulo (borda = perto da beirada), pisa e senta; lado = corredor até a porta; banco = altura do assento em metros de verdade; peso = quanto o barco sente o pulo
+// bordo: onde ele cai do pulo (cai = ao longo do barco, borda = perto da beirada), pisa e senta; muda = peças da proa que saem do caminho [caixa onde estão, para onde vão]; lado = corredor até a porta; banco = altura do assento em metros de verdade; peso = quanto o barco sente o pulo
 const BARCOS = [
 	{ nome: "Clássico", tipo: {}, tam: 1, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, longe: 1, folga: .3, luz: [-2.797, 2.035, -.42], bordo: { deque: [.72, .62, .05], banco: [.03, 1, .05], borda: 0, tam: 1, peso: 1 } },
-	{ nome: "Farol", tipo: { cabin: true }, tam: 1.82, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 10.6, olho: 1.75, longe: 1.4, folga: .45, cabine: [-2.1, .57, 1.1, 4.01], luz: [.402, 4.3, -.64], bordo: { deque: [1.8, 1.15, 0], banco: [1.484, 0, .01], borda: .85, lado: 1.2, tam: 1, peso: .45, passo: [.42, .36] } },
-	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, tam: 2.3, casco: [-.9, 4.7, 1.35], meia: [5.3, 1.9], centro: -.9, linha: 13.6, olho: 1.65, longe: 1.85, folga: .6, cabine: [-4.6, .7, 1.2, 3.7], luz: [.34, 2.78, .8], bordo: { deque: [1.75, 1.05, 0], banco: [1.463, 0, .01], borda: .95, lado: 1.12, tam: 1, peso: .3, passo: [.36, .31] } }
+	{ nome: "Farol", tipo: { cabin: true }, tam: 1.82, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 10.6, olho: 1.75, longe: 1.4, folga: .45, cabine: [-2.1, .57, 1.1, 4.01], luz: [.402, 4.3, -.64], bordo: { deque: [3.158, 1.15, 0], banco: [2.85, 0, .01], cai: 1.79, borda: .85, lado: 1.2, tam: 1, peso: .45, passo: [.36, .31], muda: [[[1.58, 2.1, .85, 1.56, -.7, -.27], (v) => (v.x += .89, v.z -= .145), "apoio"], [[2.58, 3.43, 1.22, 1.38, -.76, .76], (v) => (v.x = .62 + (v.x - 2.59) * .53, v.y = 1.06 + (v.y - 1.23) * 1.45, v.z *= .9)]] } },
+	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, tam: 2.3, casco: [-.9, 4.7, 1.35], meia: [5.3, 1.9], centro: -.9, linha: 13.6, olho: 1.65, longe: 1.85, folga: .6, cabine: [-4.6, .7, 1.2, 3.7], luz: [.34, 2.78, .8], bordo: { deque: [3.543, 1.05, 0], banco: [3.3, 0, .01], cai: 1.71, borda: .95, lado: 1.12, tam: 1, peso: .3, passo: [.29, .25], muda: [[[1.58, 2.1, .85, 1.56, -.7, -.27], (v) => (v.x += 1.34, v.z -= .125), "apoio"], [[3.14, 3.56, 1.04, 1.21, -.76, -.35], (v) => (v.x += .3, v.z -= .06)]] } }
 ];
 const ASSENTO_BARCO = .55, CONVES = 1.0; // altura do banquinho em cima do convés, em metros, e a altura do convés no desenho
-for (const b of BARCOS) { const s = b.tam; b.casco = b.casco.map((v) => v * s), b.meia = b.meia.map((v) => v * s), b.centro *= s, b.olho *= s; if (s > 1) b.bordo.banco[1] = CONVES + ASSENTO_BARCO / s; }
+for (const b of BARCOS) { const s = b.tam; b.casco = b.casco.map((v) => v * s), b.meia = b.meia.map((v) => v * s), b.centro *= s, b.olho *= s; }
 const boiando = J.grupo(); cena.add(boiando);
 let barco, qual, B, lampiao;
 const luzLamp = brilho("#ffb14e", "uForcaLamp"), halo = poe(quadrado, luzLamp, 6.2); halo.scale.setScalar(2.1);
@@ -56,13 +56,13 @@ function trocaBarco(i) {
 		for (let k = 0; k < 4; k++) J.cilindro(g, 0x311f2a, cos(k * PI / 2) * .115, .02, sin(k * PI / 2) * .115, .012, .012, .32, 5);
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
+	barco.boat.scale.setScalar(B.tam), conves.scale.setScalar(ESCALA / B.tam); if (qual) barco.homem.scale.setScalar(1 / B.tam), arrumaConves(), arrumaPorta(); else barco.piso = null;
 	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	barco.boat.scale.setScalar(B.tam), conves.scale.setScalar(ESCALA / B.tam); if (qual) barco.homem.scale.setScalar(1 / B.tam), barco.boat.assento = B.bordo.banco[1] + .002, encolheBanco(); barco.piso = qual ? medePiso() : null; if (qual) B.bordo.deque[1] = pisoDoBarco(B.bordo.banco[0] + .56 / B.tam, B.bordo.deque[2]);
 	escondeGuia(), U.uCasco.value.set(...B.casco), medeCasco();
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
 // o boneco que vem no modelo do barco é só um guia invisível (veja tripula.js)
-const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; }; // o jogo religa ele a cada quadro
+const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; const a = barco.boat.getObjectByName("hold-hatch"); if (a) a.rotation.x = 0; }; // o alçapão fica fechado: ele agora está atrás do pescador // o jogo religa ele a cada quadro
 // quando a vara vai para trás (lançamento, espera em pé), braços e vara abrem para o lado direito dele e passam longe do rosto e da aba.
 // O jogo refaz a pose a cada quadro: soltaVara devolve a pose dele antes da conta, abreVara abre depois e leva a ponta (e a linha) junto
 const ABRE = { junta: null, vara: null, q1: new J.Group().quaternion, q2: new J.Group().quaternion, antes: new J.Matrix4(), de: .95, ate: 1.5, gira: .46, tomba: .22, aba: .46 };
@@ -74,23 +74,37 @@ function abreVara(ponta) {
 }
 const cascoDele = () => { let m; barco.boat.traverse((o) => { if (o.isMesh && o.geometry.attributes.position.count > (m?.geometry.attributes.position.count || 7000)) m = o; }); return m; };
 const noDesenho = (m, i, v) => v.fromBufferAttribute(m.geometry.attributes.position, i).applyMatrix4(m.matrixWorld).applyMatrix4(noDesenho.inv);
-// o barco cresceu, o pescador não: o banquinho da proa volta para o tamanho dele
-function encolheBanco() {
-	const m = cascoDele(), p = m.geometry.attributes.position, v = V3(), l = 1.3 / B.tam, f = (B.bordo.banco[1] - 1.085) / (1.51 - 1.085); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert(); const volta_ = m.matrixWorld.clone().invert();
-	// filetes da parede que atravessavam a frente da cabine do Farol voltam para dentro
-	// só as peças que cabem inteiras no lugar do banco: assim nenhuma tábua do convés é puxada junto
-	const ix = m.geometry.index, pai = new Int32Array(p.count).map((_, i) => i), dono = (i) => { while (pai[i] !== i) i = pai[i] = pai[pai[i]]; return i; }; for (let t = 0; t < ix.count; t += 3) { const a = dono(ix.getX(t)); pai[dono(ix.getX(t + 1))] = a, pai[dono(ix.getX(t + 2))] = a; }
-	const fora = new Uint8Array(p.count); for (let i = 0; i < p.count; i++) { noDesenho(m, i, v); if (v.x < .98 || v.x > 1.78 || abs(v.z) > .46 || v.y < .97 || v.y > 1.6) fora[dono(i)] = 1; }
-	const fundo = new Float32Array(p.count).fill(9), frente_ = new Float32Array(p.count).fill(-9); for (let i = 0; i < p.count; i++) { noDesenho(m, i, v); const d = dono(i); fundo[d] = min(fundo[d], v.x), frente_[d] = max(frente_[d], v.x); }
-	for (let i = 0; i < p.count; i++) { const d = dono(i); if (fundo[d] < .53 || frente_[d] > .545) continue; noDesenho(m, i, v), v.x -= .05, v.applyMatrix4(barco.boat.matrixWorld).applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); }
-	for (let i = 0; i < p.count; i++) { if (fora[dono(i)]) continue; noDesenho(m, i, v); v.x = 1.38 + (v.x - 1.38) * l, v.z *= l, v.y = v.y > 1.085 ? 1.085 + (v.y - 1.085) * f : v.y; v.applyMatrix4(barco.boat.matrixWorld).applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); }
+// Arruma a proa dos barcos de cabine. O barco cresceu, o pescador não: o banquinho volta para o tamanho dele e vai para perto da proa, para a linha e o peixe
+// não passarem por cima do convés. Só mexe em peças que cabem inteiras na caixa pedida: assim nenhuma tábua é puxada junto
+function arrumaConves() {
+	const Q_ = B.bordo, m = cascoDele(), p = m.geometry.attributes.position, ix = m.geometry.index, n = p.count, v = V3(); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert(); const volta_ = m.matrixWorld.clone().invert().multiply(barco.boat.matrixWorld);
+	const pai = new Int32Array(n).map((_, i) => i), dono = (i) => { while (pai[i] !== i) i = pai[i] = pai[pai[i]]; return i; }; for (let t = 0; t < ix.count; t += 3) { const a = dono(ix.getX(t)); pai[dono(ix.getX(t + 1))] = a, pai[dono(ix.getX(t + 2))] = a; }
+	const D = new Float32Array(n * 3), C = new Map(); for (let i = 0; i < n; i++) { noDesenho(m, i, v).toArray(D, i * 3); const d = dono(i); let c = C.get(d); if (!c) C.set(d, c = { i: [], c: [9, -9, 9, -9, 9, -9] }); c.i.push(i); for (let k_ = 0; k_ < 3; k_++) c.c[k_ * 2] = min(c.c[k_ * 2], D[i * 3 + k_]), c.c[k_ * 2 + 1] = max(c.c[k_ * 2 + 1], D[i * 3 + k_]); }
+	const acha = (q) => [...C.values()].filter(({ c }) => c[0] >= q[0] && c[1] <= q[1] && c[2] >= q[2] && c[3] <= q[3] && c[4] >= q[4] && c[5] <= q[5]).flatMap((c) => c.i), poe_ = (L, f) => { for (const i of L) v.fromArray(D, i * 3), f(v), v.applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); };
+	const banco = acha([.98, 1.78, .97, 1.6, -.46, .46]), pecas = Q_.muda.map(([q, f, nome]) => [acha(q), f, q, nome]);
+	poe_(acha([.53, .545, .9, 4, -1.2, 1.2]), (w) => w.x -= .05); // filetes da parede que atravessavam a frente da cabine do Farol voltam para dentro
+	const moldura = acha([1.72, 2.63, .95, 1.08, .19, 1.15]), tampa = barco.boat.getObjectByName("hold-hatch").children[0].geometry.attributes.position; for (const L of [banco, moldura, ...pecas.map((q) => q[0])]) poe_(L, (w) => w.y -= 9); // mede o convés sem os móveis
+	{ // o alçapão era reto num convés que sobe para a proa: uma ponta enterrava e a outra abria um vão. Ele passa a acompanhar o convés
+		const h = medePiso(true), [a, b, c, d] = [[1.76, .24], [2.59, .24], [1.76, 1.1], [2.59, 1.1]].map((q) => h(...q)), rx = (b + d - a - c) / 1.66, rz = (c + d - a - b) / 1.72, meio = (a + b + c + d) / 4, sobe = (x, z) => meio + rx * (x - 2.175) + rz * (z - .67) - 1.02;
+		poe_(moldura, (w) => w.y += sobe(w.x, w.z)); for (let i = 0; i < tampa.count; i++) tampa.setY(i, tampa.getY(i) + sobe(tampa.getX(i) + 2.175, tampa.getZ(i) + .254)); tampa.needsUpdate = true; }
+	barco.piso = medePiso();
+	const sx = Q_.banco[0], xc = sx - .19 / B.tam, alto = pisoDoBarco(sx, 0), assento = ASSENTO_BARCO / B.tam, l = 1.3 / B.tam; Q_.banco[1] = alto + assento, Q_.deque[1] = pisoDoBarco(Q_.deque[0], 0), Object.assign(barco.boat, { assento: Q_.banco[1] + .002, avante: xc });
+	poe_(banco, (w) => { w.x = xc + (w.x - 1.38) * l, w.z *= l, w.y = alto + (w.y > 1.085 ? .085 + (w.y - 1.085) * (assento - .085) / .425 : w.y - 1); });
+	for (const [L, f, q, nome] of pecas) { const c = V3((q[0] + q[1]) / 2, 1.23, (q[4] + q[5]) / 2), d = c.clone(); f(d); const sobe_ = pisoDoBarco(d.x, d.z) - pisoDoBarco(c.x, c.z); poe_(L, (w) => { f(w); if (nome || q[2] < 1.1) w.y += sobe_; }); if (nome) barco.boat[nome].add(d.sub(c)), barco.boat[nome].y += sobe_; }
 	p.needsUpdate = true;
 }
+// As portas das duas cabines abrem para fora, com dobradiça do lado da popa. A do Farol era de correr e ficava pendurada longe da parede, sobrando para fora: agora encaixa no batente
+function arrumaPorta() {
+	const n = barco.boat.getObjectByName("cabin-door"), farol = qual === 1, abre_ = farol ? 2.65 : 2; if (farol) { for (const o of n.children) o.position.x += .7; n.position.x = -.95, n.position.z = .612; }
+	// o lado de dentro também ganha maçaneta e janela, porque agora aparece com a porta aberta
+	for (const o of [...n.children]) if (o.isMesh) { const g = o.geometry.clone(), a = g.attributes, ix = g.index; for (let i = 0; i < a.position.count; i++) a.position.setZ(i, -a.position.getZ(i)), a.normal.setZ(i, -a.normal.getZ(i)); for (let i = 0; i < ix.count; i += 3) { const b = ix.getX(i + 1); ix.setX(i + 1, ix.getX(i + 2)), ix.setX(i + 2, b); } const e = new o.constructor(g, o.material); e.position.copy(o.position), n.add(e); }
+	n.mmHinge = (w) => { n.rotation.y = -abre_ * w; };
+}
 // altura do convés em cada ponto, tirada do desenho, para os pés dele pisarem na tábua
-function medePiso() {
-	const x0 = -1.2, z0 = -1.6, c = .05, nx = 80, nz = 64, H = new Float32Array(nx * nz).fill(CONVES), v = V3(); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert();
-	for (const m of [cascoDele(), barco.boat.getObjectByName("hold-hatch").children[0]]) { const ix = m.geometry.index, V = new Float32Array(m.geometry.attributes.position.count * 3); for (let i = 0; i < V.length / 3; i++) noDesenho(m, i, v).toArray(V, i * 3);
-		for (let t = 0; t < ix.count; t += 3) { const [a, b, d] = [0, 1, 2].map((q) => ix.getX(t + q) * 3), alto = max(V[a + 1], V[b + 1], V[d + 1]); if (alto > 1.2 || alto < CONVES) continue; const ax = V[a], az = V[a + 2], bx = V[b] - ax, bz = V[b + 2] - az, dx = V[d] - ax, dz = V[d + 2] - az, k_ = bx * dz - dx * bz; if (abs(k_) < 1e-7) continue;
+function medePiso(semTampa) {
+	const x0 = -1.2, z0 = -1.6, c = .05, nx = 112, nz = 64, H = new Float32Array(nx * nz).fill(CONVES), v = V3(); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert();
+	for (const m of [cascoDele(), semTampa ? null : barco.boat.getObjectByName("hold-hatch").children[0]]) { if (!m) continue; const ix = m.geometry.index, V = new Float32Array(m.geometry.attributes.position.count * 3); for (let i = 0; i < V.length / 3; i++) noDesenho(m, i, v).toArray(V, i * 3);
+		for (let t = 0; t < ix.count; t += 3) { const [a, b, d] = [0, 1, 2].map((q) => ix.getX(t + q) * 3), alto = max(V[a + 1], V[b + 1], V[d + 1]); if (alto > 1.215 || alto < CONVES) continue; const ax = V[a], az = V[a + 2], bx = V[b] - ax, bz = V[b + 2] - az, dx = V[d] - ax, dz = V[d + 2] - az, k_ = bx * dz - dx * bz; if (abs(k_) < 1e-7) continue;
 			const lim = (q, o, n) => [max(0, Math.ceil((min(V[a + q], V[b + q], V[d + q]) - o) / c)), min(n - 1, floor((max(V[a + q], V[b + q], V[d + q]) - o) / c))], [i0, i1] = lim(0, x0, nx), [j0, j1] = lim(2, z0, nz);
 			for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const x = x0 + i * c - ax, z = z0 + j * c - az, u = (x * dz - dx * z) / k_, w = (bx * z - x * bz) / k_; if (u < 0 || w < 0 || u + w > 1) continue; const y = V[a + 1] + (V[b + 1] - V[a + 1]) * u + (V[d + 1] - V[a + 1]) * w; if (y > H[i * nz + j]) H[i * nz + j] = y; } } }
 	return (x, z) => { const u = min(nx - 1.01, max(0, (x - x0) / c)), w = min(nz - 1.01, max(0, (z - z0) / c)), i = floor(u), j = floor(w), a = u - i, b = w - j; return entre(entre(H[i * nz + j], H[(i + 1) * nz + j], a), entre(H[i * nz + j + 1], H[(i + 1) * nz + j + 1], a), b); };

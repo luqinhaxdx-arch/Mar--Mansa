@@ -137,6 +137,8 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Tamanho dos barcos (`BARCOS` em `barco.js`):** a régua é a porta. A do Farol e a da Chalana têm a altura da porta da casa, com folga dos lados e em cima; a ordem é Clássico, Farol, Chalana. `tam` cresce o barco e as medidas dele juntas; o pescador, a vara e o banquinho ficam do tamanho de sempre. `folga` é a distância até o cais e `cabine` é a parede que a câmera respeita.
 
+**Proa e portas (`arrumaConves` e `arrumaPorta` em `barco.js`):** nos barcos de cabine o banquinho fica junto da grade, para a linha e o peixe passarem por fora do barco. Em `bordo`, `banco` é onde ele senta, `cai` é onde ele cai do pulo e `muda` lista as peças da proa que saem do caminho. As portas abrem sempre para fora.
+
 **Vaga (`vaga.js`), a marca padrão de todo ponto no mar com missão ou parada:** a luz é pintada na água por `vagaLuz` (`comum.js`), usada em `mar.js` e `costa.js`, com uma cortina clara por cima. Lugar e giro vêm de `R.chaoAPe.vaga` e o tamanho vem do barco em uso. `bordo.lado` diz para onde a proa fica (1 mar, -1 areia). Ilha nova precisa deixar a água livre em volta da vaga e um vão na corda do cais.
 
 **Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Eles voltam para a praia quando ele desce do barco de novo.

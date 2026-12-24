@@ -10135,7 +10135,7 @@ function v_(e, t, n, r, i, a) {
 		.25,
 		0
 	], .023), G(h, 8239139, .073, .237, 0, .114, .048, .042).rotation.z = .54, G(h, s_, .09, .091, .117, .037), yl(h), u.coffee = il();
-	let g = il(), _ = il(), v = il(1.99, 1.73, -.48), y = il(.69, .608, .38), b = l.quaternion.clone().setFromAxisAngle(il(0, 0, 1), 1.29), mmOff = il(), mmR = null;
+	let g = il(), _ = il(), v = e.apoio = il(1.99, 1.73, -.48), y = il(.69, .608, .38), b = l.quaternion.clone().setFromAxisAngle(il(0, 0, 1), 1.29), mmOff = il(), mmR = null;
 	n.cupFix = (x) => {
 		let e = n.mmCup;
 		if (!e || !x.hand || !(x.coffee > .001)) return;
@@ -10148,7 +10148,7 @@ function v_(e, t, n, r, i, a) {
 		j = mmW.j;
 		f.mmHinge ? f.mmHinge(N) : f.position.x = -.25 - 1.433 * N;
 		let P = a === "reel" && !t?.miss ? W((x - .32) * 4.8) * (1 - W((x - .938) * 16)) : 0;
-		p.rotation.x = -1.55 * P, o.position.set(1.38 - 1.63 * O, (e.assento ?? 1.502) + .185 * D + mmW.g - .047 * k, .014 + 1.1 * M - 1.55 * k);
+		p.rotation.x = -1.55 * P, o.position.set((e.avante ?? 1.38) - 1.63 * O, (e.assento ?? 1.502) + .185 * D + mmW.g - .047 * k, .014 + 1.1 * M - 1.55 * k);
 		let F = W((E - .56) / .185);
 		o.rotation.y = -(A ? 0 : V * W((E - .14) / .26)) - V / 2 * F + (A ? V / 2 * H(V * W((E - .13) / .3)) : 0), o.rotation.z = o.rotation.z * (1 - D) - .079 * D + .048 * j, s.rotation.y = rl(s.rotation.y, 1.51, M), s.rotation.x += .25 * k, i(D, j, mmW), o.visible = E < .942, u.inside = !o.visible, E > .04 && (u.sleep = u.surprise = u.mist = 0);
 		let ee = W(E / .145);
@@ -14057,14 +14057,14 @@ const matSombra = material(`varying float vZ; void main(){ gl_Position=projectio
 
 // tam: quanto o barco cresce em relação ao desenho do jogo. A régua é a porta: a do Farol e a da Chalana ficam do tamanho da porta da casa (4,4 m de altura para um pescador de 3,1 m).
 // casco, meia, centro e olho já são contados com o barco crescido; cabine (de, até, meia largura, altura), luz e bordo são medidas do desenho (antes de crescer).
-// bordo: onde ele cai do pulo (borda = perto da beirada), pisa e senta; lado = corredor até a porta; banco = altura do assento em metros de verdade; peso = quanto o barco sente o pulo
+// bordo: onde ele cai do pulo (cai = ao longo do barco, borda = perto da beirada), pisa e senta; muda = peças da proa que saem do caminho [caixa onde estão, para onde vão]; lado = corredor até a porta; banco = altura do assento em metros de verdade; peso = quanto o barco sente o pulo
 const BARCOS = [
 	{ nome: "Clássico", tipo: {}, tam: 1, casco: [.08, 2.17, .85], meia: [2.95, 1.12], centro: 0, linha: 5.74, olho: 1.35, longe: 1, folga: .3, luz: [-2.797, 2.035, -.42], bordo: { deque: [.72, .62, .05], banco: [.03, 1, .05], borda: 0, tam: 1, peso: 1 } },
-	{ nome: "Farol", tipo: { cabin: true }, tam: 1.82, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 10.6, olho: 1.75, longe: 1.4, folga: .45, cabine: [-2.1, .57, 1.1, 4.01], luz: [.402, 4.3, -.64], bordo: { deque: [1.8, 1.15, 0], banco: [1.484, 0, .01], borda: .85, lado: 1.2, tam: 1, peso: .45, passo: [.42, .36] } },
-	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, tam: 2.3, casco: [-.9, 4.7, 1.35], meia: [5.3, 1.9], centro: -.9, linha: 13.6, olho: 1.65, longe: 1.85, folga: .6, cabine: [-4.6, .7, 1.2, 3.7], luz: [.34, 2.78, .8], bordo: { deque: [1.75, 1.05, 0], banco: [1.463, 0, .01], borda: .95, lado: 1.12, tam: 1, peso: .3, passo: [.36, .31] } }
+	{ nome: "Farol", tipo: { cabin: true }, tam: 1.82, casco: [-.1, 3.35, 1.2], meia: [3.9, 1.6], centro: 0, linha: 10.6, olho: 1.75, longe: 1.4, folga: .45, cabine: [-2.1, .57, 1.1, 4.01], luz: [.402, 4.3, -.64], bordo: { deque: [3.158, 1.15, 0], banco: [2.85, 0, .01], cai: 1.79, borda: .85, lado: 1.2, tam: 1, peso: .45, passo: [.36, .31], muda: [[[1.58, 2.1, .85, 1.56, -.7, -.27], (v) => (v.x += .89, v.z -= .145), "apoio"], [[2.58, 3.43, 1.22, 1.38, -.76, .76], (v) => (v.x = .62 + (v.x - 2.59) * .53, v.y = 1.06 + (v.y - 1.23) * 1.45, v.z *= .9)]] } },
+	{ nome: "Chalana", tipo: { cabin: true, chalana: true }, tam: 2.3, casco: [-.9, 4.7, 1.35], meia: [5.3, 1.9], centro: -.9, linha: 13.6, olho: 1.65, longe: 1.85, folga: .6, cabine: [-4.6, .7, 1.2, 3.7], luz: [.34, 2.78, .8], bordo: { deque: [3.543, 1.05, 0], banco: [3.3, 0, .01], cai: 1.71, borda: .95, lado: 1.12, tam: 1, peso: .3, passo: [.29, .25], muda: [[[1.58, 2.1, .85, 1.56, -.7, -.27], (v) => (v.x += 1.34, v.z -= .125), "apoio"], [[3.14, 3.56, 1.04, 1.21, -.76, -.35], (v) => (v.x += .3, v.z -= .06)]] } }
 ];
 const ASSENTO_BARCO = .55, CONVES = 1.0; // altura do banquinho em cima do convés, em metros, e a altura do convés no desenho
-for (const b of BARCOS) { const s = b.tam; b.casco = b.casco.map((v) => v * s), b.meia = b.meia.map((v) => v * s), b.centro *= s, b.olho *= s; if (s > 1) b.bordo.banco[1] = CONVES + ASSENTO_BARCO / s; }
+for (const b of BARCOS) { const s = b.tam; b.casco = b.casco.map((v) => v * s), b.meia = b.meia.map((v) => v * s), b.centro *= s, b.olho *= s; }
 const boiando = J.grupo(); cena.add(boiando);
 let barco, qual, B, lampiao;
 const luzLamp = brilho("#ffb14e", "uForcaLamp"), halo = poe(quadrado, luzLamp, 6.2); halo.scale.setScalar(2.1);
@@ -14081,13 +14081,13 @@ function trocaBarco(i) {
 		for (let k = 0; k < 4; k++) J.cilindro(g, 0x311f2a, cos(k * PI / 2) * .115, .02, sin(k * PI / 2) * .115, .012, .012, .32, 5);
 		J.pintar(g), lampiao.position.set(...B.luz);
 	}
+	barco.boat.scale.setScalar(B.tam), conves.scale.setScalar(ESCALA / B.tam); if (qual) barco.homem.scale.setScalar(1 / B.tam), arrumaConves(), arrumaPorta(); else barco.piso = null;
 	barco.boat.traverse((o) => { if (o.isMesh) o.renderOrder = 5, o.frustumCulled = false, o.layers.enable(1); });
-	barco.boat.scale.setScalar(B.tam), conves.scale.setScalar(ESCALA / B.tam); if (qual) barco.homem.scale.setScalar(1 / B.tam), barco.boat.assento = B.bordo.banco[1] + .002, encolheBanco(); barco.piso = qual ? medePiso() : null; if (qual) B.bordo.deque[1] = pisoDoBarco(B.bordo.banco[0] + .56 / B.tam, B.bordo.deque[2]);
 	escondeGuia(), U.uCasco.value.set(...B.casco), medeCasco();
 	const b = document.getElementById("bBarco"); if (b) b.querySelector("span").textContent = B.nome;
 }
 // o boneco que vem no modelo do barco é só um guia invisível (veja tripula.js)
-const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; }; // o jogo religa ele a cada quadro
+const escondeGuia = () => { barco.homem.visible = barco.varaDele.visible = false; const a = barco.boat.getObjectByName("hold-hatch"); if (a) a.rotation.x = 0; }; // o alçapão fica fechado: ele agora está atrás do pescador // o jogo religa ele a cada quadro
 // quando a vara vai para trás (lançamento, espera em pé), braços e vara abrem para o lado direito dele e passam longe do rosto e da aba.
 // O jogo refaz a pose a cada quadro: soltaVara devolve a pose dele antes da conta, abreVara abre depois e leva a ponta (e a linha) junto
 const ABRE = { junta: null, vara: null, q1: new J.Group().quaternion, q2: new J.Group().quaternion, antes: new J.Matrix4(), de: .95, ate: 1.5, gira: .46, tomba: .22, aba: .46 };
@@ -14099,23 +14099,37 @@ function abreVara(ponta) {
 }
 const cascoDele = () => { let m; barco.boat.traverse((o) => { if (o.isMesh && o.geometry.attributes.position.count > (m?.geometry.attributes.position.count || 7000)) m = o; }); return m; };
 const noDesenho = (m, i, v) => v.fromBufferAttribute(m.geometry.attributes.position, i).applyMatrix4(m.matrixWorld).applyMatrix4(noDesenho.inv);
-// o barco cresceu, o pescador não: o banquinho da proa volta para o tamanho dele
-function encolheBanco() {
-	const m = cascoDele(), p = m.geometry.attributes.position, v = V3(), l = 1.3 / B.tam, f = (B.bordo.banco[1] - 1.085) / (1.51 - 1.085); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert(); const volta_ = m.matrixWorld.clone().invert();
-	// filetes da parede que atravessavam a frente da cabine do Farol voltam para dentro
-	// só as peças que cabem inteiras no lugar do banco: assim nenhuma tábua do convés é puxada junto
-	const ix = m.geometry.index, pai = new Int32Array(p.count).map((_, i) => i), dono = (i) => { while (pai[i] !== i) i = pai[i] = pai[pai[i]]; return i; }; for (let t = 0; t < ix.count; t += 3) { const a = dono(ix.getX(t)); pai[dono(ix.getX(t + 1))] = a, pai[dono(ix.getX(t + 2))] = a; }
-	const fora = new Uint8Array(p.count); for (let i = 0; i < p.count; i++) { noDesenho(m, i, v); if (v.x < .98 || v.x > 1.78 || abs(v.z) > .46 || v.y < .97 || v.y > 1.6) fora[dono(i)] = 1; }
-	const fundo = new Float32Array(p.count).fill(9), frente_ = new Float32Array(p.count).fill(-9); for (let i = 0; i < p.count; i++) { noDesenho(m, i, v); const d = dono(i); fundo[d] = min(fundo[d], v.x), frente_[d] = max(frente_[d], v.x); }
-	for (let i = 0; i < p.count; i++) { const d = dono(i); if (fundo[d] < .53 || frente_[d] > .545) continue; noDesenho(m, i, v), v.x -= .05, v.applyMatrix4(barco.boat.matrixWorld).applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); }
-	for (let i = 0; i < p.count; i++) { if (fora[dono(i)]) continue; noDesenho(m, i, v); v.x = 1.38 + (v.x - 1.38) * l, v.z *= l, v.y = v.y > 1.085 ? 1.085 + (v.y - 1.085) * f : v.y; v.applyMatrix4(barco.boat.matrixWorld).applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); }
+// Arruma a proa dos barcos de cabine. O barco cresceu, o pescador não: o banquinho volta para o tamanho dele e vai para perto da proa, para a linha e o peixe
+// não passarem por cima do convés. Só mexe em peças que cabem inteiras na caixa pedida: assim nenhuma tábua é puxada junto
+function arrumaConves() {
+	const Q_ = B.bordo, m = cascoDele(), p = m.geometry.attributes.position, ix = m.geometry.index, n = p.count, v = V3(); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert(); const volta_ = m.matrixWorld.clone().invert().multiply(barco.boat.matrixWorld);
+	const pai = new Int32Array(n).map((_, i) => i), dono = (i) => { while (pai[i] !== i) i = pai[i] = pai[pai[i]]; return i; }; for (let t = 0; t < ix.count; t += 3) { const a = dono(ix.getX(t)); pai[dono(ix.getX(t + 1))] = a, pai[dono(ix.getX(t + 2))] = a; }
+	const D = new Float32Array(n * 3), C = new Map(); for (let i = 0; i < n; i++) { noDesenho(m, i, v).toArray(D, i * 3); const d = dono(i); let c = C.get(d); if (!c) C.set(d, c = { i: [], c: [9, -9, 9, -9, 9, -9] }); c.i.push(i); for (let k_ = 0; k_ < 3; k_++) c.c[k_ * 2] = min(c.c[k_ * 2], D[i * 3 + k_]), c.c[k_ * 2 + 1] = max(c.c[k_ * 2 + 1], D[i * 3 + k_]); }
+	const acha = (q) => [...C.values()].filter(({ c }) => c[0] >= q[0] && c[1] <= q[1] && c[2] >= q[2] && c[3] <= q[3] && c[4] >= q[4] && c[5] <= q[5]).flatMap((c) => c.i), poe_ = (L, f) => { for (const i of L) v.fromArray(D, i * 3), f(v), v.applyMatrix4(volta_), p.setXYZ(i, v.x, v.y, v.z); };
+	const banco = acha([.98, 1.78, .97, 1.6, -.46, .46]), pecas = Q_.muda.map(([q, f, nome]) => [acha(q), f, q, nome]);
+	poe_(acha([.53, .545, .9, 4, -1.2, 1.2]), (w) => w.x -= .05); // filetes da parede que atravessavam a frente da cabine do Farol voltam para dentro
+	const moldura = acha([1.72, 2.63, .95, 1.08, .19, 1.15]), tampa = barco.boat.getObjectByName("hold-hatch").children[0].geometry.attributes.position; for (const L of [banco, moldura, ...pecas.map((q) => q[0])]) poe_(L, (w) => w.y -= 9); // mede o convés sem os móveis
+	{ // o alçapão era reto num convés que sobe para a proa: uma ponta enterrava e a outra abria um vão. Ele passa a acompanhar o convés
+		const h = medePiso(true), [a, b, c, d] = [[1.76, .24], [2.59, .24], [1.76, 1.1], [2.59, 1.1]].map((q) => h(...q)), rx = (b + d - a - c) / 1.66, rz = (c + d - a - b) / 1.72, meio = (a + b + c + d) / 4, sobe = (x, z) => meio + rx * (x - 2.175) + rz * (z - .67) - 1.02;
+		poe_(moldura, (w) => w.y += sobe(w.x, w.z)); for (let i = 0; i < tampa.count; i++) tampa.setY(i, tampa.getY(i) + sobe(tampa.getX(i) + 2.175, tampa.getZ(i) + .254)); tampa.needsUpdate = true; }
+	barco.piso = medePiso();
+	const sx = Q_.banco[0], xc = sx - .19 / B.tam, alto = pisoDoBarco(sx, 0), assento = ASSENTO_BARCO / B.tam, l = 1.3 / B.tam; Q_.banco[1] = alto + assento, Q_.deque[1] = pisoDoBarco(Q_.deque[0], 0), Object.assign(barco.boat, { assento: Q_.banco[1] + .002, avante: xc });
+	poe_(banco, (w) => { w.x = xc + (w.x - 1.38) * l, w.z *= l, w.y = alto + (w.y > 1.085 ? .085 + (w.y - 1.085) * (assento - .085) / .425 : w.y - 1); });
+	for (const [L, f, q, nome] of pecas) { const c = V3((q[0] + q[1]) / 2, 1.23, (q[4] + q[5]) / 2), d = c.clone(); f(d); const sobe_ = pisoDoBarco(d.x, d.z) - pisoDoBarco(c.x, c.z); poe_(L, (w) => { f(w); if (nome || q[2] < 1.1) w.y += sobe_; }); if (nome) barco.boat[nome].add(d.sub(c)), barco.boat[nome].y += sobe_; }
 	p.needsUpdate = true;
 }
+// As portas das duas cabines abrem para fora, com dobradiça do lado da popa. A do Farol era de correr e ficava pendurada longe da parede, sobrando para fora: agora encaixa no batente
+function arrumaPorta() {
+	const n = barco.boat.getObjectByName("cabin-door"), farol = qual === 1, abre_ = farol ? 2.65 : 2; if (farol) { for (const o of n.children) o.position.x += .7; n.position.x = -.95, n.position.z = .612; }
+	// o lado de dentro também ganha maçaneta e janela, porque agora aparece com a porta aberta
+	for (const o of [...n.children]) if (o.isMesh) { const g = o.geometry.clone(), a = g.attributes, ix = g.index; for (let i = 0; i < a.position.count; i++) a.position.setZ(i, -a.position.getZ(i)), a.normal.setZ(i, -a.normal.getZ(i)); for (let i = 0; i < ix.count; i += 3) { const b = ix.getX(i + 1); ix.setX(i + 1, ix.getX(i + 2)), ix.setX(i + 2, b); } const e = new o.constructor(g, o.material); e.position.copy(o.position), n.add(e); }
+	n.mmHinge = (w) => { n.rotation.y = -abre_ * w; };
+}
 // altura do convés em cada ponto, tirada do desenho, para os pés dele pisarem na tábua
-function medePiso() {
-	const x0 = -1.2, z0 = -1.6, c = .05, nx = 80, nz = 64, H = new Float32Array(nx * nz).fill(CONVES), v = V3(); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert();
-	for (const m of [cascoDele(), barco.boat.getObjectByName("hold-hatch").children[0]]) { const ix = m.geometry.index, V = new Float32Array(m.geometry.attributes.position.count * 3); for (let i = 0; i < V.length / 3; i++) noDesenho(m, i, v).toArray(V, i * 3);
-		for (let t = 0; t < ix.count; t += 3) { const [a, b, d] = [0, 1, 2].map((q) => ix.getX(t + q) * 3), alto = max(V[a + 1], V[b + 1], V[d + 1]); if (alto > 1.2 || alto < CONVES) continue; const ax = V[a], az = V[a + 2], bx = V[b] - ax, bz = V[b + 2] - az, dx = V[d] - ax, dz = V[d + 2] - az, k_ = bx * dz - dx * bz; if (abs(k_) < 1e-7) continue;
+function medePiso(semTampa) {
+	const x0 = -1.2, z0 = -1.6, c = .05, nx = 112, nz = 64, H = new Float32Array(nx * nz).fill(CONVES), v = V3(); barco.boat.updateMatrixWorld(true), noDesenho.inv = barco.boat.matrixWorld.clone().invert();
+	for (const m of [cascoDele(), semTampa ? null : barco.boat.getObjectByName("hold-hatch").children[0]]) { if (!m) continue; const ix = m.geometry.index, V = new Float32Array(m.geometry.attributes.position.count * 3); for (let i = 0; i < V.length / 3; i++) noDesenho(m, i, v).toArray(V, i * 3);
+		for (let t = 0; t < ix.count; t += 3) { const [a, b, d] = [0, 1, 2].map((q) => ix.getX(t + q) * 3), alto = max(V[a + 1], V[b + 1], V[d + 1]); if (alto > 1.215 || alto < CONVES) continue; const ax = V[a], az = V[a + 2], bx = V[b] - ax, bz = V[b + 2] - az, dx = V[d] - ax, dz = V[d + 2] - az, k_ = bx * dz - dx * bz; if (abs(k_) < 1e-7) continue;
 			const lim = (q, o, n) => [max(0, Math.ceil((min(V[a + q], V[b + q], V[d + q]) - o) / c)), min(n - 1, floor((max(V[a + q], V[b + q], V[d + q]) - o) / c))], [i0, i1] = lim(0, x0, nx), [j0, j1] = lim(2, z0, nz);
 			for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const x = x0 + i * c - ax, z = z0 + j * c - az, u = (x * dz - dx * z) / k_, w = (bx * z - x * bz) / k_; if (u < 0 || w < 0 || u + w > 1) continue; const y = V[a + 1] + (V[b + 1] - V[a + 1]) * u + (V[d + 1] - V[a + 1]) * w; if (y > H[i * nz + j]) H[i * nz + j] = y; } } }
 	return (x, z) => { const u = min(nx - 1.01, max(0, (x - x0) / c)), w = min(nz - 1.01, max(0, (z - z0) / c)), i = floor(u), j = floor(w), a = u - i, b = w - j; return entre(entre(H[i * nz + j], H[(i + 1) * nz + j], a), entre(H[i * nz + j + 1], H[(i + 1) * nz + j + 1], a), b); };
@@ -14802,7 +14816,7 @@ function mexeBordo(c, dt) {
 	b.t += dt, aPe.querPular = 0; if (b.fase === "anda") { const x = px - aPe.x, z = pz - aPe.z, d = Math.hypot(x, z); if (quer_ && b.t > .25 || b.t > 4) { b.fase = null; return; } if (d < .06) b.fase = "vira", b.t = 0; else { const v = min(1, .3 + d * 2.2) / d; caminha(x * v, z * v, false, dt); } return; }
 	if (b.fase === "vira") { if (quer_) { b.fase = null; return; } const ok = vira_(V.giro, 11); caminha(0, 0, false, dt); if (ok && aPe.ritmo < .15 && b.t > .18) b.fase = "pula", b.t = 0, b.de.set(aPe.x, aPe.y, aPe.z), b.giro0 = aPe.giro; return; }
 	aPe.vx = aPe.vz = 0, aPe.ritmo = aPe.corre = 0; let S = aPe.senta; const T = b.tam / ESCALA, S_ = B.tam, [dx, dy, dz] = Q_.deque, [sx, sy, sz] = Q_.banco, deque = doBarco(dx, dy, dz), banco = doBarco(sx, sy, sz); banco.y -= BANCO * T; if (b.casa > 0) banco.lerp(doBarco(sx, sy - BANCO * Q_.tam / S_, sz), b.casa);
-	const px_ = sx + .56 * Q_.tam / S_, pisa = doBarco(px_, dy, dz), zb = -l_ * Q_.borda, cai = Q_.borda ? doBarco(px_, pisoDoBarco(px_, zb), zb) : pisa; // onde os pés ficam: logo na frente do banco; nos barcos largos ele cai na beirada e anda até lá
+	const px_ = sx + .56 * Q_.tam / S_, pisa = doBarco(px_, dy, dz), zb = -l_ * Q_.borda, cai = Q_.borda ? doBarco(Q_.cai, pisoDoBarco(Q_.cai, zb), zb) : pisa; // onde os pés ficam: logo na frente do banco; nos barcos largos ele cai na beirada e anda até lá
 	const salta = (de, ate, gd, ga, TT, alto, tam0, tam1) => { const u = b.t / TT, w = min(1, max(0, (u - .18) / .82)); aPe.prepara = w > 0 ? 0 : 1; aPe.x = entre(de.x, ate.x, w), aPe.z = entre(de.z, ate.z, w), aPe.y = entre(de.y, ate.y, w) + k(alto) * 4 * w * (1 - w), aPe.vy = (ate.y - de.y + k(alto) * 4 * (1 - 2 * w)) / (TT * .82), aPe.ar = w > 0 && w < 1, aPe.giro = volteia(gd + volteia(ga - gd) * suave(.3, 1, w)), b.tam = entre(tam0, tam1, w); return w; };
 	const vaiSenta = (w) => { S.w = w; const v = suave(.05, .85, w); aPe.x = entre(deque.x, banco.x, v), aPe.z = entre(deque.z, banco.z, v), aPe.y = entre(deque.y, banco.y, w) + k(.12) * sin(PI * w), aPe.giro = proa, noBarco(entre(deque.y, banco.y, w)); };
 	// levantar e sentar num movimento só: os pés ficam apoiados, o tronco vai para a frente e o quadril sobe (ou desce) por cima deles; a virada é dada em dois passinhos
@@ -14816,16 +14830,21 @@ function mexeBordo(c, dt) {
 			pes: [0, 1].map((i) => { const w = 1 - f, e = ergue[i]; return { z: max(-.3, w * entre(.56, .47, 1 - solto) / .56 * .56 * vira) + (sai ? -.1 : .08) * e * (1 - w), y: .13 * e, gira: .3 * e }; }),
 			/* a mão direita leva a vara do colo para as costas e de volta (S.w) enquanto a esquerda apoia */ mao: sai ? 1 - suave(.4, .6, u) : suave(.34, .56, u), apoia: sai ? suave(0, .16, u) : suave(.34, .5, u) * (1 - suave(.84, 1, u)), abre: sai ? suave(.42, .62, u) * (1 - suave(.86, 1, u) * .6) : suave(0, .14, u) * (1 - suave(.36, .56, u)) * .7, braco: sai ? 1 : 0 };
 	};
-	// uns passos em cima do convés, entre a beirada e o banco
-	const passeia = (de, ate, anda, fim) => { const d = abs(ate - de) * S_, TT = .35 + d / 2.7, u = min(1, b.t / TT), w = suave(0, 1, u), z = entre(de, ate, w), h = pisoDoBarco(px_, z), p = doBarco(px_, h, z), vel = dt ? 6 * u * (1 - u) * d / TT : 0; aPe.x = p.x, aPe.z = p.z, b.yc = dt ? entre(b.yc ?? h, h, 1 - exp(-dt * 14)) : h, aPe.y = doBarco(px_, b.yc, z).y, noBarco(aPe.y); aPe.ritmo = min(1, vel / (JEITO.andar * .8)), aPe.passo = roda(aPe.passo + vel * dt / cicloDe(0, 0) * 2 * PI, 2 * PI); vira_(u < .7 ? anda : fim, 9); return b.t > TT + .16 && (abs(volteia(aPe.giro - fim)) < .06 || b.t > TT + .5); };
+	// uns passos em cima do convés, numa curva que desvia do banco: da beirada até a frente dele (volta_ = o caminho contrário)
+	const passeia = (volta_, fim) => {
+		const P0 = [Q_.cai, zb], C = [px_ - .1, zb * .72], P1 = [px_, dz], em = (s) => [0, 1].map((i) => (1 - s) * (1 - s) * P0[i] + 2 * s * (1 - s) * C[i] + s * s * P1[i]), ds = (s) => [0, 1].map((i) => 2 * (1 - s) * (C[i] - P0[i]) + 2 * s * (P1[i] - C[i]));
+		const d = (Math.hypot(C[0] - P0[0], C[1] - P0[1]) + Math.hypot(P1[0] - C[0], P1[1] - C[1])) * .93 * S_, TT = .35 + d / 3.1, u = min(1, b.t / TT), w = suave(0, 1, u), s = volta_ ? 1 - w : w, [x, z] = em(s), [ex, ez] = ds(s), h = pisoDoBarco(x, z), p = doBarco(x, h, z), vel = dt ? 6 * u * (1 - u) / TT * Math.hypot(ex, ez) * S_ : 0, q = volta_ ? -1 : 1;
+		aPe.x = p.x, aPe.z = p.z, b.yc = dt ? entre(b.yc ?? h, h, 1 - exp(-dt * 14)) : h, aPe.y = doBarco(x, b.yc, z).y, noBarco(aPe.y); aPe.ritmo = min(1, vel / (JEITO.andar * .8)), aPe.passo = roda(aPe.passo + vel * dt / cicloDe(0, 0) * 2 * PI, 2 * PI);
+		vira_(u < .8 ? volteia(Math.atan2(ex * q, ez * q) + bordo.g) : fim, 9); return b.t > TT + .16 && (abs(volteia(aPe.giro - fim)) < .06 || b.t > TT + .5);
+	};
 	if (b.fase === "pula") { const w = salta(b.de, cai, b.giro0, V.giro + l_ * PI / 2 * .5, .95, .8, 1, Q_.tam); if (w > .45) noBarco(cai.y); if (w >= 1) b.fase = "firma", b.t = 0, b.yc = undefined, aPe.y = cai.y, aPe.vy = 0, pousa(4.6), b.desce.v = -.75 * Q_.peso, b.rola.v = -.42 * Q_.peso, sente("feliz", 1.4); }
 	else if (b.fase === "firma") { aPe.x = cai.x, aPe.z = cai.z, aPe.y = cai.y, noBarco(cai.y); if (b.t > .26) b.fase = Q_.borda ? "chega" : "senta", b.t = 0; }
-	else if (b.fase === "chega") { if (passeia(zb, dz, V.giro, V.giro + l_ * PI / 4)) b.fase = "senta", b.t = 0; }
+	else if (b.fase === "chega") { if (passeia(false, V.giro + l_ * PI / 4)) b.fase = "senta", b.t = 0; }
 	else if (b.fase === "senta") { S || (aPe.senta = S = { A: {}, w: 0, fase: "bordo", t: 0, quieto: 0 }); sentaOuLevanta(b.t / 1.3, false); if (b.t > 1.02 && !b.empurra) b.empurra = true, b.desce.v -= .16, b.rola.v += .06; if (b.t > 1.3) b.pose = null, b.empurra = false, b.fase = "casa", b.t = 0, corpo.estica.v -= .5, b.desce.v -= .12, vara.estado !== "segura" && muda("pega"); }
 	else if (b.fase === "casa") { b.casa = suave(.1, 1, b.t), vaiSenta(1); if (b.t > 1.15) return assumeBarco(); }
 	else if (b.fase === "solta") { b.casa = 1 - suave(.1, .85, b.t), vaiSenta(1); if (b.t > .2 && vara.estado === "segura") muda("guarda"); if (b.t > .95) b.fase = "levanta", b.t = 0; }
 	else if (b.fase === "levanta") { sentaOuLevanta(b.t / 1.25, true); if (b.t > .36 && !b.empurra) b.empurra = true, b.desce.v -= .2 * Q_.peso, b.rola.v -= .16 * Q_.peso; if (b.t > 1.25) b.pose = null, b.empurra = false, b.fase = Q_.borda ? "volta" : "sobe", b.t = 0, b.yc = undefined, b.giro0 = aPe.giro, aPe.senta = null; }
-	else if (b.fase === "volta") { if (passeia(dz, zb, V.giro + PI, V.giro + PI)) b.fase = "sobe", b.t = 0, b.giro0 = aPe.giro; }
+	else if (b.fase === "volta") { if (passeia(true, V.giro + PI)) b.fase = "sobe", b.t = 0, b.giro0 = aPe.giro; }
 	else if (b.fase === "sobe") { const w = salta(cai, { x: px, y: py, z: pz }, b.giro0, V.giro + PI, 1, 1, Q_.tam, 1); if (w > 0 && !b.empurra) b.empurra = true, b.desce.v = -.6 * Q_.peso, b.rola.v = -.3 * Q_.peso; w > .55 ? b.piso = null : noBarco(cai.y); if (w >= 1) Object.assign(b, { fase: null, piso: null, empurra: false, tam: 1 }), Object.assign(aPe, { x: px, z: pz, ar: false, vy: 0, hAntes: undefined }), aPe.y = chaoDele(aPe.mapa), pousa(4.2), sente("feliz", 1.6); return; }
 	// a câmera vai para o lado do mar, para o barco sair vindo na direção dela
 	if (c.ox || c.oy) b.solta_ = true; if (b.fase === "pula" && b.t <= dt * 1.5) b.solta_ = false; if (!b.solta_ && (b.fase === "pula" || b.fase === "firma" || b.fase === "chega" || b.fase === "senta" || b.fase === "casa")) { const l = 1 - exp(-dt * 1.5); aPe.az = volteia(aPe.az + volteia(ladoLivre(RUMO + .25) - aPe.az) * l), aPe.el += (.16 - aPe.el) * l; }
@@ -14845,7 +14864,7 @@ function varaDoBarco(T = aPe.gente.tronco) { // onde o guia segura a vara, no es
 }
 
 // com ele no banco dos barcos de cabine, a câmera não passa para trás da cabine: fica no lado livre mais perto do pedido
-function ladoLivre(az) { if (!qual) return az; const [fx, fz] = frente(bordo.g), proa = Math.atan2(fx, fz), r = volteia(az - proa); return abs(r) > 1.45 ? volteia(proa + Math.sign(r) * 1.45) : az; }
+function ladoLivre(az) { if (!qual) return az; const [fx, fz] = frente(bordo.g), proa = Math.atan2(fx, fz), r = volteia(az - proa), Q_ = B.bordo, lim = aPe.ligado ? entre(1.45, 2.2, suave(Q_.cai, Q_.banco[0], barco.boat.worldToLocal(aPe.regiao.modelo.localToWorld(V3(aPe.x, aPe.y, aPe.z))).x)) : 2.2; return abs(r) > lim ? volteia(proa + Math.sign(r) * lim) : az; } // quanto mais perto da cabine, menos ela dá a volta
 // a cabine também é parede para a câmera de quem anda no cais ao lado
 function paredeDoBarco() { const c = B.cabine; if (!c) return null; const p = doBarco((c[0] + c[1]) / 2, 0, 0), s = B.tam / ESCALA; return { x: p.x, z: p.z, giro: bordo.g, w: (c[1] - c[0]) / 2 * s, d: c[2] * s, y0: 0, y1: p.y + c[3] * s }; }
 
@@ -14870,8 +14889,8 @@ function tripulaBarco(t, dt) {
 	const g = aPe.gente, V = vara, b = bordo, A = aBordo, Q_ = B.bordo, E = qual ? leme.dentro : 0, [sx, sy, sz] = Q_.banco, S = B.tam, esc = S / ESCALA; // medidas do desenho do barco; "esc" passa para as da ilha
 	if (conves.parent !== barco.boat) barco.boat.add(conves); if (g.raiz.parent !== conves) conves.add(g.raiz), A.giro = PI / 2, A.x = sx, A.z = sz, A.y = null;
 	// nos barcos de cabine: levanta, dá a volta pela lateral e entra; para pescar, faz o caminho de volta
-	if (E !== A.dentro) A.entrando = E > A.dentro; A.dentro = E; const D_ = A.anda = suave(.03, .24, E), lado = suave(.17, .4, E), tras = suave(.27, .74, E), porta = suave(.69, .95, E);
-	const x = entre(sx, -.25, tras), z = sz + (Q_.lado || 0) * lado - 1.6 * porta, h = pisoDoBarco(x, z), y = A.y = dt && A.y !== null ? entre(A.y, h, 1 - exp(-dt * 13)) : h, vx = dt ? (x - A.x) / dt * S : 0, vz = dt ? (z - A.z) / dt * S : 0, vel = Math.hypot(vx, vz); A.x = x, A.z = z;
+	if (E !== A.dentro) A.entrando = E > A.dentro; A.dentro = E; const D_ = A.anda = suave(.03, .24, E), lado = suave(.2, .36, E), tras = suave(.3, .76, E), porta = suave(.71, .95, E); // levanta, dá um passo para o lado do banco, vai pelo corredor e entra
+	const x = entre(sx + .56 / S * D_, -.25, tras), z = sz + (qual ? .6 * lado + (Q_.lado - .6) * suave(.12, .55, tras) : 0) - 1.6 * porta, h = pisoDoBarco(x, z), y = A.y = dt && A.y !== null ? entre(A.y, h, 1 - exp(-dt * 13)) : h, vx = dt ? (x - A.x) / dt * S : 0, vz = dt ? (z - A.z) / dt * S : 0, vel = Math.hypot(vx, vz); A.x = x, A.z = z;
 	{ const quer_ = E < (A.entrando ? .17 : .34) || vel < .25 ? E < .5 ? PI / 2 : A.giro : Math.atan2(vx, vz); A.giro = dt ? volteia(A.giro + limita(volteia(quer_ - A.giro) * (1 - exp(-dt * 10)), dt * 9)) : E ? A.giro : PI / 2; }
 	const l = dt ? 1 - exp(-dt * 11) : 1; aPe.ritmo += (min(1, vel / (JEITO.andar * .8)) * (E > 0 ? 1 : 0) - aPe.ritmo) * l, aPe.corre += (suave(JEITO.andar * 1.1, JEITO.correr * .92, vel) - aPe.corre) * l, aPe.passo = roda(aPe.passo + vel * dt / cicloDe(aPe.corre, 0) * 2 * PI, 2 * PI);
 	Object.assign(aPe, { x: x * esc, z: z * esc, y: E ? y * esc : (sy * S - BANCO) / ESCALA, giro: A.giro, vx: vx / ESCALA, vz: vz / ESCALA, vy: 0, ar: false, prepara: 0, senta: D_ < .5 ? { A: {}, w: 1 } : null });
@@ -14948,7 +14967,7 @@ function curvaRastro() {
 // É o único lugar para descer. Vale para qualquer ilha que preencha R.chaoAPe.vaga; o tamanho acompanha o barco que ele estiver usando.
 // O barco atraca com a proa para o lado que já estiver mais perto (bordo.lado = 1 para o mar, -1 para a areia), então nunca precisa dar a volta.
 const VAGA = { sobra: .75, tempo: [2, 5], rapido: 13 };
-const ondePisa = () => (B.bordo.banco[0] + .56 / B.tam) * B.tam; // do meio do barco até onde ele cai do pulo
+const ondePisa = () => (B.bordo.cai ?? B.bordo.banco[0] + .56 / B.tam) * B.tam; // do meio do barco até onde ele cai do pulo
 const ajustePorta = () => min(.6, k(ondePisa()) * .5); // barco com o banco longe do meio: ele desce um pouco para o lado, dentro do vão da corda
 function portaDe() { const A = aPe.regiao.chaoAPe.vaga, w = A.lado(.62 - 1.3, -bordo.lado * ajustePorta()); return [w[0], w[1], A.porta[2]]; }
 // para que lado o cais aponta no mundo (a ilha pode estar girada): a marca e o barco ficam sempre paralelos a ele
@@ -15251,7 +15270,7 @@ function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
 function livreAte(p, az, el, cheio) {
-	const M = aPe.mapa, folga = k(.45), casa = bordo.fase ? null : paredeDoBarco(), paredes = casa ? [...M.volumes, casa] : M.volumes, ce = cos(el), d = [sin(az) * ce, sin(el), cos(az) * ce];
+	const M = aPe.mapa, folga = k(.45), casa = paredeDoBarco(), paredes = casa ? [...M.volumes, casa] : M.volumes, ce = cos(el), d = [sin(az) * ce, sin(el), cos(az) * ce];
 	const bate = (x, y, z) => { if (y < M.alturaEm(x, z) + folga && y < M.terra.chaoEm(x, z) + folga + 2.2 || y < k(.6)) return true; for (const v of paredes) { const u = x - v.x, w = z - v.z; if (y > v.y1 + folga || y < v.y0) continue; if (v.r) { if (Math.hypot(u, w) < v.r + folga) return true; continue; } const c = cos(v.giro), s = sin(v.giro); if (abs(c * u - s * w) < v.w + folga && abs(s * u + c * w) < v.d + folga) return true; } return false; };
 	for (let q = k(.6); q <= cheio; q += .08) if (bate(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q)) return max(k(JEITO.cam.menor), q - .08); return cheio;
 }

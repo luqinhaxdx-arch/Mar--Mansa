@@ -2,7 +2,7 @@
 // É o único lugar para descer. Vale para qualquer ilha que preencha R.chaoAPe.vaga; o tamanho acompanha o barco que ele estiver usando.
 // O barco atraca com a proa para o lado que já estiver mais perto (bordo.lado = 1 para o mar, -1 para a areia), então nunca precisa dar a volta.
 const VAGA = { sobra: .75, tempo: [2, 5], rapido: 13 };
-const ondePisa = () => (B.bordo.banco[0] + .56 / B.tam) * B.tam; // do meio do barco até onde ele cai do pulo
+const ondePisa = () => (B.bordo.cai ?? B.bordo.banco[0] + .56 / B.tam) * B.tam; // do meio do barco até onde ele cai do pulo
 const ajustePorta = () => min(.6, k(ondePisa()) * .5); // barco com o banco longe do meio: ele desce um pouco para o lado, dentro do vão da corda
 function portaDe() { const A = aPe.regiao.chaoAPe.vaga, w = A.lado(.62 - 1.3, -bordo.lado * ajustePorta()); return [w[0], w[1], A.porta[2]]; }
 // para que lado o cais aponta no mundo (a ilha pode estar girada): a marca e o barco ficam sempre paralelos a ele
