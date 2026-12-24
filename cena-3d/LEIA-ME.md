@@ -79,7 +79,9 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `particulas.js` | fumaça, respingos, cachoeira, folhas, vaga-lumes, faíscas e poeira de luz |
 | `filtro.js` | brilho (bloom) e granulado; cada sombreador marca no canal alfa o quanto o ponto brilha |
 | `casa.js` | a casa por dentro: cômodos, móveis, luz, câmera, porta e tela de carregamento |
-| `gato.js` | o gatinho: formas do corpo (`FORMAS`), esqueleto (`OSSOS`), cores (`TINTA_GATO`), pose parada e a câmera de ver de perto |
+| `gato.js` | o gatinho: formas do corpo (`FORMAS`), esqueleto (`OSSOS`), cores (`TINTA_GATO`), a pele e a câmera do carinho |
+| `gatoanda.js` | o gatinho em movimento: passada, corrida, virada, pulo, rabo com molejo, onde ele sobe (`POLEIROS`), por onde anda e o que resolve fazer |
+| `carinho.js` | fazer carinho: o pescador se ajoelha, a mão segue o gatinho (`LINHA_CARINHO`) e ele reage |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
 | `sono.js` | deitar, dormir e levantar da cama |
 | `porao.js` | o porão: tamanhos, paredes, escada, luz da água, descer e subir |
