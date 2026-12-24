@@ -1,6 +1,6 @@
 # Plano: interior da casa e porão do aquário
 
-Escrito em 24/12/2026 a partir da explicação do dono. Ainda não começou: espera a aprovação dele.
+Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugestões. Nada foi construído: ele pediu para fechar o plano antes.
 
 ## O que o dono definiu
 - A casa é um cenário separado. Perto da porta aparece "Entrar na casa", o botão A abre e a tela de carregamento leva para dentro. Descer para o porão tem outro carregamento.
@@ -15,7 +15,7 @@ Escrito em 24/12/2026 a partir da explicação do dono. Ainda não começou: esp
 - **Barco comprado:** já está esperando na baía, no cais.
 - Melhorias de vara ficam pensadas, mas o balanceamento é depois.
 
-## Sugestões do Diretor (faltam o sim do dono)
+## Sugestões do Diretor (o dono aprovou)
 1. **Escolher peixe sem parar a pesca.** Todo peixe dá a moeda na hora e vai para um viveiro no barco. No porão, o jogador escolhe quais passam para o tanque. Assim a pesca automática não é interrompida a cada peixe. Quando o viveiro enche, sai o mais comum; raros e peixes marcados ficam.
 2. **O cômodo cresce junto com o aquário.** Uma sala enorme com tanque pequeno pareceria vazia e pesaria à toa. Como já existe o carregamento, cada ampliação abre um porão maior, com o mesmo canto do computador e a mesma parede das varas.
 3. **Dois limites no aquário:** quantidade de peixes e tamanho do maior peixe aceito. Primeira ideia de degraus, para ajustar no balanceamento: 10 peixes pequenos; 20 até médios; 35 até grandes; 60 até gigantes, como o tubarão-baleia.
@@ -23,17 +23,31 @@ Escrito em 24/12/2026 a partir da explicação do dono. Ainda não começou: esp
 5. **Câmera:** terceira pessoa, como na ilha, e a parede que ficar entre a câmera e ele some.
 6. **Janelas vivas:** mostram a hora e o clima de fora. À noite, abajures acesos; na chuva, gotas no vidro.
 7. **Barcos na baía:** o barco em uso fica na vaga dourada e os outros, amarrados perto. Para trocar, o jogador vai até o que quer.
-8. **Detalhes para depois:** a televisão mostra a previsão do tempo; prateleira para as conchas; quadro com a foto do maior peixe; a cadeira de mochila escondida na casa.
+8. **Televisão velha:** passa a previsão do tempo ao vivo, com o clima de verdade do jogo.
+9. **Prateleira das conchas:** enche conforme o jogador acha conchas pelo mapa.
+
+## Acrescentado pelo dono em 24/12/2026
+- **Cadeira de mochila escondida na casa:** entra já, com a mecânica. Quem acha leva na mochila, abre em qualquer lugar plano, senta e pode pescar da beira da praia. Skins da cadeira ficam para depois.
+- **Lugar dos troféus:** o jogador chega perto, aperta A e passa de um em um, lendo o nome da conquista e como foi ganha.
+- **Quadro do maior peixe**, com cuidado na escala: o maior será o tubarão-baleia.
+
+## Como resolver (proposta, falta o sim do dono)
+- **Troféus no porão**, numa estante de madeira com luz. O porão cresce com o aquário, então sobra parede. Na sala fica uma prateleira pequena com três troféus que o jogador escolhe para exibir.
+- **Um troféu por família de conquista.** O jogo atual já tem muitas medalhas em degraus (por exemplo, fisgar o Peixe Dourado 1, 5, 10 e 25 vezes). O mesmo troféu vai de madeira a bronze, prata e ouro. O que falta aparece como sombra, com a dica.
+- **Olhar de perto:** a câmera chega no troféu, ele gira, e os lados trocam para o próximo. B volta.
+- **O quadro é uma foto, sempre do mesmo tamanho.** Quem muda é o enquadramento: peixe pequeno, ele segura na mão; peixe grande, ele fica ao lado; tubarão-baleia, foto de longe com o barco pequenininho perto. Embaixo, plaquinha com nome, peso e data. Fica na sala, em cima do sofá, e troca sozinho quando o recorde cai.
+- **Escala do tubarão-baleia no aquário:** ele é o maior do jogo e serve de medida para o último tanque. Os tamanhos são de desenho, não reais: a ordem se mantém, mas a diferença é encolhida para caber.
 
 ## O que precisa existir antes
 Hoje a cena 3D não tem moedas e esquece tudo ao fechar. Armário, computador e aquário dependem disso. Por isso salvar entra no primeiro lote.
 
 ## Lotes
 1. **Entrar e sair:** aviso na porta, carregamento, casa com os quatro cômodos já na medida e com móveis simples, câmera de dentro, colisão e salvamento.
-2. **Capricho do andar de cima:** móveis, objetos, luz de dia e de noite, janelas vivas, sentar no sofá.
-3. **Cama, guarda-roupa e armário da cozinha:** dormir funcionando de verdade; no guarda-roupa, primeiras roupas para testar a troca; no armário, a tela pronta para receber os itens.
+2. **Capricho do andar de cima:** móveis, objetos, luz de dia e de noite, janelas vivas, sentar no sofá, televisão com a previsão do tempo, prateleira das conchas e quadro do maior peixe.
+3. **Cama, guarda-roupa e armário da cozinha:** dormir funcionando de verdade; no guarda-roupa, primeiras roupas para testar a troca; no armário, a tela pronta para receber os itens. Junto, a cadeira de mochila: achar, levar, abrir, sentar e pescar da beira.
 4. **Porão e aquário:** escada, tanque com água, peixes nadando, escolher quais entram, limites e o primeiro aumento de tamanho.
 5. **Computador, varas na parede e barcos na baía.** Preços só com o sim do dono.
+6. **Estante de troféus**, no porão, e a prateleira dos favoritos na sala. As conquistas do jogo atual são trazidas para a cena 3D neste lote.
 
 Cada lote termina com fotos, teste, relatório e o ok do dono antes do seguinte.
 
