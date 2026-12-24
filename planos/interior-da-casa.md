@@ -31,12 +31,14 @@ Escrito em 24/12/2026 a partir da explicação do dono. O dono gostou das sugest
 - **Lugar dos troféus:** o jogador chega perto, aperta A e passa de um em um, lendo o nome da conquista e como foi ganha.
 - **Quadro do maior peixe**, com cuidado na escala: o maior será o tubarão-baleia.
 
-## Como resolver (proposta, falta o sim do dono)
+- **Peixes do aquário são modelos 3D**, os mesmos que ele pesca, nadando de verdade no tanque. Nada de desenho 2D como no jogo anterior. Vale para todos, até o tubarão-baleia. Hoje a cena só tem poucos modelos genéricos, repetidos com cores diferentes; cada espécie precisa ganhar o seu, usado na pesca e no aquário.
+
+## Como resolver (o dono liberou o plano)
 - **Troféus no porão**, numa estante de madeira com luz. O porão cresce com o aquário, então sobra parede. Na sala fica uma prateleira pequena com três troféus que o jogador escolhe para exibir.
 - **Um troféu por família de conquista.** O jogo atual já tem muitas medalhas em degraus (por exemplo, fisgar o Peixe Dourado 1, 5, 10 e 25 vezes). O mesmo troféu vai de madeira a bronze, prata e ouro. O que falta aparece como sombra, com a dica.
 - **Olhar de perto:** a câmera chega no troféu, ele gira, e os lados trocam para o próximo. B volta.
 - **O quadro é uma foto, sempre do mesmo tamanho.** Quem muda é o enquadramento: peixe pequeno, ele segura na mão; peixe grande, ele fica ao lado; tubarão-baleia, foto de longe com o barco pequenininho perto. Embaixo, plaquinha com nome, peso e data. Fica na sala, em cima do sofá, e troca sozinho quando o recorde cai.
-- **Escala do tubarão-baleia no aquário:** ele é o maior do jogo e serve de medida para o último tanque. Os tamanhos são de desenho, não reais: a ordem se mantém, mas a diferença é encolhida para caber.
+- **Escala do tubarão-baleia no aquário:** ele é o maior do jogo e serve de medida para o último tanque. Os tamanhos são adaptados, não reais: a ordem se mantém, mas a diferença é encolhida para caber.
 
 ## O que precisa existir antes
 Hoje a cena 3D não tem moedas e esquece tudo ao fechar. Armário, computador e aquário dependem disso. Por isso salvar entra no primeiro lote.
