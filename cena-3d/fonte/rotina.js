@@ -4,7 +4,7 @@
 const GOLES = { caneca: 6, maca: 4, banana: 3 }, CORES_CANECA = ["#c8413b", "#f3ead6", "#4a9aa8"], FERVE = 7, DOSES = 1; // um bule, uma caneca: quer mais, passa outro
 const NOME_ITEM = { caneca: ["Tomar um gole", "Café na mão"], maca: ["Morder a maçã", "Maçã"], banana: ["Morder a banana", "Banana"] };
 // item: o que está na mão; barco: o que ele deixou no barco. { tipo, resta, cor }; caneca com resta 0 está vazia
-const rotina = { item: null, barco: null, A: null, g: 0, chao: null, gole: 0, some: 0, quieto: 0, vez: 0, doses: 0, ferve: 0, nivel: null, mastiga: 0, roupa: 0, deita: 0, sono: null, porta: 0, torce: 0, botao: 0, cadeira: { tem: false, g: null, A: null, M: null, muda: [] }, x: null, xb: null };
+const rotina = { item: null, barco: null, A: null, g: 0, chao: null, gole: 0, some: 0, quieto: 0, vez: 0, doses: 0, ferve: 0, nivel: null, mastiga: 0, roupa: 0, deita: 0, sono: null, boceja: 0, tomba: 0, porta: 0, torce: 0, botao: 0, cadeira: { tem: false, g: null, A: null, M: null, muda: [] }, x: null, xb: null };
 
 // ---------- modelos
 const bule = (m) => { m.torno([[.001, 0], [.15, 0], [.18, .03], [.19, .09], [.16, .2], [.06, .26], [.001, .265]], TOM.vermelho, 18), m.em(0, .27, 0, () => m.bola(.026, .026, .026, TOM.escura, { n: 6 })), m.tubo([[.15, .1, 0], [.24, .16, 0], [.29, .26, 0]], (t) => .032 - .014 * t, TOM.vermelho, 8), m.tubo([[-.13, .22, 0], [-.1, .36, 0], [0, .41, 0], [.1, .36, 0], [.13, .22, 0]], .014, TOM.ferro, 6), m.vara([-.05, .41, 0], [.05, .41, 0], .024, TOM.madeiras[1], 7); };
@@ -151,19 +151,6 @@ function sirva(t, A, noTronco) { // braço direito: pega o bule, traz, vira na c
 	C.mao.position.copy(naMao).lerp(V3(...FOGAO), w), C.mao.quaternion.copy(q).slerp(giroDe(0, 0, 0), w), C.mao.scale.setScalar(entre(.9, 1, w)); const cai = vira > .7 && u > 1.36 && u < 2.36; if (u > 1.36) R.nivel = suave(1.36, 2.4, u); C.fio.visible = cai; if (cai) { const bico = V3(.295, .265, 0).multiplyScalar(.9 * BULE).applyQuaternion(q).add(naMao), fundo = R.x.g.position.y + .05 + .07 * R.nivel; C.fio.position.copy(bico), C.fio.scale.set(1, max(.02, bico.y - fundo), 1); }
 	if (u > 2.4 && R.item && !R.item.resta) R.item.resta = GOLES.caneca, R.doses--, sente("feliz", 2), GUARDA.falta = min(GUARDA.falta, .5);
 }
-
-// ---------- cama: ele senta na beirada, pergunta a hora e deita
-const CAMA = { x: -4.42, y: .6, z: -3.5, giro: PI / 2, folga: [0, 0], cama: true, vista: .7 }, horaTxt = (h) => { const m = floor(roda(h, 24) * 60 / 5) * 5; return `${String(floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
-function deitaPerto() { senta({ A: CAMA, x: CAMA.x, z: CAMA.z, fx: -3.82, fz: CAMA.z, giro: CAMA.giro }); }
-function perguntaCama() { const h = tempo.hora + 12; $("dormeTxt").textContent = `Agora são ${horaTxt(tempo.hora)}. Você vai acordar às ${horaTxt(h)}${h >= 24 ? " de amanhã" : ""}.`, abre("dormir"), focaMenu(); }
-function passaHoras(n_) { tempo.hora += n_, tempo.seg += n_ * 150; while (tempo.hora >= 24) tempo.hora -= 24, tempo.dia++; } // só o relógio e o clima andam: dormir não rende nada
-function dorme() { const R = rotina; abre(); if (R.sono || !aPe.senta?.A.cama) return; R.item = null, arrumaCasa(), R.sono = { f: "deita", t: 0 }; }
-function mexeSono(t, dt) {
-	const R = rotina, S = aPe.senta, s = R.sono; if (!s) { if (S?.A.cama && S.fase === "fica" && !S.perguntou) S.perguntou = true, perguntaCama(); else if (S?.A.cama && S.fase === "fica" && $("dormir").hidden) levanta(); return; } s.t += dt;
-	if (s.f === "deita") { R.deita = min(1, R.deita + dt / 1.4), sente("sono", .5); if (s.t > 2.7) s.f = "dorme", trocaCenario("Dormindo até " + horaTxt(tempo.hora + 12), async () => { await espera(700), passaHoras(12), R.doses = R.ferve = 0, vista.nova = true, await espera(1100); }).then(() => { s.f = "acorda", s.t = 0; }); }
-	else if (s.f === "dorme") sente("sono", .5); else { if (s.t < 1) sente("sono", .4); else if ((R.deita = max(0, R.deita - dt / 1.3)) <= 0) R.sono = null, sente("feliz", 2.4), recado(tempo.hora < 5 || tempo.hora >= 18 ? "Boa noite! Hora boa para pescar" : tempo.hora < 12 ? "Bom dia!" : "Boa tarde!"), levanta(), guarda(); }
-}
-function deitaEle(r) { const w = suave(0, 1, rotina.deita); if (w) r.quaternion.slerp(giroDe(-PI / 2, 0, 0), w), r.position.lerp(V3(-5, .8, -3.2), w), r.position.y += .2 * sin(PI * w); }
 
 // ---------- roupas: as mesmas peças, com outras cores. Cada vértice sabe a que parte da roupa pertence
 const ROUPAS = [

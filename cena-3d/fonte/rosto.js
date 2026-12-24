@@ -13,6 +13,7 @@ const ROSTOS = {
 	decepcionado: { olho: .72, sob: .012, bravo: -.46, larg: .088, abre: .014, curva: -1.25, big: -.022, ponta: -.36, larga: .97, boch: .9, cx: .2, cz: .04 },
 	frio: { olho: .6, sob: .004, bravo: -.34, larg: .105, abre: .05, curva: -.3, dente: .94, big: .018, ponta: -.12, larga: .9, boch: 1.16, treme: 1.5, cx: .14 },
 	sono: { olho: .3, arco: -1, sob: .03, bravo: -.12, larg: .05, abre: .035, curva: 0, lingua: .3, big: -.014, ponta: -.2, cx: .24, cz: .1 },
+	acordando: { olho: .5, sob: .02, bravo: -.16, big: -.006, ponta: -.12, cx: .04, cz: .03 },
 	delicia: { arco: 1, sob: .062, bravo: -.24, big: .034, ponta: .16, larga: 1.02, boch: 1.42, cx: -.06, cz: .09 }
 };
 const BOCA = false; // o dono preferiu sem boca: a emoção vem do bigode, dos olhos e das sobrancelhas. Para voltar com ela, troque por true
@@ -77,10 +78,10 @@ function humor(t, dt) {
 const acaso = (k_) => { const x = sin(k_ * 127.1 + 11.7) * 43758.5; return x - floor(x); };
 const cabecaDele = () => aPe.gente.cabeca.children[0];
 function mexeRosto(t, dt, seco) {
-	const c = cara, v = c.v; c.t = t; const nome = humor(t, dt); if (nome !== c.agora) c.agora = nome, c.desde = t; const alvo_ = ROSTOS[nome], l = seco ? 1 : 1 - exp(-dt * (nome === "surpreso" ? 24 : nome === "sono" ? 3 : 10)); for (const k_ in CALMO) v[k_] += ((alvo_[k_] ?? CALMO[k_]) - v[k_]) * l;
+	const c = cara, v = c.v; c.t = t; const nome = humor(t, dt); if (nome !== c.agora) c.agora = nome, c.desde = t; const alvo_ = ROSTOS[nome], l = seco ? 1 : 1 - exp(-dt * (nome === "surpreso" ? 24 : nome === "sono" ? 3 : nome === "acordando" ? 2.2 : 10)); for (const k_ in CALMO) v[k_] += ((alvo_[k_] ?? CALMO[k_]) - v[k_]) * l;
 	const w = { ...v }, tr = v.treme;
 	// bocejo quando está com sono, dente batendo quando está com frio
-	const boc = seco ? 0 : max(0, -v.arco) * suave(0, .8, roda(t - c.desde, 9) - 3) * (1 - suave(2, 2.7, roda(t - c.desde, 9) - 3)); w.abre += .13 * boc, w.larg += .022 * boc, w.sob += .03 * boc, w.big += .05 * boc, w.larga -= .08 * boc; if (nome === "frio") w.abre *= .7 + .45 * abs(sin(t * 27)); 
+	const boc = seco ? 0 : max(rotina.boceja, rotina.sono ? 0 : max(0, -v.arco) * suave(0, .8, roda(t - c.desde, 9) - 3) * (1 - suave(2, 2.7, roda(t - c.desde, 9) - 3))); w.abre += .13 * boc, w.larg += .022 * boc, w.sob += .03 * boc, w.big += .05 * boc, w.larga -= .08 * boc; if (nome === "frio") w.abre *= .7 + .45 * abs(sin(t * 27)); 
 	// olhar passeia, piscada, bigode que mexe de vez em quando
 	const k_ = floor(t / 1.9), passo = suave(0, .12, t / 1.9 - k_), vivo = seco ? 0 : 1 - .6 * abs(v.arco), ox = vivo * entre(acaso(k_ - 1) - .5, acaso(k_) - .5, passo) * (acaso(k_ + 40) < .45 ? .3 : 1) * .055, oy = vivo * entre(acaso(k_ + 8) - .5, acaso(k_ + 9) - .5, passo) * .026;
 	const ciclo = t + .28 * sin(t * .7), pisca = seco ? 0 : max(0, 1 - abs(roda(ciclo, 3.9) - 1.6) * 11, acaso(floor(ciclo / 3.9)) < .3 ? 1 - abs(roda(ciclo, 3.9) - 1.95) * 11 : 0), fung = seco ? 0 : max(0, 1 - abs(roda(t, 7.3) - 4) * 3) * sin(t * 26) * .05;
