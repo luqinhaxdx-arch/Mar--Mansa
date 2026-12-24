@@ -15,7 +15,7 @@ function tampaDeBau(m, B, c, cintas) { // meia cana deitada, com a cara oca para
 		for (const s of [-1, 1]) m.em(0, .012, s * (r - .018), () => m.bloco(2 * l, .03, .036, TOM.madeiras[2], .008)); m.em(0, -.02, r + .012, () => { m.bloco(.14, .17, .035, TOM.latao, .015), m.em(0, -.02, .02, () => m.bloco(.018, .06, .01, TOM.escura, .003)); }); });
 }
 function recheioDoBau(m, B) { // as moedas num monte à esquerda, as coisas à direita
-	const W = B.w - .12, D = B.d - .12, topo = B.y - .05, C = bau.coisas; m.em(B.x, 0, B.z, () => { const n_ = bolsa.moedas, cheio = n_ ? min(1, .22 + Math.log10(n_) * .2) : 0, mx = -W * .26, rx = W * .24, rz = D * .48, alto = (topo - B.chao - .05) * cheio;
+	const W = B.w - .12, D = B.d - .12, topo = B.y - .05, C = bau.coisas; m.em(B.x, 0, B.z, () => { const n_ = semFim() ? 99999 : bolsa.moedas, cheio = n_ ? min(1, .22 + Math.log10(n_) * .2) : 0, mx = -W * .26, rx = W * .24, rz = D * .48, alto = (topo - B.chao - .05) * cheio;
 		m.em(0, B.chao + .035, 0, () => m.bloco(W, .02, D, "#8d4038", .004, { q: 0 })); // forro
 		if (n_) { const y0 = B.chao + .045; if (cheio > .4) m.em(mx, y0, 0, () => m.bola(rx * .9, alto * .86, rz * .9, "#e59a2b", { n: 9, q: .1 })); for (let i = 0, N_ = min(54, 3 + Math.round(cheio * 52), n_); i < N_; i++) { const a = i * 2.4, q = sqrt((i + .5) / N_), h = alto * sqrt(max(0, 1 - q * q)); m.em(mx + cos(a) * q * rx, y0 + h + .012, sin(a) * q * rz, () => moldaMoeda(m, i % 5 > 0), { s: .05, rx: sin(a) * q * .9 + m.vai(-.3, .3), rz: -cos(a) * q * .9 + m.vai(-.3, .3), ry: a }); } }
 		if (C.cadeira) m.em(-.42 * W, topo - .06, -D * .3, () => cadeiraFechada(m), { rz: -PI / 2, s: W * .74 });
@@ -23,7 +23,7 @@ function recheioDoBau(m, B) { // as moedas num monte à esquerda, as coisas à d
 		const porFila = 4, passo_ = W * .5 / porFila; L.forEach((f, i) => { const fila = floor(i / porFila) % 3, andar_ = floor(i / porFila / 3); m.em(W * .06 + passo_ * (i % porFila), B.chao + .05 + (2 - fila) * .035 + andar_ * .1, (fila - 1) * D * .32, f, { ry: i * 1.3 % .8 - .4 }); }); });
 }
 // põe ou refaz o que está dentro, só quando mudou
-function arrumaBau() { const P = lar.porao, onde = P ? porao : lar.coisas, G = lar.aqui?.modelo; if (!onde || !G || !lar.dentro) return; const chave = (P ? "p" + porao.nivel : "c") + JSON.stringify(bau.coisas) + Math.round(Math.log10(1 + bolsa.moedas) * 6); if (onde.recheio?.chave === chave) return; if (onde.recheio) onde.recheio.removeFromParent(), onde.recheio.geometry.dispose(); const m = massa(431); recheioDoBau(m, bauDaqui()); const q = onde.recheio = poe(m.geo(), P ? pelePorao : peleLar, 2.13, G); q.layers.enable(3), q.chave = chave; }
+function arrumaBau() { const P = lar.porao, onde = P ? porao : lar.coisas, G = lar.aqui?.modelo; if (!onde || !G || !lar.dentro) return; const chave = (P ? "p" + porao.nivel : "c") + JSON.stringify(bau.coisas) + Math.round(Math.log10(1 + (semFim() ? 99999 : bolsa.moedas)) * 6); if (onde.recheio?.chave === chave) return; if (onde.recheio) onde.recheio.removeFromParent(), onde.recheio.geometry.dispose(); const m = massa(431); recheioDoBau(m, bauDaqui()); const q = onde.recheio = poe(m.geo(), P ? pelePorao : peleLar, 2.13, G); q.layers.enable(3), q.chave = chave; }
 function giraTampa(q, B, a) { const c = cos(a), s = -sin(a), y = B.y, z = B.z - B.fundo; q.matrixAutoUpdate = false, q.matrix.set(1, 0, 0, 0, 0, c, -s, y - y * c + z * s, 0, s, c, z - y * s - z * c, 0, 0, 0, 1), q.matrixWorldNeedsUpdate = true; }
 
 // ---------- abrir, mexer e fechar

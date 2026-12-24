@@ -39,8 +39,8 @@ function mexePc(t, dt) { // no porão, a cada quadro, depois da pose do corpo
 }
 
 // ---------- a loja
-const faltaPeixe = (n_) => bolsa.solto ? 0 : max(0, n_ - mochila.total), pedePeixe = (n_) => n_ ? `<small class="${faltaPeixe(n_) ? "nao" : "sim"}">${faltaPeixe(n_) ? `Pescar ${comPonto(n_)} peixes · faltam ${comPonto(faltaPeixe(n_))}` : `${comPonto(n_)} peixes: feito`}</small>` : "";
-const botaoCompra = (oque, v, n_ = 0) => `<button type="button" class="preco${bolsa.moedas < v || faltaPeixe(n_) ? " falta" : ""}" data-compra="${oque}">${ICONE.moeda}<b>${comPonto(v)}</b></button>`, botaoUsa = (oque, ja) => ja ? `<span class="emuso">Em uso</span>` : `<button type="button" data-usa="${oque}">Usar</button>`;
+const faltaPeixe = (n_) => semFim() ? 0 : max(0, n_ - mochila.total), pedePeixe = (n_) => n_ && semFim() ? `<small class="sim">Liberado no teste</small>` : n_ ? `<small class="${faltaPeixe(n_) ? "nao" : "sim"}">${faltaPeixe(n_) ? `Pescar ${comPonto(n_)} peixes · faltam ${comPonto(faltaPeixe(n_))}` : `${comPonto(n_)} peixes: feito`}</small>` : "";
+const botaoCompra = (oque, v, n_ = 0) => `<button type="button" class="preco${!tenho(v) || faltaPeixe(n_) ? " falta" : ""}" data-compra="${oque}">${ICONE.moeda}<b>${comPonto(v)}</b></button>`, botaoUsa = (oque, ja) => ja ? `<span class="emuso">Em uso</span>` : `<button type="button" data-usa="${oque}">Usar</button>`;
 const carta = (fig, nome, meio, pe, larga = "") => `<li class="carta ${larga}">${fig}<div><b>${nome}</b>${meio}<footer>${pe}</footer></div></li>`;
 function pintaLoja() {
 	pintaContador(), $("ljPeixes").textContent = comPonto(mochila.total); for (const b of $("ljAbas").children) b.setAttribute("aria-pressed", b.dataset.aba === pc.aba), b.toggleAttribute("aria-current", b.dataset.aba === pc.aba); const corpo_ = $("ljCorpo"); corpo_.className = "cartas " + pc.aba;

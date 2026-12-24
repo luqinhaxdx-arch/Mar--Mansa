@@ -1,6 +1,8 @@
 // ======================================================== moedas: o que cada peixe paga, a carteira, a moedinha em 3D e a tabela de preços
 // O ganho segue as contas do jogo original: raridade × fisgada × sequência de perfeitas × caixa de gelo × barco. Peixe comum sempre paga pelo menos 1.
 // PRECOS é o único lugar com preços. "do jogo" = igual ao jogo original; "teste" = provisório, esperando o sim do dono.
+// NO LANÇAMENTO: trocar para false. Some o dinheiro infinito e os botões de teste, e tudo o que foi salvo na versão de teste é ignorado: todos começam do zero.
+const VERSAO_DE_TESTE = true;
 const PRECOS = {
 	barcos: [[0, 0], [100, 3500], [1500, 100000]], // [peixes pescados, moedas], do jogo
 	isca: [[10, 100], [50, 250], [120, 600], [250, 1400], [500, 3000], [800, 6000], [1200, 12000], [1800, 24000]], // do jogo
@@ -13,7 +15,8 @@ const PRECOS = {
 	cascos: [0, 250, 250, 250, 400, 600] // teste: Clássico, Oceano, Cereja, Menta, Pôr do sol, Meia-noite
 };
 const VALE_PEIXE = [.8, 1.6, 5, 14], VALE_NOVA = [5, 8, 15, 30], VALE_BARCO = [1, 1.5, 1.75];
-const bolsa = { moedas: 0, sobra: 0, barcos: [true, false, false], varas: [true, false, false, false], vara: 0, cascos: [true, false, false, false, false, false], casco: 0, nivel: { isca: 0, linha: 0, molinete: 0, gelo: 0 }, solto: false }; // solto: o teste compra sem exigir peixes pescados
+const bolsa = { moedas: 0, sobra: 0, barcos: [true, false, false], varas: [true, false, false, false], vara: 0, cascos: [true, false, false, false, false, false], casco: 0, nivel: { isca: 0, linha: 0, molinete: 0, gelo: 0 }, infinito: !location.search.includes("moedas=contar") }; // infinito: só vale na versão de teste; compra sem gastar e sem exigir peixes pescados
+const semFim = () => VERSAO_DE_TESTE && bolsa.infinito, tenho = (v) => semFim() || bolsa.moedas >= v, quantasTem = () => semFim() ? "∞" : comPonto(bolsa.moedas);
 const comPonto = (v) => Math.round(v).toLocaleString("pt-BR"), moedasTxt = (v) => `${comPonto(v)} ${v === 1 ? "moeda" : "moedas"}`;
 // melhorias na pesca, iguais às do jogo
 const pressaIsca = () => 1 / (1 + .09 * bolsa.nivel.isca), folgaLinha = () => 1 + .2 * bolsa.nivel.linha, sorteMolinete = (nota) => 1 + (nota === 4 ? 1 : nota === 3 ? .5 : 0) * (bolsa.nivel.molinete ? 16 + 4 * bolsa.nivel.molinete : 0) / 100;
@@ -21,7 +24,7 @@ function pagaPeixe(p, nova) { // devolve quantas moedas ele rendeu
 	const v = VALE_PEIXE[p.raro] * (p.nota === 4 ? 2 * (1 + min(10, max(0, pescaria.combo - 1)) / 10) : p.nota === 3 ? 1.5 : 1) * (1 + .25 * bolsa.nivel.gelo) * (aPe.ligado ? 1 : VALE_BARCO[qual]) + bolsa.sobra;
 	let n_ = floor(v + 1e-9); bolsa.sobra = v - n_; if (!n_) n_ = 1, bolsa.sobra = 0; if (nova) n_ += VALE_NOVA[p.raro]; bolsa.moedas += n_; return n_;
 }
-function gasta(v) { if (bolsa.moedas < v) { recado(`Faltam ${moedasTxt(v - bolsa.moedas)}`); return false; } bolsa.moedas -= v, contador.mostra = bolsa.moedas, contador.pula = 1, pintaContador(), GUARDA.falta = min(GUARDA.falta, .5); return true; }
+function gasta(v) { if (!tenho(v)) { recado(`Faltam ${moedasTxt(v - bolsa.moedas)}`); return false; } if (!semFim()) bolsa.moedas -= v; contador.mostra = bolsa.moedas, contador.pula = 1, pintaContador(), GUARDA.falta = min(GUARDA.falta, .5); return true; }
 
 // ---------- a moeda: disco dourado, borda e um peixinho em relevo dos dois lados. Deitada no chão, com 1 de raio
 function moldaMoeda(m, liso) {
@@ -35,15 +38,15 @@ function voaMoedas(n_, de) { // saltam do peixe, giram no alto e caem na bolsa d
 	for (let i = 0; i < quantas; i++) { const M = voo.L[i], a = i / quantas * 2 * PI + Math.random(), r = .5 + .6 * Math.random(); Object.assign(M, { t: -.09 * i, de: de.clone(), alto: V3(cos(a) * r, 1.3 + .7 * Math.random(), sin(a) * r).add(de), vale: floor(n_ / quantas) + (i < n_ % quantas ? 1 : 0), gira: 9 + 5 * Math.random(), vira: a }); }
 }
 const contador = { mostra: 0, pula: 0, txt: "" };
-function pintaContador() { const txt = comPonto(contador.mostra); if (txt !== contador.txt) contador.txt = $("nMoedas").textContent = txt; for (const e of document.querySelectorAll("[data-bolsa]")) e.textContent = comPonto(bolsa.moedas); }
+function pintaContador() { const txt = semFim() ? "∞" : comPonto(contador.mostra); if (txt !== contador.txt) contador.txt = $("nMoedas").textContent = txt, document.body.classList.toggle("semfim", semFim()), $("bTeste").textContent = "Moedas: " + (semFim() ? "infinitas" : "contando"); for (const e of document.querySelectorAll("[data-bolsa]")) e.textContent = quantasTem(); }
 function mexeMoedas(dt) {
 	const C = contador; if (voo.L) { const G = aPe.gente, para = V3(); G.tronco.updateWorldMatrix(true, false), G.tronco.localToWorld(para.set(.22, .34, .34));
 		for (const M of voo.L) { if (!M.vale) { M.q.visible = false; continue; } M.t += dt; const u = max(0, M.t) / 1.05; M.q.visible = M.t > 0; if (u >= 1) { C.mostra += M.vale, M.vale = 0, C.pula = 1, M.q.visible = false; continue; }
 			const a = suave(0, .5, u), b = suave(.42, 1, u) ** 1.4, p = M.q.position; p.lerpVectors(M.de, M.alto, 1 - (1 - a) ** 2), p.lerp(para, b), M.q.scale.setScalar(.21 * min(1, u * 9) * (1 - .55 * b)), M.q.rotation.set(PI / 2 - .25, M.vira + M.gira * M.t, 0, "YXZ"); } }
 	if (!voo.L?.some((M) => M.vale)) C.mostra = bolsa.moedas; if (C.pula) { C.pula = max(0, C.pula - dt * 4); $("moedas").style.transform = C.pula ? `scale(${(1 + .1 * C.pula).toFixed(3)})` : ""; } pintaContador();
 }
-function bolsaSalva() { const b = bolsa; return { moedas: b.moedas, sobra: b.sobra, barcos: b.barcos, varas: b.varas, vara: b.vara, cascos: b.cascos, casco: b.casco, nivel: b.nivel, solto: b.solto }; }
+function bolsaSalva() { const b = bolsa; return { moedas: b.moedas, sobra: b.sobra, barcos: b.barcos, varas: b.varas, vara: b.vara, cascos: b.cascos, casco: b.casco, nivel: b.nivel, infinito: b.infinito }; }
 function lembraBolsa(g) {
-	if (!g || typeof g !== "object") return; const b = bolsa; b.moedas = Number.isFinite(g.moedas) ? floor(min(1e12, max(0, g.moedas))) : 0, b.sobra = Number.isFinite(g.sobra) ? min(.999, max(0, g.sobra)) : 0, b.solto = g.solto === true;
+	if (!g || typeof g !== "object") return; const b = bolsa; b.moedas = Number.isFinite(g.moedas) ? floor(min(1e12, max(0, g.moedas))) : 0, b.sobra = Number.isFinite(g.sobra) ? min(.999, max(0, g.sobra)) : 0, b.infinito = g.infinito !== false && !location.search.includes("moedas=contar");
 	for (const c of ["barcos", "varas", "cascos"]) b[c] = b[c].map((_, i) => !i || g[c]?.[i] === true); for (const c of ["vara", "casco"]) b[c] = b[c + "s"][g[c]] ? g[c] : 0; for (const c in b.nivel) b.nivel[c] = Number.isInteger(g.nivel?.[c]) ? min(PRECOS[c].length, max(0, g.nivel[c])) : 0;
 }

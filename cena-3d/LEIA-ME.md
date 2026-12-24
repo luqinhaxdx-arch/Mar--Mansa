@@ -39,7 +39,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Aquário que suja:** só enquanto se joga. Os peixes nunca morrem. Limpar custa moedas.
 - **Computador do porão:** abre a Loja do Porto, com melhorias, varas, barcos e cores de barco. As varas compradas ficam na parede, onde ele troca de vara. Os barcos comprados ficam amarrados na enseada, e o escolhido vai para a vaga dourada.
 - **Só fora de casa:** a vara some ao entrar e volta ao sair; a cadeira de mochila só abre do lado de fora.
-- **Para testar compras:** Pausa, "Moedas de teste" (20.000 moedas e sem exigir peixes pescados). "Testar barco" troca o barco sem comprar.
+- **Versão de teste:** moedas infinitas e nada exige peixes pescados. Em Pausa, "Moedas: infinitas" troca para contar de verdade. **No lançamento:** trocar `VERSAO_DE_TESTE` para `false` em `fonte/moedas.js` e montar de novo. Os botões de teste somem e todos começam do zero, mesmo quem tiver progresso salvo do teste. "Testar barco" troca o barco sem comprar.
 - **Não tem (é das próximas etapas):** som, laguinho de treino, troféus, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar

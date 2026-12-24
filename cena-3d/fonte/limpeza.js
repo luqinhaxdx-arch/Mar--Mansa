@@ -23,4 +23,4 @@ function mostraSujeira() { // chamado a cada quadro no porão
 	const u = A.fase === "fim" ? 1 : min(1, A.f / 5), T = PORAO.tanque; s[0] = A.de * (1 - suave(.1, 1, u)), s[1] = A.fase === "fim" ? 0 : A.de, p[0] = A.x, p[1] = 1, p[2] = A.z, p[3] = u >= 1 ? 0 : .02 + (2 * T.a + 1.2) * suave(.04, 1, u) ** 1.9;
 }
 const botaoPreco = (txt, v) => `${txt} ${ICONE.moeda}<b>${comPonto(v)}</b>`;
-function pintaLimpeza() { const v = PRECOS.limpar[aquario.nivel], b = $("bLimpa"); $("aqLimpaTxt").textContent = comoEsta(); b.hidden = aquario.sujo < SUJO_AVISA, b.innerHTML = botaoPreco("Limpar", v), b.classList.toggle("falta", bolsa.moedas < v); }
+function pintaLimpeza() { const v = PRECOS.limpar[aquario.nivel], b = $("bLimpa"); $("aqLimpaTxt").textContent = comoEsta(); b.hidden = aquario.sujo < SUJO_AVISA, b.innerHTML = botaoPreco("Limpar", v), b.classList.toggle("falta", !tenho(v)); }

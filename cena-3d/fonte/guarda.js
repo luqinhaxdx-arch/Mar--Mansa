@@ -12,14 +12,14 @@ function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio d
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;
-	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva(), bolsa: bolsaSalva(), bau: bau.coisas, viveiro: viveiro.map(peixeSalvo), aquario: { nivel: aquario.nivel, sujo: aquario.sujo, peixes: aquario.peixes.map((p) => peixeSalvo(p.info)) } })); } catch { }
+	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, oficial: !VERSAO_DE_TESTE, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva(), bolsa: bolsaSalva(), bau: bau.coisas, viveiro: viveiro.map(peixeSalvo), aquario: { nivel: aquario.nivel, sujo: aquario.sujo, peixes: aquario.peixes.map((p) => peixeSalvo(p.info)) } })); } catch { }
 }
 // a foto fica à parte: só é gravada quando muda
 function guardaFoto(f) { if (!GUARDA.liga || GUARDA.apagou) return; try { f ? localStorage.setItem(GUARDA.nome + "-foto", f) : localStorage.removeItem(GUARDA.nome + "-foto"); } catch { } }
 const guardaDeVez = (dt) => { if ((GUARDA.falta -= dt) <= 0) guarda(); };
 function lembra() { // lê e confere: guardado estragado é ignorado, sem travar a abertura
 	if (!GUARDA.liga) return null; try {
-		const g = JSON.parse(localStorage.getItem(GUARDA.nome)), num_ = (v, a, b, p) => Number.isFinite(v) ? min(b, max(a, v)) : p; if (!g || g.v !== 1) return null;
+		const g = JSON.parse(localStorage.getItem(GUARDA.nome)), num_ = (v, a, b, p) => Number.isFinite(v) ? min(b, max(a, v)) : p; if (!g || g.v !== 1 || !VERSAO_DE_TESTE && !g.oficial) return null;
 		tempo.hora = num_(g.hora, 0, 23.999, tempo.hora), tempo.dia = floor(num_(g.dia, 0, 1e6, 0)), tempo.seg = num_(g.seg, 0, 1e9, 0); mochila.total = floor(num_(g.total, 0, 1e9, 0)), mochila.perfeitas = floor(num_(g.perfeitas, 0, 1e9, 0));
 		for (const c in mochila.conchas) mochila.conchas[c] = floor(num_(g.conchas?.[c], 0, 1e9, 0)); for (const p of g.peixes || []) if (typeof p?.nome === "string" && PEIXES_CONHECIDOS.has(p.nome)) mochila.peixes.set(p.nome, { ...PEIXES_CONHECIDOS.get(p.nome), kg: num_(p.kg, 0, 1e5, 0), n: floor(num_(p.n, 1, 1e9, 1)) }); for (const l of g.levados || []) if (Array.isArray(l) && Number.isFinite(l[1])) levados.set(String(l[0]), l[1]);
 		{ let M = null; for (const p of mochila.peixes.values()) if (!M || p.kg > M.kg) M = { nome: p.nome, kg: p.kg, raro: p.raro, dia: 0, foto: null }; const q = g.maior; if (M && q?.nome === M.nome && abs(q.kg - M.kg) < 1e-6) { M.dia = floor(num_(q.dia, 0, 1e6, 0)); const f = localStorage.getItem(GUARDA.nome + "-foto"); if (f?.startsWith("data:image/jpeg;base64,")) M.foto = f; } mochila.maior = M; }
