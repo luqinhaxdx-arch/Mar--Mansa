@@ -59,7 +59,7 @@ Hoje a cena 3D não tem moedas e esquece tudo ao fechar. Armário, computador e 
 3. **Cama, guarda-roupa e armário da cozinha:** dormir funcionando de verdade; no guarda-roupa, primeiras roupas para testar a troca; no armário, a tela pronta para receber os itens. Junto, a cadeira de mochila: achar, levar, abrir, sentar e pescar da beira.
 4. **Porão e aquário:** escada, tanque com água, peixes nadando, escolher quais entram, limites e o primeiro aumento de tamanho.
 5. **Moedas, baús, aquário que suja, computador, varas na parede e barcos na baía.** Construído em 24/12/2026. O dono aprovou o lote e todos os preços no mesmo dia.
-6. **Estante de troféus**, no porão, e a prateleira dos favoritos na sala. As conquistas do jogo atual são trazidas para a cena 3D neste lote. **Feito em 24/12/2026, junto com o laguinho de treino, fora da casa.** Espera o teste do dono. Troféus de lendas, pets, Ártico e Amazônia entram quando essas partes existirem na cena.
+6. **Estante de troféus**, no porão, e a prateleira dos favoritos na sala. As conquistas do jogo atual são trazidas para a cena 3D neste lote. **Feito em 24/12/2026, junto com o laguinho de treino, fora da casa.** O dono aprovou no mesmo dia, com as metas. Troféus de lendas, pets, Ártico e Amazônia entram quando essas partes existirem na cena.
 
 Cada lote termina com fotos, teste, relatório e o ok do dono antes do seguinte.
 
