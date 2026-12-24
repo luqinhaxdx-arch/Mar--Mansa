@@ -10152,7 +10152,7 @@ function v_(e, t, n, r, i, a) {
 		let F = W((E - .56) / .185);
 		o.rotation.y = -(A ? 0 : V * W((E - .14) / .26)) - V / 2 * F + (A ? V / 2 * H(V * W((E - .13) / .3)) : 0), o.rotation.z = o.rotation.z * (1 - D) - .079 * D + .048 * j, s.rotation.y = rl(s.rotation.y, 1.51, M), s.rotation.x += .25 * k, i(D, j, mmW), o.visible = E < .942, u.inside = !o.visible, E > .04 && (u.sleep = u.surprise = u.mist = 0);
 		let ee = W(E / .145);
-		l.position.set(.697, .62, .312), l.scale.setScalar(1), l.rotation.y = -.188, l.rotation.x = 0, ee && (e.attach(l), l.position.lerp(v, ee), l.quaternion.slerp(b, ee));
+		l.position.set(0.6,0.62,0.1), l.scale.setScalar(1), l.rotation.y = -.188, l.rotation.x = 0, ee && (e.attach(l), l.position.lerp(v, ee), l.quaternion.slerp(b, ee));
 		let te = C && S > 2.98 && S < 9.84, ne = te ? W((S - 6.21) / .76) - W((S - 7.15) / .55) + W((S - 7.78) / .55) - W((S - 8.56) / .62) : 0, re = te ? 1 - W((S - 9.1) / .74) : 0;
 		if (u.steam = 0, ee && (d.rotation.z = rl(d.rotation.z, te ? -.04 : -.54 - .24 * j, ee)), n.coffee = ee, ee && (n.turn = 0, n.grip = g.set(.21 - .24 * j, .108, .493)), m.visible = te && !w, h.visible = te && w, te) {
 			let e = w ? h : m;
@@ -10163,7 +10163,7 @@ function v_(e, t, n, r, i, a) {
 	};
 }
 function y_(e, t, n, r, i, a) {
-	let o = il(.048, .702, .38), s = il(.276, .422, .57), c = il(.68, .608, .38), l = il().subVectors(s, o), u = il().subVectors(c, s), d = l.length(), f = u.length();
+	let o = il(0.048,0.702,0.38), s = il(0.343,0.455,0.396), c = il(0.583,0.608,0.16), l = il().subVectors(s, o), u = il().subVectors(c, s), d = l.length(), f = u.length();
 	l.normalize(), u.normalize(), n.userData.mmArm = [l, d, u, f];
 	for (let [r, i] of [[e, o], [t, s]]) r.children[0].geometry.translate(-i.x, -i.y, -i.z), r.position.copy(i), n.add(r);
 	e.name = "fisher-shoulder", t.name = "fisher-forearm";
@@ -11069,22 +11069,10 @@ function z_(e, t) {
 	!mmS && !r && t.shirt === 4 && mmLeafShirt(e);
 	let p = al(e), m = al(p), h = al(p);
 	for (let e of [-1, 1]) {
-		let n = e > 0, a = n ? m : p, o = n ? h : p, l = [
-			.048,
-			.702,
-			.38 * e
-		], u = [
-			n ? .276 : .442,
-			.422,
-			n ? .57 : -.36
-		], d = [
-			n ? .68 : .835,
-			n ? .608 : .785,
-			n ? .38 : .313
-		];
-		pl(a, r || s, l, u, .207, .16), G(a, r || s, ...l, .202), G(o, r || s, ...u, .17), pl(o, c, u, d, .169, .135);
-		let f = il(...d).lerp(il(...u), .17);
-		pl(o, t.shirt || t.hat === 5 && !t.ink?.hat ? s : 14644230, [...f], d, .144, .133), r && (pl(o, r, u, d, .201, .165), G(o, A_, ...f, .189)), G(o, r ? S_ : i, ...d, .166, .163, .164), G(o, r ? S_ : i, d[0] - .025, d[1] + .094, d[2] + .012, .081);
+		let n = e > 0, a = n ? m : p, o = n ? h : p, [l, u, d] = n ? [[0.048,0.702,0.38],[0.343,0.455,0.396],[0.583,0.608,0.16]] : [[0.1,0.702,-0.36],[0.413,0.705,-0.136],[0.718,0.76,0.1]];
+		pl(a, r || s, l, u, .175, .148), G(a, r || s, ...l, .18), G(o, r || s, ...u, .15), pl(o, r || s, u, d, .15, .125);
+		let f = il(...d).lerp(il(...u), .34); r || pl(o, 13602608, [...il(...d).lerp(il(...u), .46)], [...il(...d).lerp(il(...u), .3)], .156, .156);
+		pl(o, t.shirt || t.hat === 5 && !t.ink?.hat ? s : 14644230, [...f], d, .118, .124), r && (pl(o, r, u, d, .201, .165), G(o, A_, ...f, .189)), G(o, r ? S_ : i, ...d, .146, .143, .144), G(o, r ? S_ : i, d[0] - .022, d[1] + .082, d[2] + .01, .071);
 	}
 	let g = al(e, -.023, 1.386, 0);
 	g.rotation.y = 1.005, g.rotation.x = .065, G(g, a, 0, .025, -.12, .659, .633, .603, 24), G(g, i, 0, 0, .04, .62, .595, .57, 26);
@@ -11902,7 +11890,7 @@ function V_(e = {}) {
 	yl(l, o), yl(p, o), s.remove(l, p), yl(u, o), yl(d, o), c.remove(u, d), yl(s, o), yl(c, o), yl(f, o), o.remove(s, c, f), yl(o), o.add(s, f), s.add(l, p), f.children[0].geometry.translate(.34, -.864, -.359), f.position.set(-.34, .864, .359);
 	let m = y_(u, d, c, s, e.winter && e.hood && !mmSuitOf(e), mmSuitOf(e) ? e.suit < 3 : e.hat === 3), h = al(o, .05, .66, 0);
 	c.position.set(-.05, -.66, 0), h.add(c), s.name = "fisher-head", s.scale.setScalar(.89), s.position.y = 1.35;
-	let g = al(c, .697, .62, .312), _ = B_(g, e.rod, mmSuitOf(e) ? mmSuits[e.suit].rod : e.ink?.rod);
+	let g = al(c, 0.6,0.62,0.1), _ = B_(g, e.rod, mmSuitOf(e) ? mmSuits[e.suit].rod : e.ink?.rod);
 	yl(g);
 	let v = il(), y = g.children[0].geometry.attributes.position, b = y.array.slice(), x = a.children[0].geometry.attributes.position, S = x.array.slice();
 	for (let e of [x, y]) e.setUsage(tt);
@@ -14084,12 +14072,21 @@ function trocaBarco(i) {
 const IGUALA = { sobe: .15, frente: .17 };
 function mesmoCorpo() { const o = barco.boat.getObjectByName("fisher-head")?.parent; if (o && o.scale.x < .99) o.scale.setScalar(1), o.position.x += IGUALA.frente; } // um passo à frente, para o chapéu não encostar na cabine
 function igualaCorpo() { const c = barco.boat.getObjectByName("fisher-head"); if (c) c.position.y += IGUALA.sobe; } // o jogo repõe a cabeça a cada quadro
+// quando a vara vai para trás (lançamento, espera em pé), braços e vara abrem para o lado direito dele e passam longe do rosto e da aba.
+// O jogo refaz a pose a cada quadro: soltaVara devolve a pose dele antes da conta, abreVara abre depois e leva a ponta (e a linha) junto
+const ABRE = { junta: null, vara: null, q1: new J.Group().quaternion, q2: new J.Group().quaternion, antes: new J.Matrix4(), de: .95, ate: 1.5, gira: .46, tomba: .22, aba: .46 };
+function soltaVara() { if (ABRE.junta) ABRE.junta.quaternion.copy(ABRE.q1), ABRE.vara.quaternion.copy(ABRE.q2), ABRE.junta = null; }
+function abreVara(ponta) {
+	const v = barco.varaDele, j = v.parent?.parent; if (!j || v.parent !== barco.boat.getObjectByName("fisher-forearm")?.parent) return; const w = suave(ABRE.de, ABRE.ate, j.rotation.z + v.rotation.z); if (w <= 0) return;
+	ABRE.junta = j, ABRE.vara = v, ABRE.q1.copy(j.quaternion), ABRE.q2.copy(v.quaternion), v.updateWorldMatrix(true, false), ABRE.antes.copy(v.matrixWorld).invert();
+	j.rotation.y -= ABRE.gira * w, j.rotation.x += ABRE.tomba * w, v.rotation.x += ABRE.aba * w, v.updateWorldMatrix(true, false), ponta.applyMatrix4(ABRE.antes).applyMatrix4(v.matrixWorld);
+}
 // no modelo do jogo a manga e a calça têm dois tons que se cruzam e a emenda saía rasgada: aqui viram um tom só, e a camisa entra na calça
 function limpaCostura() {
 	const s = barco.boat.getObjectByName("fisher-head"), o = s?.parent; if (!o) return; const tom = (c, i) => [Math.atan2(c.getY(i), c.getX(i)), Math.atan2(c.getZ(i), c.getX(i))], mesmo = (a, b) => abs(a[0] - b[0]) < .06 && abs(a[1] - b[1]) < .06, luz_ = (c, i) => Math.hypot(c.getX(i), c.getY(i), c.getZ(i)), pinta = (c, de, ate, m) => { const l = luz_(m, 0), q = [m.getX(0) / l, m.getY(0) / l, m.getZ(0) / l], L_ = luz_(c, de); for (let i = de; i < ate; i++) { const v = l * luz_(c, i) / L_; c.setXYZ(i, q[0] * v, q[1] * v, q[2] * v); } c.needsUpdate = true; };
 	const br = o.getObjectByName("fisher-shoulder")?.children[0], an = o.getObjectByName("fisher-forearm")?.children[0]; if (br && an) { const c = an.geometry.attributes.color, base = br.geometry.attributes.color, manga = tom(c, 150); if (abs(manga[0] - tom(base, 0)[0]) < .3) { let n = 150; while (n < c.count && mesmo(tom(c, n), manga)) n++; if (n < 230) pinta(c, 150, n, base); } }
 	const corpo_ = o.children.find((q) => q.isMesh); if (!corpo_) return; const { position: p, color: c } = corpo_.geometry.attributes, calca = tom(c, 0); for (const ini of [208, 774]) if (c.count > 2000 && !mesmo(tom(c, ini), calca) || c.count > 2000) { let n = ini; while (n < ini + 58 && c.getX(n) < c.getZ(n)) n++; pinta(c, ini, n, c); }
-	for (let i = 1132; i < min(1426, c.count); i++) if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
+	const camisa = c.count > 2000 ? 1132 : 0; for (let i = camisa; i < min(camisa + 294, c.count); i++) /* no Farol e na Chalana as pernas são outra peça e a camisa vem primeiro */ if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
 }
 // meia largura do casco por comprimento e altura, tirada do desenho: a água usa para não aparecer dentro do barco
 function medeCasco() {
@@ -14583,8 +14580,11 @@ const noMundo = (x, y, z) => V3(x, y, z).applyMatrix4(aPe.regiao.modelo.matrixWo
 const tonaDagua = (x, z) => { const w = noMundo(x, 0, z), a = aguaEmCima(x, z, 0); w.y = altura(w.x, w.z) + max(0, a); return w; };
 
 // ---------- onde dá para lançar: para onde a câmera olha, depois para os lados
+// a pé só se pesca da beira da ilha: em cima de tábua (cais, rampa, varanda) a vara fica nas costas
+const naTabua = () => { const y = aPe.mapa ? aPe.mapa.altoDoPiso(aPe.x, aPe.z) : -9; return y > -1 && y >= aPe.mapa.terra.chaoEm(aPe.x, aPe.z); };
+function pegaVara() { if (naTabua()) recado("No cais não dá para pescar. Vá até a beira da ilha"); else if (!achaAgua()) recado("Chegue mais perto da água para pescar"); else muda("pega"); }
 function achaAgua() {
-	const M = aPe.mapa, T = M.terra, b = U.uBarco.value; if (aPe.y > k(3.6) || !T) return null;
+	const M = aPe.mapa, T = M.terra, b = U.uBarco.value; if (aPe.y > k(3.6) || !T || naTabua()) return null;
 	for (const base of [aPe.az + PI, aPe.giro]) for (const o of [0, .22, -.22, .45, -.45, .75, -.75]) {
 		const a = base + o, s = sin(a), q = cos(a), livre = livreAte(V3(aPe.x, aPe.y + k(2.3), aPe.z), a, 0, k(8.6)) * ESCALA;
 		for (const d of [8.6, 7.8, 7, 6.2, 5.4, 4.6]) { if (d > livre + .3) continue; const x = aPe.x + s * k(d), z = aPe.z + q * k(d); if (T.aguaEm(x, z) > -.7 || M.altoDoPiso(x, z) > -1 || M.altoDoPiso(x + .4, z) > -1 || M.altoDoPiso(x - .4, z) > -1 || M.altoDoPiso(x, z + .4) > -1 || M.altoDoPiso(x, z - .4) > -1) continue; const w = noMundo(x, 0, z); if (Math.hypot(w.x - b.x, w.z - b.y) < B.meia[0] + 1) continue;
@@ -14593,10 +14593,10 @@ function achaAgua() {
 	return null;
 }
 // tecla V: tira das costas ou guarda. Clique (ou o botão da tela): lança, recolhe, fisga
-function pegaOuGuarda() { if (!aPe.ligado || bordo.fase || aPe.senta || cata.A) return; if (vara.estado === "costas") muda("pega"); else if (vara.estado === "segura") muda("guarda"); else if (vara.estado === "espera") muda("recolhe"); }
+function pegaOuGuarda() { if (!aPe.ligado || bordo.fase || aPe.senta || cata.A) return; if (vara.estado === "costas") pegaVara(); else if (vara.estado === "segura") muda("guarda"); else if (vara.estado === "espera") muda("recolhe"); }
 function usaVara() {
 	if (!aPe.ligado || bordo.fase || aPe.senta || aPe.ar || cata.A) return; const V = vara;
-	if (V.estado === "costas") return muda("pega"); if (V.estado === "espera" && V.t > .6) return muda("recolhe");
+	if (V.estado === "costas") return pegaVara(); if (V.estado === "espera" && V.t > .6) return muda("recolhe");
 	if (V.estado === "belisca") { const nota = notaDe(V.t / V.prazo); voa(anotaNota(nota), nota, boia.position), V.info = sorteiaPescado(nota, true), V.vez++; muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = peixeDoTipo(corpoDoPeixe(V.info)), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
 	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5); }
 }
@@ -14614,6 +14614,7 @@ function mexeVara(t, dt) {
 	const V = vara, G = aPe.gente, S = aPe.senta; if (!V.g) criaVara(G.tronco); V.t += dt; uGotaT.value += dt; let e = V.estado; const T_ = V.t;
 	// passagem de um momento para o outro
 	if (e === "pega" && (V.tira = min(1, V.tira + dt / DURA.pega)) >= 1) muda("segura"); else if (e === "guarda" && T_ > .22 && (V.tira = max(0, V.tira - dt / (DURA.guarda - .22))) <= 0) muda("costas");
+	else if (e === "segura" && !aPe.ar && naTabua()) muda("guarda");
 	else if (e === "arma" && T_ > DURA.arma && abs(volteia(V.mira - aPe.giro)) < .25) muda("lanca"), V.de.copy(V.boia), V.verga.v = -9;
 	else if (e === "lanca" && T_ > DURA.lanca) muda("espera"), jogaGotas(tonaDagua(V.alvo.x, V.alvo.z)), V.morde = 3.2 + 4.6 * acaso(floor(t * 7) + V.vez);
 	else if (e === "espera" && T_ > V.morde) muda("belisca"), V.prazo = 1.24 + 1.41 * Math.random(); else if (e === "belisca" && T_ > V.prazo) pescaria.combo = 0, voa("Escapou!", 0, boia.position), muda("recolhe"), sente("decepcionado", 2.6);
@@ -15351,7 +15352,7 @@ function quadro(t, dt, seco) {
 	const v = viagem.vel + bordo.vel, [etapa, passo1, naAgua, extra, verga_] = pesca(), lancando = etapa === "cast" && !extra; leme.dentroAntes = leme.dentro; U.uVel.value = v;
 	boiando.position.set(0, fisica.y - .17 + .05 * v, 0), boiando.rotation.set(0, 0, 0);
 	const vento = { power: .25 + .55 * tempo.temporal + .35 * v };
-	ponta.copy(barco.update(t, etapa === "wait" || etapa === "bite" ? 1 : naAgua, .05 * sin(t * 2.1), v, { weather: { sea: tempo.agitado, storm: tempo.temporal, night: tempo.noite, light: tempo.escuro }, pitch: fisica.pitch, roll: fisica.roll, dp: fisica.vp, dy: fisica.vy }, etapa, passo1, 0, 9, null, null, verga_ || 0, 0, extra ? { t, phase: etapa, wind: vento, weather: { sea: tempo.agitado, storm: tempo.temporal, shock: 0, wonder: 0, brace: 0, night: tempo.noite, apparition: 0 }, cold: 0, ...extra } : null)), igualaCorpo();
+	soltaVara(), ponta.copy(barco.update(t, etapa === "wait" || etapa === "bite" ? 1 : naAgua, .05 * sin(t * 2.1), v, { weather: { sea: tempo.agitado, storm: tempo.temporal, night: tempo.noite, light: tempo.escuro }, pitch: fisica.pitch, roll: fisica.roll, dp: fisica.vp, dy: fisica.vy }, etapa, passo1, 0, 9, null, null, verga_ || 0, 0, extra ? { t, phase: etapa, wind: vento, weather: { sea: tempo.agitado, storm: tempo.temporal, shock: 0, wonder: 0, brace: 0, night: tempo.noite, apparition: 0 }, cold: 0, ...extra } : null)), igualaCorpo(), abreVara(ponta);
 	const g = barco.boat.rotation.y, bx = B.linha + .18 * sin(t * 1.29), bz = .35 + .15 * sin(t * .4), ny = altura(bx, bz) + .05 + .02 * sin(t * 3.1), pend = .55, arco = sin(PI * naAgua) * 1.5 * (lancando ? 1 : .25);
 	const px = ponta.x + .1 * sin(t * 2.3) - v * .3, pz = ponta.z;
 	boia.position.set(entre(px, bx, naAgua), entre(ponta.y - pend - .34, ny, naAgua) + arco, entre(pz, bz, naAgua)), boia.rotation.set(.12 * sin(t * 1.7), 0, -.14 * sin(3 * t) - v * .5);

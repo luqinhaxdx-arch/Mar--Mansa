@@ -32,7 +32,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Visual Ultra (começa ligado):** texturas e relevo feitos por conta, árvores fractais com folhas recortadas, sombras suaves,
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
-- **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A mochila guarda só o que foi pescado desde que a cena abriu.
+- **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais. A mochila guarda só o que foi pescado desde que a cena abriu.
 - **Não tem (é das próximas etapas):** som, loja, moedas, save, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
@@ -132,7 +132,9 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Entrar e sair do barco (`embarque.js`):** `bordo.fase` diz o momento (anda, vira, pula, firma, senta, casa; na volta: recolhe, navega, encosta, solta, levanta, volta, sobe). Ele e o pescador do barco são dois bonecos; a troca acontece com os dois na mesma pose (`bordo.casa`). Barco novo precisa de `bordo` em `BARCOS` (onde ele pisa, onde senta, tamanho e peso). Ilha nova precisa de `R.chaoAPe.vaga` com `lado` e `porta`, e água funda no caminho de `tracaRota()`. A ilha é preparada em pedaços por `prontaIlha()` e `aqueceIlha()` enquanto ele pesca, para não travar na chegada.
 
-**Vaga (`vaga.js`):** a luz é pintada na água por `vagaLuz` (`comum.js`), usada em `mar.js` e `costa.js`, com uma cortina clara por cima. Lugar e giro vêm de `R.chaoAPe.vaga` e o tamanho vem do barco em uso. `bordo.lado` diz para onde a proa fica (1 mar, -1 areia). Ilha nova precisa deixar a água livre em volta da vaga e um vão na corda do cais.
+**Braços no barco (`proporcao.mjs`):** na montagem, os braços e o lugar da vara do pescador do barco são refeitos com as medidas do pescador de terra. Se o jogo mudar esse trecho, a montagem para e avisa. `abreVara` (`barco.js`) abre a vara para o lado quando ela vai para trás.
+
+**Vaga (`vaga.js`), a marca padrão de todo ponto no mar com missão ou parada:** a luz é pintada na água por `vagaLuz` (`comum.js`), usada em `mar.js` e `costa.js`, com uma cortina clara por cima. Lugar e giro vêm de `R.chaoAPe.vaga` e o tamanho vem do barco em uso. `bordo.lado` diz para onde a proa fica (1 mar, -1 areia). Ilha nova precisa deixar a água livre em volta da vaga e um vão na corda do cais.
 
 **Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Eles voltam para a praia quando ele desce do barco de novo.
 

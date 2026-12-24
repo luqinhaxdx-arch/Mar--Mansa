@@ -59,12 +59,21 @@ function trocaBarco(i) {
 const IGUALA = { sobe: .15, frente: .17 };
 function mesmoCorpo() { const o = barco.boat.getObjectByName("fisher-head")?.parent; if (o && o.scale.x < .99) o.scale.setScalar(1), o.position.x += IGUALA.frente; } // um passo à frente, para o chapéu não encostar na cabine
 function igualaCorpo() { const c = barco.boat.getObjectByName("fisher-head"); if (c) c.position.y += IGUALA.sobe; } // o jogo repõe a cabeça a cada quadro
+// quando a vara vai para trás (lançamento, espera em pé), braços e vara abrem para o lado direito dele e passam longe do rosto e da aba.
+// O jogo refaz a pose a cada quadro: soltaVara devolve a pose dele antes da conta, abreVara abre depois e leva a ponta (e a linha) junto
+const ABRE = { junta: null, vara: null, q1: new J.Group().quaternion, q2: new J.Group().quaternion, antes: new J.Matrix4(), de: .95, ate: 1.5, gira: .46, tomba: .22, aba: .46 };
+function soltaVara() { if (ABRE.junta) ABRE.junta.quaternion.copy(ABRE.q1), ABRE.vara.quaternion.copy(ABRE.q2), ABRE.junta = null; }
+function abreVara(ponta) {
+	const v = barco.varaDele, j = v.parent?.parent; if (!j || v.parent !== barco.boat.getObjectByName("fisher-forearm")?.parent) return; const w = suave(ABRE.de, ABRE.ate, j.rotation.z + v.rotation.z); if (w <= 0) return;
+	ABRE.junta = j, ABRE.vara = v, ABRE.q1.copy(j.quaternion), ABRE.q2.copy(v.quaternion), v.updateWorldMatrix(true, false), ABRE.antes.copy(v.matrixWorld).invert();
+	j.rotation.y -= ABRE.gira * w, j.rotation.x += ABRE.tomba * w, v.rotation.x += ABRE.aba * w, v.updateWorldMatrix(true, false), ponta.applyMatrix4(ABRE.antes).applyMatrix4(v.matrixWorld);
+}
 // no modelo do jogo a manga e a calça têm dois tons que se cruzam e a emenda saía rasgada: aqui viram um tom só, e a camisa entra na calça
 function limpaCostura() {
 	const s = barco.boat.getObjectByName("fisher-head"), o = s?.parent; if (!o) return; const tom = (c, i) => [Math.atan2(c.getY(i), c.getX(i)), Math.atan2(c.getZ(i), c.getX(i))], mesmo = (a, b) => abs(a[0] - b[0]) < .06 && abs(a[1] - b[1]) < .06, luz_ = (c, i) => Math.hypot(c.getX(i), c.getY(i), c.getZ(i)), pinta = (c, de, ate, m) => { const l = luz_(m, 0), q = [m.getX(0) / l, m.getY(0) / l, m.getZ(0) / l], L_ = luz_(c, de); for (let i = de; i < ate; i++) { const v = l * luz_(c, i) / L_; c.setXYZ(i, q[0] * v, q[1] * v, q[2] * v); } c.needsUpdate = true; };
 	const br = o.getObjectByName("fisher-shoulder")?.children[0], an = o.getObjectByName("fisher-forearm")?.children[0]; if (br && an) { const c = an.geometry.attributes.color, base = br.geometry.attributes.color, manga = tom(c, 150); if (abs(manga[0] - tom(base, 0)[0]) < .3) { let n = 150; while (n < c.count && mesmo(tom(c, n), manga)) n++; if (n < 230) pinta(c, 150, n, base); } }
 	const corpo_ = o.children.find((q) => q.isMesh); if (!corpo_) return; const { position: p, color: c } = corpo_.geometry.attributes, calca = tom(c, 0); for (const ini of [208, 774]) if (c.count > 2000 && !mesmo(tom(c, ini), calca) || c.count > 2000) { let n = ini; while (n < ini + 58 && c.getX(n) < c.getZ(n)) n++; pinta(c, ini, n, c); }
-	for (let i = 1132; i < min(1426, c.count); i++) if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
+	const camisa = c.count > 2000 ? 1132 : 0; for (let i = camisa; i < min(camisa + 294, c.count); i++) /* no Farol e na Chalana as pernas são outra peça e a camisa vem primeiro */ if (c.getX(i) > c.getZ(i) * 4 && p.getY(i) < .5) { const f = entre(1, .86, suave(.5, .4, p.getY(i))); p.setX(i, p.getX(i) * f), p.setZ(i, p.getZ(i) * f); } p.needsUpdate = true;
 }
 // meia largura do casco por comprimento e altura, tirada do desenho: a água usa para não aparecer dentro do barco
 function medeCasco() {
