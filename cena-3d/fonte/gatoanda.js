@@ -10,11 +10,11 @@ const Quat = J.grupo().quaternion.constructor, EIXO_X = V3(1, 0, 0), EIXO_Y = V3
 Object.assign(gato, { v: 0, w: 0, vq: 0, gq: .87, fase: 0, mov: 0, corre: 0, em: null, pulo: null, dobra: 0, alt: mola(), inc: mola(), flex: mola(), pesc: mola(), avanca: mola(), rabo: Array.from({ length: 8 }, () => [mola(), mola()]), orelhas: mola(), foco: V3(), visto: 0 });
 
 // ---------- onde é o chão embaixo de cada pata: piso e tapetes, ou a almofada do móvel em que ele está
-const chaoDoGato = (x, z, em = gato.em) => em ? em.alto(x, z) : lar.regiao.chaoAPe.mapa.sobreEm(x, z);
+const chaoDoGato = (x, z, em = gato.em) => em ? em.alto(x, z) : lar.aqui.chaoAPe.mapa.sobreEm(x, z);
 const praFora = (x, z, g) => [sin(g) * z + cos(g) * x, cos(g) * z - sin(g) * x]; // do corpo dele para a casa
 const praDentro = (p) => { const G = gato, dx = p.x - G.x, dz = p.z - G.z, s = sin(G.giro), c = cos(G.giro); return V3(dx * c - dz * s, p.y - G.y, dx * s + dz * c); };
 // onde a pata descansa, com o corpo num lugar e numa direção; andando, elas pisam quase em linha, como gato
-function casaDaPata(p, x, z, g) { const G = gato, e = entre(1, .66, G.mov * (1 - abs(limita(G.w, 1)) * .6)), b = G.dobra * (p.frente ? .5 : -.5), [ax, az] = praFora(p.casa.x * e, p.casa.z, g + b); return [x + ax, z + az, g + b]; }
+function casaDaPata(p, x, z, g) { const G = gato, e = entre(1, .66, G.mov * (1 - abs(limita(G.w, 1)) * .6)), b = G.dobra * (p.frente ? .5 : -.5), [ax, az] = praFora(p.casa.x * e + p.s * desvioDaPata(p, 0), p.casa.z + desvioDaPata(p, 1), g + b); return [x + ax, z + az, g + b]; }
 function plantaPatas() { for (const p of PATAS) { const [x, z, g] = casaDaPata(p, gato.x, gato.z, gato.giro); Object.assign(p, { x, z, g, y: chaoDoGato(x, z), pisa: true, u: 0, inc: 0, teta: 0, preso: 0 }); } }
 
 // ---------- passada: anda (uma pata de cada vez), trota (em diagonal) e corre (as de trás juntas, depois as da frente)
@@ -22,7 +22,7 @@ const largura = (v) => v < .42 ? entre(.13, .25, v / .42) : v < .98 ? entre(.25,
 function mexePatas(dt) {
 	const G = gato, v = abs(G.v), r = G.corre = suave(1.15, 1.85, v), t = suave(.5, .85, v) * (1 - r), gira = abs(G.w) * .13, vale = Math.hypot(v, gira);
 	let longe = 0; for (const p of PATAS) { const [x, z] = casaDaPata(p, G.x, G.z, G.giro); longe = max(longe, Math.hypot(p.x - x, p.z - z)); }
-	const quer = vale > .03 || longe > .022 && PATAS.some((p) => p.pisa) || PATAS.some((p) => !p.pisa), f = quer ? max(1.5, vale / largura(max(v, gira * .8))) : 0, dura = entre(entre(.63, .5, t), .33, r); G.fase = roda(G.fase + f * dt, 1);
+	const jeito_ = !!G.jq || !emPe(), quer = vale > .03 || longe > .022 && PATAS.some((p) => p.pisa) || PATAS.some((p) => !p.pisa), f = quer ? max(jeito_ ? 2.3 : 1.5, vale / largura(max(v, gira * .8))) : 0, dura = entre(entre(.63, .5, t), .33, r); G.fase = roda(G.fase + f * dt, 1);
 	G.mov += ((vale > .03 ? 1 : 0) - G.mov) * (1 - exp(-dt * 7)); const vez = [0, entre(entre(.25, .5, t), .5, r), entre(.5, .11, r), entre(entre(.75, 1, t), .62, r)], vx = sin(G.giro) * G.v, vz = cos(G.giro) * G.v;
 	PATAS.forEach((p, i) => {
 		const q = roda(G.fase - vez[i], 1), apoio = q < dura, fora = casaDaPata(p, G.x, G.z, G.giro), erro = Math.hypot(p.x - fora[0], p.z - fora[1]);
@@ -43,12 +43,12 @@ function mexePatas(dt) {
 // ---------- coluna: bacia, lombo, peito, pescoço e cabeça. flex > 0 junta as patas (costas em arco), < 0 estica
 const matGato = Object.fromEntries(NOMES_OSSO.map((o) => [o, new J.Matrix4()])), juntaOsso = (o) => { const q = gato.o[o], pai = OSSOS[o][0]; q.updateMatrix(); return pai ? matGato[o].multiplyMatrices(matGato[pai], q.matrix) : matGato[o].copy(q.matrix); };
 function poeCorpo(c, t, dt) {
-	const G = gato, o = G.o, r = sin(t * 1.9) * (1 - .7 * G.mov); G.dobra += (limita(G.w * entre(.3, .2, G.corre), .75) - G.dobra) * (1 - exp(-dt * 8)); const b = G.dobra;
+	const G = gato, o = G.o, r = sin(t * entre(1.9, 1.15, G.sono)) * (1 - .7 * G.mov) * (1 + 1.3 * G.sono); G.dobra += (limita(G.w * entre(.3, .2, G.corre), .75) - G.dobra) * (1 - exp(-dt * 8)); const b = G.dobra + (c.curva || 0);
 	o.quadril.position.copy(o.quadril.casa), giraOsso("quadril", c.inc - c.flex * .75, -b / 2 + c.bacia, c.rola + (c.rebola || 0)), giraOsso("lombo", c.flex * .75 + .012 * r, b * .5 - c.bacia * .5, -c.rola * .3), giraOsso("peito", c.flex * .55, b * .5 - c.bacia * .5 + c.peito, -c.rola * .3 - (c.rebola || 0) * .8);
 	o.peito.scale.set(1 + .012 * r, 1 + .016 * r, 1), o.pescoco.scale.set(1 / o.peito.scale.x, 1 / o.peito.scale.y, 1); juntaOsso("quadril"), juntaOsso("lombo"), juntaOsso("peito");
 	const q = matGato.quadril.elements, p = matGato.peito.elements, dy = .21 + c.alt - (q[13] + p[13]) / 2, dz = -.05 + (c.avanca || 0) - (q[14] + p[14]) / 2, dx = -(q[12] + p[12]) / 2; o.quadril.position.x += dx, o.quadril.position.y += dy, o.quadril.position.z += dz; for (const n_ of ["quadril", "lombo", "peito"]) { const e = matGato[n_].elements; e[12] += dx, e[13] += dy, e[14] += dz; } o.quadril.updateMatrix();
 	// a cabeça fica firme enquanto o corpo balança, e vira antes dele
-	const tronco = c.inc + c.flex * .55, y_ = G.olha - b * .1 + limita(G.w * .13, .5) - c.peito - c.bacia * .0; giraOsso("pescoco", c.pesc - tronco * .5 - .02 * r - G.sobe * .4, y_ * .45, -c.rola * .3), giraOsso("cabeca", -c.pesc * .85 - tronco * .45 - G.sobe * .6 + c.aceno + (c.queixo || 0), y_ * .55, G.olha * -.08 - c.rola * .3 + (1 - G.mov) * .03 * sin(t * .43));
+	const tronco = c.inc + c.flex * .55, y_ = G.olha + (c.cabecaY || 0) - G.dobra * .1 + limita(G.w * .13, .5) - c.peito - c.bacia * .0; giraOsso("pescoco", c.pesc - tronco * .5 - .02 * r - G.sobe * .4, y_ * .45, -c.rola * .3), giraOsso("cabeca", -c.pesc * .85 - tronco * .45 - G.sobe * .6 + c.aceno + (c.queixo || 0), y_ * .55, G.olha * -.08 - c.rola * .3 + (c.tomba || 0) + (1 - G.mov) * .03 * sin(t * .43) * (1 - G.j.enrola)); G.o.lingua.scale.setScalar(max(.01, G.lingua)), G.o.lingua.position.copy(G.o.lingua.casa).add(V3(0, -.004 * G.lingua, .016 * G.lingua)), G.o.lingua.rotation.x = -.5 * G.lingua;
 }
 // ---------- pernas: do ombro ou da bacia até a pata, dobrando cotovelo e joelho para o lado certo
 const qa = new Quat(), va = V3(), vb = V3(), gastaRot = (m) => new Quat().setFromRotationMatrix(m);
@@ -59,18 +59,18 @@ function dobra2(p, P, Qp, T, dica) { // devolve o giro das duas primeiras peças
 function poePernas() {
 	const G = gato, o = G.o;
 	for (const p of PATAS) {
-		const pai = p.frente ? "peito" : "quadril", Qp = gastaRot(matGato[pai]), raizOsso = o[p.ossos[0]], F = praDentro(p), am = p.frente && p.pisa ? G.amassa * max(0, sin(lar.tGato * 5.2 + (p.s > 0 ? 0 : PI))) : 0, yaw = volteia(p.g - G.giro), Qf = quatDe(yaw, p.inc + .7 * am), dedo = V3(F.x, F.y + .024 * am, F.z).add(V3(0, .004, p.dedo.z - p.casa.z).applyAxisAngle(EIXO_Y, yaw)), pulso = p.casa.clone().sub(p.dedo).applyQuaternion(Qf).add(dedo);
+		const pai = p.frente ? "peito" : "quadril", Qp = gastaRot(matGato[pai]), raizOsso = o[p.ossos[0]], F = praDentro(p), so_ = pesoSolto(), am = p.frente && p.pisa ? G.amassa * max(0, sin(lar.tGato * 5.2 + (p.s > 0 ? 0 : PI))) : 0, solta = so_ ? pataSolta(p) : null, banho = pataDoBanho(p, F), yaw = entre(volteia(p.g - G.giro), solta ? solta[1] : 0, so_) * (1 - banho), Qf = quatDe(yaw, entre(p.inc, 0, so_) + .7 * am - 1.15 * banho), dedo = (solta && F.lerp(solta[0], so_), V3(F.x, F.y + .024 * am, F.z)).add(V3(0, .004, p.dedo.z - p.casa.z).applyAxisAngle(EIXO_Y, yaw)), pulso = p.casa.clone().sub(p.dedo).applyQuaternion(Qf).add(dedo);
 		raizOsso.position.copy(raizOsso.casa); if (p.frente) { const f = limita((F.z - p.casa.z) * .24, .026); raizOsso.position.z += f, raizOsso.position.y += (p.pisa ? .006 : -.004) * G.mov + max(-.02, min(.016, (F.y + G.alt.x) * -.2)); } // o ombro desliza com o passo
 		const P = raizOsso.position.clone().applyMatrix4(matGato[pai]);
 		if (p.frente) { const [q1, q2] = dobra2(p, P, Qp, pulso, V3(p.s * .22, 0, -1)); raizOsso.quaternion.copy(qa.copy(Qp).invert().multiply(q1)), o[p.ossos[1]].quaternion.copy(qa.copy(q1).invert().multiply(q2)), o[p.ossos[2]].quaternion.copy(qa.copy(q2).invert().multiply(Qf)); }
-		else { let te = p.teta, Qm, jarrete; for (let i = 0; i < 9; i++) { Qm = quatDe(yaw, te), jarrete = pulso.clone().sub(p.meta.clone().applyQuaternion(Qm)); if (jarrete.distanceTo(P) >= (p.L1 + p.L2) * .87) break; te += .1; } p.te = p.te === undefined ? te : p.te + (te - p.te) * .45; Qm = quatDe(yaw, p.te), jarrete = pulso.clone().sub(p.meta.clone().applyQuaternion(Qm)); // a coxa não dobra tanto que entre na barriga
+		else { const dt_ = min(1, G.j.senta + so_), junta_ = entre(.87, .3, dt_); let te = entre(p.teta, JEITOS.senta.te, dt_), Qm, jarrete; for (let i = 0; i < 9; i++) { Qm = quatDe(yaw, te), jarrete = pulso.clone().sub(p.meta.clone().applyQuaternion(Qm)); if (jarrete.distanceTo(P) >= (p.L1 + p.L2) * junta_) break; te += .1; } p.te = p.te === undefined ? te : p.te + (te - p.te) * .45; Qm = quatDe(yaw, p.te), jarrete = pulso.clone().sub(p.meta.clone().applyQuaternion(Qm)); // a coxa não dobra tanto que entre na barriga
 			const [q1, q2] = dobra2(p, P, Qp, jarrete, V3(p.s * .3, .1, 1)); raizOsso.quaternion.copy(qa.copy(Qp).invert().multiply(q1)), o[p.ossos[1]].quaternion.copy(qa.copy(q1).invert().multiply(q2)), o[p.ossos[2]].quaternion.copy(qa.copy(q2).invert().multiply(Qm)), o[p.ossos[3]].quaternion.copy(qa.copy(Qm).invert().multiply(Qf)); }
 	}
 }
 // ---------- rabo com molejo: cada pedaço vai atrás do anterior. Em pé quando passeia, esticado para trás quando corre ou voa
 function mexeRabo(t, dt, c) {
 	const G = gato, voo = G.pulo?.fase === "voa" ? 1 : 0, r = max(G.corre, voo * .85), a = G.agacha || 0;
-	G.rabo.forEach(([x, l], i) => { const e = i / 7, solto = 1 - r; const X = entre(entre(.05 * sin(t * .8 - i * .5) * e, i ? -.03 : .12, max(G.mov * .8, G.mimo)), i ? -.19 : -.78, r) - a * (i ? .16 : .8) - (c.inc || 0) * (i ? 0 : .6) - G.alt.v * .16 * e, Z = (.05 + .025 * i) * sin(t * (1.25 + G.mov) - i * .55) * solto * (1 + a) * (1 - .6 * G.mimo) + .05 * G.nasCostas * sin(t * 34) * e - G.w * .055 * (.3 + e) + a * .1 * sin(t * 9 - i * .7) * e; molaVai(x, X, entre(3.6, 2.1, e), .52, dt), molaVai(l, Z, entre(3.4, 1.7, e), .42, dt); G.o["rabo" + i].rotation.set(x.x, -l.x * r * .9, l.x * entre(1, .5, r)); });
+	G.rabo.forEach(([x, l], i) => { const e = i / 7, solto = 1 - r; const X = entre(entre(.05 * sin(t * .8 - i * .5) * e, i ? -.03 : .12, max(G.mov * .8, G.mimo)), i ? -.19 : -.78, r) - a * (i ? .16 : .8) - (c.inc || 0) * (i ? 0 : .6) - G.alt.v * .16 * e, Z = (.05 + .025 * i) * sin(t * (1.25 + G.mov) - i * .55) * solto * (1 + a) * (1 - .6 * G.mimo) + .05 * G.nasCostas * sin(t * 34) * e - G.w * .055 * (.3 + e) + a * .1 * sin(t * 9 - i * .7) * e; molaVai(x, X, entre(3.6, 2.1, e), .52, dt), molaVai(l, Z, entre(3.4, 1.7, e), .42, dt); G.o["rabo" + i].rotation.set(x.x, -l.x * r * .9, l.x * entre(1, .5, r)); }); raboNoChao(t);
 }
 
 // ======================================================== pulo: mira, abaixa e rebola, dispara com as de trás, voa e amortece com as da frente
@@ -103,12 +103,14 @@ function mexePulo(t, dt) {
 }
 
 // ---------- móveis onde ele sobe: de onde pula, onde pousa e para que lado. A altura das almofadas sai do próprio desenho
-const POLEIROS = [
+const POLEIROS = [ // o do porão muda de lugar quando o aquário aumenta (montaPorao)
 	{ nome: "sofá", x: -3.72, z: 3.36, giro: 0, de: [-3.72, 2.7] }, { nome: "sofá", x: -3.08, z: 3.36, giro: 0, de: [-3.08, 2.7] },
-	{ nome: "poltrona", x: -5.3, z: 1.61, giro: PI / 2 + .25 + PI, de: [-4.56, 1.42] }, { nome: "cama", x: -4.74, z: -3.3, giro: -PI / 2, de: [-3.72, -3.12] }
+	{ nome: "poltrona", x: -5.3, z: 1.61, giro: PI / 2 + .25 + PI, de: [-4.56, 1.42] }, { nome: "cama", x: -4.74, z: -3.3, giro: -PI / 2, de: [-3.72, -3.12] },
+	{ nome: "sofá do porão", onde: "porao", x: 0, z: 0, giro: -PI / 2, de: [0, 0] }
 ];
-function* medePoleiros(P, I) {
+function* medePoleiros(P, I, onde) {
 	for (const L of POLEIROS) {
+		if (L.onde !== onde) continue;
 		const N_ = 25, c = .05, a = (N_ - 1) / 2 * c, x0 = L.x - a, z0 = L.z - a, H = new Float32Array(N_ * N_), teto = 1.05; let y0 = 0;
 		for (let t = 0; t < I.length; t += 3) { const [p, q, r] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3]; if (max(P[p], P[q], P[r]) < x0 || min(P[p], P[q], P[r]) > x0 + 2 * a || max(P[p + 2], P[q + 2], P[r + 2]) < z0 || min(P[p + 2], P[q + 2], P[r + 2]) > z0 + 2 * a || min(P[p + 1], P[q + 1], P[r + 1]) > teto) continue;
 			const ux = P[q] - P[p], uz = P[q + 2] - P[p + 2], vx = P[r] - P[p], vz = P[r + 2] - P[p + 2], det = ux * vz - uz * vx; if (abs(det) < 1e-9) continue; const i0 = max(0, Math.ceil((min(P[p], P[q], P[r]) - x0) / c)), i1 = min(N_ - 1, floor((max(P[p], P[q], P[r]) - x0) / c)), j0 = max(0, Math.ceil((min(P[p + 2], P[q + 2], P[r + 2]) - z0) / c)), j1 = min(N_ - 1, floor((max(P[p + 2], P[q + 2], P[r + 2]) - z0) / c));
@@ -120,7 +122,7 @@ function* medePoleiros(P, I) {
 // ---------- por onde passar: o mapa de andar da casa, com a folga do corpo dele
 const trilhaGato = { D: null };
 function folgaDaCasa() {
-	const M = lar.regiao.chaoAPe.mapa; if (trilhaGato.D) return trilhaGato; const { nx, nz } = M, D = new Float32Array(nx * nz).fill(9), fora = (i, j) => i < 2 || j < 2 || i >= nx - 2 || j >= nz - 2;
+	const M = lar.aqui.chaoAPe.mapa; if (trilhaGato.M === M) return trilhaGato; const { nx, nz } = M, D = new Float32Array(nx * nz).fill(9), fora = (i, j) => i < 2 || j < 2 || i >= nx - 2 || j >= nz - 2;
 	for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const q = i * nz + j; if (fora(i, j) || M.tipo[q] & 1 || M.sobre[q] > .07) D[q] = 0; }
 	for (const s of [1, -1]) for (let a = 1; a < nx - 1; a++) for (let b = 1; b < nz - 1; b++) { const i = s > 0 ? a : nx - 1 - a, j = s > 0 ? b : nz - 1 - b, q = i * nz + j; D[q] = min(D[q], D[q - s] + .1, D[q - s * nz] + .1, D[q - s * nz - s] + .1414, D[q - s * nz + s] + .1414); } return Object.assign(trilhaGato, { D, M });
 }
@@ -134,22 +136,27 @@ function caminhoDoGato(de, ate) {
 }
 
 // ---------- a cabecinha dele: uma fila de coisas para fazer. Cada uma acaba e chama a próxima
-const vontades = ["passeia", "sobe", "corre", "passeia", "brinca", "sobe", "trota"]; let vez_gato = 0;
+const vontades = ["passeia", "senta", "sobe", "corre", "banho", "passeia", "cochila", "brinca", "sobe", "trota"], vontadesDoPorao = ["peixes", "passeia", "sobe", "peixes", "trota", "banho", "brinca", "cochila"]; let vez_gato = 0;
 const sorteia = (a, b) => a + (b - a) * Math.random();
-function lugarLivre(perto, longe) { const G = gato, { M } = folgaDaCasa(); for (let i = 0; i < 60; i++) { const x = sorteia(M.x0, M.x0 + M.nx * CELULA), z = sorteia(M.z0, M.z0 + M.nz * CELULA), d = Math.hypot(x - G.x, z - G.z); if (d > perto && d < longe && folgaEm(x, z) > .3 && Math.hypot(x - aPe.x, z - aPe.z) > .8) return [x, z]; } return null; }
-const poleiroLivre = () => { const l = POLEIROS.filter((L) => L.alto && L !== gato.ultimo && Math.hypot(aPe.x - L.x, aPe.z - L.z) > .95 && !(rotina.sono && L.nome === "cama")); return l[floor(Math.random() * l.length)]; };
+function lugarNoVidro() { const T = PORAO.tanque; for (let i = 0; i < 30; i++) { const a = Math.random() * 2 * PI, s = sin(a), c = cos(a); let r = .5; while (ateOVidro(s * r, c * r) < .46) r += .05; const x = s * r, z = c * r; if (folgaEm(x, z) > .26 && Math.hypot(x - aPe.x, z - aPe.z) > .8) return [x, z]; } return null; }
+function lugarLivre(perto, longe, folga_ = .3) { const G = gato, { M } = folgaDaCasa(); for (let i = 0; i < 60; i++) { const x = sorteia(M.x0, M.x0 + M.nx * CELULA), z = sorteia(M.z0, M.z0 + M.nz * CELULA), d = Math.hypot(x - G.x, z - G.z); if (d > perto && d < longe && folgaEm(x, z) > folga_ && Math.hypot(x - aPe.x, z - aPe.z) > .8) return [x, z]; } return null; }
+const poleiroLivre = () => { const l = POLEIROS.filter((L) => L.alto && L.onde === (lar.porao ? "porao" : undefined) && L !== gato.ultimo && Math.hypot(aPe.x - L.x, aPe.z - L.z) > .95 && !(rotina.sono && L.nome === "cama")); return l[floor(Math.random() * l.length)]; };
 function novaVontade() {
-	const G = gato, F = G.fila, vai_ = (p, v) => p && F.push({ vai: p, v }), P = PASSO_GATO, descansa = () => F.push({ espera: G.vendo ? sorteia(.8, 1.8) : sorteia(2, 5.5) }); if (G.em) return F.push({ desce: 1 });
-	const q = vontades[vez_gato++ % vontades.length]; if (q === "passeia") vai_(lugarLivre(1, 4.5), P.anda), descansa(); else if (q === "trota") vai_(lugarLivre(1.5, 7), P.trota), descansa(); else if (q === "corre") { for (let i = 0; i < 3; i++) vai_(lugarLivre(1.8, 8), P.corre); descansa(); }
-	else if (q === "brinca") F.push({ salto: 1 }), descansa(); else { const L = poleiroLivre(); if (L) G.ultimo = L, vai_(L.de, Math.random() < .5 ? P.anda : P.trota), F.push({ sobe: L }, { vira: L.giro + PI }, { espera: G.vendo ? 2.5 : sorteia(5, 11) }); }
+	const G = gato, F = G.fila, vai_ = (p, v) => p && F.push({ vai: p, v }), P = PASSO_GATO, noite = tempo.escuro > .5, jeito_ = (n_, a, b) => F.push({ jeito: n_, por: sorteia(a, b) }), descansa = () => Math.random() < .5 ? jeito_("senta", 3, 7) : F.push({ espera: sorteia(1.5, 4) });
+	const banho_ = () => { jeito_("senta", 1.2, 2), F.push({ jeito: "lambe", por: LIMPEZA * floor(sorteia(1, 3.99)) - .1 }), jeito_("senta", 1, 3); }, cochila = () => { jeito_("deita", 2.5, 5), jeito_("enrola", noite ? 50 : 22, noite ? 120 : 50), jeito_("deita", .6, 1.6), F.push({ jeito: "estica", por: 2.3 }); }; if (G.em) return F.push({ desce: 1 });
+	const L_ = lar.porao ? vontadesDoPorao : vontades, q = L_[vez_gato++ % L_.length]; if (q === "passeia") vai_(lugarLivre(1, 4.5), P.anda), descansa(); else if (q === "trota") vai_(lugarLivre(1.5, 7), P.trota), descansa(); else if (q === "corre") { for (let i = 0; i < 3; i++) vai_(lugarLivre(1.8, 8), P.corre); descansa(); }
+	else if (q === "brinca") F.push({ salto: 1 }), descansa(); else if (q === "senta") jeito_("senta", 5, 10); else if (q === "banho") vai_(lugarLivre(.6, 3), P.anda), banho_();
+	else if (q === "cochila") vai_(lugarLivre(.6, 5, .5), P.anda), cochila(); else if (q === "peixes") { const S = lugarNoVidro(); if (S) vai_(S, P.anda), F.push({ vira: Math.atan2(-S[0], -S[1]) }, { jeito: "senta", por: sorteia(12, 24), peixes: 1 }); }
+	 else { const L = poleiroLivre(); if (L) G.ultimo = L, vai_(L.de, Math.random() < .5 ? P.anda : P.trota), F.push({ sobe: L }, { vira: L.giro + PI }), Math.random() < (noite ? .85 : .55) ? cochila() : Math.random() < .5 ? banho_() : jeito_("senta", 5, 11); }
 }
 function pensa(dt) {
-	const G = gato, F = G.fila ||= [{ espera: 3 }], dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz); G.vq = 0; { const C = noCarinho(); if (C) { G.gq = C.giroGato; return; } } if (G.pulo) { G.gq = G.pulo.giro; return; }
+	const G = gato, F = G.fila ||= [{ espera: 3 }], dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz); G.vq = 0; { const C = noCarinho(); if (C) { G.gq = noChao() ? G.giro : C.giroGato; if (!noChao()) G.jq = null; return; } } if (G.pulo) { G.gq = G.pulo.giro; return; }
 	const anda_ = Math.hypot(aPe.vx, aPe.vz), vem = anda_ > .3 && -(aPe.vx * dx + aPe.vz * dz) / (anda_ * d + 1e-6) > .6; // o pescador está vindo para cima dele
-	if (G.em && d < 1 && (aPe.senta || rotina.sono) && !F[0]?.desce) F.length = 0, F.push({ desce: 1, pressa: 1 }); // o pescador vai sentar ali: ele cede o lugar
-	 else if (!G.em && (d < .42 || aPe.corre > .5 && d < .75) && vem && !(F[0]?.foge)) { const l = []; for (let i = 0; i < 16; i++) { const a = i * PI / 8, x = G.x + sin(a) * .9, z = G.z + cos(a) * .9; folgaEm(x, z) > .25 && l.push([Math.hypot(x - aPe.x - aPe.vx * .5, z - aPe.z - aPe.vz * .5), x, z]); } l.sort((a, b) => b[0] - a[0]); if (l[0]) F.length = 0, F.push({ vai: [l[0][1], l[0][2]], v: PASSO_GATO.trota, foge: 1 }, { espera: 1.6 }); }
-	if (!F.length) novaVontade(); const A = F[0]; if (!A) return; A.t = (A.t || 0) + dt; const fim = () => { F.shift(); };
-	if (A.espera) { if (d < 1.4 && anda_ < .3 && !G.em) A.t -= dt * .6; /* com o pescador do lado ele demora mais para ir */ if (A.t > A.espera) fim(); G.gq = G.giro; }
+	if (G.em && d < 1 && (aPe.senta || rotina.sono) && !F[0]?.desce) F.length = 0, F.push({ desce: 1, pressa: 1 }), G.pressa_ = true; // o pescador vai sentar ali: ele cede o lugar
+	 else if (!G.em && !dormindo() && (d < .42 || aPe.corre > .5 && d < .75) && vem && !(F[0]?.foge)) { const l = []; for (let i = 0; i < 16; i++) { const a = i * PI / 8, x = G.x + sin(a) * .9, z = G.z + cos(a) * .9; folgaEm(x, z) > .25 && l.push([Math.hypot(x - aPe.x - aPe.vx * .5, z - aPe.z - aPe.vz * .5), x, z]); } l.sort((a, b) => b[0] - a[0]); if (l[0]) F.length = 0, F.push({ vai: [l[0][1], l[0][2]], v: PASSO_GATO.trota, foge: 1 }, { espera: 1.6 }), G.pressa_ = true; }
+	if (!F.length) novaVontade(); const A = F[0]; if (!A) return; if (!A.jeito && !(A.espera && G.jq)) { G.jq = null; if (!emPe()) { G.gq = G.giro; return; } } A.t = (A.t || 0) + dt; const fim = () => { F.shift(); };
+	if (A.jeito) { G.jq = A.jeito, G.gq = G.giro; if (G.ju[A.jeito] < 1) A.t = 0; if (A.t > A.por) fim(); }
+	else if (A.espera) { if (d < 1.4 && anda_ < .3 && !G.em) A.t -= dt * .6; /* com o pescador do lado ele demora mais para ir */ if (A.t > A.espera) fim(); G.gq = G.giro; }
 	else if (A.vira !== undefined) { G.gq = A.vira; if (abs(volteia(A.vira - G.giro)) < .08 || A.t > 4) fim(); }
 	else if (A.sobe) { const L = A.sobe; if (Math.hypot(aPe.x - L.x, aPe.z - L.z) < .8 || Math.hypot(G.x - L.de[0], G.z - L.de[1]) > .3) return F.length = 0; fim(); comecaPulo(V3(L.x, L.y, L.z), L, Math.atan2(L.x - G.x, L.z - G.z)); }
 	else if (A.desce) { const L = G.em, pressa = A.pressa; fim(); if (!L) return; let [x, z] = L.de; if (Math.hypot(aPe.x - x, aPe.z - z) < .5) { const s = [-.5, .5, -.75, .75, -.95, .95].map((e) => [x + cos(L.giro) * e, z - sin(L.giro) * e]).filter(([a, b]) => folgaEm(a, b) > .2 && Math.hypot(aPe.x - a, aPe.z - b) > .5); if (!s.length) return F.push({ espera: .6 }); [x, z] = s[0]; } comecaPulo(V3(x, chaoDoGato(x, z, null), z), null, Math.atan2(x - G.x, z - G.z)); G.pulo.pressa = pressa; }
@@ -169,20 +176,20 @@ function deslocaGato(dt) {
 
 // ---------- rosto: pisca, mexe a orelha e acompanha o pescador com a cabeça quando está parado
 function mexeRostoGato(t, dt) {
-	const G = gato, o = G.o, dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz), a = volteia(Math.atan2(dx, dz) - G.giro), livre = !G.pulo && abs(G.v) < .1, olha_ = livre && d < 3.4 && abs(a) < 1.7 ? limita(a, entre(.85, .5, G.mimo)) * (1 - .5 * G.encosta) : 0, sobe = G.pulo ? G.sobeQuer || 0 : livre && (olha_ || abs(a) < .1) ? .22 * suave(3.4, 1, d) - G.y * .25 : 0;
+	const G = gato, o = G.o, dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz), a = volteia(Math.atan2(dx, dz) - G.giro), livre = !G.pulo && abs(G.v) < .1, quieto = (1 - G.j.enrola) * (1 - G.j.lambe) * (1 - G.j.estica), peixe = G.fila?.[0]?.peixes && G.j.senta > .5, olha_ = peixe ? .55 * sin(t * .37) + .2 * sin(t * .9) : livre && d < 3.4 && abs(a) < 1.7 ? limita(a, entre(.85, .5, G.mimo)) * (1 - .5 * G.encosta) * quieto : 0, sobe = peixe ? .3 + .1 * sin(t * .53) : G.pulo ? G.sobeQuer || 0 : livre && (olha_ || abs(a) < .1) ? .22 * suave(3.4, 1, d) * quieto - G.y * .25 * quieto : 0;
 	sentindoCarinho(t, dt); G.olha += (olha_ - G.olha) * (1 - exp(-dt * 3.2)), G.sobe = (G.sobe || 0) + (sobe - (G.sobe || 0)) * (1 - exp(-dt * (G.pulo ? 9 : 3))); G.pisca -= dt, G.pisca < -.17 && (G.pisca = 2.2 + 3 * Math.random()), G.orelha -= dt, G.orelha < -.26 && (G.orelha = 3 + 5 * Math.random(), G.qual = Math.random() < .5 ? "E" : "D");
 	const tras = molaVai(G.orelhas, max(G.corre * .8, G.pulo?.fase === "voa" ? .7 : 0), 3, .8, dt); for (const [l, s] of [["E", 1], ["D", -1]]) { const q = G.qual === l && G.orelha < 0 ? sin(-G.orelha / .26 * PI) : 0; giraOsso("orelha" + l, -.12 * q - .5 * tras, s * (.5 * q + .45 * tras), -s * (.1 * q + .16 * tras)); }
-	uOlhoGato.value.x = max(G.pisca < 0 ? sin(-G.pisca / .17 * PI) : 0, suave(.4, .75, G.mimo)), uOlhoGato.value.z = limita(G.olha * .9 + G.w * .12, 1), uOlhoGato.value.y += (max(G.pulo ? 1 : 0, entre(.7, 1, uLar.uAcesa.value)) - uOlhoGato.value.y) * min(1, dt * 6 + (dt ? 0 : 1)); // no escuro e na hora do pulo a pupila cresce
+	uOlhoGato.value.x = max(G.pisca < 0 ? sin(-G.pisca / .17 * PI) : 0, suave(.4, .75, G.mimo), suave(.25, .6, G.j.enrola), suave(.45, .8, G.j.estica), suave(.4, .8, G.j.lambe), G.j.deita > .9 && G.jq === "enrola" ? suave(0, .1, G.ju.enrola) : 0), uOlhoGato.value.z = limita(G.olha * .9 + G.w * .12, 1), uOlhoGato.value.y += (max(G.pulo ? 1 : 0, entre(.7, 1, uLar.uAcesa.value)) - uOlhoGato.value.y) * min(1, dt * 6 + (dt ? 0 : 1)); // no escuro e na hora do pulo a pupila cresce
 }
 function poseDoGato(t, dt) { // junta tudo: passada ou pulo, molejo do corpo, coluna, pernas e rabo
 	const G = gato; lar.tGato = t; let c = G.pulo ? mexePulo(t, dt) : null; if (!c) { c = mexePatas(dt); G.pousou > 0 && (G.pousou -= dt); G.agacha = 0; const h = PATAS.reduce((s, p) => s + chaoDoGato(p.x, p.z), 0) / 4; G.y += (h - G.y) * (1 - exp(-dt * 14)); }
-	if (G.mimo > .01) c.inc += .1 * G.nasCostas - .035 * G.encosta * (1 - G.nasCostas), c.alt += .004 * G.encosta + .006 * G.nasCostas, c.pesc -= .1 * G.encosta * (1 - G.nasCostas), c.queixo = -.12 * G.encosta * (1 - G.nasCostas), c.rola += .025 * sin(t * 2.6) * G.amassa;
-	const f = c.freq || (G.pousou > 0 ? 3.8 : 9), am = G.pousou > 0 || G.pulo?.bateu ? .62 : .9; for (const n_ of ["alt", "inc", "flex", "pesc", "avanca"]) c[n_] = molaVai(G[n_], c[n_] || 0, f, am, dt); c.alt = max(-.1, c.alt); mexeRostoGato(t, dt), poeCorpo(c, t, dt), poePernas(), mexeRabo(t, dt, c); G.raiz.position.set(G.x, G.y, G.z), G.raiz.rotation.y = G.giro;
+	if (G.mimo > .01) c.inc += .1 * G.nasCostas - .035 * G.encosta * (1 - G.nasCostas), c.alt += .004 * G.encosta + .006 * G.nasCostas, c.pesc -= .1 * G.encosta * (1 - G.nasCostas), c.queixo = -.12 * G.encosta * (1 - G.nasCostas), c.rola += .025 * sin(t * 2.6) * G.amassa; mexeJeito(dt), somaJeito(c, t);
+	const f = c.freq || (G.pousou > 0 ? 3.8 : 9), am = G.pousou > 0 || G.pulo?.bateu ? .62 : .9; for (const n_ of ["alt", "inc", "flex", "pesc", "avanca"]) c[n_] = molaVai(G[n_], c[n_] || 0, f, am, dt); c.alt = max(c.fundo ?? -.1, c.alt); mexeRostoGato(t, dt), poeCorpo(c, t, dt), poePernas(), mexeRabo(t, dt, c); G.raiz.position.set(G.x, G.y, G.z), G.raiz.rotation.y = G.giro;
 }
 // ---------- a cada quadro: decide, anda, faz a pose e só refaz a pele se estiver na frente da câmera
 function mexeGato(t, dt) {
-	const G = gato; if (!gatoNaCena()) return; if (!G.plantou) G.plantou = true, plantaPatas(), G.y = chaoDoGato(G.x, G.z), G.foco.set(G.x, G.y, G.z); const n_ = max(1, Math.ceil(min(dt, .1) / .017)), h = min(dt, .1) / n_;
+	const G = gato; if (!gatoNaCena()) return gatoAtrasado(dt); if (!G.plantou) G.plantou = true, plantaPatas(), G.y = chaoDoGato(G.x, G.z), G.foco.set(G.x, G.y, G.z); const n_ = max(1, Math.ceil(min(dt, .1) / .017)), h = min(dt, .1) / n_;
 	for (let i = 0; i < n_; i++) dt && (pensa(h), deslocaGato(h)), poseDoGato(t - (n_ - 1 - i) * h, h);
 	const dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz) || 1, r = .34; if (d < r && !G.em && !G.pulo && aPe.y < .4 && !aPe.senta) { if (G.v < .1) aPe.x += dx / d * (r - d), aPe.z += dz / d * (r - d); else { const f = (r - d) * (1 - exp(-dt * 9)); G.x -= dx / d * f, G.z -= dz / d * f; } }
-	G.foco.lerp(V3(G.x, G.y, G.z), dt ? 1 - exp(-dt * 6) : 1); const p = V3(G.x, G.y + .25, G.z).applyMatrix4(lar.regiao.modelo.matrixWorld), f = camera.getWorldDirection(V3()); p.sub(camera.position); const l = p.length(); if (!G.vestido || l < 3 || p.dot(f) > l * .4) vesteGato(), G.vestido = true;
+	G.foco.lerp(V3(G.x, G.y, G.z), dt ? 1 - exp(-dt * 6) : 1); const p = V3(G.x, G.y + .25, G.z).applyMatrix4(lar.aqui.modelo.matrixWorld), f = camera.getWorldDirection(V3()); p.sub(camera.position); const l = p.length(); if (!G.vestido || l < 3 || p.dot(f) > l * .4) vesteGato(), G.vestido = true;
 }

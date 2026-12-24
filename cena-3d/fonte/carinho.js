@@ -12,9 +12,10 @@ function lugarDoCarinho() {
 }
 function fazCarinho() {
 	const G = gato, S = lugarDoCarinho(); if (!S) return recado("Aqui não dá para se abaixar perto dele"); const a = Math.atan2(S.x - G.x, S.z - G.z), giros = [1, -1].map((s) => a + s * (G.em ? .85 : 1.3)).sort((p, q) => abs(volteia(p - G.giro)) - abs(volteia(q - G.giro)));
-	if (vara.estado === "segura") muda("guarda"); rotina.A = { faz: "carinho", mao: 1, t: 0, fase: "vai", f: 0, S, giroGato: giros[0], lado: Math.sign(volteia(giros[0] - a)), el: aPe.el, em: V3(G.x, G.y, G.z), h: 0, w: 0, anda: andaNoCarinho, pose: poseNoCarinho }, corpo.gesto = null, G.fila = [];
+	if (noChao()) giros[0] = G.giro; if (vara.estado === "segura") muda("guarda"); rotina.A = { faz: "carinho", mao: 1, t: 0, fase: "vai", f: 0, S, giroGato: giros[0], lado: Math.sign(volteia(giros[0] - a)), el: aPe.el, em: V3(G.x, G.y, G.z), h: 0, w: 0, anda: andaNoCarinho, pose: poseNoCarinho }, corpo.gesto = null, G.fila = [];
 }
-const paraCarinho = () => { const A = noCarinho(); if (!A) return; if (A.fase === "vai") rotina.A = null, gato.fila = [{ espera: 2 }]; else if (A.fase !== "sobe") A.fase = "sobe", A.f = 0, A.w0 = A.w, gato.vendo = false; };
+const depoisDoCarinho = () => noChao() ? [{ jeito: gato.jq, por: 14 }, { jeito: "deita", por: 1 }, { jeito: "estica", por: 2.3 }] : [{ espera: 2.5 }]; // deitado, ele continua deitado
+const paraCarinho = () => { const A = noCarinho(); if (!A) return; if (A.fase === "vai") rotina.A = null, gato.fila = depoisDoCarinho(); else if (A.fase !== "sobe") A.fase = "sobe", A.f = 0, A.w0 = A.w, gato.vendo = false; };
 function andaNoCarinho(c, dt) { // no lugar do andar
 	const A = rotina.A, G = gato, S = A.S, x = S.x - aPe.x, z = S.z - aPe.z, d = Math.hypot(x, z), forca = Math.hypot(c.x, c.y), alvo_ = Math.atan2(G.x - aPe.x, G.z - aPe.z), vira = (v) => { aPe.giro = volteia(aPe.giro + limita(volteia(alvo_ - aPe.giro) * (1 - exp(-dt * v)), dt * 8)); }; aPe.querPular = 0; A.f += dt;
 	if (A.fase === "vai") {
@@ -23,7 +24,7 @@ function andaNoCarinho(c, dt) { // no lugar do andar
 		else { const v = min(1, .25 + d * 2.4) / d; caminha(x * v, z * v, false, dt); } return;
 	}
 	aPe.az = volteia(aPe.az + c.ox), caminha(0, 0, false, dt), vira(9); if (A.fase !== "sobe") aPe.el = G.elDele, G.az = volteia(G.az - c.ox), G.el = limita(G.el + c.oy - .535, .515) + .535; if (A.fase === "baixa" && A.f > CARINHO.desce) A.fase = "faz", A.f = 0;
-	if (A.fase === "faz" && forca > .5) paraCarinho(); if (A.fase === "sobe" && A.f > CARINHO.levanta) rotina.A = null, G.fila = [{ espera: 2.5 }];
+	if (A.fase === "faz" && forca > .5) paraCarinho(); if (A.fase === "sobe" && A.f > CARINHO.levanta) rotina.A = null, G.fila = depoisDoCarinho();
 }
 const pontoDoGato = (i) => { const [o, x, y, z] = LINHA_CARINHO[i], c = OSSOS[o][1]; return V3(x - c[0], y - c[1] + CARINHO.palma, z - c[2]).applyMatrix4(matGato[o]); };
 function noLugarDaMao(h) { // h: 0 = testa, 5 = fim das costas. Devolve o ponto nas medidas da casa
@@ -47,5 +48,5 @@ function ajoelha(B_, w) {
 // o que o gatinho sente: fecha os olhos, sobe a cabeça para a mão, levanta o quadril quando ela passa, rabo em pé e "amassa pãozinho"
 function sentindoCarinho(t, dt) {
 	const G = gato, A = noCarinho(), on = A && (A.fase === "faz" || A.fase === "baixa" && A.f > .5), l = (v) => 1 - exp(-dt * v); G.mimo += ((on ? 1 : 0) - G.mimo) * l(on ? 2.2 : 1.3), G.encosta += ((on ? A.encosta || 0 : 0) - G.encosta) * l(8);
-	G.nasCostas += ((on ? (A.encosta || 0) * suave(2.6, 4.8, A.onde || 0) : 0) - G.nasCostas) * l(7), G.amassa += ((on && !G.em && A.h > CARINHO.volta * 2.5 || on && G.em && A.h > CARINHO.volta * 1.4 ? 1 : 0) - G.amassa) * l(2);
+	G.nasCostas += ((on ? (A.encosta || 0) * suave(2.6, 4.8, A.onde || 0) : 0) - G.nasCostas) * l(7), G.amassa += ((on && !G.em && A.h > CARINHO.volta * 2.5 || on && G.em && A.h > CARINHO.volta * 1.4 ? 1 - G.j.deita : 0) - G.amassa) * l(2);
 }

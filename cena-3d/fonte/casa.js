@@ -4,7 +4,7 @@
 // Parede, chão e teto levam m.com({ vento: 1 }): são sólidos, nunca somem, e a câmera não passa por eles (solidos()). O resto se desmancha perto da câmera.
 const LAR = {
 	alto: 3.75, rodape: .2, meio: [6.5, 4.9], porta: [0, 4.9], porao: [.97, -4.87], chega: [0, 2.3, PI], // porao: a porta que desce; meio: do centro até as paredes de fora
-	cam: { dist: 7.8, alvo: 2.5, el: .3, folga: .18, perto: 1.9, fov: [48, 65] }, // folga: distância da parede; perto: o mínimo até ele, subindo se faltar chão
+	cam: { dist: 7.8, alvo: 2.5, el: .3, folga: .18, fov: [52, 58] }, // folga: distância da parede; fov: a lente, um pouco mais aberta quando falta espaço
 	comodos: {
 		sala: { nome: "Sala", caixa: [-6.5, 1.86, -.32, 4.9], cor: "#f5e4c0", luz: [-2.7, 2.95, 2.2] },
 		cozinha: { nome: "Cozinha", caixa: [2.02, 6.5, -.82, 4.9], cor: "#f3dc9c", luz: [4.1, 2.95, 2.4] },
@@ -23,22 +23,26 @@ const ALTOS = [[-6.34, -5.26, -.32, .1], [3.99, 4.81, -.82, -.03], [5.3, 6.4, -.
 Object.assign(LAR, { divisas: DIVISAS, altos: ALTOS });
 // dentro: ele está na casa ou no porão; porao: só no porão. planta e aqui são as medidas e o cenário onde ele está agora; regiao, cena e coisas são sempre os da casa
 const lar = { dentro: false, porao: false, troca: false, pronto: false, obra: null, ilha: null, cena: new J.Scene(), regiao: null, comodo: "sala", planta: LAR, aqui: null };
-const uLar = { uAcesa: { value: 0 }, uDia: { value: 1 }, uCorDia: { value: V3(1, 1, 1) }, uSolLar: { value: V3() }, uFora: { value: V3() }, uVista: { value: null }, uOlho: { value: Array.from({ length: 6 }, () => V3()) }, uTvTela: { value: null }, uTv: { value: V3() }, uCorTv: { value: V3() }, uQuadro: { value: null }, uPonteiros: { value: V3() } }; // uFora: neblina, clarão do raio e tempestade do lado de fora
+const PAREDES = Object.values(DIVISAS), uCorte = { value: Array(PAREDES.length * 2).fill(0) }; // de cada parede de dentro: quanto sumiu; e de que lado está a câmera (o que passa de 1 é quanto some também o que está encostado do lado dele)
+const uLar = { uCorte, uAcesa: { value: 0 }, uDia: { value: 1 }, uCorDia: { value: V3(1, 1, 1) }, uSolLar: { value: V3() }, uFora: { value: V3() }, uVista: { value: null }, uOlho: { value: Array.from({ length: 6 }, () => V3()) }, uTvTela: { value: null }, uTv: { value: V3() }, uCorTv: { value: V3() }, uQuadro: { value: null }, uPonteiros: { value: V3() } }; // uFora: neblina, clarão do raio e tempestade do lado de fora
 const comodoEm = (x, z) => { let bom, md = 1e9; for (const [n_, { caixa: [a, b, c, d] }] of Object.entries(lar.planta.comodos)) { const q = max(a - x, x - b, 0) + max(c - z, z - d, 0); if (q < md) md = q, bom = n_; } return bom; };
 
 // ---------- luz de dentro: claridade que entra por cada janela, sol no chão e, no escuro, as lâmpadas
 const v3 = (l) => `vec3(${l.map(n).join()})`, v4 = (l) => `vec4(${l.map(n).join()})`;
 const peleLar = material(`attribute vec3 aMais; varying vec3 vP,vL,vN,vCor,vM; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vL=position; vN=mat3(modelMatrix)*normal; vCor=color; vM=aMais; gl_Position=projectionMatrix*viewMatrix*p; }`, GLSL_SOMBRA + `
-	varying vec3 vP,vL,vN,vCor,vM; uniform float uAcesa,uDia; uniform sampler2D uVista,uTvTela,uQuadro; uniform vec3 uOlho[6],uTv,uCorTv,uPonteiros; uniform vec3 uFora,uCorDia,uSolLar,uLuz,uDono,uCorAgua;
+	varying vec3 vP,vL,vN,vCor,vM; uniform float uAcesa,uDia; uniform sampler2D uVista,uTvTela,uQuadro; uniform vec3 uOlho[6],uTv,uCorTv,uPonteiros; uniform vec3 uFora,uCorDia,uSolLar,uLuz,uDono,uCorAgua; uniform vec2 uCorte[${PAREDES.length}];
 	float noComodo(vec3 p,vec4 c,float sobra){ vec2 d=max(max(c.xz-p.xz,p.xz-c.yw),0.); return 1.-smoothstep(0.,sobra,length(d)); }
 	// pingos no vidro: os miúdos ficam parados, os grandes escorrem; cada um entorta a paisagem
 	vec3 pingos(vec2 u){ vec2 desv=vec2(0.); float luz=0.; for(int k=0;k<3;k++){ float fk=float(k); vec2 g=u*(k==0?vec2(17.,17.):k==1?vec2(9.,5.):vec2(6.,3.2))+fk*3.7; float col=floor(g.x), v=k==0?0.:.12+.5*sorte(vec2(col,fk+3.)); g.y+=uT*v+5.*sorte(vec2(col,fk+9.)); vec2 id=floor(g), f=fract(g)-.5; float s=sorte(id+fk*7.); if(s>uChuva*(k==0?.75:.6)) continue;
 		vec2 p=f-(vec2(sorte(id+4.),sorte(id+9.))-.5)*.5; p.y*=k==0?1.:.55; float r=length(p), a=(k==0?.12:.17)*(.6+.6*s), m=smoothstep(a,a*.55,r); if(k>0){ float ra=smoothstep(.05,.0,abs(p.x))*step(0.,p.y)*smoothstep(.45,.0,p.y); m=max(m,ra*.35); } desv+=p/a*m*.05; luz+=m*(.08+.3*smoothstep(a*.7,0.,length(p-vec2(-.3,.35)*a))); } return vec3(desv,luz); }
 	void main(){
 		float dist=length(vP-uCam), pt=sorte(floor(gl_FragCoord.xy)*.017);
+		if(uPasso<.5||uPasso>1.5){ // parede de dentro na frente dele: some do rodapé para cima, junto com o que está encostado nela do lado da câmera
+			vec3 q=(vP-vec3(0.,3.,0.))/${n(ESCALA)}; ${PAREDES.map(([eixo, meio, a, b], i) => `{ float m=${eixo === "x" ? "q.z" : "q.x"}-(${n(meio)}), u=${eixo === "x" ? "q.x" : "q.z"}, f=uCorte[${i}].x; if(u>${n(a - .12)}&&u<${n(b + .12)}&&abs(m)<${n(meio === -.9 ? .97 : .85)}){ if(vM.y>.5){ if(abs(m)<.2&&q.y>.21&&q.y<3.6&&abs(u)<${n((eixo === "x" ? LAR.meio[0] : LAR.meio[1]) - .1)}&&pt<max(f,1.-smoothstep(.5,1.3,dist))) discard; } else if(q.y>.045&&pt<f*(m*uCorte[${i}].y>-.02?1.:abs(uCorte[${i}].y)-1.)) discard; } }`).join("\n\t\t\t")}
+		}
 		if(vM.y<.5&&(uPasso<.5||uPasso>1.5)){ // móvel colado na câmera, ou entre ela e ele, abre um buraco
 			if(pt>smoothstep(.75,1.5,dist)) discard;
-			vec3 e=uDono-uCam, r=vP-uCam; float L=length(e), t=dot(r,e)/L; if(t<L-.9&&pt>max(.1*smoothstep(1.6,2.8,dist),smoothstep(.8,1.5,length(r-e*t/L)))) discard;
+			vec3 e=uDono-uCam, r=vP-uCam; float L=length(e), t=dot(r,e)/L; if(t>0.&&t<L-.9&&pt>max(.1*smoothstep(1.6,2.8,dist),smoothstep(.8,1.5,length(r-e*t/L)))) discard;
 		}
 		vec3 N=normalize(vN), V=normalize(uCam-vP); { vec3 G=cross(dFdx(vP),dFdy(vP)); if(dot(G,V)<0.) G=-G; if(dot(N,G)<0.) N=-N; }
 		APOIO(N,vP)
@@ -85,6 +89,9 @@ function cascaDaCasa(m) {
 	face("quarto", "z", xq - e, 1, -Z, zt, quarto.cor, [vaoQ]), face("tv", "x", zt - e, 1, -X, xq, quarto.cor), face("esquerda", "z", -X, -1, -Z, zt, quarto.cor), face("fundo", "x", -Z, -1, -X - e, xq, quarto.cor);
 	face("banheiro", "z", xb + e, -1, -Z, zf, banheiro.cor, [vaoB]), face("fogao", "x", zf - e, 1, xb, X, banheiro.cor), face("direita", "z", X, 1, -Z, zf, banheiro.cor), face("fundo", "x", -Z, -1, xb, X + e, banheiro.cor);
 	{ const [c, w, h] = DIVISAS.passagem[4]; m.com({ vento: 1 }, () => { m.em(c, (h + H) / 2, zt, () => m.bloco(w + .02, H - h, .16, corredor.cor, .002, { q: 0 })), m.em(c, h + .02, zt, () => m.bloco(w + .02, .13, .24, TOM.madeiras[1], .03)); }); }
+	// miolo das paredes: tampa o rodapé, a faixa de cima e a ponta que encosta na parede de fora, para o corte ficar limpo quando a parede some
+	m.com({ vento: 1 }, () => PAREDES.forEach(([eixo, meio, a, b, vao]) => { const p = (u0, u1, y0, y1, c, e_ = .15) => u1 - u0 > .02 && m.em(...(eixo === "x" ? [(u0 + u1) / 2, (y0 + y1) / 2, meio] : [meio, (y0 + y1) / 2, (u0 + u1) / 2]), () => eixo === "x" ? m.bloco(u1 - u0, y1 - y0, e_, c, .002, { q: 0 }) : m.bloco(e_, y1 - y0, u1 - u0, c, .002, { q: 0 })), F = (eixo === "x" ? X : Z) - .1;
+		for (const [u, v] of vao ? [[a, vao[0] - vao[1] / 2], [vao[0] + vao[1] / 2, b]] : [[a, b]]) p(u, v, .02, .2, TOM.madeiras[2]); p(a, b, 3.605, 3.74, TOM.madeiras[2]); for (const [u, s] of [[a, 1], [b, -1]]) if (abs(u) < F && !(vao && abs(vao[0] - u) < vao[1] / 2 + .05)) { const N_ = [0, xb, zt, zf].reduce((m_, v) => abs(v - u) < abs(m_ - u) ? v : m_, 9) + s * .201; p(min(N_, N_ + s * .06), max(N_, N_ + s * .06), .2, 3.61, sala.cor); } if (a < -F) p(a, -F, .2, 3.61, sala.cor); if (b > F) p(F, b, .2, 3.61, sala.cor); }));
 	// azulejo até a metade no banheiro
 	for (const [id, eixo, p, f, a, b] of [["fogao", "x", zf - e, -1, xb + e, X], ["fundo", "x", -Z, 1, xb + e, X], ["direita", "z", X, -1, -Z, zf - e]]) m.com({ vento: 1 }, () => { for (let i = 0, N_ = Math.round((b - a) / .44), w = (b - a) / N_; i < N_; i++) for (let j = 0; j < 3; j++) m.em(...(eixo === "x" ? [a + w * (i + .5), .42 + j * .42, p + f * .012] : [p + f * .012, .42 + j * .42, a + w * (i + .5)]), () => m.bloco(...(eixo === "x" ? [w * .96, .4, .04] : [.04, .4, w * .96]), j === 2 ? "#79b4b8" : "#f4f1e6", .012, { q: .025 })); });
 	// chão: tábuas na parte seca, ladrilho na cozinha e no banheiro
@@ -107,14 +114,13 @@ function cascaDaCasa(m) {
 // ---------- monta tudo aos poucos; o mapa de andar é o mesmo da ilha, tirado das próprias peças
 function* montaLar() {
 	const G = J.grupo(lar.cena), casca = massa(23), dentro = massa(57); G.scale.setScalar(ESCALA), G.position.y = 3; cascaDaCasa(casca), yield; moveisDaCasa(dentro), yield; const coisas_ = coisasDaCasa(); yield;
-	const a = poe(casca.geo(), peleLar, 2, G), b = poe(dentro.geo(), peleLar, 2.1, G); a.layers.enable(3), b.layers.enable(3), b.layers.enable(5); if (!gato.pronto) yield* criaGato(); G.add(gato.raiz), gato.raiz.position.set(gato.x, gato.y, gato.z), gato.raiz.rotation.y = gato.giro, gato.raiz.visible = true; lar.cena.updateMatrixWorld(true);
+	const a = poe(casca.geo(), peleLar, 2, G), b = poe(dentro.geo(), peleLar, 2.1, G); a.layers.enable(3), b.layers.enable(3), b.layers.enable(5); if (!gato.pronto) yield* criaGato(); gato.onde === "casa" && G.add(gato.raiz), gato.raiz.position.set(gato.x, gato.y, gato.z), gato.raiz.rotation.y = gato.giro, gato.raiz.visible = true; lar.cena.updateMatrixWorld(true);
 	const terra = { chaoEm: () => 0, aguaEm: () => 20, areia: () => 0, naTrilha: () => 0, passo: .5 }, C = { terra, assentos: dentro.assentos, pecas: [[casca.P, casca.I], [dentro.P, dentro.I], ...coisas_], pisos: [], troncos: [], volumes: [], caixa: [-6.9, 6.9, -5.3, 5.3] };
-	lar.regiao = { nome: "Casa do pescador", modelo: G, chaoAPe: C, mato: [] }; C.mapa = yield* mapaDeAndar(lar.regiao); yield* medePoleiros(dentro.P, dentro.I); C.mapa.coberto.fill(1), C.pecas = [], C.pronta = true, lar.triangulos = (casca.I.length + dentro.I.length) / 3, lar.pronto = true;
+	lar.regiao = { nome: "Casa do pescador", modelo: G, chaoAPe: C, mato: [] }; C.mapa = yield* mapaDeAndar(lar.regiao); yield* medePoleiros(dentro.P, dentro.I, undefined); C.mapa.coberto.fill(1), C.pecas = [], C.pronta = true, lar.triangulos = (casca.I.length + dentro.I.length) / 3, lar.pronto = true;
 }
 const montaLarJa = () => { lar.obra ??= montaLar(); while (!lar.pronto && !lar.obra.next().done); };
 
-// ---------- câmera: um braço atrás dele que encolhe antes da parede, como nos jogos em terceira pessoa. Ela nunca sai da casa nem atravessa parede.
-// Onde falta chão, ela sobe e olha por cima do chapéu, com a lente mais aberta; se ele fica parado, ela procura sozinha um lado com espaço.
+// ---------- câmera. Primeiro, as contas de espaço livre, que as cenas com enquadramento próprio usam para escolher um lado aberto
 const solidos = () => lar.planta.solidos ??= [...Object.values(lar.planta.divisas).flatMap(([eixo, meio, a, b, vao]) => (vao ? [[a, vao[0] - vao[1] / 2], [vao[0] + vao[1] / 2, b]] : [[a, b]]).filter(([u, v]) => v - u > .03).map(([u, v]) => eixo === "x" ? [u, v, meio - .08, meio + .08] : [meio - .08, meio + .08, u, v])), ...lar.planta.altos];
 function raioNoLar(x, z, dx, dz, cheio, tudo = solidos()) { // quanto dá para andar em linha reta sem chegar perto de nada sólido
 	const f = lar.planta.cam.folga, [X, Z] = lar.planta.meio; let q = cheio; if (dx) q = min(q, ((dx > 0 ? X - f : f - X) - x) / dx); if (dz) q = min(q, ((dz > 0 ? Z - f : f - Z) - z) / dz);
@@ -125,26 +131,29 @@ function raioNoLar(x, z, dx, dz, cheio, tudo = solidos()) { // quanto dá para a
 	}
 	return max(0, q);
 }
-const presaNaParede = (x, z) => solidos().some(([a, b, c, d]) => max(a - x, x - b, c - z, z - d) < lar.planta.cam.folga);
 // olha também para os lados: encolhe aos poucos antes de uma quina, em vez de dar um tranco
 function chaoLivre(p, az, cheio) { let q = cheio; for (let i = -6; i <= 6; i++) { const a = az + i * .07; q = min(q, raioNoLar(p.x, p.z, sin(a), cos(a), cheio) + abs(i) * .9); } return q; }
 const livreNoLar = (p, az, el, cheio) => { const ce = cos(el); return chaoLivre(p, az, cheio * ce) / ce; };
 function ladoLivreNoLar(p, az, quer_) { let bom = az, m = 0; for (let i = 0; i < 36; i++) { const a = az + (i % 2 ? 1 : -1) * floor((i + 1) / 2) * .1, l = chaoLivre(p, a, quer_); if (l > m + .02) m = l, bom = a; if (l >= quer_ - .01) break; } return volteia(bom); }
-// quando a parede aperta, a câmera desliza para o lado mais aberto em vez de grudar nele; quem gira a câmera continua mandando
-function desvioLivre(p, az, agora) { let bom = 0, m = -9; for (let i = -6; i <= 6; i++) { const d = i * .15, v = chaoLivre(p, az + d, 3) - abs(d) * 1.5 - abs(d - agora) * .25; if (v > m) m = v, bom = d; } return bom; }
+// A câmera guarda o ângulo e a distância que quem joga escolheu. As paredes de dentro não empurram: a que fica na frente some (cortaParedes).
+// Só as paredes de fora, o chão e o teto seguram o braço. Como isso é uma caixa sem quinas para dentro, ele encolhe e estica sempre aos poucos, sem salto.
+function bracoNoLar(p, d, cheio, folga, macio = 0) { const { meio: [X, Z], alto } = lar.planta; let q = cheio; for (const [o, v, lo, hi] of [[p.x, d[0], folga - X, X - folga], [p.y, d[1], .3, alto - .14 - folga], [p.z, d[2], folga - Z, Z - folga + (d[2] > .1 && lar.planta.recuo ? lar.planta.recuo(p.x + d[0] / d[2] * (Z - p.z)) : 0)]]) { if (abs(v) < 1e-5) continue; const t = max(0, ((v > 0 ? hi : lo) - o) / v), k_ = macio * min(q, t), h = max(0, k_ - abs(q - t)); q = min(q, t) - (k_ ? h * h / (4 * k_) : 0); } return max(0, q); }
+function cortaParedes(c, p, dt) { // some a parede entre a câmera e ele, e também a que a câmera está para atravessar
+	PAREDES.forEach(([eixo, meio, a, b], i) => { const V = uCorte.value, [cu, cn, pu, pn] = eixo === "x" ? [c.x, c.z - meio, p.x, p.z - meio] : [c.z, c.x - meio, p.z, p.x - meio], entre_ = (u) => u > a - .7 && u < b + .7; let quer_ = 0, lado = Math.sign(V[i * 2 + 1]) || 1, junto = abs(V[i * 2 + 1]) - 1;
+		if (!lar.porao) quer_ = +(cn * pn < 0 && entre_(cu + (pu - cu) * cn / (cn - pn)) || abs(cn) < .32 && cu > a - .2 && cu < b + .2); if (quer_ && (abs(cn) > .3 || V[i * 2] < .05)) lado = Math.sign(cn) || 1;
+		const J_ = cn * pn < 0 && abs(pn) > 1.25 ? 1 : 0; junto = dt >= 1 || V[i * 2] < .05 ? J_ : max(0, limita(junto + limita(J_ - junto, 4 * dt), 1)); V[i * 2 + 1] = lado * (1 + junto); V[i * 2] = dt >= 1 ? quer_ : limita(V[i * 2] + (quer_ ? 6.5 : -3.6) * dt, 1); if (V[i * 2] < 0) V[i * 2] = 0; });
+}
 function cameraLar(dt) {
-	const L_ = lar.planta, C = L_.cam, p = aPe.pivo, ja = dt >= 1, vai_ = (v) => ja ? 1 : 1 - exp(-dt * v), naCama_ = !!aPe.senta?.A.cama && aPe.senta.fase !== "vai", retrato = $("rosto").hidden && $("roupas").hidden || aPe.ritmo > .2 ? naCama_ ? .62 : 0 : 1; aPe.retrato = entre(aPe.retrato || 0, retrato, vai_(naCama_ ? 2.2 : 7)); const alvoY = aPe.y + k(entre(C.alvo, 2.3, aPe.retrato)) - .3 * rotina.tomba, cheio = k(entre(C.dist, 4.3, aPe.retrato));
-	p.x = aPe.x, p.z = min(aPe.z - .3 * rotina.tomba, L_.meio[1] - .29), p.y = ja ? alvoY : entre(p.y, alvoY, vai_(aPe.ar ? 3.5 : 9));
-	if (!ja && aPe.ritmo < .2 && aPe.parado > 1 && !aPe.senta && !retrato && chaoLivre(p, aPe.az, 2) < 1.6) { const d = volteia(ladoLivreNoLar(p, aPe.az, 2.4) - aPe.az); aPe.az = volteia(aPe.az + limita(d * 3, 1.3) * dt); }
-	const quer_ = retrato || aPe.senta ? 0 : desvioLivre(p, aPe.az, aPe.lado), girou = ja ? 0 : volteia(aPe.az - aPe.azAntes); let anda_ = ja ? quer_ - aPe.lado : limita((quer_ - aPe.lado) * vai_(4), (1.3 + abs(girou) / max(dt, 1e-4) * .8) * dt); if (girou * (girou + anda_) < 0) anda_ = -girou * .7; // desliza sem disparar e nunca vira contra quem está girando
-	aPe.lado += anda_, aPe.azAntes = aPe.az; const az = aPe.az + aPe.lado, ce = cos(aPe.el), dx = sin(az), dz = cos(az), livre = chaoLivre(p, az, cheio * ce); if (ja || livre >= aPe.dist) aPe.dist = ja ? livre : entre(aPe.dist, livre, vai_(4));
-	else { const t = min(entre(aPe.dist, livre, vai_(16)), raioNoLar(p.x, p.z, dx, dz, cheio, [])); aPe.dist = presaNaParede(p.x + dx * t, p.z + dz * t) ? livre : t; } // encolhe depressa, sem tranco, mas nunca para dentro de uma parede
-	
-	const q = aPe.dist, sobe = max(sin(aPe.el) * (q / ce), Math.sqrt(max(0, C.perto ** 2 - q * q))); let teto = L_.alto - .32; const c = V3(p.x + dx * q, 0, p.z + dz * q);
-	for (const [eixo, meio, , , vao] of Object.values(L_.divisas)) if (vao) { const [u, v] = eixo === "x" ? [c.x, c.z] : [c.z, c.x]; if (abs(u - vao[0]) < vao[1] / 2 + .1) teto = min(teto, vao[2] - .25 + max(0, abs(v - meio) - .33) * 1.3); } // passa por baixo da verga
-	const y = max(.55, min(teto, p.y + sobe)); aPe.camY = ja ? y : min(teto, entre(aPe.camY, y, vai_(12))); if (L_.porCima) aPe.camY = max(aPe.camY, L_.porCima(c.x, c.z)); c.y = aPe.camY; // o aquário não segura a câmera: ela passa por cima dele
-	const aperto = 1 - suave(.5, 1.7, q), W = lar.aqui.modelo.matrixWorld, lado = $("roupas").hidden || innerWidth < 900 ? 0 : .5 * aPe.retrato, olho = V3(p.x - dx * .9 * aperto + dz * lado, p.y + k(.25) - .2 * aperto, p.z - dz * .9 * aperto - dx * lado).applyMatrix4(W); c.applyMatrix4(W); L_.filma?.(c, olho, W, dt);
-	camera.fov = entre(...C.fov, 1 - suave(1.2, 3.3, q)), camera.updateProjectionMatrix(), camera.position.copy(c), camera.lookAt(olho), camera.updateMatrixWorld(), U.uCam.value.copy(c), U.uDono.value.set(aPe.x, aPe.y + k(1.7), aPe.z).applyMatrix4(W);
+	const L_ = lar.planta, C = L_.cam, p = aPe.pivo, ja = dt >= 1, vai_ = (v) => ja ? 1 : 1 - exp(-dt * v), naCama_ = !!aPe.senta?.A.cama && aPe.senta.fase !== "vai", retrato = $("rosto").hidden && $("roupas").hidden || aPe.ritmo > .2 ? naCama_ ? .62 : 0 : 1; aPe.retrato = entre(aPe.retrato || 0, retrato, vai_(naCama_ ? 2.2 : 7)); const alvoY = aPe.y + k(entre(C.alvo, 2.3, aPe.retrato) + .25) - .3 * rotina.tomba, cheio = k(entre(C.dist, 4.3, aPe.retrato));
+	p.x = limita(aPe.x, L_.meio[0] - .29), p.z = limita(aPe.z - .3 * rotina.tomba, L_.meio[1] - .29), p.y = ja ? alvoY : entre(p.y, alvoY, vai_(aPe.ar ? 3.5 : 9)); aPe.lado = 0;
+	{ // andando de costas para uma parede de fora, a vista escorrega de leve para o lado que tem espaço; quem mexe na câmera manda, e parado ela não se move
+		const v = (a) => bracoNoLar(p, [sin(aPe.az + a), 0, cos(aPe.az + a)], 3, C.folga), aperto = 1 - suave(.8, 2.4, v(0)), quer_ = ja || aPe.parado < .6 || aPe.ritmo < .15 || retrato || aPe.senta ? 0 : aperto * limita((v(.5) - v(-.5)) * 3 + (aPe.foge || 0) * .4, 1) * .65; aPe.foge = ja ? 0 : entre(aPe.foge || 0, quer_, vai_(3)); aPe.az = volteia(aPe.az + aPe.foge * dt * (ja ? 0 : 1)); }
+	const ce = cos(aPe.el), d = [sin(aPe.az) * ce, sin(aPe.el), cos(aPe.az) * ce], livre = bracoNoLar(p, d, cheio, C.folga, .5); aPe.dist = min(bracoNoLar(p, d, cheio, .1), entre(aPe.dist, livre, vai_(livre < aPe.dist ? 20 : 4)));
+	const q = aPe.dist, c = V3(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q), lift = L_.porCima ? max(0, L_.porCima(c.x, c.z) - c.y) : 0; aPe.sobe = entre(aPe.sobe || 0, lift, vai_(9)); if (!L_.porCima) aPe.sobe = 0; c.y += aPe.sobe; // o aquário não segura a câmera: ela passa por cima dele
+	const W = lar.aqui.modelo.matrixWorld, f = max(0, 2 - q), lado = ($("roupas").hidden || innerWidth < 900 ? 0 : .5 * aPe.retrato) + .4 * (1 - suave(.7, 2.3, q)) * (1 - aPe.retrato), olho = V3(p.x - d[0] * f, p.y - d[1] * f, p.z - d[2] * f), lx = d[2] / ce * lado, lz = -d[0] / ce * lado; // perto demais, ela olha por cima do ombro dele
+	c.x += lx, c.z += lz, olho.x += lx, olho.z += lz; { const [X, Z] = L_.meio; c.x = limita(c.x, X - .1), c.z = max(.1 - Z, min(Z - .1 + (L_.recuo ? L_.recuo(c.x) : 0), c.z)); } cortaParedes(c, p, dt); { const l = Math.hypot(c.x - p.x, c.y - p.y, c.z - p.z), F = U.uFantasma; aPe.some_ = l < .8 || aPe.some_ && l < .98; F.value = ja ? +!aPe.some_ : max(0, limita(F.value + (aPe.some_ ? -7 : 5) * dt, 1)); } // colada nele, ele some de uma vez, sem ficar pela metade
+	 c.applyMatrix4(W), olho.applyMatrix4(W); L_.filma?.(c, olho, W, dt);
+	camera.fov = entre(...C.fov, 1 - suave(.6, 3, q)), camera.updateProjectionMatrix(), camera.position.copy(c), camera.lookAt(olho), camera.updateMatrixWorld(), U.uCam.value.copy(c), U.uDono.value.set(aPe.x, aPe.y + k(1.7), aPe.z).applyMatrix4(W);
 }
 function sombraDeDentro(C) { // a sombra dos móveis e dele, com a luz de sempre
 	const q = camSombra, l = U.uLuz.value; q.position.copy(l).multiplyScalar(26).add(V3(0, 3, 0)), q.lookAt(0, 3, 0), q.left = -15.8, q.right = 15.8, q.bottom = -12, q.top = 12, q.far = 60, q.updateProjectionMatrix(), q.updateMatrixWorld(); U.uMSombra.value.multiplyMatrices(q.projectionMatrix, q.matrixWorldInverse).premultiply(VIES);
@@ -172,7 +181,7 @@ function poeEle(R, x, z, giro) { // muda o pescador de cenário, em pé e parado
 	aPe.regiao = R, aPe.mapa = R.chaoAPe.mapa, R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true; Object.assign(aPe, { x, z, giro, vx: 0, vz: 0, ritmo: 0, corre: 0, vy: 0, prepara: 0, querPular: 0, ar: false, senta: null, hAntes: undefined, az: volteia(giro + PI), parado: 9 }); desvia(aPe.mapa), aPe.y = chaoDele(aPe.mapa), comecaSeco(), corpo.gesto = null, convida(null), mexeCorpo(U.uT.value, 0);
 }
 function entraNoLar(x = LAR.chega[0], z = LAR.chega[1], giro = LAR.chega[2]) { montaLarJa(), fechaCadeira(), arrumaCasa(), arrumaSala(), vara.estado !== "costas" && limpaMaos(), lar.ilha = aPe.regiao, lar.dentro = true, lar.aqui = lar.regiao, U.uAPe.value = 1, poeEle(lar.regiao, x, z, giro), cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02) || poeEle(lar.regiao, ...LAR.chega), aPe.el = LAR.cam.el, camera.near = .12, camera.far = 160, cameraLar(1), vista.nova = true, tv.L = [], arrumaConchas(), avisa(); }
-function saiDoLar() { fechaCadeira(), gato.vendo = false, gato.visto = 0; const R = lar.ilha, P = R.chaoAPe.porta; lar.dentro = false, tv.lendo = 0, mostraPrevisao(null), aPe.lado = 0, camera.near = .3, camera.far = 4000, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), poeEle(R, P.x, P.z, P.giro), voltaAchados(R), aPe.el = JEITO.cam.el, aPe.az = foraDaParede(P.giro + PI), cameraAPe(1), avisa(); }
+function saiDoLar() { fechaCadeira(), U.uFantasma.value = 1, gato.vendo = false, gato.visto = 0; const R = lar.ilha, P = R.chaoAPe.porta; lar.dentro = false, tv.lendo = 0, mostraPrevisao(null), aPe.lado = 0, camera.near = .3, camera.far = 4000, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), poeEle(R, P.x, P.z, P.giro), voltaAchados(R), aPe.el = JEITO.cam.el, aPe.az = foraDaParede(P.giro + PI), cameraAPe(1), avisa(); }
 // ao sair, a casa está logo atrás dele: a câmera começa de lado, no primeiro ângulo com espaço livre
 function foraDaParede(az) { const p = V3(aPe.x, aPe.y + k(JEITO.cam.alvo), aPe.z), cheio = k(JEITO.cam.dist); let bom = az, m = 0; for (const d of [0, .5, -.5, .8, -.8, 1.1, -1.1, 1.4, -1.4, 1.7, -1.7]) { const l = livreAte(p, az + d, JEITO.cam.el, cheio); if (l > m + .3) m = l, bom = az + d; } return volteia(bom); }
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));

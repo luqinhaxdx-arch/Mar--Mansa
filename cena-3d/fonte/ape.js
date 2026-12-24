@@ -65,7 +65,7 @@ function andar(t, dt, c) { aPe.az = volteia(aPe.az - c.ox), aPe.el = min(1.05, m
 	if (bordo.fase) mexeBordo(c, dt); else if (aPe.senta) mexeSenta(c, dt); else if (cata.A) catando(c, dt); else if (rotina.A) rotinando(c, dt); else if (varaOcupa()) pescando(c, dt); else {
 		const ve = aPe.az + aPe.lado, s = sin(ve), q = cos(ve), forca = Math.hypot(c.x, c.y); aPe.querPular = c.pula ? .14 : max(0, aPe.querPular - dt); caminha(-s * c.y + q * c.x, -q * c.y - s * c.x, c.corre, dt);
 		// sem mexer no mouse, a câmera vai voltando sozinha para trás dele
-		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * 1.15 * forca * dt);
+		if (aPe.parado > .9 && forca > .05) aPe.az = volteia(aPe.az + sin(volteia(aPe.giro + PI - aPe.az)) * (lar.dentro ? .5 * suave(.9, 2.2, aPe.parado) : 1.15) * forca * dt); // dentro de casa, bem de leve
 	}
 	if (!aPe.ligado) return; mexeCorpo(t, dt); if (dt && bordo.fase) convida(null), convidaVara(); else if (dt) { mexeCadeira(dt); const P = varaOcupa() || cata.A || rotina.A ? null : assentoPerto(), C = achadoPerto(); const Pt = [portaPerto(), tvPerto(), pontoPerto(), tanquePerto(), bauPerto(), pcPerto(), varasPerto(), estantePerto(), lagoPerto(), gatoPerto()].reduce((a, b) => !b || a && a.d <= b.d ? a : b, null); convida(noCarinho() ? gatoPerto() : rotina.sono ? PULAR : rotina.A ? null : C && (!P || C.d < k(1)) ? C : Pt && (!P || Pt.d < k(1.3)) ? Pt : P || Pt || barcoPerto() || podeGole()), olhaAgua(dt), convidaVara(); }
 }

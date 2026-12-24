@@ -12,7 +12,7 @@ const OSSOS = (() => {
 		["braco" + l]: ["peito", [s * .047, .19, .095]], ["antebraco" + l]: ["braco" + l, [s * .05, .118, .08]], ["mao" + l]: ["antebraco" + l, [s * .05, .042, .098]],
 		["coxa" + l]: ["quadril", [s * .052, .2, -.13]], ["canela" + l]: ["coxa" + l, [s * .062, .128, -.095]], ["jarrete" + l]: ["canela" + l, [s * .058, .08, -.168]], ["pe" + l]: ["jarrete" + l, [s * .058, .03, -.15]]
 	});
-	for (let i = 0; i < 8; i++) O["rabo" + i] = [i ? "rabo" + (i - 1) : "quadril", RABO[i]]; return O;
+	O.lingua = ["cabeca", [0, .3, .262]]; for (let i = 0; i < 8; i++) O["rabo" + i] = [i ? "rabo" + (i - 1) : "quadril", RABO[i]]; return O;
 })();
 const NOMES_OSSO = Object.keys(OSSOS);
 
@@ -103,7 +103,7 @@ vec3 olhoDeGato(vec2 u,vec3 lido,out float lustro){ float q=length(u), palpebra=
  float br=max(smoothstep(.235,.2,length((u-vec2(-.26,.36))*vec2(1.,.9))),smoothstep(.12,.09,length(u-vec2(.27,-.28)))*.85); c=mix(c,vec3(1.),br); lustro=1.; float fe=max(smoothstep(-.03,.03,palpebra),smoothstep(-.03,.03,baixo)); c=mix(c,${hex(TINTA_GATO.risco)}*.7,smoothstep(-.2,-.08,palpebra)); { float ux=abs(u.x), cv=abs(u.y+.34-.5*u.x*u.x)-.085*(1.-.55*ux*ux); lido=mix(lido,${hex(TINTA_GATO.risco)},smoothstep(.03,-.03,cv)*smoothstep(.9,.8,ux)*smoothstep(.75,.95,uOlhoGato.x)); } c=mix(c,lido,fe); lustro*=1.-fe; /* fechado: uma curvinha */ return c; }
 `;
 const peleGato = (() => {
-	const m = J.pele.material.clone(), f = J.pele.material.fragmentShader, corte = f.lastIndexOf("void main(){"), corpo_ = f.slice(corte + 12).replaceAll("vCor", "cr").replace("if(dot(N,V)<0.) N=-N;", ""); // malha fechada: virar a normal na beirada deixava risquinhos escuros
+	const m = J.pele.material.clone(), f = J.pele.material.fragmentShader, corte = f.lastIndexOf("void main(){"), corpo_ = f.slice(corte + 12).replaceAll("vCor", "cr").replace("if(dot(N,V)<0.) N=-N;", "").replace("uFantasma<1.&&", "false&&"); // malha fechada: virar a normal na beirada deixava risquinhos escuros
 	m.uniforms = { ...J.pele.material.uniforms, uOlhoGato };
 	m.vertexShader = J.pele.material.vertexShader.replace("void main(){", "attribute vec3 aRep,aRepN,aTipo; varying vec3 vR,vRn,vT; void main(){ vR=aRep; vRn=aRepN; vT=aTipo;");
 	m.fragmentShader = f.slice(0, corte) + `uniform vec3 uOlhoGato; varying vec3 vR,vRn,vT; ${GLSL_GATO} void main(){ float lu=0.; vec3 cr=vT.x<.5?pelo(vR,normalize(vRn),vT.y,vT.z):vT.x<1.5?olhoDeGato(vR.xy,${hex(TINTA_GATO.laranja)},lu):vCor;
@@ -118,7 +118,7 @@ function* criaGato() {
 	const { P, N, I } = yield* peleDoGato(), [O, F] = pesosDoGato(P, I); yield; const n0 = P.length / 3, R = [...P], RN = [...N], T = [], C = [], NN = [...N], Os = [...O], Fs = [...F], cab = NOMES_OSSO.indexOf("cabeca"), ra0 = NOMES_OSSO.indexOf("rabo0");
 	for (let i = 0; i < n0; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; let ra = -1, m = 9; if (y > .2 && (z < -.19 || y > .4 && z < -.12)) for (let j = 0; j < 8; j++) { const a = RABO[j], b = RABO[j + 1], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], t = max(0, min(1, ((x - a[0]) * d[0] + (y - a[1]) * d[1] + (z - a[2]) * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2))), q = Math.hypot(x - a[0] - d[0] * t, y - a[1] - d[1] * t, z - a[2] - d[2] * t); if (q < m) m = q, ra = (j + t) / 8; } if (m > .042) ra = -1;
 		const [u, v, w] = naOrelha(Math.sign(x) || 1, x, y, z), concha = y > .4 && abs(x) > .03 ? suave(1.1, .75, Math.hypot(u / .0265, (v - .037) / .036)) * suave(-.002, .004, w + 2.4 * u * u - .004) : 0; T.push(0, ra, concha), C.push(1, 1, 1); }
-	const junta = (Pn, Nn, Cn, In, tipo, Rn) => { const b = P.length / 3; for (let i = 0; i < Pn.length / 3; i++) P.push(...Pn.slice(i * 3, i * 3 + 3)), NN.push(...Nn.slice(i * 3, i * 3 + 3)), C.push(...Cn.slice(i * 3, i * 3 + 3)), R.push(...(Rn || Pn).slice(i * 3, i * 3 + 3)), RN.push(0, 1, 0), T.push(tipo, -1, 0), Os.push(cab, 0, 0, 0), Fs.push(1, 0, 0, 0); for (const q of In) I.push(b + q); };
+	const junta = (Pn, Nn, Cn, In, tipo, Rn, osso_ = cab) => { const b = P.length / 3; for (let i = 0; i < Pn.length / 3; i++) P.push(...Pn.slice(i * 3, i * 3 + 3)), NN.push(...Nn.slice(i * 3, i * 3 + 3)), C.push(...Cn.slice(i * 3, i * 3 + 3)), R.push(...(Rn || Pn).slice(i * 3, i * 3 + 3)), RN.push(0, 1, 0), T.push(tipo, -1, 0), Os.push(osso_, 0, 0, 0), Fs.push(1, 0, 0, 0); for (const q of In) I.push(b + q); };
 	for (const s of [-1, 1]) { // olho: calota grande, encaixada no rosto e virada como ele
 		const ex = s * .05, ey = CARA[1] - .002, z = frenteDoGato(ex, ey), e = .004, nx = -(frenteDoGato(ex + e, ey) - frenteDoGato(ex - e, ey)) / (2 * e) * .72, ny = -(frenteDoGato(ex, ey + e) - frenteDoGato(ex, ey - e)) / (2 * e) * .5, f = um([nx, ny, 1]), dx = um(cruz([0, 1, 0], f)), dy = cruz(f, dx), Pn = [], Nn = [], Rn = [], In = [], A = 14, L = 28, rx = .025, ry = .0285, rz = .0115;
 		for (let i = 0; i <= A; i++) for (let j = 0; j <= L; j++) { const q = i / A, a = j / L * 2 * PI, u = q * cos(a), v = q * sin(a), h = sqrt(max(0, 1 - q * q)), l = [u * rx, v * ry, h * rz - .0035], nn = um([u / rx, v / ry, h / rz]); Pn.push(...[0, 1, 2].map((k_) => [ex, ey, z][k_] + dx[k_] * l[0] + dy[k_] * l[1] + f[k_] * l[2])), Nn.push(...[0, 1, 2].map((k_) => dx[k_] * nn[0] + dy[k_] * nn[1] + f[k_] * nn[2])), Rn.push(u, v, s); if (i && j) { const b = i * (L + 1) + j; In.push(b - L - 2, b - 1, b, b - L - 2, b, b - L - 1); } }
@@ -127,7 +127,7 @@ function* criaGato() {
 	const m = massa(31), ny = CARA[1] - .0245, nz = frenteDoGato(0, ny), T_ = TINTA_GATO; m.em(0, ny, nz - .001, () => m.bola(.0125, .0085, .0075, T_.nariz, { n: 9, q: 0, onde: (d) => d[1] < 0 ? 1 - .28 * abs(d[0]) : 1.06 }));
 	const risco = (pts, r) => m.tubo(pts.map(([x, y]) => [x, y, frenteDoGato(x, y) + .0004]), r, T_.risco, 5, { q: 0 }); risco([[0, ny - .008], [0, ny - .013], [0, ny - .0185]], () => .0011); for (const s of [-1, 1]) risco(Array.from({ length: 8 }, (_, i) => { const u = i / 7; return [s * .0215 * u, ny - .0185 - .0062 * sin(u * PI * .82)]; }), (t) => .0012 - .0005 * t);
 	for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const y = CARA[1] - .037 - i * .0075, x = s * (.03 + .003 * (i % 2)), z = frenteDoGato(x, y) - .002, c = [.085, .092, .08][i], a = [.16, -.02, -.2][i]; m.tubo(Array.from({ length: 8 }, (_, j) => { const u = j / 7; return [x + s * c * u, y + c * (a * u - .22 * u * u), z - .034 * u * u + .008 * u]; }), (t) => .00125 * (1 - .82 * t), T_.bigode, 5, { q: 0 }); }
-	junta(m.P, m.N, m.C, m.I, 2);
+	junta(m.P, m.N, m.C, m.I, 2); { const l = massa(33), [, ly, lz] = OSSOS.lingua[1]; l.em(0, ly, lz, () => l.bola(.0085, .0035, .017, "#e8848c", { n: 9, q: 0 })); junta(l.P, l.N, l.C, l.I, 2, null, NOMES_OSSO.indexOf("lingua")); } // a linguinha fica guardada até ele se lamber
 	const G = gato, g = geometria(P, I, { normal: [NN, 3], color: [C, 3], aRep: [R, 3], aRepN: [RN, 3], aTipo: [T, 3] }); for (const a of ["position", "normal"]) g.attributes[a].setUsage?.(35048);
 	G.raiz = J.grupo(), G.raiz.visible = false; NOMES_OSSO.forEach((o) => { const [pai, p] = OSSOS[o], q = J.grupo(pai ? G.o[pai] : G.raiz), b = pai ? OSSOS[pai][1] : [0, 0, 0]; q.position.set(p[0] - b[0], p[1] - b[1], p[2] - b[2]), q.casa = q.position.clone(), G.o[o] = q; });
 	G.P0 = Float32Array.from(P), G.N0 = Float32Array.from(NN), G.O = Uint8Array.from(Os), G.F = Float32Array.from(Fs), G.M = new Float32Array(NOMES_OSSO.length * 12); G.malha = poe(g, peleGato, 5, G.raiz), G.malha.layers.enable(1), G.pronto = true;
@@ -145,12 +145,12 @@ function vesteGato() {
 const giraOsso = (o, x = 0, y = 0, z = 0) => gato.o[o].rotation.set(x, y, z);
 // ---------- a câmera do carinho (carinho.js): chega nos dois, e quem joga gira em volta com o mouse ou o analógico
 const VISTA_GATO = { dist: 1.85, alvo: .5, el: [.02, 1.05], perto: 1.5 };
-const gatoNaCena = () => lar.dentro && !lar.porao && gato.pronto && gato.raiz.visible;
+const gatoNaCena = () => lar.dentro && gato.pronto && gato.onde === (lar.porao ? "porao" : "casa");
 function gatoPerto() { // o convite: fazer carinho
 	const A = noCarinho(), G = gato; if (A) return A.fase === "faz" ? { gato: true, d: 0, txt: "Parar" } : null; if (!gatoNaCena() || G.pulo || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto()) return null; const dx = G.x - aPe.x, dz = G.z - aPe.z, d = Math.hypot(dx, dz);
 	return d < VISTA_GATO.perto && abs(volteia(Math.atan2(dx, dz) - aPe.giro)) < 1.3 ? { gato: true, d, txt: "Fazer carinho", marca: [G.x, G.y + .62, G.z] } : null;
 }
-LAR.filma = (c, olho, W, dt) => {
+const filmaGato = LAR.filma = (c, olho, W, dt) => {
 	const G = gato, V = VISTA_GATO, w_ = .42, o = V3(entre(G.foco.x, aPe.x, w_), G.foco.y, entre(G.foco.z, aPe.z, w_)); G.visto = dt >= 1 ? +G.vendo : G.visto + limita(+G.vendo - G.visto, dt * 1.7); const v = suave(0, 1, G.visto); if (!v) return;
 	const ce = cos(G.el), dx = sin(G.az), dz = cos(G.az), q = min(V.dist, raioNoLar(o.x, o.z, dx, dz, V.dist * ce) / ce), p = V3(o.x + dx * ce * q, o.y + V.alvo + sin(G.el) * q, o.z + dz * ce * q);
 	c.lerp(p.applyMatrix4(W), v), olho.lerp(V3(o.x, o.y + V.alvo, o.z).applyMatrix4(W), v);

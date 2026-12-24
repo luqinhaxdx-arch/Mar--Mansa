@@ -7,8 +7,9 @@ const camSombra = new J.OrthographicCamera(-6, 6, 6, -6, .1, 30);
 camSombra.layers.set(1);
 const VS_PELE = `uniform float uEspelho; varying vec3 vP,vN,vCor; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; vN=mat3(modelMatrix)*normal; vCor=color; p.y*=uEspelho; gl_Position=projectionMatrix*viewMatrix*p; }`;
 J.pele.material = material(VS_PELE, `
-	${GLSL_SOMBRA} uniform vec3 uLuz; uniform vec4 uAguaLuz; uniform float uMolhado; uniform mat4 uCabeca; varying vec3 vP,vN,vCor;
+	${GLSL_SOMBRA} uniform vec3 uLuz; uniform vec4 uAguaLuz; uniform float uMolhado; uniform mat4 uCabeca; uniform float uFantasma; varying vec3 vP,vN,vCor;
 	void main(){
+		if(uFantasma<1.&&sorte(floor(gl_FragCoord.xy)*.017)>=uFantasma) discard; // a câmera encostou nele: ele fica transparente
 		if(uEspelho<0.&&vP.y<.02) discard;
 		vec3 N=normalize(vN), V=normalize(uCam-vP); if(dot(N,V)<0.) N=-N;
 		vec4 s=uMSombra*vec4(vP+N*.035,1.); float so=sombraBarco(s.xyz,.0022), ao=oclusao();

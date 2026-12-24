@@ -15,7 +15,8 @@ function medePorao(nivel) {
 // distância até o vidro, por cima: negativa dentro da água
 const ateOVidro = (x, z) => { const { a, b, c } = PORAO.tanque; x = abs(x), z = abs(z); return max(x - a, z - b, (x + z - c) * .7071); };
 // a câmera pode ficar do outro lado do aquário e olhar através dele; em cima dele, ela sobe
-PORAO.porCima = (x, z) => { const d = ateOVidro(x, z) - .16; return d > 1 ? 0 : entre(PORAO.tanque.y1 + .42, .4, suave(0, 1, d)); };
+PORAO.recuo = (x) => 1.5 * (1 - suave(.2, .52, abs(x - PORAO.xs))); // o vão da escada também dá lugar para a câmera
+PORAO.porCima = (x, z) => { const d = ateOVidro(x, z) - .12; return d > 1.5 ? 0 : entre(PORAO.tanque.y1 + .78, .4, suave(0, 1.5, d)); };
 
 // ---------- luz do porão: lampiões, claridade da escada e a luz do aquário, que dança nas paredes
 const GLSL_TANQUE = `
@@ -32,7 +33,7 @@ const pelePorao = material(`attribute vec3 aMais; varying vec3 vP,vL,vN,vCor,vM;
 		float dist=length(vP-uCam), pt=sorte(floor(gl_FragCoord.xy)*.017);
 		if(vM.y<.5&&(uPasso<.5||uPasso>1.5)){ // móvel colado na câmera, ou entre ela e ele, abre um buraco
 			if(pt>smoothstep(.75,1.5,dist)) discard;
-			vec3 e=uDono-uCam, r=vP-uCam; float L=length(e), t=dot(r,e)/L; if(uInteiro<.5&&t<L-.9&&pt>max(.1*smoothstep(1.6,2.8,dist),smoothstep(.8,1.5,length(r-e*t/L)))) discard;
+			vec3 e=uDono-uCam, r=vP-uCam; float L=length(e), t=dot(r,e)/L; if(uInteiro<.5&&t>0.&&t<L-.9&&pt>max(.1*smoothstep(1.6,2.8,dist),smoothstep(.8,1.5,length(r-e*t/L)))) discard;
 		}
 		vec3 N=normalize(vN), V=normalize(uCam-vP); { vec3 G=cross(dFdx(vP),dFdy(vP)); if(dot(G,V)<0.) G=-G; if(dot(N,G)<0.) N=-N; }
 		APOIO(N,vP)
@@ -82,12 +83,13 @@ function cascaDoPorao(m) {
 }
 // ---------- monta aos poucos, igual à casa. Chamado de novo quando o aquário aumenta
 function* montaPorao(nivel) {
-	porao.pronto = false; for (const o of [...porao.cena.children]) o.traverse((q) => q.geometry?.dispose()), porao.cena.remove(o); medePorao(nivel);
+	porao.pronto = false; if (gato.onde === "porao") gato.raiz.removeFromParent(); for (const o of [...porao.cena.children]) o.traverse((q) => q.geometry?.dispose()), porao.cena.remove(o); medePorao(nivel);
 	const G = J.grupo(porao.cena), casca = massa(31), dentro = massa(67), [X, Z] = PORAO.meio, { degrau: [dy, dz], sai, larga } = VAO_ESCADA; G.scale.setScalar(ESCALA), G.position.y = 3; cascaDoPorao(casca), yield; moveisDoPorao(dentro), yield; const base = massa(41); moveDoTanque(base), yield;
 	const a = poe(casca.geo(), pelePorao, 2, G), b = poe(dentro.geo(), pelePorao, 2.1, G), c = poe(base.geo(), pelePorao, 2.15, G); for (const q of [a, b, c]) q.layers.enable(3); b.layers.enable(5), c.layers.enable(5); { const m = massa(432); tampaDeBau(m, bauDoPorao(), TOM.madeiras[1], [-.6, 0, .6]); const q = porao.tampaBau = poe(m.geo(), pelePorao, 2.12, G); q.layers.enable(3), q.layers.enable(5), porao.recheio = null; } montaComputador(G); yield* montaTanque(G); porao.cena.updateMatrixWorld(true);
 	const terra = { chaoEm: () => 0, aguaEm: () => 20, areia: () => 0, naTrilha: () => 0, passo: .5 }, z0 = Z - sai, C = { terra, assentos: dentro.assentos, pecas: [[casca.P, casca.I], [dentro.P, dentro.I], [base.P, base.I]], troncos: [], volumes: [], caixa: [-X - .4, X + .4, -Z - .4, Z + 1.3], porta: { x: PORAO.xs, z: Z - .5, y: 0, giro: PI },
 		pisos: [{ x: PORAO.xs, z: 0, giro: 0, y: (u, v) => abs(u) < larga / 2 - .02 && v > z0 && v < Z + 1.3 ? dy * ((v - z0) / dz + .5) : -9 }] };
 	porao.regiao = { nome: "Porão", modelo: G, chaoAPe: C, mato: [] }; C.mapa = yield* mapaDeAndar(porao.regiao); C.mapa.coberto.fill(1), C.pecas = [], C.pronta = true, porao.triangulos = (casca.I.length + dentro.I.length + base.I.length) / 3, porao.nivel = nivel, porao.pronto = true;
+	{ const L = POLEIROS.find((l) => l.onde === "porao"), x = -PORAO.tanque.a - 1.65; Object.assign(L, { x, z: .5, de: [x + .85, .5] }); yield* medePoleiros(dentro.P, dentro.I, "porao"); if (gato.onde === "porao") G.add(gato.raiz), gato.plantou = false; }
 }
 const precisaPorao = () => !porao.pronto || porao.nivel !== aquario.nivel;
 const montaPoraoJa = () => { if (!precisaPorao()) return; const o = montaPorao(aquario.nivel); while (!o.next().done); };
@@ -98,12 +100,13 @@ function entraNoPorao(x, z, giro) {
 	montaPoraoJa(), fechaCadeira(), lar.porao = lar.dentro = true, lar.planta = PORAO, lar.aqui = porao.regiao, aPe.lado = 0; const salvo = x !== undefined; poeEle(porao.regiao, ...(salvo ? [x, z, giro] : PORAO.chega)); if (salvo && (abs(aPe.x) > PORAO.meio[0] || abs(aPe.z) > PORAO.meio[1] || !cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02))) poeEle(porao.regiao, ...PORAO.chega);
 	aPe.el = PORAO.cam.el, camera.near = .12, camera.far = 160, porao.olha = 0, porao.filme = 0, porao.chegando = 0, arrumaCardume(); cameraLar(1), avisa();
 }
-function saiDoPorao() { fechaCadeira(), aPe.gente.raiz.visible = true, trof.olha = 0, lar.porao = false, lar.planta = LAR, lar.aqui = lar.regiao, aPe.lado = 0, U.uAguaLuz.value[3] = 0, abre(), poeEle(lar.regiao, LAR.porao[0], LAR.porao[1] + 2.05, 0), aPe.el = LAR.cam.el, cameraLar(1), vista.nova = true, avisa(); }
-function descePorao() { return trocaCenario("Descendo ao porão", async () => { await montaPoraoAosPoucos(), entraNoPorao(); aPe.z = PORAO.meio[1] + .3, aPe.y = chaoDele(aPe.mapa), aPe.hAntes = undefined, porao.chegando = 1.35, porao.filme = porao.vistos++ ? 0 : 4.4, cameraLar(1); }); }
+function saiDoPorao() { fechaCadeira(), aPe.gente.raiz.visible = true, trof.olha = 0, lar.porao = false, lar.planta = LAR, lar.aqui = lar.regiao, aPe.lado = 0, U.uAguaLuz.value[3] = 0, abre(), poeEle(lar.regiao, LAR.porao[0], LAR.porao[1] + 2.05, 0), aPe.el = LAR.cam.el, gatoVaiJunto(false), cameraLar(1), vista.nova = true, avisa(); }
+function descePorao() { return trocaCenario("Descendo ao porão", async () => { await montaPoraoAosPoucos(), entraNoPorao(); aPe.z = PORAO.meio[1] + .3, aPe.y = chaoDele(aPe.mapa), aPe.hAntes = undefined, porao.chegando = 1.35, porao.filme = porao.vistos++ ? 0 : 4.4, gatoVaiJunto(true), cameraLar(1); }); }
 // perto da escada: o botão. Quem sobe os primeiros degraus também vai para a casa
 function escadaPerto() { const d = Math.hypot(aPe.x - PORAO.porta[0], aPe.z - PORAO.porta[1]); return d < k(2.2) && !porao.chegando && !(porao.filme > 0) ? { porta: true, d, txt: "Subir para a casa" } : null; }
 // vistas especiais da câmera: a primeira chegada mostra o porão inteiro, e cuidando do aquário ela enquadra o tanque ao lado do painel
 PORAO.filma = (c, olho, W, dt) => {
+	filmaGato(c, olho, W, dt);
 	const F = porao, [X, Z] = PORAO.meio, { y1, a } = PORAO.tanque, liso = dt >= 1 ? 1 : 1 - exp(-dt * 3.4), quer_ = $("aquario").hidden && rotina.A?.faz !== "limpa" ? 0 : 1; F.olha += (quer_ - F.olha) * liso; if (F.olha < .002) F.olha = 0;
 	if (quer_ && !F.quis) F.lado = Math.atan2(aPe.x, aPe.z) + (sin(aPe.x * aPe.z) < 0 ? -.62 : .62); F.quis = quer_; const poe_ = (p, q, w) => { c.lerp(V3(...p).applyMatrix4(W), w), olho.lerp(V3(...q).applyMatrix4(W), w); };
 	if (F.olha) { const s = sin(F.lado), q = cos(F.lado), R = a + 3.1, x = limita(s * R, X - .4), z = limita(q * R, Z - .4), l = Math.hypot(x, z), d = innerWidth < 900 ? 0 : .28 * a + .45; poe_([x, y1 + .12, z], [z / l * d, 1.18, -x / l * d], suave(0, 1, F.olha)); }
@@ -119,7 +122,7 @@ function quadroPorao(t, dt, seco, c) {
 	U.uEscuro.value = .46, h.set(.34, 0, 0), U.uNevoa.value = 0, U.uRaio.value.x = 0, U.uEspelho.value = 1, U.uCostaOn.value = 0, lar.comodo = "porao";
 	if (P.chegando > 0 && !lar.troca) { P.chegando = max(0, P.chegando - dt); const ve = aPe.az - c.ox + aPe.lado; c = { ...c, x: sin(ve) * .62, y: cos(ve) * .62, pula: false, corre: false }; } // desce os últimos degraus sozinho
 	molhaTudo(t, dt, seco), andar(t, seco ? 0 : dt, c); if (!lar.porao) return; if (!P.chegando && !lar.troca && !aPe.senta && aPe.z > PORAO.meio[1] + .16) usaPorta(); mexeRosto(t, seco ? 0 : dt, seco), cameraLar(seco ? 1 : dt); if (!$("aquario").hidden && ateOVidro(aPe.x, aPe.z) > 1.3) abre();
-	const W = lar.aqui.modelo.matrixWorld; uPor.uEle.value.set(aPe.x, aPe.y, aPe.z), uPor.uCamL.value.copy(camera.position).applyMatrix4(W.clone().invert()); arrumaVaras(), arrumaTrofeus(seco ? 0 : dt), mostraSujeira(), mexeTanque(t, seco ? 0 : dt);
+	const W = lar.aqui.modelo.matrixWorld; uPor.uEle.value.set(aPe.x, aPe.y, aPe.z), uPor.uCamL.value.copy(camera.position).applyMatrix4(W.clone().invert()); arrumaVaras(), arrumaTrofeus(seco ? 0 : dt), mostraSujeira(), mexeTanque(t, seco ? 0 : dt), mexeGato(t, seco ? 0 : dt);
 	{ const p = U.uDono.value; let bom = null, md = 1e9; for (const l of PORAO.luzes) { const d = Math.hypot(l[0] - aPe.x, l[2] - aPe.z); if (d < md) md = d, bom = l; } const q = V3(...bom).applyMatrix4(W).sub(p); q.multiplyScalar(min(1, 2.6 / q.length())), U.uLamp.value.copy(p).add(q), U.uForcaLamp.value = .72; const cb = cabecaDele(); if (cb) cb.updateWorldMatrix(true, false), U.uCabeca.value.copy(cb.matrixWorld).invert();
 		const [gx, gz] = noVidro(aPe.x, aPe.z), g = V3(gx, 1.3, gz).applyMatrix4(W); U.uAguaLuz.value = [g.x, g.y, g.z, .62 + .05 * sin(t * 1.3) + .04 * sin(t * 2.9)]; }
 	sombraDeDentro(P.cena), preparaApoio(P.cena); U.uBrilha.value = Q.brilho === "nao" ? 0 : 1, camera.layers.set(0), motor.setClearColor(0x07141f, 1), motor.setRenderTarget(null), motor.clear(), motor.render(P.cena, camera), passaFiltro(t);

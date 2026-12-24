@@ -81,6 +81,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `casa.js` | a casa por dentro: cômodos, móveis, luz, câmera, porta e tela de carregamento |
 | `gato.js` | o gatinho: formas do corpo (`FORMAS`), esqueleto (`OSSOS`), cores (`TINTA_GATO`), a pele e a câmera do carinho |
 | `gatoanda.js` | o gatinho em movimento: passada, corrida, virada, pulo, rabo com molejo, onde ele sobe (`POLEIROS`), por onde anda e o que resolve fazer |
+| `gatopose.js` | o gatinho parado: sentar, se lamber, se espreguiçar, deitar e dormir (`JEITOS`), e como ele desce e sobe do porão com o pescador |
 | `carinho.js` | fazer carinho: o pescador se ajoelha, a mão segue o gatinho (`LINHA_CARINHO`) e ele reage |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
 | `sono.js` | deitar, dormir e levantar da cama |
@@ -172,7 +173,7 @@ A função `praia` diz altura, espuma e quanto a água sobe na areia; tamanho e 
 
 **Pegar do chão:** os objetos ficam em `R.chaoAPe.achados` (`{ x, z, y, tipo, cor }`) e os modelos em `ACHADOS`. Cada um volta para a praia um dia do jogo depois de pego.
 
-**Casa por dentro (`casa.js`):** cenário separado (`lar.cena`), na mesma escala da ilha. Enquanto `lar.dentro` vale, `quadroLar()` desenha o quadro e o mar e as ilhas ficam parados. Cômodos e janelas estão em `LAR`; a porta de fora, em `R.chaoAPe.porta`.
+**Casa por dentro (`casa.js`):** cenário separado (`lar.cena`), na mesma escala da ilha. Enquanto `lar.dentro` vale, `quadroLar()` desenha o quadro e o mar e as ilhas ficam parados. Cômodos e janelas estão em `LAR`; a porta de fora, em `R.chaoAPe.porta`. A câmera (`cameraLar`) fica sempre no mesmo ângulo e na mesma distância: só as paredes de fora, o chão e o teto a seguram. A parede de dentro que ficar entre ela e o pescador some (`cortaParedes`). Não pôr de volta desvio de quina nem subida automática.
 Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças. A câmera (`cameraLar()`) nunca sai da casa: encolhe antes das paredes (`DIVISAS`) e dos móveis altos (`ALTOS`) desliza para o lado mais aberto (`desvioLivre()`) e sobe quando falta espaço. O tamanho da casa está em `LAR.meio`, `LAR.alto`, `caixa` e `DIVISAS`. Mudou uma parede ou um móvel alto de lugar, mude também nessas listas. Outro cenário com carregamento usa `trocaCenario(texto, faz)`.
 `?casa=x,z,giro,câmera,altura` abre lá dentro (`?casa` sozinho abre na porta).
 
