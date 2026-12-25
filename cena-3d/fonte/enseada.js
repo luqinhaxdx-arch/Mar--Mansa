@@ -22,19 +22,19 @@ const caixote = (m, a = .6, dentro) => { const h = a * .72; m.em(0, h * .5, 0, (
 const rolo = (m, R = .3) => { const p = []; for (let i = 0; i <= 70; i++) { const t = i / 70, a = t * 6.283 * 5, r = R - .035 * (floor(t * 5) % 2) - .02 * t; p.push([cos(a) * r, .04 + .055 * t * 5 * .6, sin(a) * r]); } m.tubo(p, .035, TOM.corda, 5); };
 const boiaSalva = (m, R = .34) => { m.aro(R, R * .3, 0, { cores: [TOM.vermelho, TOM.cal, TOM.vermelho, TOM.cal, TOM.vermelho, TOM.cal, TOM.vermelho, TOM.cal], lados: 9 }); m.aro(R * 1.32, .016, TOM.corda, { n: 20, lados: 5 }); };
 const gaivota = (m) => { m.em(0, .17, 0, () => m.bola(.1, .085, .19, "#fffaf0", { n: 8, q: 0 }), { rx: -.25 }); m.em(0, .29, .13, () => m.bola(.07, .07, .075, "#fffaf0", { n: 7, q: 0 })); m.em(0, .275, .22, () => m.torno([[.02, 0], [.001, .09]], "#f0a045", 6), { rx: PI / 2 }); for (const s of [-1, 1]) { m.em(s * .085, .185, -.03, () => m.bola(.028, .06, .18, "#a9bcc0", { n: 6, q: 0 }), { rx: -.2 }); m.em(s * .05, .31, .17, () => m.bola(.013, .013, .013, "#22333c", { n: 4, q: 0 })); m.vara([s * .04, 0, .01], [s * .04, .11, .01], .011, "#f0a045", 4); } m.em(0, .13, -.2, () => m.bloco(.09, .025, .14, "#3d5a66", .01), { rx: .15 }); };
-const parede_pedras = (m, w, h, d, tam = .36) => { m.em(0, h / 2, 0, () => m.bloco(w - .1, h, d - .1, "#8c9c98", .03)); const lado = (L, prof, g) => { for (let y = 0, i = 0; y < h - .05; y += tam * .7, i++) for (let x = -L / 2 + (i % 2 ? .1 : 0); x < L / 2 - .08;) { const a = min(L / 2 - x, tam * m.vai(.8, 1.5)); m.em(x + a / 2, y + tam * .34, prof / 2 - .04, () => m.bloco(a * .94, tam * .62, .2, um_de(m, TOM.pedras), .06, { q: .06 }), {}); x += a; } }; for (const [L, p, g] of [[w, d, 0], [w, d, PI], [d, w, PI / 2], [d, w, -PI / 2]]) m.em(0, 0, 0, () => lado(L, p), { ry: g }); };
+const parede_pedras = (m, w, h, d, tam = .36, cores = TOM.pedras) => { m.em(0, h / 2, 0, () => m.bloco(w - .1, h, d - .1, "#8c9c98", .03)); const lado = (L, prof, g) => { for (let y = 0, i = 0; y < h - .05; y += tam * .7, i++) for (let x = -L / 2 + (i % 2 ? .1 : 0); x < L / 2 - .08;) { const a = min(L / 2 - x, tam * m.vai(.8, 1.5)); m.em(x + a / 2, y + tam * .34, prof / 2 - .04, () => m.bloco(a * .94, tam * .62, .2, um_de(m, cores), .06, { q: .06 }), {}); x += a; } }; for (const [L, p, g] of [[w, d, 0], [w, d, PI], [d, w, PI / 2], [d, w, -PI / 2]]) m.em(0, 0, 0, () => lado(L, p), { ry: g }); };
 
 // ---------- telhado de telhas soltas; a cumeeira corre em x
-const telhado = (m, w, d, y, alto, aba = .45, col = 15, lin = 8) => {
+const telhado = (m, w, d, y, alto, aba = .45, col = 15, lin = 8, telhas = TOM.telhas) => {
 	const beiral = d / 2 + aba, desce = alto * beiral / (d / 2), ang = Math.atan2(desce, beiral), L = Math.hypot(desce, beiral), W = w + aba * 1.5;
 	for (const g of [0, PI]) m.em(0, y + alto, 0, () => m.em(0, .02, 0, () => {
 		m.em(0, -.09, L / 2, () => m.bloco(W, .09, L, TOM.escura, .02)); const lt = L / lin, a = W / col;
-		for (let i = 0; i < lin; i++) for (let j = 0; j < col + (i % 2); j++) { const x = -W / 2 + a * (j + (i % 2 ? 0 : .5)), k = um_de(m, TOM.telhas), meio = i % 2 && (j === 0 || j === col); m.em(x + (meio ? (j ? -a / 4 : a / 4) : 0), .02 + m.vai(-.01, .014), lt * (i + .5) + .02, () => m.bloco(a * (meio ? .46 : .95), .1, lt * 1.22, k, .04, { q: .05 }), { rx: -.085, rz: m.vai(-.02, .02) }); }
+		for (let i = 0; i < lin; i++) for (let j = 0; j < col + (i % 2); j++) { const x = -W / 2 + a * (j + (i % 2 ? 0 : .5)), k = um_de(m, telhas), meio = i % 2 && (j === 0 || j === col); m.em(x + (meio ? (j ? -a / 4 : a / 4) : 0), .02 + m.vai(-.01, .014), lt * (i + .5) + .02, () => m.bloco(a * (meio ? .46 : .95), .1, lt * 1.22, k, .04, { q: .05 }), { rx: -.085, rz: m.vai(-.02, .02) }); }
 		m.em(0, -.12, L + .02, () => m.bloco(W + .06, .16, .07, TOM.cal2, .025), { rx: -ang }); // testeira
 		for (const s of [-1, 1]) m.em(s * (W / 2 + .02), -.07, L / 2, () => m.bloco(.08, .2, L + .06, TOM.cal2, .025));
 		for (let i = 0; i < 9; i++) m.em((i / 8 - .5) * (W - .5), -.17, L - .28, () => m.bloco(.1, .12, .62, TOM.ripa, .02));
 	}, { rx: ang }), { ry: g });
-	for (let i = 0; i < 12; i++) m.em(-W / 2 + W / 12 * (i + .5), y + alto + .07, 0, () => m.em(0, 0, 0, () => m.torno([[.15, -W / 24 * 1.08], [.165, -W / 24 * .8], [.15, W / 24 * 1.02]], um_de(m, TOM.telhas), 9), { rz: PI / 2 }));
+	for (let i = 0; i < 12; i++) m.em(-W / 2 + W / 12 * (i + .5), y + alto + .07, 0, () => m.em(0, 0, 0, () => m.torno([[.15, -W / 24 * 1.08], [.165, -W / 24 * .8], [.15, W / 24 * 1.02]], um_de(m, telhas), 9), { rz: PI / 2 }));
 };
 
 // ---------- a casinha
@@ -245,9 +245,10 @@ function enseada(R, o) {
 	R.luzes = [noCasa(1, 1.9, 2.9), noCasa(-1.6, 1.5, 3.1), [lc[0], 3, lc[1]], LAGO.luz]; emite("fumaca", noCasa(1.65, 5.5, -.75), 12, 100.3);
 	for (const k of ["redonda", "manso"]) for (const p of L[k]) if (r() < .5) emite("folha", [p[0], p[1] + p[3] * .7, p[2]], 2, 100 + p[3] * .35 * ESCALA); for (const p of L.arbusto) if (r() < .4) emite("vagalume", p, 2, 102.5);
 	{ const [u, v] = paraRegiao(...farol); o.farois.push({ x: u, y: (fy - .25 + 12.97 * .78) * ESCALA, z: v, h: 12 * ESCALA, vidro: 2 }); }
-	perto.regiao = R, perto.caixa = [-100, 106, -134, -64]; R.triangulosM += [...R.verde.fino, ...R.verde.miudo].reduce((s, q) => s + q.triangulos, 0);
+	R.sombra = { caixa: [-100, 106, -134, -64], alto: 24 }; R.triangulosM += [...R.verde.fino, ...R.verde.miudo].reduce((s, q) => s + q.triangulos, 0);
 }
 const ruidoJS = (x, y) => .5 + .25 * sin(x * 2.1 + 1.3 * sin(y * 1.7)) + .25 * sin(y * 2.7 + 1.1 * sin(x * 1.3 + 2));
 function mexeEnseada(R, d) { // de longe, plantas simples; os níveis mais leves também
 	const v = R.verde, fino = d < 400 && Q.arvores === "fractais"; for (const q of v.fino) q.visible = fino; for (const q of v.simples) q.visible = !fino && !R.longe; for (const q of v.miudo) q.visible = fino && Q.nivel !== "leve" && (Q.nivel !== "medio" || aPe.ligado); for (const q of v.longe) q.visible = !R.longe;
+	if (R.mexe && !R.longe) R.mexe(R, U.uT.value);
 }

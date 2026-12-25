@@ -189,14 +189,14 @@ const peleSolo = material(`attribute vec3 aSolo; uniform float uEspelho; varying
 		vec3 cor=mix(ar,gr,grama); float ao=oclusao(); vec3 c=capricho(cor,N,vP,sombraFina(vP,N),ao,0.); c=ambiente(c,N,longeDe(vP),0.); float re=uEspelho<0.?.5:1.; gl_FragColor=vec4(c*re,re);${FIM}}`, { blending: 0 });
 
 // ---------- sombra fina da região modelada: a luz é fixa e a ilha só desliza, então o mapa é desenhado uma vez e anda junto
-const perto = { alvo: null, regiao: null, feito: "", cam: new J.OrthographicCamera(-1, 1, 1, -1, 1, 900), base: new J.Matrix4(), S: 0 };
+const perto = { alvo: null, feito: "", cam: new J.OrthographicCamera(-1, 1, 1, -1, 1, 900), base: new J.Matrix4(), S: 0 };
 perto.cam.layers.set(5);
 function sombreiaPerto() {
-	const R = perto.regiao; U.uPertoOn.value = 0; if (!R || Q.sombras === "nao" || !R.grupo.visible || R.longe) return;
-	const T = ultra() ? 2560 : 1536, chave = T + Q.arvores; if (perto.feito !== chave) {
+	const R = regiaoAgora; U.uPertoOn.value = 0; if (!R.sombra || Q.sombras === "nao" || !R.grupo.visible || R.longe) return;
+	const T = ultra() ? 2560 : 1536, chave = R.id + "." + T + Q.arvores; if (perto.feito !== chave) {
 		if (perto.alvo?.width !== T) perto.alvo?.dispose(), perto.alvo = new J.WebGLRenderTarget(T, T, { type: 1015, format: 1030, minFilter: 1008, magFilter: 1006, generateMipmaps: true });
-		const [x0, x1, z0, z1] = perto.caixa, L = U.uLuz.value, c = V3((x0 + x1) / 2, 0, (z0 + z1) / 2).applyMatrix4(R.modelo.matrixWorld), k = perto.cam; k.position.copy(L).multiplyScalar(420).add(c), k.lookAt(c), k.updateMatrixWorld(); const inv = k.matrixWorldInverse, l = [1e9, -1e9, 1e9, -1e9];
-		for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [0, 24]) { const p = V3(x, y, z).applyMatrix4(R.modelo.matrixWorld).applyMatrix4(inv); l[0] = min(l[0], p.x), l[1] = max(l[1], p.x), l[2] = min(l[2], p.y), l[3] = max(l[3], p.y); }
+		const [x0, x1, z0, z1] = R.sombra.caixa, L = U.uLuz.value, c = V3((x0 + x1) / 2, 0, (z0 + z1) / 2).applyMatrix4(R.modelo.matrixWorld), k = perto.cam; k.position.copy(L).multiplyScalar(420).add(c), k.lookAt(c), k.updateMatrixWorld(); const inv = k.matrixWorldInverse, l = [1e9, -1e9, 1e9, -1e9];
+		for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [0, R.sombra.alto]) { const p = V3(x, y, z).applyMatrix4(R.modelo.matrixWorld).applyMatrix4(inv); l[0] = min(l[0], p.x), l[1] = max(l[1], p.x), l[2] = min(l[2], p.y), l[3] = max(l[3], p.y); }
 		[k.left, k.right, k.bottom, k.top] = l, k.updateProjectionMatrix(), perto.base.multiplyMatrices(k.projectionMatrix, inv).premultiply(VIES), perto.onde = R.grupo.position.x, perto.fundo = R.grupo.position.z, perto.feito = chave;
 		U.uPasso.value = 1, U.uSombraPerto.value = null, motor.setClearColor(0xffffff, 1), motor.setRenderTarget(perto.alvo), motor.clear(), motor.render(cena, k), U.uPasso.value = 0;
 	}

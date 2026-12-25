@@ -62,7 +62,7 @@ const costas = [], RITMO = () => entre(6.6, 5, tempo.agitado) - .7 * tempo.tempo
 function mexeCosta(t, dt, seco) {
 	const o = U.uOnda.value; o[3] = RITMO(); o[0] = pedido.has("onda") ? +pedido.get("onda") : seco ? roda(t / o[3], 64) : roda(o[0] + dt / o[3], 64);
 	let on = 0; for (const R of costas) { const perto_ = aPe.regiao === R && (aPe.ligado || bordo.perto), fina = Q.nivel !== "leve" && perto_; // do barco, a malha simples dá o mesmo desenho
-		 for (const m of R.costa.fina) m.visible = fina; for (const m of R.costa.simples) m.visible = !fina; if (R.longe || !R.grupo.visible) continue;
+		 for (const m of R.costa.fina) m.visible = fina; for (const m of R.costa.simples) m.visible = !fina; if (R.longe || !R.grupo.visible || R !== regiaoAgora) continue; // o mar abre espaço para a ilha mais perto
 		R.modelo.updateWorldMatrix(true, false), U.uCosta.value = R.costa.mapa, U.uMCosta.value.copy(R.modelo.matrixWorld).invert().premultiply(R.costa.quadro), on = perto_ ? 2 : 1; if (R.bote) U.uMBote.value.copy(R.modelo.matrixWorld).multiply(R.bote).invert();
 		if (on === 2) U.uCentro.value.set(R.costa.olho[0], 0, R.costa.olho[1]).applyMatrix4(R.modelo.matrixWorld), U.uCentro.value.y = 90; }
 	if (on < 2) U.uCentro.value.set(0, 0, 0); U.uCostaOn.value = on;

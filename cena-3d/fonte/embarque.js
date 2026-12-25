@@ -51,7 +51,7 @@ function entregaLeme() { // saiu do cais: daqui para a frente quem dirige é o j
 }
 let olhouCais = 0;
 function vigiaCais(dt) { // navegando: perto do cais liga os detalhes da praia e convida para descer
-	const b = bordo; if (aPe.ligado || b.fase) return; const R = REGIOES.find((r) => r.chaoAPe?.pronta && distancia(r) < 520), d = R ? (aPe.regiao = R, b.cais = Math.hypot(berco().x, berco().z)) : b.cais = 999, perto = d < (b.perto ? 105 : 95); if (perto !== b.perto) b.perto = perto, mostraDePerto(aPe.regiao, perto), U.uAPe.value = perto ? 1 : 0;
+	const b = bordo; if (aPe.ligado || b.fase) return; const R = regiaoAgora.chaoAPe?.pronta && distancia(regiaoAgora) < 520 ? regiaoAgora : null, d = R ? (aPe.regiao = R, b.cais = Math.hypot(berco().x, berco().z)) : b.cais = 999, perto = d < (b.perto ? 105 : 95); if (perto !== b.perto) b.perto = perto, mostraDePerto(aPe.regiao, perto), U.uAPe.value = perto ? 1 : 0;
 	if ((olhouCais -= dt) > 0) return; olhouCais = .1; convida(R && R === regiaoAgora && noLeme() && pescaria.e !== "puxa" && podeAtracar(R) ? { txt: "Atracar", cais: true } : podeGole());
 }
 const podeAtracar = (R) => naVaga(R) && abs(leme.v) < VAGA.rapido;

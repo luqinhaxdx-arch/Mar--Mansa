@@ -11,11 +11,8 @@ const REGIOES = [
 		veleiros(this, [[9.8, 330, 11, 0], [6.6, 480, 10, .5], [-128, 300, 11, 2]]);
 	} },
 	{ nome: "Enseada das Velas", dica: "Baía cheia de barcos a vela", agua: ["#1b9fb4", .35], monta(o, L) {
-		const cores = ["branco", "coral", "amarelo", "azul", "creme"];
-		for (const [a, d, rx, rz, h, rot] of [[-38, 260, 62, 22, 16, .5], [-6, 330, 74, 24, 20, 0], [30, 280, 60, 22, 14, -.5]]) { const [x, z] = L(a, d), t = o.terra(x, z, rx, rz, h, { rot, topo: "mato3" }); t.solta(34, (a, b, c) => o.redonda(a, b, c, o.vai(5, 8)), 0, .72); t.solta(5, (a, b, c) => o.casa(a, b, c, 4.6, o.vai(-.3, .3), "branco", o.r() < .5 ? "telha" : "azul"), .45, .7); }
-		const [x, z] = L(-14, 262); o.cais(x, z, 26, -1.2), o.cais(x + 22, z + 2, 20, -1.35); for (let i = 0; i < 7; i++) o.casco(x - 12 + i * 8, .1, z + 14 + (i % 3) * 5, 5, i * .7, cores[i % 5]);
-		for (const [a, d, rx, rz] of [[92, 300, 50, 26], [165, 330, 70, 30], [-120, 280, 54, 28]]) { const [u, v] = L(a, d), t = o.terra(u, v, rx, rz, 13, { topo: "mato3" }); t.solta(30, (a, b, c) => o.redonda(a, b, c, o.vai(5, 8)), 0, .76); }
-		veleiros(this, [[-26, 150, 12, .3, "branco"], [-15, 200, 11, 1, "coral"], [-3, 165, 11, 2.2, "branco"], [8, 215, 12, 3, "amarelo"], [19, 160, 12, 4, "azul"], [33, 190, 11, 5, "branco"], [70, 170, 12, 6, "coral"], [120, 190, 12, 1.4, "branco"], [-160, 170, 12, 2.6, "amarelo"], [-95, 185, 12, 3.7, "branco"]]);
+		baiaDasVelas(this, o);
+		veleiros(this, [[-52, 250, 12, .3, "branco"], [8, 330, 12, 1, "coral"], [48, 270, 11, 2.2, "amarelo"], [70, 190, 12, 6, "coral"], [120, 200, 12, 1.4, "branco"], [-160, 190, 12, 2.6, "amarelo"], [-95, 205, 12, 3.7, "branco"]]);
 	} },
 	{ nome: "Porto do Sol", dica: "Vila colorida subindo o morro", agua: ["#1fa3a0", .2], monta(o, L) {
 		const [x, z] = L(-4, 265), t = o.terra(x, z, 78, 40, 19, { topo: "seco", beirada: "areia", perfil: "colina", aneis: 9, lados: 44 }), par = ["branco", "creme", "amarelo", "rosa", "branco", "coral"], tel = ["telha", "telha2", "azul"];

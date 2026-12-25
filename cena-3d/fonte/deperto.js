@@ -61,6 +61,7 @@ peleMato.vertexShader = pelePlanta.vertexShader.replace("T=aLugar.w;", "T=aLugar
 const FRACAO = { leve: .3, medio: .65, alto: 1, ultra: 1 };
 
 function* montaDePerto(R) { // feito aos poucos por preparaIlha()
+	if (R.montaPerto) return yield* R.montaPerto(R); // as outras ilhas têm a sua
 	const { terra: D, casa, farol, G } = R.paraPerto, r = J.sorteio(808), vai = (a, b) => a + (b - a) * r(), g = R.deperto = J.grupo(G), m = massa(41), H = D.chaoEm;
 	const noCasa = (x, z) => [casa[0] + cos(casa[2]) * x + sin(casa[2]) * z, casa[1] - sin(casa[2]) * x + cos(casa[2]) * z], daCasa = (x, z) => { const u = x - casa[0], v = z - casa[1], c = cos(casa[2]), s = sin(casa[2]); return [c * u - s * v, s * u + c * v]; };
 	const cheio = (x, z, f = 0) => { const [u, v] = daCasa(x, z); return abs(u) < 3.55 + f && v > -2.35 - f && v < 4.75 + f || abs(u) < 2.1 && v < -2.9 && v > -4.7 || Math.hypot(x - farol[0], z - farol[1]) < 2.15 + f || Math.hypot(x - farol[0] - sin(-.22) * 2.6, z - farol[1] - cos(-.22) * 2.6) < 1; };

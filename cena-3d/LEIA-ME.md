@@ -67,6 +67,8 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `vara.js` | vara, pesca da praia, peixe na mão e pegar conchas e estrelas |
 | `embarque.js` | entrar e sair do barco com movimento, atracar e preparo da ilha aos poucos |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
+| `floravelas.js` | a vegetação que só existe na Enseada das Velas: veleira, leque, vergada, lírio-vela, flâmula, almofada e a Vela-mãe |
+| `enseadavelas.js` | a Enseada das Velas: baía, velaria, cais, barcos ancorados, vila na ilhota, o que muda de perto e os lugares para animais |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `raso.js` | mapa do que é sólido em cada região, para o barco não atravessar |
 | `caminho.js` | acha por onde o barco passa entre as ilhas, de qualquer ponto do mar até a região escolhida |
@@ -211,6 +213,7 @@ Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças
 
 **Pesca (`pescaria.js`):** a hora certa está em `notaDe()`, com as mesmas contas do jogo de hoje. Peixes por região em `CARDUME`.
 
-As outras 11 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `enseada(R, o)` e chame em `monta`.
+A segunda é a Enseada das Velas (`enseadavelas.js` e `floravelas.js`). As outras 10 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `baiaDasVelas(R, o)` e chame em `monta`.
+Cada ilha feita à mão preenche: `R.modelo`, `R.costa`, `R.chaoAPe` (se der para andar), `R.verde`, `R.luzes`, `R.sombra` (caixa e altura da sombra de perto), `R.montaPerto` (mato e conchas de perto), `R.mexe` (o que balança), `R.arvore` (árvore dela na carta) e `R.lugares` (cantos guardados para animais e lendas).
 
 Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`, Ilhas do Norte de perto em `fotos/ilhas-do-norte/`.
