@@ -37,7 +37,7 @@ const adiantaPlantas = () => { for (const V of VASOS) if (V.planta) V.agua = max
 // ---------- o convite: em cima do vaso mais perto
 function vasoPerto() {
 	if (lar.dentro || !aPe.mapa || aPe.regiao !== jardim.regiao || aPe.ar || aPe.senta || rotina.A || bordo.fase || painelAberto() || varaOcupa()) return null; let bom = null;
-	for (const V of VASOS) { const dx = V.x - aPe.x, dz = V.z - aPe.z, d = Math.hypot(dx, dz); if (d > 1.12 || abs(V.y - aPe.y) > .5 || V.varanda !== +(aPe.mapa.altoDoPiso(aPe.x, aPe.z) > 1.8) || abs(volteia(Math.atan2(dx, dz) - aPe.giro)) > 1.15 || bom && bom.d < d) continue; const txt = !V.planta ? "Plantar" : V.agua < SEDE ? "Regar" : etapaDe(V) === 4 ? "Trocar a planta" : null; if (txt) bom = { vaso: V, d, txt, marca: [V.x, V.y + .62 + (V.planta ? [0, .06, .2, .4, .46][etapaDe(V)] * (V.planta === "girassol" ? 1.9 : 1) : 0), V.z] }; }
+	for (const V of VASOS) { const dx = V.x - aPe.x, dz = V.z - aPe.z, longe = Math.hypot(dx, dz), vira = abs(volteia(Math.atan2(dx, dz) - aPe.giro)), d = longe - (vira < .5 ? .28 : 0); if (longe > 1.12 || abs(V.y - aPe.y) > .5 || V.varanda !== +(aPe.mapa.altoDoPiso(aPe.x, aPe.z) > 1.8) || vira > 1.15 || bom && bom.d < d) continue; const txt = !V.planta ? "Plantar" : V.agua < SEDE ? "Regar" : etapaDe(V) === 4 ? "Trocar a planta" : null; if (txt) bom = { vaso: V, d, txt, marca: [V.x, V.y + .62 + (V.planta ? [0, .06, .2, .4, .46][etapaDe(V)] * (V.planta === "girassol" ? 1.9 : 1) : 0), V.z] }; }
 	return bom;
 }
 function cuidaDoVaso(P) { const V = P.vaso; if (P.txt === "Regar") return comecaTrato(V, "rega"); jardim.escolhe = V, abre("sementes"), focaMenu(); }
@@ -49,7 +49,7 @@ function pintaSementes() { const V = jardim.escolhe, atual = V?.planta; $("seTit
 function escolheSemente(e) { const b = e.target.closest("[data-semente]"), V = jardim.escolhe; if (!b || !V) return; abre(), jardim.escolhe = null, comecaTrato(V, "planta", b.dataset.semente); }
 
 // ---------- o que ele faz: anda até o lugar, vira para o vaso e trabalha com as mãos
-function lugarDoVaso(V) { const M = aPe.mapa, a0 = Math.atan2(aPe.x - V.x, aPe.z - V.z); for (let i = 0; i < 26; i++) { const a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .24; for (let d = .6; d < .84; d += .04) { const x = V.x + sin(a) * d, z = V.z + cos(a) * d; if (cabe(M, x, z, aPe.y) && abs(M.alturaEm(x, z) - aPe.y) < .3 && abs(M.alturaEm(x, z) - V.y) < .46) return { x, z }; } } return null; }
+function lugarDoVaso(V) { const M = aPe.mapa, a0 = Math.atan2(aPe.x - V.x, aPe.z - V.z); for (let i = 0; i < 64; i++) { const a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .1; for (let d = .6; d < .84; d += .03) { const x = V.x + sin(a) * d, z = V.z + cos(a) * d; if (cabe(M, x, z, aPe.y) && abs(M.alturaEm(x, z) - aPe.y) < .3 && abs(M.alturaEm(x, z) - V.y) < .46) return { x, z }; } } return null; }
 const TRATO = { rega: 3.5, planta: 4.5 };
 function comecaTrato(V, oque, tipo) {
 	const S = lugarDoVaso(V); if (!S) return recado("Aqui não dá para chegar perto do vaso"); if (vara.estado === "segura") muda("guarda"); corpo.gesto = null; rotina.A = { faz: "vaso", oque, V, tipo, S, mao: 1, t: 0, f: 0, fase: "vai", em: V3(V.x, V.y, V.z), anda: andaNoVaso, pose: poseNoVaso };
