@@ -1,12 +1,13 @@
 // Peças que todos os arquivos usam: ondas, cores, luz e a caixa de ferramentas dos sombreadores.
 // Os arquivos desta pasta são juntados nesta ordem por montar.mjs e dividem os mesmos nomes:
-// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → chuva → capricho → costa → deperto → enseada → regioes → barco → vida → particulas → molhado → rosto → corpo → sentar → ape → filtro → casa → guarda → cena
+// comum → qualidade → luz → texturas → clima → ceu → mar → ilhas → arvores → chuva → capricho → plantas → costa → deperto → enseada → regioes → barco → vida → particulas → molhado → rosto → corpo → sentar → ape → filtro → casa → guarda → cena
 // Só guarda.js grava no navegador, com um nome próprio: o save do jogo de hoje não é lido nem tocado.
 const { PI, sin, cos, sqrt, abs, max, min, exp, floor } = Math;
 const pedido = new URLSearchParams(location.search);
 const entre = (a, b, t) => a + (b - a) * t;
 const suave = (a, b, x) => (x = min(1, max(0, (x - a) / (b - a))), x * x * (3 - 2 * x));
 const roda = (a, b) => (a % b + b) % b, GRAU = PI / 180;
+const limita = (v, m) => max(-m, min(m, v)); // entre -m e m
 
 const tela = document.getElementById("mar");
 const motor = new J.WebGLRenderer({ canvas: tela, antialias: true, stencil: true, powerPreference: "high-performance" });

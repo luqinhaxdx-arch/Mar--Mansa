@@ -2,7 +2,6 @@
 // Os pés mandam: cada um fica preso no chão enquanto apoia e só então dá o passo; pernas, quadril e tronco se ajeitam em volta. Medidas em metros do pescador.
 const PERNA = .36, CANELA = .3, TORNOZELO = .13, PONTA = .3, CALCANHAR = .18, LADO = .21, SOLA = [-.16, .08, .3];
 const mola = () => ({ x: 0, v: 0 }), molaVai = (m, alvo, vezes, freio, dt) => { if (!dt) { m.x = alvo, m.v = 0; return alvo; } const w = 2 * PI * vezes; for (let i = 0, n = Math.ceil(dt / .008), h = dt / n; i < n; i++) m.v += ((alvo - m.x) * w * w - 2 * freio * w * m.v) * h, m.x += m.v * h; return m.x; };
-const limita = (v, m) => max(-m, min(m, v));
 const corpo = { rampa: 0, acel: 0, vira: 0, vf: 0, giro: 0, baixa: 0, ar: 0, anda: 0, inclina: mola(), tomba: mola(), agacha: mola(), estica: mola(), pes: [0, 1].map(() => ({ dh: 0, inc: 0, wx: 0, wz: 0, s: -1, de: 0, f: 0 })), parado: 0, gesto: null, gt: 0, gp: 0, vez: 0, espera: 4.5 };
 
 // ---------- o passo: fase 0 = calcanhar toca o chão; até "apoio" o pé fica preso; depois passa para a frente

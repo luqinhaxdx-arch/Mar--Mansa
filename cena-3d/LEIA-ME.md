@@ -59,6 +59,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `arvores.js` | árvores fractais (redonda, pinheiro, palmeira, seca), arbusto, junco e capim |
 | `chuva.js` | mapa de onde a chuva bate, pingos e chão molhado |
 | `capricho.js` | oficina das regiões modeladas à mão: peças de beirada arredondada, terreno macio, chão pintado, plantas em massa e sombra fina |
+| `plantas.js` | o modelo de todas as plantas de vaso: folhas e pétalas, 11 espécies, as 5 etapas de crescimento, vasos pintados, floreiras, trepadeiras e horta |
 | `molhado.js` | roupa e bota que molham e secam, pegadas e respingo do pé |
 | `rosto.js` | expressões do pescador, quando cada uma aparece e o painel de teste |
 | `corpo.js` | andar, correr, morro, gestos parado, pose no ar e sentado |
@@ -85,6 +86,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `carinho.js` | fazer carinho: o pescador se ajoelha, a mão segue o gatinho (`LINHA_CARINHO`) e ele reage |
 | `gatofora.js` | o gatinho fora de casa: perdido na ilha (`CANTOS_GATO`), 12º dia na porta (`DIA_DA_PORTA`), adoção, seguir o pescador, entrar e sair dos barcos e a pergunta ao sair de casa |
 | `gatomolha.js` | o gatinho na chuva (molhar, se chacoalhar, gotas), as patinhas no chão, o peixinho e a câmera do carinho na ilha |
+| `vasos.js` | os 8 vasos em volta da casa: escolher a semente, plantar, regar, crescer com os dias, florir, murchar sem água e a chuva que rega |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
 | `sono.js` | deitar, dormir e levantar da cama |
 | `porao.js` | o porão: tamanhos, paredes, escada, luz da água, descer e subir |

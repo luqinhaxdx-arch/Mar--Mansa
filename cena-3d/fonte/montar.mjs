@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { acertaGuia } from "./proporcao.mjs";
 const le = (a) => readFileSync(a, "utf8"), b64 = (a) => readFileSync(a).toString("base64");
-let jogo = le("cena-3d/gerado/jogo-atual.js"), cena = ["comum", "qualidade", "luz", "texturas", "clima", "ceu", "mar", "ilhas", "arvores", "chuva", "capricho", "costa", "deperto", "laguinho", "enseada", "regioes", "raso", "caminho", "barco", "vida", "particulas", "molhado", "rosto", "corpo", "sentar", "vara", "embarque", "tripula", "leme", "vaga", "pescaria", "controle", "ape", "filtro", "casa", "moveis", "larvivo", "gato", "gatoanda", "gatopose", "carinho", "gatofora", "gatomolha", "rotina", "sono", "porao", "moveisporao", "aquario", "icones", "papel", "carta", "moedas", "baus", "limpeza", "frota", "computador", "trofeus", "chama", "guarda", "cena"].map((a) => le(`cena-3d/fonte/${a}.js`)).join("\n");
+let jogo = le("cena-3d/gerado/jogo-atual.js"), cena = ["comum", "qualidade", "luz", "texturas", "clima", "ceu", "mar", "ilhas", "arvores", "chuva", "capricho", "plantas", "costa", "deperto", "laguinho", "enseada", "regioes", "raso", "caminho", "barco", "vida", "particulas", "molhado", "rosto", "corpo", "sentar", "vara", "embarque", "tripula", "leme", "vaga", "pescaria", "controle", "ape", "filtro", "casa", "moveis", "larvivo", "gato", "gatoanda", "gatopose", "carinho", "gatofora", "gatomolha", "vasos", "rotina", "sono", "porao", "moveisporao", "aquario", "icones", "papel", "carta", "moedas", "baus", "limpeza", "frota", "computador", "trofeus", "chama", "guarda", "cena"].map((a) => le(`cena-3d/fonte/${a}.js`)).join("\n");
 jogo = acertaGuia(jogo);
 // os dois arquivos viram um: o do jogo fica fechado numa função e devolve só o que exporta
 const saidas = [];
