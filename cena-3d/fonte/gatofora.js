@@ -110,6 +110,7 @@ function vontadePerdido(d) {
 }
 function vontadeNaIlha() { // o pescador parou: ele explora ali em volta, sem se afastar
 	const G = gato, F = G.fila, P = PASSO_GATO, s = (n_, a, b) => F.push({ jeito: n_, por: sorteia(a, b) }), q = Math.random(), chove = tempo.chuva > .3, perto = () => { for (let i = 0; i < 20; i++) { const a = sorteia(-PI, PI), r = sorteia(.9, 2.1), x = G.ele.x + sin(a) * r, z = G.ele.z + cos(a) * r; if (folgaEm(x, z) > .25 && abs(mapaDoGato().alturaEm(x, z) - G.y) < .5 && retoFora(G.x, G.z, x, z, .15)) return [x, z]; } return null; };
+	if (!aPe.senta && !varaOcupa() && cacaDoGato()) return;
 	if (aPe.senta || varaOcupa()) { if (q < .3) { const p = perto(); p && F.push({ vai: p, v: P.anda }); } F.push({ vira: aPe.giro + sorteia(-.5, .5) }); return q < .6 || chove ? s("senta", 8, 18) : q < .8 ? (s("deita", 3, 6), s("enrola", 20, 40), s("deita", 1, 2), F.push({ jeito: "estica", por: 2.2 })) : (s("senta", 1, 2), F.push({ jeito: "lambe", por: LIMPEZA * 2 - .1 })); }
 	if (q < .45) { const p = perto(); if (p) F.push({ vai: p, v: Math.random() < .3 ? P.trota : P.anda }); F.push({ espera: sorteia(.8, 2) }); } else if (q < .7 || chove) s("senta", 4, 10); else if (q < .85) s("senta", 1, 2), F.push({ jeito: "lambe", por: LIMPEZA - .1 }), s("senta", 1, 3); else if (q < .93) F.push({ salto: 1 }), F.push({ espera: 1.5 }); else s("deita", 8, 16);
 }

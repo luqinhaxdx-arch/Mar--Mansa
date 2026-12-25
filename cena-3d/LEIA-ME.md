@@ -90,6 +90,10 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `carinho.js` | fazer carinho: o pescador se ajoelha, a mão segue o gatinho (`LINHA_CARINHO`) e ele reage |
 | `gatofora.js` | o gatinho fora de casa: perdido na ilha (`CANTOS_GATO`), 12º dia na porta (`DIA_DA_PORTA`), adoção, seguir o pescador, entrar e sair dos barcos e a pergunta ao sair de casa |
 | `gatomolha.js` | o gatinho na chuva (molhar, se chacoalhar, gotas), as patinhas no chão, o peixinho e a câmera do carinho na ilha |
+| `bicho.js` | a oficina dos animais: transforma uma ficha (ossos, formas, pintura) em bicho de pele única, com esqueleto e sombrinha, na mesma técnica do gatinho |
+| `coelho.js` | o coelho: modelo, três pelagens, gestos, pulo, fuga em zigue-zague e a entrada na toca |
+| `gaivotas.js` | a gaivota: modelo, gestos parada, andar na areia, decolar, voar em curva, frear e pousar |
+| `fauna.js` | quem mora em cada ilha (`R.fauna`): tocas, poleiros, quem assusta quem, chuva, noite e a corridinha do gatinho |
 | `vasos.js` | os 8 vasos em volta da casa: escolher a semente, plantar, regar, crescer com os dias, florir, murchar sem água e a chuva que rega |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
 | `cafe.js` | o cafezinho das ilhas: garrafa, canequinha, a animação de servir e a conquista |

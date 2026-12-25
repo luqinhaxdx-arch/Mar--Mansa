@@ -75,7 +75,7 @@ function* montaDePerto(R) { // feito aos poucos por preparaIlha()
 	const petalas = ["#fffaf0", "#fff3dc", "#f6c9b4", "#f7d980", "#c9b8e6"].map(tinta); for (let k = 0; k < 95; k++) { const x = vai(-2, 70), z = vai(-126, -90), c = petalas[floor(r() * 5)]; for (let i = 0; i < 7; i++) bota("margarida", x + vai(-1.3, 1.3), z + vai(-1.1, 1.1), vai(.38, .62), c, .2); }
 	// canteiro em volta da casa: mato encostado na parede, para ela não parecer pousada no chão
 	for (let i = 0; i < 260; i++) { const l = floor(r() * 3), [u, v] = l === 2 ? [vai(-3.5, 3.5), -2.4 - r() * .35] : [(l ? 1 : -1) * (3.62 + r() * .35), vai(-2.2, 2.1)]; if (l === 1 && v < .3) continue; const [x, z] = noCasa(u, v); L[r() < .75 ? "tufo" : "folhagem"].push([x, H(x, z) - .03, z, vai(.22, .42), claro(verdes[floor(r() * 5)]), r() * 6.283]); }
-	for (const k in L) L[k] = L[k].filter((p) => !noLago(p[0], p[2], k === "tufo" ? .42 : .6) && VASOS.every((V) => { const [a, b] = noCasa(V.u, V.v); return Math.hypot(a - p[0], b - p[2]) > .4; }));
+	for (const k in L) L[k] = L[k].filter((p) => foraDaToca(R.fauna, p[0], p[2], .3) && !noLago(p[0], p[2], k === "tufo" ? .42 : .6) && VASOS.every((V) => { const [a, b] = noCasa(V.u, V.v); return Math.hypot(a - p[0], b - p[2]) > .4; }));
 	R.mato = []; for (const k in L) for (let v = 0; v < (k === "tufo" ? 3 : 1); v++, yield) for (const q of semeia(molde(k, true, v), k === "tufo" ? L[k].filter((_, i) => i % 3 === v) : L[k], g, true)) q.material = peleMato, q.total = q.geometry.instanceCount, R.mato.push(q);
 
 	yield; // pedrinhas na trilha, gravetos, conchas e alga na linha da água

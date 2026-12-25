@@ -93,7 +93,7 @@ function quadro(t, dt, seco) {
 	boiando.updateMatrixWorld(true), U.uMDentro.value.copy(barco.boat.matrixWorld).invert(), barco.boat.localToWorld(luzB.set(...B.luz)), U.uLamp.value.copy(luzB), halo.position.copy(luzB), halo.visible = U.uForcaLamp.value > .01;
 	const lc = barco.boat.getObjectByName("chalana-lamp"); if (lc) lc.children[1].visible = !(lc.children[2].visible = halo.visible);
 	mexeChuva(), respingo.visible = v > .02;
-	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt, c); else { if (c.ox || c.oy) quer.az -= c.ox, quer.el += c.oy, olhou.ha = 0; convidaVara(); } if (bordo.rota) convida({ txt: bordo.pressa > 1 ? "" : "Ir mais rápido" }); mexeGato(t, seco ? 0 : dt), mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : bordo.rota ? cameraDeBordo(dt) : posicionaCamera(dt); mexeAnel();
+	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt, c); else { if (c.ox || c.oy) quer.az -= c.ox, quer.el += c.oy, olhou.ha = 0; convidaVara(); } if (bordo.rota) convida({ txt: bordo.pressa > 1 ? "" : "Ir mais rápido" }); mexeGato(t, seco ? 0 : dt), mexeFauna(t, seco ? 0 : dt), mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : bordo.rota ? cameraDeBordo(dt) : posicionaCamera(dt); mexeAnel();
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
 	linhaAr((k, p) => aPe.ligado ? linhaDaVara(k, p) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
