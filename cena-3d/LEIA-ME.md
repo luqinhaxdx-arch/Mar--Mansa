@@ -83,6 +83,8 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `gatoanda.js` | o gatinho em movimento: passada, corrida, virada, pulo, rabo com molejo, onde ele sobe (`POLEIROS`), por onde anda e o que resolve fazer |
 | `gatopose.js` | o gatinho parado: sentar, se lamber, se espreguiçar, deitar e dormir (`JEITOS`), e como ele desce e sobe do porão com o pescador |
 | `carinho.js` | fazer carinho: o pescador se ajoelha, a mão segue o gatinho (`LINHA_CARINHO`) e ele reage |
+| `gatofora.js` | o gatinho fora de casa: perdido na ilha (`CANTOS_GATO`), 12º dia na porta (`DIA_DA_PORTA`), adoção, seguir o pescador, entrar e sair dos barcos e a pergunta ao sair de casa |
+| `gatomolha.js` | o gatinho na chuva (molhar, se chacoalhar, gotas), as patinhas no chão, o peixinho e a câmera do carinho na ilha |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
 | `sono.js` | deitar, dormir e levantar da cama |
 | `porao.js` | o porão: tamanhos, paredes, escada, luz da água, descer e subir |

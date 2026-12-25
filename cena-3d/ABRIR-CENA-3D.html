@@ -90,7 +90,7 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 #erro { display: none; position: fixed; inset: 0; place-content: center; text-align: center; padding: 24px; font-size: 18px }
 #lRoupas { display: grid; gap: 8px; margin: 10px 0 14px } #lRoupas button { display: flex; align-items: center; gap: 12px; text-align: left } #lRoupas i { display: flex; border-radius: 7px 4px; overflow: hidden; border: 1.5px solid #0a263c } #lRoupas u { width: 15px; height: 24px }
 #roupas, #armario { max-height: calc(100vh - 136px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e2d3a0 transparent }
-#dormir p, #roupas p, #armario p { font-size: 15px; margin-bottom: 8px } #dormir #dormeTxt { font-size: 17px; font-weight: 800 } #armario ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #armario .vaga { border: 1.5px dashed #e2d3a088; border-radius: 10px 6px; padding: 14px 8px; text-align: center; font-size: 13px; opacity: .75 } #armario .linha { margin-top: 14px }
+#dormir p, #levar p, #roupas p, #armario p { font-size: 15px; margin-bottom: 8px } #dormir #dormeTxt { font-size: 17px; font-weight: 800 } #armario ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #armario .vaga { border: 1.5px dashed #e2d3a088; border-radius: 10px 6px; padding: 14px 8px; text-align: center; font-size: 13px; opacity: .75 } #armario .linha { margin-top: 14px }
 #segue { position: fixed; inset: 0; pointer-events: none; transition: opacity .3s } #segue button { pointer-events: auto; position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 18px 0 5px; border-radius: 24px; background: #0d2f4be8; white-space: nowrap; box-shadow: 0 3px 12px #04192f66 } #segue kbd { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 400 19px/1 Paytone, Nunito, sans-serif; background: #fff8e2; color: #14324a; border: 2.5px solid #f1c76a } .no-controle #segue kbd { background: #6fae5c; color: #fff; border-color: #d8efc9 }
 #segue button.nasce { animation: nasce .22s ease-out } @keyframes nasce { 0% { opacity: 0; scale: .5 } 70% { scale: 1.06 } 100% { opacity: 1; scale: 1 } } #segue i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff8e2; border: 3px solid #f1c76a; box-shadow: 0 0 0 4px #0d2f4b66, 0 0 12px #ffcd6f88; opacity: 0 }
 .painel:not([hidden]) ~ #segue, .admira #segue, .limpo #segue, .pausado #segue, .carregando #segue { opacity: 0 } .painel:not([hidden]) ~ #segue button, .pausado #segue button { pointer-events: none }
@@ -106,7 +106,7 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 <div class="navega"><div><div id="rota"></div><div class="legenda"><div id="ctOnde"></div><div><i class="tr5" id="legVoce"></i>Você</div><div><i class="tr5 casa" id="legCasa"></i>Sua casa</div><div><i class="tr3"></i>Já visitada</div><div><i class="tr4"></i>Não visitada</div></div></div>
 <aside id="plano"><b id="ctNome"></b><p id="ctDica"></p><p id="ctEstado"></p><h3>Peixes daqui<span id="ctConta"></span></h3><ul id="ctPeixes"></ul><button type="button" id="ctVai"><kbd data-t="Enter" data-c="A">Enter</kbd><span>Navegar até aqui</span></button><p id="avisoMapa"></p></aside></div></section>
 <section class="painel" id="mochila" aria-label="Mochila" hidden><h2>Mochila</h2><p id="mTotal"></p><h3 id="mVivConta"></h3><ul id="mViveiro"></ul><h3>Peixes que você já pescou</h3><ul id="mPeixes"></ul><h3>Da praia</h3><ul id="mConchas"></ul><h3>Equipamento</h3><ul id="mCoisas"></ul></section>
-<section class="painel" id="pausa" aria-label="Pausa" hidden><h2>Jogo pausado</h2><div class="linha"><button type="button" id="bContinua">Continuar</button><button type="button" data-abre="mapa">Mapa</button><button type="button" data-abre="mochila">Mochila</button><button type="button" id="bClima" aria-expanded="false">Hora e clima</button><button type="button" id="bGraficos" aria-expanded="false">Gráficos</button><button type="button" id="bBarco">Testar barco: <span></span></button><button type="button" id="bTeste">Moedas: infinitas</button></div>
+<section class="painel" id="pausa" aria-label="Pausa" hidden><h2>Jogo pausado</h2><div class="linha"><button type="button" id="bContinua">Continuar</button><button type="button" data-abre="mapa">Mapa</button><button type="button" data-abre="mochila">Mochila</button><button type="button" id="bClima" aria-expanded="false">Hora e clima</button><button type="button" id="bGraficos" aria-expanded="false">Gráficos</button><button type="button" id="bBarco">Testar barco: <span></span></button><button type="button" id="bTeste">Moedas: infinitas</button><button type="button" id="bGato">Gatinho</button></div>
 <h2>Extras do teste</h2><div class="linha"><button type="button" id="bPe">Voltar ao barco</button><button type="button" id="bTela">Tela cheia</button><button type="button" id="bRosto" aria-expanded="false">Rosto</button><button type="button" id="bNormal">Vista normal</button><button type="button" id="bGirar" aria-pressed="false">Girar sozinho</button><button type="button" id="bZera">Começar do zero</button></div>
 <h2>Comandos</h2><table><tr><th></th><th>Controle</th><th>Teclado</th></tr><tr><td>Andar / virar o barco</td><td>Analógico esquerdo</td><td>WASD</td></tr><tr><td>Girar a câmera</td><td>Analógico direito</td><td>Mouse ou setas</td></tr><tr><td>Acelerar o barco</td><td>RT</td><td>W</td></tr><tr><td>Frear e dar ré</td><td>LT</td><td>S</td></tr><tr><td>Lançar e fisgar</td><td>X</td><td>X ou Espaço</td></tr><tr><td>Pesca automática (só no barco)</td><td>B</td><td>B</td></tr><tr><td>Mochila</td><td>Y</td><td>Y ou I</td></tr><tr><td>Mapa</td><td>Select</td><td>M</td></tr><tr><td>Pausa</td><td>Start</td><td>P ou Esc</td></tr><tr><td>Ação da tela (porta, sentar, pegar, café, dormir)</td><td>A</td><td>E</td></tr><tr><td>Pular</td><td>A</td><td>Espaço</td></tr><tr><td>Correr</td><td>RT ou L3</td><td>Shift</td></tr><tr><td>Pegar ou guardar a vara</td><td>LB</td><td>V</td></tr></table></section>
 <section class="painel" id="clima" aria-label="Hora e clima" hidden><h2>Hora do dia</h2><div class="linha"><button type="button" data-hora="amanhecer">Amanhecer</button><button type="button" data-hora="dia">Manhã</button><button type="button" data-hora="tarde">Tarde</button><button type="button" data-hora="entardecer">Entardecer</button><button type="button" data-hora="noite">Noite</button><button type="button" id="bRapido">Tempo acelerado</button></div>
@@ -114,6 +114,7 @@ button[hidden], .aterra #bNormal, .aterra #bGirar, .aterra #bBarco { display: no
 <section class="painel" id="graficos" aria-label="Gráficos" hidden><h2>Qualidade</h2><div class="linha" id="niveis"></div><p>Leve para notebook simples, Ultra para placa de vídeo forte.</p><h2>Ajustes finos</h2><div id="opcoes"></div></section>
 <section class="painel" id="rosto" aria-label="Expressões do rosto" hidden><h2>Que cara ele faz?</h2><div class="linha" id="rostos"></div></section>
 <section class="painel" id="roupas" aria-label="Guarda-roupa" hidden><h2>Guarda-roupa</h2><p>Escolha uma roupa. Ele troca na hora.</p><div id="lRoupas"></div><div class="linha"><button type="button" data-fecha>Pronto</button></div></section>
+<section class="painel" id="levar" aria-label="Sair de casa" hidden><h2>O gatinho vai junto?</h2><p>Ele segue você pela ilha e viaja no barco.</p><div class="linha"><button type="button" id="bLeva">Vem comigo</button><button type="button" id="bFica">Fica em casa</button></div></section>
 <section class="painel" id="dormir" aria-label="Dormir" hidden><h2>Dormir um pouco?</h2><p id="dormeTxt"></p><p>Só o relógio anda. As moedas não aumentam.</p><div class="linha"><button type="button" id="bDorme">Dormir</button><button type="button" id="bAcordado">Agora não</button></div></section>
 <section class="painel" id="armario" aria-label="Armário da cozinha" hidden><h2>Armário da cozinha</h2><p>Aqui vão ficar as melhorias e o que ele leva nas viagens. Ainda está vazio.</p><h3>Melhorias</h3><ul id="aMelhorias"></ul><h3>Para a viagem</h3><ul id="aViagem"></ul><div class="linha"><button type="button" data-fecha>Fechar</button></div></section>
 <section class="painel" id="aquario" aria-label="Aquário" hidden><h2>Aquário</h2><p id="aqConta"></p><div id="aqLimpa"><h3>Limpeza</h3><p id="aqLimpaTxt"></p><button type="button" class="preco" id="bLimpa"></button></div><h3>Nadando agora</h3><ul id="aqDentro"></ul><h3 id="aqVivConta"></h3><ul id="aqViveiro"></ul><div id="aqCresce"><h3>Aumentar o aquário</h3><p id="aqCresceTxt"></p><button type="button" class="preco" id="bCresce">Aumentar</button></div><div class="linha"><button type="button" data-fecha>Pronto</button></div></section>
@@ -15169,7 +15170,7 @@ const bordo = { fase: null, t: 0, piso: null, casa: 0, tam: 1, cam: 0, rota: nul
 const RUMO_PESCA = -.22, SAI = 4.4, BANCO = ASSENTO; // rumo do barco parado e quanto ele se afasta de lado (unidades do mundo)
 
 // ---------- a ilha é preparada aos poucos enquanto ele pesca, para nada engasgar quando for descer
-function* preparaIlha(R) { const C = R.chaoAPe; yield* montaDePerto(R); C.pecas.push([C.mais.P, C.mais.I]); yield; C.mapa = yield* mapaDeAndar(R); C.pecas = [], C.mais = null; C.pronta = true, C.aquece = [...R.deperto.children, ...R.costa.fina]; }
+function* preparaIlha(R) { const C = R.chaoAPe; yield* montaDePerto(R); C.pecas.push([C.mais.P, C.mais.I]); yield; C.mapa = yield* mapaDeAndar(R); yield* folgaDaIlha(C.mapa); while (!fazGato(4)) yield; C.pecas = [], C.mais = null; C.pronta = true, C.aquece = [...R.deperto.children, ...R.costa.fina]; }
 function prontaIlha(R, prazo) { const C = R.chaoAPe; if (!C || C.pronta) return; C.obra ??= preparaIlha(R); const fim = performance.now() + prazo; do { if (C.obra.next().done) { C.obra = null; return; } } while (performance.now() < fim); }
 
 // cada peça aparece por um só quadro, bem longe, para a placa de vídeo já conhecer todas quando ele chegar perto
@@ -15232,7 +15233,7 @@ function pisaNaIlha() { // o barco encostou: ele ainda está sentado, com a vara
 // ---------- os passos dele entre o cais e o banco do barco
 const doBarco = (x, y, z) => aPe.regiao.modelo.worldToLocal(barco.boat.localToWorld(V3(x, y, z)));
 function barcoPerto() { const V = aPe.regiao.chaoAPe.vaga; if (!V?.porta || bordo.fase || aPe.ar || aPe.senta || varaOcupa() || cata.A) return null; const [px, pz, py] = portaDe(), d = Math.hypot(px - aPe.x, pz - aPe.z); return d < k(3.4) && abs(py - aPe.y) < k(.5) ? { barco: true, d, txt: "Entrar no barco" } : null; }
-function entraNoBarco() { if (!barcoPerto()) return; Object.assign(bordo, { fase: "anda", t: 0, casa: 0, tam: 1, piso: null }); corpo.gesto = null; }
+function entraNoBarco() { if (!barcoPerto()) return; Object.assign(bordo, { fase: "anda", t: 0, espera: 0, casa: 0, tam: 1, piso: null }); corpo.gesto = null; }
 const pisoLiso = (y) => ({ lisoEm: () => y, alturaEm: () => y, sobreEm: () => 0, terra: aPe.mapa?.terra }), noBarco = (y) => { bordo.piso = pisoLiso(y); };
 function mexeBordo(c, dt) {
 	const b = bordo, V = aPe.regiao.chaoAPe.vaga, [px, pz, py] = portaDe(), Q_ = B.bordo, l_ = bordo.lado, proa = volteia(V.giro + l_ * PI / 2), forca = Math.hypot(c.x, c.y), quer_ = forca > .4 || c.pula, vira_ = (g, v) => { aPe.giro = volteia(aPe.giro + limita(volteia(g - aPe.giro) * (1 - exp(-dt * v)), dt * 8)); return abs(volteia(g - aPe.giro)) < .1; };
@@ -15264,7 +15265,7 @@ function mexeBordo(c, dt) {
 	else if (b.fase === "firma") { aPe.x = cai.x, aPe.z = cai.z, aPe.y = cai.y, noBarco(cai.y); if (b.t > .26) b.fase = Q_.borda ? "chega" : "senta", b.t = 0; }
 	else if (b.fase === "chega") { if (passeia(false, V.giro + l_ * PI / 4)) b.fase = "senta", b.t = 0; }
 	else if (b.fase === "senta") { S || (aPe.senta = S = { A: {}, w: 0, fase: "bordo", t: 0, quieto: 0 }); sentaOuLevanta(b.t / 1.3, false); if (b.t > 1.02 && !b.empurra) b.empurra = true, b.desce.v -= .16, b.rola.v += .06; if (b.t > 1.3) b.pose = null, b.empurra = false, b.fase = "casa", b.t = 0, corpo.estica.v -= .5, b.desce.v -= .12, vara.estado !== "segura" && muda("pega"); }
-	else if (b.fase === "casa") { b.casa = suave(.1, 1, b.t), vaiSenta(1); if (b.t > 1.15) return assumeBarco(); }
+	else if (b.fase === "casa") { b.casa = suave(.1, 1, b.t), vaiSenta(1); if (b.t > 1.15) { if (faltaGato() && (b.espera = (b.espera || 0) + dt) < 9) b.t = 1.15; else return assumeBarco(); } }
 	else if (b.fase === "solta") { b.casa = 1 - suave(.1, .85, b.t), vaiSenta(1); if (b.t > .2 && vara.estado === "segura") muda("guarda"); if (b.t > .95) b.fase = "levanta", b.t = 0; }
 	else if (b.fase === "levanta") { sentaOuLevanta(b.t / 1.25, true); if (b.t > .36 && !b.empurra) b.empurra = true, b.desce.v -= .2 * Q_.peso, b.rola.v -= .16 * Q_.peso; if (b.t > 1.25) b.pose = null, b.empurra = false, b.fase = Q_.borda ? "volta" : "sobe", b.t = 0, b.yc = undefined, b.giro0 = aPe.giro, aPe.senta = null; }
 	else if (b.fase === "volta") { if (passeia(true, V.giro + PI)) b.fase = "sobe", b.t = 0, b.giro0 = aPe.giro; }
@@ -15693,7 +15694,7 @@ function caminha(dx, dz, corre, dt) {
 }
 const tetoEm = (M) => { const r = k(JEITO.raio) * .8; let y = 99; for (let i = floor((aPe.x - r - M.x0) / CELULA); i <= (aPe.x + r - M.x0) / CELULA; i++) for (let j = floor((aPe.z - r - M.z0) / CELULA); j <= (aPe.z + r - M.z0) / CELULA; j++) if (i >= 0 && j >= 0 && i < M.nx && j < M.nz) y = min(y, M.teto[i * M.nz + j]); return y; };
 // tecla E: levanta, senta no banco mais perto ou volta para o barco
-function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado && aPe.perto?.gole) return daGole(); if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (rotina.sono) return apressaSono(); if (noCarinho()) return paraCarinho(); if (cata.A || rotina.A) return; if (aPe.perto?.gole) return daGole(); if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.gato) fazCarinho(); else if (aPe.perto?.ponto) usaPonto(aPe.perto); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto?.tanque) cuidaDoTanque(); else if (aPe.perto?.bau) abreBau(aPe.perto); else if (aPe.perto?.pc) usaPc(); else if (aPe.perto?.lago) treinar(); else if (aPe.perto?.estante) usaEstante(); else if (aPe.perto?.varas) abre("varas"), focaMenu(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
+function acao() { if (bordo.rota) return apressa(); if (trocando || bordo.fase) return; if (!aPe.ligado && aPe.perto?.gole) return daGole(); if (!aPe.ligado) return podeDescer() || recado("Aqui não há onde descer"), saiDoBarco(); if (rotina.sono) return apressaSono(); if (noCarinho()) return aPe.perto?.da ? daPeixinho() : paraCarinho(); if (cata.A || rotina.A) return; if (aPe.perto?.gole) return daGole(); if (varaOcupa()) return pegaOuGuarda(); if (aPe.senta) levanta(); else if (aPe.perto?.gato) fazCarinho(); else if (aPe.perto?.ponto) usaPonto(aPe.perto); else if (aPe.perto?.achado) cataIsso(aPe.perto); else if (aPe.perto?.barco) entraNoBarco(); else if (aPe.perto?.porta) usaPorta(); else if (aPe.perto?.tv) tv.lendo = 1, tv.L = previsao(); else if (aPe.perto?.tanque) cuidaDoTanque(); else if (aPe.perto?.bau) abreBau(aPe.perto); else if (aPe.perto?.pc) usaPc(); else if (aPe.perto?.lago) treinar(); else if (aPe.perto?.estante) usaEstante(); else if (aPe.perto?.varas) abre("varas"), focaMenu(); else if (aPe.perto) senta(aPe.perto); else if (!lar.dentro) trocaDeModo(); }
 function convida(P) { aPe.perto = P; const S = aPe.senta, txt = S ? S.fase === "fica" && (P?.gole || P?.sono) ? P.txt : S.fase === "fica" && S.t < 5 && !S.A.cama ? "Levantar" : "" : P ? P.txt ?? (P.achado ? "Pegar" : "Sentar") : ""; if (txt !== convida.txt) { convida.txt = txt; const b = $("bAcao"); b.hidden = !txt; if (txt) b.querySelector("span").textContent = txt; } const v = !!S && S.quieto > 6; if (v !== convida.v) convida.v = v, document.body.classList.toggle("admira", v); }
 // ---------- câmera de terceira pessoa: atrás dele, distância fixa; encurta se tiver parede ou morro no meio
 // até onde a câmera pode ir nesta direção sem entrar em parede ou morro
@@ -15709,7 +15710,7 @@ function cameraAPe(dt) {
 	livre = livreAte(p, aPe.az, aPe.el, cheio);
 	aPe.dist = livre < aPe.dist ? entre(aPe.dist, livre, 1 - exp(-dt * 22)) : entre(aPe.dist, livre, 1 - exp(-dt * 3)); if (dt >= 1) aPe.dist = livre;
 	const G = aPe.regiao.modelo.matrixWorld, q = aPe.dist, cam3 = V3(p.x + d[0] * q, p.y + d[1] * q, p.z + d[2] * q); cam3.y = max(cam3.y, M.alturaEm(cam3.x, cam3.z) + k(.4), k(.5)); cam3.applyMatrix4(G);
-	const olho = V3(p.x, p.y + k(.35), p.z).applyMatrix4(G); camera.position.copy(cam3), camera.lookAt(olho), camera.updateMatrixWorld(), U.uCam.value.copy(cam3), U.uDono.value.set(aPe.x, aPe.y + k(1.7), aPe.z).applyMatrix4(G);
+	const olho = V3(p.x, p.y + k(.35), p.z).applyMatrix4(G); camera.position.copy(cam3), camera.lookAt(olho), camera.updateMatrixWorld(), U.uCam.value.copy(cam3), U.uDono.value.set(aPe.x, aPe.y + k(1.7), aPe.z).applyMatrix4(G); bordo.fase || filmaGatoFora(dt);
 }
 
 // ---------- barco amarrado no cais enquanto ele passeia
@@ -15906,7 +15907,7 @@ function cascaDaCasa(m) {
 // ---------- monta tudo aos poucos; o mapa de andar é o mesmo da ilha, tirado das próprias peças
 function* montaLar() {
 	const G = J.grupo(lar.cena), casca = massa(23), dentro = massa(57); G.scale.setScalar(ESCALA), G.position.y = 3; cascaDaCasa(casca), yield; moveisDaCasa(dentro), yield; const coisas_ = coisasDaCasa(); yield;
-	const a = poe(casca.geo(), peleLar, 2, G), b = poe(dentro.geo(), peleLar, 2.1, G); a.layers.enable(3), b.layers.enable(3), b.layers.enable(5); if (!gato.pronto) yield* criaGato(); gato.onde === "casa" && G.add(gato.raiz), gato.raiz.position.set(gato.x, gato.y, gato.z), gato.raiz.rotation.y = gato.giro, gato.raiz.visible = true; lar.cena.updateMatrixWorld(true);
+	const a = poe(casca.geo(), peleLar, 2, G), b = poe(dentro.geo(), peleLar, 2.1, G); a.layers.enable(3), b.layers.enable(3), b.layers.enable(5); while (!fazGato(5)) yield; gato.onde === "casa" && G.add(gato.raiz), gato.raiz.position.set(gato.x, gato.y, gato.z), gato.raiz.rotation.y = gato.giro; lar.cena.updateMatrixWorld(true);
 	const terra = { chaoEm: () => 0, aguaEm: () => 20, areia: () => 0, naTrilha: () => 0, passo: .5 }, C = { terra, assentos: dentro.assentos, pecas: [[casca.P, casca.I], [dentro.P, dentro.I], ...coisas_], pisos: [], troncos: [], volumes: [], caixa: [-6.9, 6.9, -5.3, 5.3] };
 	lar.regiao = { nome: "Casa do pescador", modelo: G, chaoAPe: C, mato: [] }; C.mapa = yield* mapaDeAndar(lar.regiao); yield* medePoleiros(dentro.P, dentro.I, undefined); C.mapa.coberto.fill(1), C.pecas = [], C.pronta = true, lar.triangulos = (casca.I.length + dentro.I.length) / 3, lar.pronto = true;
 }
@@ -15972,8 +15973,8 @@ function portaPerto() {
 function poeEle(R, x, z, giro) { // muda o pescador de cenário, em pé e parado
 	aPe.regiao = R, aPe.mapa = R.chaoAPe.mapa, R.modelo.add(aPe.gente.raiz), aPe.gente.raiz.visible = true; Object.assign(aPe, { x, z, giro, vx: 0, vz: 0, ritmo: 0, corre: 0, vy: 0, prepara: 0, querPular: 0, ar: false, senta: null, hAntes: undefined, az: volteia(giro + PI), parado: 9 }); desvia(aPe.mapa), aPe.y = chaoDele(aPe.mapa), comecaSeco(), corpo.gesto = null, convida(null), mexeCorpo(U.uT.value, 0);
 }
-function entraNoLar(x = LAR.chega[0], z = LAR.chega[1], giro = LAR.chega[2]) { montaLarJa(), fechaCadeira(), arrumaCasa(), arrumaSala(), vara.estado !== "costas" && limpaMaos(), lar.ilha = aPe.regiao, lar.dentro = true, lar.aqui = lar.regiao, U.uAPe.value = 1, poeEle(lar.regiao, x, z, giro), cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02) || poeEle(lar.regiao, ...LAR.chega), aPe.el = LAR.cam.el, camera.near = .12, camera.far = 160, cameraLar(1), vista.nova = true, tv.L = [], arrumaConchas(), avisa(); }
-function saiDoLar() { fechaCadeira(), U.uFantasma.value = 1, gato.vendo = false, gato.visto = 0; const R = lar.ilha, P = R.chaoAPe.porta; lar.dentro = false, tv.lendo = 0, mostraPrevisao(null), aPe.lado = 0, camera.near = .3, camera.far = 4000, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), poeEle(R, P.x, P.z, P.giro), voltaAchados(R), aPe.el = JEITO.cam.el, aPe.az = foraDaParede(P.giro + PI), cameraAPe(1), avisa(); }
+function entraNoLar(x = LAR.chega[0], z = LAR.chega[1], giro = LAR.chega[2]) { montaLarJa(), fechaCadeira(), arrumaCasa(), arrumaSala(), vara.estado !== "costas" && limpaMaos(), lar.ilha = aPe.regiao, lar.dentro = true, lar.aqui = lar.regiao, U.uAPe.value = 1, poeEle(lar.regiao, x, z, giro), cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02) || poeEle(lar.regiao, ...LAR.chega), aPe.el = LAR.cam.el, camera.near = .12, camera.far = 160, cameraLar(1), vista.nova = true, tv.L = [], arrumaConchas(), gatoEntraEmCasa(), avisa(); }
+function saiDoLar() { fechaCadeira(), U.uFantasma.value = 1, gato.vendo = false, gato.visto = 0; const R = lar.ilha, P = R.chaoAPe.porta; lar.dentro = false, tv.lendo = 0, mostraPrevisao(null), aPe.lado = 0, camera.near = .3, camera.far = 4000, camera.fov = JEITO.cam.fov, camera.updateProjectionMatrix(), poeEle(R, P.x, P.z, P.giro), voltaAchados(R), gatoSaiDeCasa(), aPe.el = JEITO.cam.el, aPe.az = foraDaParede(P.giro + PI), cameraAPe(1), avisa(); }
 // ao sair, a casa está logo atrás dele: a câmera começa de lado, no primeiro ângulo com espaço livre
 function foraDaParede(az) { const p = V3(aPe.x, aPe.y + k(JEITO.cam.alvo), aPe.z), cheio = k(JEITO.cam.dist); let bom = az, m = 0; for (const d of [0, .5, -.5, .8, -.8, 1.1, -1.1, 1.4, -1.4, 1.7, -1.7]) { const l = livreAte(p, az + d, JEITO.cam.el, cheio); if (l > m + .3) m = l, bom = az + d; } return volteia(bom); }
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -15983,7 +15984,7 @@ async function trocaCenario(txt, faz) { // tela de carregamento: fecha, prepara 
 }
 function usaPorta() {
 	if (lar.porao) return trocaCenario("Subindo para a casa", async () => saiDoPorao()); if (lar.dentro && aPe.perto?.desce) return descePorao();
-	if (lar.dentro) return trocaCenario("Voltando para a ilha", async () => saiDoLar());
+	if (lar.dentro && gato.meu && gato.pronto) return perguntaSaida(); if (lar.dentro) return trocaCenario("Voltando para a ilha", async () => saiDoLar());
 	trocaCenario("Entrando na casa", async () => { lar.obra ??= montaLar(); while (!lar.pronto) { const fim = performance.now() + 14; while (!lar.pronto && performance.now() < fim) lar.obra.next(); await espera(0); } if (!lar.aquecida) lar.aquecida = true, await motor.compileAsync?.(lar.cena, camera); entraNoLar(); });
 }
 
@@ -16331,6 +16332,7 @@ function pesosDoGato(P, I) {
 
 // ---------- pintura: laranja com listras suaves, manchinhas brancas, peito e luvinhas brancas, olhos azuis
 const TINTA_GATO = { claro: "#f7b163", laranja: "#ee9440", listra: "#cf6a26", branco: "#fff6e6", rosa: "#f0a196", nariz: "#e07f78", olho: ["#1f6fc4", "#4fb4ee", "#b5ecff"], risco: "#3a2420", bigode: "#fffaf0" };
+const uPeloM = { value: 0 }; // quanto o pelo está molhado
 const uOlhoGato = { value: V3(0, .75, 0) }; // quanto a pálpebra fechou, pupila (0 fina, 1 redonda) e para que lado olha
 const GLSL_GATO = `
 float mancha(vec3 r,vec3 c,vec3 t){ vec3 q=(r-c)/t; return 1.-length(q); }
@@ -16357,10 +16359,11 @@ vec3 olhoDeGato(vec2 u,vec3 lido,out float lustro){ float q=length(u), palpebra=
 `;
 const peleGato = (() => {
 	const m = J.pele.material.clone(), f = J.pele.material.fragmentShader, corte = f.lastIndexOf("void main(){"), corpo_ = f.slice(corte + 12).replaceAll("vCor", "cr").replace("if(dot(N,V)<0.) N=-N;", "").replace("uFantasma<1.&&", "false&&"); // malha fechada: virar a normal na beirada deixava risquinhos escuros
-	m.uniforms = { ...J.pele.material.uniforms, uOlhoGato };
-	m.vertexShader = J.pele.material.vertexShader.replace("void main(){", "attribute vec3 aRep,aRepN,aTipo; varying vec3 vR,vRn,vT; void main(){ vR=aRep; vRn=aRepN; vT=aTipo;");
-	m.fragmentShader = f.slice(0, corte) + `uniform vec3 uOlhoGato; varying vec3 vR,vRn,vT; ${GLSL_GATO} void main(){ float lu=0.; vec3 cr=vT.x<.5?pelo(vR,normalize(vRn),vT.y,vT.z):vT.x<1.5?olhoDeGato(vR.xy,${hex(TINTA_GATO.laranja)},lu):vCor;
-		` + corpo_.replace("c=nevoa(c,", `if(vT.x<.5) c+=cr*(.1*pow(1.-abs(dot(N,V)),2.2)*(.5+.5*N.y)); else if(lu>0.) c=mix(c,cr*(.62+.38*(1.-uEscuro)),lu*.75)+lu*pow(max(0.,dot(N,normalize(uLuz+V))),60.)*.25; c=nevoa(c,`);
+	m.uniforms = { ...J.pele.material.uniforms, uOlhoGato, uPeloM };
+	m.vertexShader = J.pele.material.vertexShader.replace("void main(){", "attribute vec3 aRep,aRepN,aTipo; varying vec3 vR,vRn,vT; void main(){ vR=aRep; vRn=aRepN; vT=aTipo;").replace("vec4(position,1.)", "vec4(position-normal*(aTipo.x<.5?uPeloM*(aTipo.y>=0.?.0085:aRep.y>.29&&aRep.z>.1?.0025:.0065):0.),1.)").replace("uniform float uEspelho;", "uniform float uEspelho,uPeloM;");
+	m.fragmentShader = f.slice(0, corte) + `uniform vec3 uOlhoGato; uniform float uPeloM; varying vec3 vR,vRn,vT; ${GLSL_GATO} void main(){ float lu=0.; vec3 cr=vT.x<.5?pelo(vR,normalize(vRn),vT.y,vT.z):vT.x<1.5?olhoDeGato(vR.xy,${hex(TINTA_GATO.laranja)},lu):vCor; float mo=0.;
+		if(vT.x<.5&&uPeloM>0.){ float tufo=ruido(vec2(vR.z*64.+vR.x*20.,vR.y*22.+vR.x*46.)), pano=tufo*.45+ruido(vR.zy*13.+vR.x*9.)*.25+(.5+.5*normalize(vN).y)*.3; mo=smoothstep(.95-uPeloM*1.25,1.15-uPeloM*1.25,pano); cr=mix(cr,pow(max(cr,0.),vec3(1.38))*(.5+.28*smoothstep(.25,.75,tufo)),mo); } // molhado: mais escuro e em tufos
+		` + corpo_.replaceAll("uMolhado", "0.").replace("c=nevoa(c,", `c+=mo*(pow(max(0.,dot(N,normalize(uLuz+V))),26.)*.2*so+uCeu[1]*.13*pow(1.-abs(dot(N,V)),3.)*max(0.,N.y*.6+.4)); if(vT.x<.5) c+=cr*(.1*pow(1.-abs(dot(N,V)),2.2)*(.5+.5*N.y)); else if(lu>0.) c=mix(c,cr*(.62+.38*(1.-uEscuro)),lu*.75)+lu*pow(max(0.,dot(N,normalize(uLuz+V))),60.)*.25; c=nevoa(c,`);
 	return m;
 })();
 
@@ -16398,10 +16401,10 @@ function vesteGato() {
 const giraOsso = (o, x = 0, y = 0, z = 0) => gato.o[o].rotation.set(x, y, z);
 // ---------- a câmera do carinho (carinho.js): chega nos dois, e quem joga gira em volta com o mouse ou o analógico
 const VISTA_GATO = { dist: 1.85, alvo: .5, el: [.02, 1.05], perto: 1.5 };
-const gatoNaCena = () => lar.dentro && gato.pronto && gato.onde === (lar.porao ? "porao" : "casa");
+const gatoNaCena = () => { const G = gato; if (!G.pronto || !G.raiz.parent) return false; if (lar.dentro) return G.onde === (lar.porao ? "porao" : "casa"); if (G.onde === "barco") return G.nave === barco; return G.onde === "ilha" && G.regiao.modelo.visible && V3(G.x, G.y, G.z).applyMatrix4(G.regiao.modelo.matrixWorld).distanceTo(camera.position) < 170; };
 function gatoPerto() { // o convite: fazer carinho
-	const A = noCarinho(), G = gato; if (A) return A.fase === "faz" ? { gato: true, d: 0, txt: "Parar" } : null; if (!gatoNaCena() || G.pulo || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto()) return null; const dx = G.x - aPe.x, dz = G.z - aPe.z, d = Math.hypot(dx, dz);
-	return d < VISTA_GATO.perto && abs(volteia(Math.atan2(dx, dz) - aPe.giro)) < 1.3 ? { gato: true, d, txt: "Fazer carinho", marca: [G.x, G.y + .62, G.z] } : null;
+	const A = noCarinho(), G = gato; if (A) return A.fase === "faz" ? podeDarPeixe() ? { gato: true, da: true, d: 0, txt: "Dar peixinho" } : G.comida ? null : { gato: true, d: 0, txt: "Parar" } : null; if (!gatoNaCena() || G.pulo || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || G.onde === "barco" || bordo.fase || varaOcupa() || !lar.dentro && (G.segue.on || abs(G.y - aPe.y) > .5)) return null; const dx = G.x - aPe.x, dz = G.z - aPe.z, d = Math.hypot(dx, dz);
+	return d < VISTA_GATO.perto && abs(volteia(Math.atan2(dx, dz) - aPe.giro)) < (lar.dentro || !G.meu ? 1.3 : .9) ? { gato: true, d: lar.dentro || !G.meu ? d : d + 1, txt: G.meu ? "Fazer carinho" : "Adotar o gatinho", marca: [G.x, G.y + .62, G.z] } : null;
 }
 const filmaGato = LAR.filma = (c, olho, W, dt) => {
 	const G = gato, V = VISTA_GATO, w_ = .42, o = V3(entre(G.foco.x, aPe.x, w_), G.foco.y, entre(G.foco.z, aPe.z, w_)); G.visto = dt >= 1 ? +G.vendo : G.visto + limita(+G.vendo - G.visto, dt * 1.7); const v = suave(0, 1, G.visto); if (!v) return;
@@ -16421,7 +16424,7 @@ const Quat = J.grupo().quaternion.constructor, EIXO_X = V3(1, 0, 0), EIXO_Y = V3
 Object.assign(gato, { v: 0, w: 0, vq: 0, gq: .87, fase: 0, mov: 0, corre: 0, em: null, pulo: null, dobra: 0, alt: mola(), inc: mola(), flex: mola(), pesc: mola(), avanca: mola(), rabo: Array.from({ length: 8 }, () => [mola(), mola()]), orelhas: mola(), foco: V3(), visto: 0 });
 
 // ---------- onde é o chão embaixo de cada pata: piso e tapetes, ou a almofada do móvel em que ele está
-const chaoDoGato = (x, z, em = gato.em) => em ? em.alto(x, z) : lar.aqui.chaoAPe.mapa.sobreEm(x, z);
+const chaoDoGato = (x, z, em = gato.em) => em ? em.alto(x, z) : gato.onde === "ilha" ? pisoFirme(x, z) : gato.onde === "barco" ? chaoDoBarco(x, z) : lar.aqui.chaoAPe.mapa.sobreEm(x, z);
 const praFora = (x, z, g) => [sin(g) * z + cos(g) * x, cos(g) * z - sin(g) * x]; // do corpo dele para a casa
 const praDentro = (p) => { const G = gato, dx = p.x - G.x, dz = p.z - G.z, s = sin(G.giro), c = cos(G.giro); return V3(dx * c - dz * s, p.y - G.y, dx * s + dz * c); };
 // onde a pata descansa, com o corpo num lugar e numa direção; andando, elas pisam quase em linha, como gato
@@ -16429,9 +16432,9 @@ function casaDaPata(p, x, z, g) { const G = gato, e = entre(1, .66, G.mov * (1 -
 function plantaPatas() { for (const p of PATAS) { const [x, z, g] = casaDaPata(p, gato.x, gato.z, gato.giro); Object.assign(p, { x, z, g, y: chaoDoGato(x, z), pisa: true, u: 0, inc: 0, teta: 0, preso: 0 }); } }
 
 // ---------- passada: anda (uma pata de cada vez), trota (em diagonal) e corre (as de trás juntas, depois as da frente)
-const largura = (v) => v < .42 ? entre(.13, .25, v / .42) : v < .98 ? entre(.25, .4, (v - .42) / .56) : entre(.4, .8, min(1, (v - .98) / 1.4));
+const largura = (v) => v < .42 ? entre(.13, .25, v / .42) : v < .98 ? entre(.25, .4, (v - .42) / .56) : entre(.4, .8, min(1, (v - .98) / 1.4)) + .16 * max(0, v - 2.38);
 function mexePatas(dt) {
-	const G = gato, v = abs(G.v), r = G.corre = suave(1.15, 1.85, v), t = suave(.5, .85, v) * (1 - r), gira = abs(G.w) * .13, vale = Math.hypot(v, gira);
+	const G = gato, v = abs(G.v), fora_ = foraDeCasa() ? 1 : 0, r = G.corre = suave(1.15 + .65 * fora_, 1.85 + .7 * fora_, v), t = suave(.5, .85, v) * (1 - r), gira = abs(G.w) * .13, vale = Math.hypot(v, gira);
 	let longe = 0; for (const p of PATAS) { const [x, z] = casaDaPata(p, G.x, G.z, G.giro); longe = max(longe, Math.hypot(p.x - x, p.z - z)); }
 	const jeito_ = !!G.jq || !emPe(), quer = vale > .03 || longe > .022 && PATAS.some((p) => p.pisa) || PATAS.some((p) => !p.pisa), f = quer ? max(jeito_ ? 2.3 : 1.5, vale / largura(max(v, gira * .8))) : 0, dura = entre(entre(.63, .5, t), .33, r); G.fase = roda(G.fase + f * dt, 1);
 	G.mov += ((vale > .03 ? 1 : 0) - G.mov) * (1 - exp(-dt * 7)); const vez = [0, entre(entre(.25, .5, t), .5, r), entre(.5, .11, r), entre(entre(.75, 1, t), .62, r)], vx = sin(G.giro) * G.v, vz = cos(G.giro) * G.v;
@@ -16442,7 +16445,7 @@ function mexePatas(dt) {
 			const u = apoio ? 1 : (q - dura) / (1 - dura), w = min(1, max(p.u, u >= p.u0 ? (u - p.u0) / max(.2, 1 - p.u0) : 1)); p.u = w; const falta = f ? ((1 - w) * (1 - dura) + dura * .5) / f : 0, g_ = G.giro + G.w * falta * .8, [ax, az, ag] = casaDaPata(p, G.x + vx * falta, G.z + vz * falta, g_), e = w * w * (3 - 2 * w), chao = chaoDoGato(ax, az), sobe = (p.frente ? entre(entre(.026, .038, t), .05, r) : entre(entre(.02, .026, t), .024, r)) * min(1, .45 + erro * 12);
 			p.x = entre(p.de.x, ax, e), p.z = entre(p.de.z, az, e), p.y = entre(p.de.y, chao, e) + sobe * sin(PI * w ** .82), p.g = p.dg + volteia(ag - p.dg) * e;
 			p.inc = p.frente ? 1.25 * sin(PI * min(1, w * 1.25)) ** 1.4 - .22 * suave(.7, .95, w) : .95 * sin(PI * min(1, w * 1.15)) - .15 * suave(.75, .95, w), p.teta = entre(.75, -.38, suave(.25, .95, w)) * min(1, .3 + vale * 2.2);
-			if (w >= 1) p.pisa = true, p.u = 0, p.y = chao, p.x = ax, p.z = az;
+			if (w >= 1) p.pisa = true, p.u = 0, p.y = chao, p.x = ax, p.z = az, marcaPatinha(p);
 		} else { // no apoio, o calcanhar levanta no fim, quando o corpo já passou da pata
 			const l = praDentro(p), atras = (p.casa.z - l.z), some_ = 1 - exp(-dt * 26); p.y += (chaoDoGato(p.x, p.z) - p.y) * some_; p.inc += (suave(.035, .125, atras) * (p.frente ? .75 : .8) - p.inc) * some_, p.teta += (limita(atras * 4.6, .62) - p.teta) * some_;
 		}
@@ -16456,10 +16459,10 @@ const matGato = Object.fromEntries(NOMES_OSSO.map((o) => [o, new J.Matrix4()])),
 function poeCorpo(c, t, dt) {
 	const G = gato, o = G.o, r = sin(t * entre(1.9, 1.15, G.sono)) * (1 - .7 * G.mov) * (1 + 1.3 * G.sono); G.dobra += (limita(G.w * entre(.3, .2, G.corre), .75) - G.dobra) * (1 - exp(-dt * 8)); const b = G.dobra + (c.curva || 0);
 	o.quadril.position.copy(o.quadril.casa), giraOsso("quadril", c.inc - c.flex * .75, -b / 2 + c.bacia, c.rola + (c.rebola || 0)), giraOsso("lombo", c.flex * .75 + .012 * r, b * .5 - c.bacia * .5, -c.rola * .3), giraOsso("peito", c.flex * .55, b * .5 - c.bacia * .5 + c.peito, -c.rola * .3 - (c.rebola || 0) * .8);
-	o.peito.scale.set(1 + .012 * r, 1 + .016 * r, 1), o.pescoco.scale.set(1 / o.peito.scale.x, 1 / o.peito.scale.y, 1); juntaOsso("quadril"), juntaOsso("lombo"), juntaOsso("peito");
+	o.peito.scale.set(1 + .012 * r, 1 + .016 * r, 1), o.pescoco.scale.set(1 / o.peito.scale.x, 1 / o.peito.scale.y, 1); sacodeOssosAntes(c), juntaOsso("quadril"), juntaOsso("lombo"), juntaOsso("peito");
 	const q = matGato.quadril.elements, p = matGato.peito.elements, dy = .21 + c.alt - (q[13] + p[13]) / 2, dz = -.05 + (c.avanca || 0) - (q[14] + p[14]) / 2, dx = -(q[12] + p[12]) / 2; o.quadril.position.x += dx, o.quadril.position.y += dy, o.quadril.position.z += dz; for (const n_ of ["quadril", "lombo", "peito"]) { const e = matGato[n_].elements; e[12] += dx, e[13] += dy, e[14] += dz; } o.quadril.updateMatrix();
 	// a cabeça fica firme enquanto o corpo balança, e vira antes dele
-	const tronco = c.inc + c.flex * .55, y_ = G.olha + (c.cabecaY || 0) - G.dobra * .1 + limita(G.w * .13, .5) - c.peito - c.bacia * .0; giraOsso("pescoco", c.pesc - tronco * .5 - .02 * r - G.sobe * .4, y_ * .45, -c.rola * .3), giraOsso("cabeca", -c.pesc * .85 - tronco * .45 - G.sobe * .6 + c.aceno + (c.queixo || 0), y_ * .55, G.olha * -.08 - c.rola * .3 + (c.tomba || 0) + (1 - G.mov) * .03 * sin(t * .43) * (1 - G.j.enrola)); G.o.lingua.scale.setScalar(max(.01, G.lingua)), G.o.lingua.position.copy(G.o.lingua.casa).add(V3(0, -.004 * G.lingua, .016 * G.lingua)), G.o.lingua.rotation.x = -.5 * G.lingua;
+	const tronco = c.inc + c.flex * .55, y_ = G.olha + (c.cabecaY || 0) - G.dobra * .1 + limita(G.w * .13, .5) - c.peito - c.bacia * .0; giraOsso("pescoco", c.pesc - tronco * .5 - .02 * r - G.sobe * .4, y_ * .45, -c.rola * .3), giraOsso("cabeca", -c.pesc * .85 - tronco * .45 - G.sobe * .6 + c.aceno + (c.queixo || 0), y_ * .55, G.olha * -.08 - c.rola * .3 + (c.tomba || 0) + (1 - G.mov) * .03 * sin(t * .43) * (1 - G.j.enrola)); sacodeOssos(); G.o.lingua.scale.setScalar(max(.01, G.lingua)), G.o.lingua.position.copy(G.o.lingua.casa).add(V3(0, -.004 * G.lingua, .016 * G.lingua)), G.o.lingua.rotation.x = -.5 * G.lingua;
 }
 // ---------- pernas: do ombro ou da bacia até a pata, dobrando cotovelo e joelho para o lado certo
 const qa = new Quat(), va = V3(), vb = V3(), gastaRot = (m) => new Quat().setFromRotationMatrix(m);
@@ -16470,7 +16473,7 @@ function dobra2(p, P, Qp, T, dica) { // devolve o giro das duas primeiras peças
 function poePernas() {
 	const G = gato, o = G.o;
 	for (const p of PATAS) {
-		const pai = p.frente ? "peito" : "quadril", Qp = gastaRot(matGato[pai]), raizOsso = o[p.ossos[0]], F = praDentro(p), so_ = pesoSolto(), am = p.frente && p.pisa ? G.amassa * max(0, sin(lar.tGato * 5.2 + (p.s > 0 ? 0 : PI))) : 0, solta = so_ ? pataSolta(p) : null, banho = pataDoBanho(p, F), yaw = entre(volteia(p.g - G.giro), solta ? solta[1] : 0, so_) * (1 - banho), Qf = quatDe(yaw, entre(p.inc, 0, so_) + .7 * am - 1.15 * banho), dedo = (solta && F.lerp(solta[0], so_), V3(F.x, F.y + .024 * am, F.z)).add(V3(0, .004, p.dedo.z - p.casa.z).applyAxisAngle(EIXO_Y, yaw)), pulso = p.casa.clone().sub(p.dedo).applyQuaternion(Qf).add(dedo);
+		const pai = p.frente ? "peito" : "quadril", Qp = gastaRot(matGato[pai]), raizOsso = o[p.ossos[0]], F = praDentro(p), so_ = pesoSolto(), am = p.frente && p.pisa ? G.amassa * max(0, sin(lar.tGato * 5.2 + (p.s > 0 ? 0 : PI))) : 0, solta = so_ ? pataSolta(p) : null, banho = pataDoBanho(p, F), molhada = pataMolhada(p, F), yaw = entre(volteia(p.g - G.giro), solta ? solta[1] : 0, so_) * (1 - banho), Qf = quatDe(yaw, entre(p.inc, 0, so_) + .7 * am - 1.15 * banho + .9 * molhada), dedo = (solta && F.lerp(solta[0], so_), V3(F.x, F.y + .024 * am, F.z)).add(V3(0, .004, p.dedo.z - p.casa.z).applyAxisAngle(EIXO_Y, yaw)), pulso = p.casa.clone().sub(p.dedo).applyQuaternion(Qf).add(dedo);
 		raizOsso.position.copy(raizOsso.casa); if (p.frente) { const f = limita((F.z - p.casa.z) * .24, .026); raizOsso.position.z += f, raizOsso.position.y += (p.pisa ? .006 : -.004) * G.mov + max(-.02, min(.016, (F.y + G.alt.x) * -.2)); } // o ombro desliza com o passo
 		const P = raizOsso.position.clone().applyMatrix4(matGato[pai]);
 		if (p.frente) { const [q1, q2] = dobra2(p, P, Qp, pulso, V3(p.s * .22, 0, -1)); raizOsso.quaternion.copy(qa.copy(Qp).invert().multiply(q1)), o[p.ossos[1]].quaternion.copy(qa.copy(q1).invert().multiply(q2)), o[p.ossos[2]].quaternion.copy(qa.copy(q2).invert().multiply(Qf)); }
@@ -16481,18 +16484,18 @@ function poePernas() {
 // ---------- rabo com molejo: cada pedaço vai atrás do anterior. Em pé quando passeia, esticado para trás quando corre ou voa
 function mexeRabo(t, dt, c) {
 	const G = gato, voo = G.pulo?.fase === "voa" ? 1 : 0, r = max(G.corre, voo * .85), a = G.agacha || 0;
-	G.rabo.forEach(([x, l], i) => { const e = i / 7, solto = 1 - r; const X = entre(entre(.05 * sin(t * .8 - i * .5) * e, i ? -.03 : .12, max(G.mov * .8, G.mimo)), i ? -.19 : -.78, r) - a * (i ? .16 : .8) - (c.inc || 0) * (i ? 0 : .6) - G.alt.v * .16 * e, Z = (.05 + .025 * i) * sin(t * (1.25 + G.mov) - i * .55) * solto * (1 + a) * (1 - .6 * G.mimo) + .05 * G.nasCostas * sin(t * 34) * e - G.w * .055 * (.3 + e) + a * .1 * sin(t * 9 - i * .7) * e; molaVai(x, X, entre(3.6, 2.1, e), .52, dt), molaVai(l, Z, entre(3.4, 1.7, e), .42, dt); G.o["rabo" + i].rotation.set(x.x, -l.x * r * .9, l.x * entre(1, .5, r)); }); raboNoChao(t);
+	G.rabo.forEach(([x, l], i) => { const e = i / 7, solto = 1 - r; const X = entre(entre(.05 * sin(t * .8 - i * .5) * e, i ? -.03 : .12, max(G.mov * .8, G.mimo)), i ? -.19 : -.78, r) - a * (i ? .16 : .8) - (c.inc || 0) * (i ? 0 : .6) - G.alt.v * .16 * e, Z = (.05 + .025 * i) * sin(t * (1.25 + G.mov) - i * .55) * solto * (1 + a) * (1 - .6 * G.mimo) + .05 * G.nasCostas * sin(t * 34) * e - G.w * .055 * (.3 + e) + a * .1 * sin(t * 9 - i * .7) * e; molaVai(x, X, entre(3.6, 2.1, e), .52, dt), molaVai(l, Z, entre(3.4, 1.7, e), .42, dt); G.o["rabo" + i].rotation.set(x.x, -l.x * r * .9, l.x * entre(1, .5, r)); }); raboNoChao(t), sacodeRabo();
 }
 
 // ======================================================== pulo: mira, abaixa e rebola, dispara com as de trás, voa e amortece com as da frente
 function comecaPulo(ate, em, giro) { const G = gato; G.pulo = { fase: "mira", t: 0, ate, em, giro }; G.quer = null; }
 function mexePulo(t, dt) {
-	const G = gato, J_ = G.pulo, A = J_.ate; J_.t += dt; const olhaAlto = limita((A.y - G.y) * .5, .3);
-	if (J_.fase === "mira") { G.sobeQuer = olhaAlto; const e = volteia(J_.giro - G.giro); if (abs(e) < .07 && abs(G.w) < .5 && G.v < .05 && PATAS.every((p) => p.pisa) || J_.t > 2.5 || J_.pressa) J_.fase = "agacha", J_.t = 0, J_.dura = J_.pressa ? .13 : .5 + .35 * min(1, abs(A.y - G.y) * 2) + .15 * Math.random(); return null; }
+	const G = gato, J_ = G.pulo; if (J_.vivo) J_.ate = J_.vivo(); const A = J_.ate; J_.t += dt; const olhaAlto = limita((A.y - G.y) * .5, .3);
+	if (J_.fase === "mira") { G.sobeQuer = olhaAlto; const e = volteia(J_.giro - G.giro); if (abs(e) < .07 && abs(G.w) < .5 && G.v < .05 && PATAS.every((p) => p.pisa) || J_.t > (foraDeCasa() ? .9 : 2.5) || J_.pressa || J_.rapido && (abs(e) < .3 && G.v < .8 || J_.t > .4)) J_.fase = "agacha", J_.t = 0, J_.dura = J_.pressa ? .13 : J_.rapido ? .2 : .5 + .35 * min(1, abs(A.y - G.y) * 2) + .15 * Math.random(); return null; }
 	if (J_.fase === "agacha") {
 		const u = J_.t / J_.dura, sobe = A.y > G.y + .1, w = suave(.25, .5, u) * (1 - suave(.86, .97, u)); G.giro += volteia(J_.giro - G.giro) * (1 - exp(-dt * 10)), G.v = G.w = 0, G.agacha = suave(0, .4, u); G.sobeQuer = olhaAlto;
 		if (u >= 1) { // parte: a altura do arco sai da distância e do degrau
-			const g = PASSO_GATO.peso, topo = max(G.y, A.y) + (sobe ? .15 : .1 + .1 * suave(.5, 1.2, Math.hypot(A.x - G.x, A.z - G.z))), vy = sqrt(2 * g * (topo - G.y)), T = vy / g + sqrt(2 * (topo - A.y) / g); Object.assign(J_, { fase: "voa", t: 0, T, vy, x0: G.x, y0: G.y, z0: G.z, vh: Math.hypot(A.x - G.x, A.z - G.z) / T }); G.agacha = 0, PATAS.forEach((p) => { p.pisa = false, p.de.set(p.x, p.y, p.z), p.inc0 = p.inc, p.caiu = false; }); return mexePulo(t, 0);
+			const g = PASSO_GATO.peso, topo = max(G.y, A.y) + (J_.alto || 0) + (sobe ? .15 : .1 + .1 * suave(.5, 1.2, Math.hypot(A.x - G.x, A.z - G.z))), vy = sqrt(2 * g * (topo - G.y)), T = vy / g + sqrt(2 * (topo - A.y) / g); Object.assign(J_, { fase: "voa", t: 0, T, vy, x0: G.x, y0: G.y, z0: G.z, vh: Math.hypot(A.x - G.x, A.z - G.z) / T }); G.agacha = 0, PATAS.forEach((p) => { p.pisa = false, p.de.set(p.x, p.y, p.z), p.inc0 = p.inc, p.caiu = false; }); return mexePulo(t, 0);
 		}
 		PATAS.forEach((p) => { p.inc += ((p.frente ? 0 : .12) - p.inc) * min(1, dt * 14), p.teta += (-.55 - p.teta) * min(1, dt * 12); });
 		return { alt: (sobe ? -.068 : -.055) * suave(0, .45, u), inc: (sobe ? -.13 : .16) * suave(0, .5, u), flex: .32 * suave(0, .5, u), rola: 0, rebola: .075 * w * sin(J_.t * 25), bacia: .11 * w * sin(J_.t * 25 + .5), peito: 0, pesc: .12, aceno: 0, avanca: -.022 * suave(0, .5, u), freq: 4.5 };
@@ -16509,7 +16512,7 @@ function mexePulo(t, dt) {
 		if (!p.caiu && chega >= 1) p.caiu = true;
 	}
 	if (ar >= T && !J_.bateu) J_.bateu = true, G.alt.v -= min(2.6, abs(vy) * .85), G.avanca.v += J_.vh * .45, G.flex.v += 2.5, G.em = J_.em; // o corpo ainda desce e vai à frente: as patas é que amortecem
-	if (ar >= T + .08) { G.em = J_.em, G.pulo = null, G.v = J_.em ? 0 : min(.4, J_.vh * .3), G.vq = G.v, G.fase = 0, G.pousou = .4; PATAS.forEach((p) => { p.pisa = true, p.u = 0; }); }
+	if (ar >= T + .08) { G.em = J_.em, G.pulo = null, G.v = J_.em ? 0 : min(.4, J_.vh * .3), G.vq = G.v, G.fase = 0, G.pousou = .4; PATAS.forEach((p) => { p.pisa = true, p.u = 0; }); J_.fim?.(); }
 	G.sobeQuer = entre(olhaAlto, -.1, u); const caiu = J_.bateu; return { alt: entre(.028, 0, u), inc: caiu ? 0 : inc, flex: entre(-.42, .34, suave(.12, .55, u)) * (1 - suave(.6, 1, u)) - .06 * u, rola: 0, bacia: 0, peito: 0, pesc: -inc * .25, aceno: 0, avanca: .03 * (1 - u), freq: caiu ? 3.8 : 7 };
 }
 
@@ -16533,16 +16536,18 @@ function* medePoleiros(P, I, onde) {
 // ---------- por onde passar: o mapa de andar da casa, com a folga do corpo dele
 const trilhaGato = { D: null };
 function folgaDaCasa() {
-	const M = lar.aqui.chaoAPe.mapa; if (trilhaGato.M === M) return trilhaGato; const { nx, nz } = M, D = new Float32Array(nx * nz).fill(9), fora = (i, j) => i < 2 || j < 2 || i >= nx - 2 || j >= nz - 2;
+	const M = mapaDoGato(); if (trilhaGato.M === M) return trilhaGato; if (M.folgaGato) return Object.assign(trilhaGato, { D: M.folgaGato, M }); const { nx, nz } = M, D = new Float32Array(nx * nz).fill(9), fora = (i, j) => i < 2 || j < 2 || i >= nx - 2 || j >= nz - 2;
 	for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const q = i * nz + j; if (fora(i, j) || M.tipo[q] & 1 || M.sobre[q] > .07) D[q] = 0; }
 	for (const s of [1, -1]) for (let a = 1; a < nx - 1; a++) for (let b = 1; b < nz - 1; b++) { const i = s > 0 ? a : nx - 1 - a, j = s > 0 ? b : nz - 1 - b, q = i * nz + j; D[q] = min(D[q], D[q - s] + .1, D[q - s * nz] + .1, D[q - s * nz - s] + .1414, D[q - s * nz + s] + .1414); } return Object.assign(trilhaGato, { D, M });
 }
-const folgaEm = (x, z) => { const { D, M } = folgaDaCasa(), u = (x - M.x0) / CELULA - .5, v = (z - M.z0) / CELULA - .5, i = floor(u), j = floor(v); if (i < 0 || j < 0 || i >= M.nx - 1 || j >= M.nz - 1) return 0; const s = u - i, t = v - j, q = i * M.nz + j; return entre(entre(D[q], D[q + 1], t), entre(D[q + M.nz], D[q + M.nz + 1], t), s); };
+const folgaEm = (x, z) => { if (gato.onde === "barco") { if (!qual) return 9; const e = escDoBarco(), [a, b, c, d] = LUGAR_NO_BARCO[qual].caixa; return .3 + min(x - a * e, b * e - x, z - c * e, d * e - z); } const { D, M } = folgaDaCasa(), u = (x - M.x0) / CELULA - .5, v = (z - M.z0) / CELULA - .5, i = floor(u), j = floor(v); if (i < 0 || j < 0 || i >= M.nx - 1 || j >= M.nz - 1) return 0; const s = u - i, t = v - j, q = i * M.nz + j; return entre(entre(D[q], D[q + 1], t), entre(D[q + M.nz], D[q + M.nz + 1], t), s); };
 const retoLivre = (a, b, f) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n_ = Math.ceil(l / .08); for (let i = 1; i < n_; i++) { const x = entre(a[0], b[0], i / n_), z = entre(a[1], b[1], i / n_); if (folgaEm(x, z) < f || Math.hypot(x - aPe.x, z - aPe.z) < .5) return false; } return true; };
 function caminhoDoGato(de, ate) {
-	const { D, M } = folgaDaCasa(), { nx, nz } = M, N_ = nx * nz, onde = ([x, z]) => max(1, min(nx - 2, floor((x - M.x0) / CELULA))) * nz + max(1, min(nz - 2, floor((z - M.z0) / CELULA))), a = onde(de), b = onde(ate), custo = new Float32Array(N_).fill(1e9), veio = new Int32Array(N_).fill(-1), feito = new Uint8Array(N_), baldes = [[a]], bi = floor(b / nz), bj = b % nz, h = (q) => Math.hypot(floor(q / nz) - bi, q % nz - bj); custo[a] = 0; const f0 = h(a);
+	const { D: D_, M: M_ } = folgaDaCasa(), C_ = CELULA, perto_ = (v, o, n_) => max(0, min(n_, floor((v - o) / C_))), i0 = perto_(min(de[0], ate[0]) - 5, M_.x0, M_.nx), i1 = perto_(max(de[0], ate[0]) + 5, M_.x0, M_.nx), j0 = perto_(min(de[1], ate[1]) - 5, M_.z0, M_.nz), j1 = perto_(max(de[1], ate[1]) + 5, M_.z0, M_.nz); let D = D_, M = M_; // só a parte do mapa em volta dos dois
+	if (i1 - i0 < 4 || j1 - j0 < 4 || (i1 - i0) * (j1 - j0) > 9e4) return null; if ((i1 - i0) * (j1 - j0) < M_.nx * M_.nz) { M = { nx: i1 - i0, nz: j1 - j0, x0: M_.x0 + i0 * C_, z0: M_.z0 + j0 * C_ }, D = new Float32Array(M.nx * M.nz); for (let i = 0; i < M.nx; i++) D.set(D_.subarray((i + i0) * M_.nz + j0, (i + i0) * M_.nz + j1), i * M.nz); }
+	const { nx, nz } = M, N_ = nx * nz, onde = ([x, z]) => max(1, min(nx - 2, floor((x - M.x0) / CELULA))) * nz + max(1, min(nz - 2, floor((z - M.z0) / CELULA))), a = onde(de), b = onde(ate), custo = new Float32Array(N_).fill(1e9), veio = new Int32Array(N_).fill(-1), feito = new Uint8Array(N_), baldes = [[a]], minimo = min(.13, max(.02, D[a] - .02)), bi = floor(b / nz), bj = b % nz, h = (q) => Math.hypot(floor(q / nz) - bi, q % nz - bj); custo[a] = 0; const f0 = h(a);
 	for (let k_ = 0; k_ < baldes.length && !feito[b]; k_++) for (let e = 0; e < (baldes[k_]?.length || 0); e++) { const q = baldes[k_][e]; if (feito[q]) continue; feito[q] = 1; if (q === b) break; const i = floor(q / nz), j = q % nz;
-		for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) { if (!x && !z) continue; const u = i + x, w = j + z; if (u < 1 || w < 1 || u >= nx - 1 || w >= nz - 1) continue; const p = u * nz + w; if (feito[p] || D[p] < .13 && p !== b) continue; const g = custo[q] + (x && z ? 1.4142 : 1) * (1 + max(0, .34 - D[p]) * 9 + (Math.hypot(M.x0 + (u + .5) * CELULA - aPe.x, M.z0 + (w + .5) * CELULA - aPe.z) < .55 ? 14 : 0)); if (g < custo[p]) { custo[p] = g, veio[p] = q; const c = max(k_, floor((g + h(p) - f0) * 3)); (baldes[c] ||= []).push(p); } } }
+		for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) { if (!x && !z) continue; const u = i + x, w = j + z; if (u < 1 || w < 1 || u >= nx - 1 || w >= nz - 1) continue; const p = u * nz + w; if (feito[p] || D[p] < minimo && p !== b) continue; const g = custo[q] + (x && z ? 1.4142 : 1) * (1 + max(0, .34 - D[p]) * 9 + (Math.hypot(M.x0 + (u + .5) * CELULA - aPe.x, M.z0 + (w + .5) * CELULA - aPe.z) < .55 ? 14 : 0)); if (g < custo[p]) { custo[p] = g, veio[p] = q; const c = max(k_, floor((g + h(p) - f0) * 3)); (baldes[c] ||= []).push(p); } } }
 	if (veio[b] < 0) return null; const L = [ate]; for (let q = veio[b]; q >= 0 && q !== a; q = veio[q]) L.push([M.x0 + (floor(q / nz) + .5) * CELULA, M.z0 + (q % nz + .5) * CELULA]); L.push(de), L.reverse(); const R = []; for (let i = 0; i < L.length - 1;) { let k_ = i + 1; for (let j = min(L.length - 1, i + 40); j > i + 1; j--) if (retoLivre(L[i], L[j], .21)) { k_ = j; break; } R.push(L[k_]), i = k_; } return R;
 }
 
@@ -16550,59 +16555,63 @@ function caminhoDoGato(de, ate) {
 const vontades = ["passeia", "senta", "sobe", "corre", "banho", "passeia", "cochila", "brinca", "sobe", "trota"], vontadesDoPorao = ["peixes", "passeia", "sobe", "peixes", "trota", "banho", "brinca", "cochila"]; let vez_gato = 0;
 const sorteia = (a, b) => a + (b - a) * Math.random();
 function lugarNoVidro() { const T = PORAO.tanque; for (let i = 0; i < 30; i++) { const a = Math.random() * 2 * PI, s = sin(a), c = cos(a); let r = .5; while (ateOVidro(s * r, c * r) < .46) r += .05; const x = s * r, z = c * r; if (folgaEm(x, z) > .26 && Math.hypot(x - aPe.x, z - aPe.z) > .8) return [x, z]; } return null; }
-function lugarLivre(perto, longe, folga_ = .3) { const G = gato, { M } = folgaDaCasa(); for (let i = 0; i < 60; i++) { const x = sorteia(M.x0, M.x0 + M.nx * CELULA), z = sorteia(M.z0, M.z0 + M.nz * CELULA), d = Math.hypot(x - G.x, z - G.z); if (d > perto && d < longe && folgaEm(x, z) > folga_ && Math.hypot(x - aPe.x, z - aPe.z) > .8) return [x, z]; } return null; }
+function lugarLivre(perto, longe, folga_ = .3) { const G = gato; for (let i = 0; i < 60; i++) { const x = G.x + sorteia(-longe, longe), z = G.z + sorteia(-longe, longe), d = Math.hypot(x - G.x, z - G.z); if (d > perto && d < longe && folgaEm(x, z) > folga_ && Math.hypot(x - aPe.x, z - aPe.z) > .8) return [x, z]; } return null; }
 const poleiroLivre = () => { const l = POLEIROS.filter((L) => L.alto && L.onde === (lar.porao ? "porao" : undefined) && L !== gato.ultimo && Math.hypot(aPe.x - L.x, aPe.z - L.z) > .95 && !(rotina.sono && L.nome === "cama")); return l[floor(Math.random() * l.length)]; };
 function novaVontade() {
 	const G = gato, F = G.fila, vai_ = (p, v) => p && F.push({ vai: p, v }), P = PASSO_GATO, noite = tempo.escuro > .5, jeito_ = (n_, a, b) => F.push({ jeito: n_, por: sorteia(a, b) }), descansa = () => Math.random() < .5 ? jeito_("senta", 3, 7) : F.push({ espera: sorteia(1.5, 4) });
-	const banho_ = () => { jeito_("senta", 1.2, 2), F.push({ jeito: "lambe", por: LIMPEZA * floor(sorteia(1, 3.99)) - .1 }), jeito_("senta", 1, 3); }, cochila = () => { jeito_("deita", 2.5, 5), jeito_("enrola", noite ? 50 : 22, noite ? 120 : 50), jeito_("deita", .6, 1.6), F.push({ jeito: "estica", por: 2.3 }); }; if (G.em) return F.push({ desce: 1 });
+	const banho_ = () => { jeito_("senta", 1.2, 2), F.push({ jeito: "lambe", por: LIMPEZA * floor(sorteia(1, 3.99)) - .1 }), jeito_("senta", 1, 3); }, cochila = () => { jeito_("deita", 2.5, 5), jeito_("enrola", noite ? 50 : 22, noite ? 120 : 50), jeito_("deita", .6, 1.6), F.push({ jeito: "estica", por: 2.3 }); }; if (G.onde === "barco") return vontadeNoBarco(); if (G.onde === "ilha") return G.meu ? vontadeNaIlha() : vontadePerdido(Math.hypot(G.ele.x - G.x, G.ele.z - G.z)); if (G.em) return F.push({ desce: 1 });
 	const L_ = lar.porao ? vontadesDoPorao : vontades, q = L_[vez_gato++ % L_.length]; if (q === "passeia") vai_(lugarLivre(1, 4.5), P.anda), descansa(); else if (q === "trota") vai_(lugarLivre(1.5, 7), P.trota), descansa(); else if (q === "corre") { for (let i = 0; i < 3; i++) vai_(lugarLivre(1.8, 8), P.corre); descansa(); }
 	else if (q === "brinca") F.push({ salto: 1 }), descansa(); else if (q === "senta") jeito_("senta", 5, 10); else if (q === "banho") vai_(lugarLivre(.6, 3), P.anda), banho_();
 	else if (q === "cochila") vai_(lugarLivre(.6, 5, .5), P.anda), cochila(); else if (q === "peixes") { const S = lugarNoVidro(); if (S) vai_(S, P.anda), F.push({ vira: Math.atan2(-S[0], -S[1]) }, { jeito: "senta", por: sorteia(12, 24), peixes: 1 }); }
 	 else { const L = poleiroLivre(); if (L) G.ultimo = L, vai_(L.de, Math.random() < .5 ? P.anda : P.trota), F.push({ sobe: L }, { vira: L.giro + PI }), Math.random() < (noite ? .85 : .55) ? cochila() : Math.random() < .5 ? banho_() : jeito_("senta", 5, 11); }
 }
 function pensa(dt) {
-	const G = gato, F = G.fila ||= [{ espera: 3 }], dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz); G.vq = 0; { const C = noCarinho(); if (C) { G.gq = noChao() ? G.giro : C.giroGato; if (!noChao()) G.jq = null; return; } } if (G.pulo) { G.gq = G.pulo.giro; return; }
-	const anda_ = Math.hypot(aPe.vx, aPe.vz), vem = anda_ > .3 && -(aPe.vx * dx + aPe.vz * dz) / (anda_ * d + 1e-6) > .6; // o pescador está vindo para cima dele
-	if (G.em && d < 1 && (aPe.senta || rotina.sono) && !F[0]?.desce) F.length = 0, F.push({ desce: 1, pressa: 1 }), G.pressa_ = true; // o pescador vai sentar ali: ele cede o lugar
-	 else if (!G.em && !dormindo() && (d < .42 || aPe.corre > .5 && d < .75) && vem && !(F[0]?.foge)) { const l = []; for (let i = 0; i < 16; i++) { const a = i * PI / 8, x = G.x + sin(a) * .9, z = G.z + cos(a) * .9; folgaEm(x, z) > .25 && l.push([Math.hypot(x - aPe.x - aPe.vx * .5, z - aPe.z - aPe.vz * .5), x, z]); } l.sort((a, b) => b[0] - a[0]); if (l[0]) F.length = 0, F.push({ vai: [l[0][1], l[0][2]], v: PASSO_GATO.trota, foge: 1 }, { espera: 1.6 }), G.pressa_ = true; }
-	if (!F.length) novaVontade(); const A = F[0]; if (!A) return; if (!A.jeito && !(A.espera && G.jq)) { G.jq = null; if (!emPe()) { G.gq = G.giro; return; } } A.t = (A.t || 0) + dt; const fim = () => { F.shift(); };
+	const G = gato, F = G.fila ||= [{ espera: 3 }], dx = G.ele.x - G.x, dz = G.ele.z - G.z, d = Math.hypot(dx, dz); G.vq = 0; { const C = noCarinho(); if (C) { G.gq = noChao() ? G.giro : C.giroGato; if (!noChao()) G.jq = null; return; } } if (G.pulo) { G.gq = G.pulo.giro; return; } if (G.comida) { G.jq = null, G.gq = G.giro; return; }
+	const anda_ = G.junto_ ? Math.hypot(aPe.vx, aPe.vz) : 0, vem = anda_ > .3 && -(aPe.vx * dx + aPe.vz * dz) / (anda_ * d + 1e-6) > .6; // o pescador está vindo para cima dele
+	if (G.sacode?.corpo) { G.jq = null, G.gq = G.giro; return; } if (foraDeCasa() && pensaFora(dt, d, anda_)) return;
+	if (G.em && G.onde !== "barco" && d < 1 && (aPe.senta || rotina.sono) && !F[0]?.desce) F.length = 0, F.push({ desce: 1, pressa: 1 }), G.pressa_ = true; // o pescador vai sentar ali: ele cede o lugar
+	 else if (!G.em && !dormindo() && G.meu && G.onde !== "barco" && (d < .42 || aPe.corre > .5 && d < .75) && vem && !(F[0]?.foge)) { const l = []; for (let i = 0; i < 16; i++) { const a = i * PI / 8, x = G.x + sin(a) * .9, z = G.z + cos(a) * .9; folgaEm(x, z) > .25 && l.push([Math.hypot(x - aPe.x - aPe.vx * .5, z - aPe.z - aPe.vz * .5), x, z]); } l.sort((a, b) => b[0] - a[0]); if (l[0]) F.length = 0, F.push({ vai: [l[0][1], l[0][2]], v: PASSO_GATO.trota, foge: 1 }, { espera: 1.6 }), G.pressa_ = true; }
+	filaDoGato(dt, d, dx, dz, anda_);
+}
+function filaDoGato(dt, d, dx, dz, anda_) {
+	const G = gato; if (!G.fila.length) novaVontade(); const F = G.fila, A = F[0]; if (!A) return; if (!A.jeito && !(A.espera && G.jq)) { G.jq = null; if (!emPe()) { G.gq = G.giro; return; } } A.t = (A.t || 0) + dt; const fim = () => { F.shift(); };
 	if (A.jeito) { G.jq = A.jeito, G.gq = G.giro; if (G.ju[A.jeito] < 1) A.t = 0; if (A.t > A.por) fim(); }
 	else if (A.espera) { if (d < 1.4 && anda_ < .3 && !G.em) A.t -= dt * .6; /* com o pescador do lado ele demora mais para ir */ if (A.t > A.espera) fim(); G.gq = G.giro; }
-	else if (A.vira !== undefined) { G.gq = A.vira; if (abs(volteia(A.vira - G.giro)) < .08 || A.t > 4) fim(); }
+	else if (A.vira !== undefined) { const v = A.vira === "boia" ? rumoDaBoia()[0] : A.vira; G.gq = v; if (abs(volteia(v - G.giro)) < .08 || A.t > 4) fim(); }
 	else if (A.sobe) { const L = A.sobe; if (Math.hypot(aPe.x - L.x, aPe.z - L.z) < .8 || Math.hypot(G.x - L.de[0], G.z - L.de[1]) > .3) return F.length = 0; fim(); comecaPulo(V3(L.x, L.y, L.z), L, Math.atan2(L.x - G.x, L.z - G.z)); }
 	else if (A.desce) { const L = G.em, pressa = A.pressa; fim(); if (!L) return; let [x, z] = L.de; if (Math.hypot(aPe.x - x, aPe.z - z) < .5) { const s = [-.5, .5, -.75, .75, -.95, .95].map((e) => [x + cos(L.giro) * e, z - sin(L.giro) * e]).filter(([a, b]) => folgaEm(a, b) > .2 && Math.hypot(aPe.x - a, aPe.z - b) > .5); if (!s.length) return F.push({ espera: .6 }); [x, z] = s[0]; } comecaPulo(V3(x, chaoDoGato(x, z, null), z), null, Math.atan2(x - G.x, z - G.z)); G.pulo.pressa = pressa; }
 	else if (A.salto) { fim(); for (let i = 0; i < 12; i++) { const a = G.giro + sorteia(-1, 1) * (.3 + i * .25), l = sorteia(.6, .85), x = G.x + sin(a) * l, z = G.z + cos(a) * l; if (folgaEm(x, z) > .25 && retoLivre([G.x, G.z], [x, z], .15)) return comecaPulo(V3(x, chaoDoGato(x, z, null), z), null, a); } }
 	else if (A.vai) {
-		if (!A.via) { A.via = caminhoDoGato([G.x, G.z], A.vai), A.i = 0; if (!A.via) return fim(); }
+		if (!A.via) { A.via = G.onde === "barco" ? [A.vai] : caminhoDoGato([G.x, G.z], A.vai), A.i = 0; if (!A.via) return fim(); }
 		const V = A.via; while (A.i < V.length - 1 && Math.hypot(V[A.i][0] - G.x, V[A.i][1] - G.z) < .16 + .13 * G.v) A.i++; const [x, z] = V[A.i], ex = x - G.x, ez = z - G.z, l = Math.hypot(ex, ez); let resta = l; for (let i = A.i; i < V.length - 1; i++) resta += Math.hypot(V[i + 1][0] - V[i][0], V[i + 1][1] - V[i][1]);
 		const emenda = F[1]?.vai ? .5 : 0; if (resta < .035 + emenda || A.i === V.length - 1 && resta < .12 && ex * sin(G.giro) + ez * cos(G.giro) < 0) return fim(); G.gq = Math.atan2(ex, ez); const e = volteia(G.gq - G.giro), perto = d < .8 && dx * sin(G.giro) + dz * cos(G.giro) > 0 ? suave(.4, .75, d) : 1;
 		G.vq = min(A.v, sqrt(2 * 1.7 * max(0, resta - .02 + emenda)) + .05) * max(abs(e) < 1.1 ? .16 : 0, cos(e)) ** 1.4 * perto; A.preso = G.v < .06 && A.t > 1 ? (A.preso || 0) + dt : 0; if (A.preso > 1.4 || A.t > 25) { if (A.outra) return fim(); A.via = null, A.preso = 0, A.outra = 1; }
 	}
 }
 function deslocaGato(dt) {
-	const G = gato; if (G.pulo?.fase === "voa" || G.pulo?.fase === "agacha") return; const e = volteia(G.gq - G.giro), m = PASSO_GATO.gira, wm = entre(entre(m[0], m[1], suave(0, .5, G.v)), m[2], suave(.9, 2, G.v)), wq = G.vq > .02 || abs(e) > .05 ? limita(e * 4.2, wm) : 0;
-	G.w += (wq - G.w) * (1 - exp(-dt * 8.5)), G.v += limita(G.vq - G.v, dt * (G.vq > G.v ? 2.1 : 3.4)), G.giro = volteia(G.giro + G.w * dt), G.x += sin(G.giro) * G.v * dt, G.z += cos(G.giro) * G.v * dt; if (G.em) return;
-	const f = folgaEm(G.x, G.z); if (f < .14) { const q = .06, a = folgaEm(G.x + q, G.z) - folgaEm(G.x - q, G.z), b = folgaEm(G.x, G.z + q) - folgaEm(G.x, G.z - q), l = Math.hypot(a, b) || 1; G.x += a / l * (.14 - f) * min(1, dt * 24), G.z += b / l * (.14 - f) * min(1, dt * 24); }
+	const G = gato; if (G.pulo?.fase === "voa" || G.pulo?.fase === "agacha") return; const e = volteia(G.gq - G.giro), m = PASSO_GATO.gira, fora_ = foraDeCasa(), wm = (fora_ ? 1.3 : 1) * entre(entre(m[0], m[1], suave(0, .5, G.v)), m[2], suave(.9, 2, G.v)), wq = G.vq > .02 || abs(e) > .05 ? limita(e * 4.2, wm) : 0;
+	G.w += (wq - G.w) * (1 - exp(-dt * 8.5)), G.v += limita(G.vq - G.v, dt * (fora_ && G.onde === "ilha" ? G.vq > G.v ? PASSO_FORA.acelera : PASSO_FORA.freia : G.vq > G.v ? 2.1 : 3.4)), G.giro = volteia(G.giro + G.w * dt), G.x += sin(G.giro) * G.v * dt, G.z += cos(G.giro) * G.v * dt; if (G.em) return;
+	const f = folgaEm(G.x, G.z); if (f < .1 && G.onde === "ilha") { for (let i = 0, h = f; i < 4 && h < .12; i++, h = folgaEm(G.x, G.z)) { const q = .08, a = folgaEm(G.x + q, G.z) - folgaEm(G.x - q, G.z), b = folgaEm(G.x, G.z + q) - folgaEm(G.x, G.z - q), l = Math.hypot(a, b) || 1; G.x += a / l * (.125 - h), G.z += b / l * (.125 - h); } } else if (f < .14) { const q = .06, a = folgaEm(G.x + q, G.z) - folgaEm(G.x - q, G.z), b = folgaEm(G.x, G.z + q) - folgaEm(G.x, G.z - q), l = Math.hypot(a, b) || 1; G.x += a / l * (.14 - f) * min(1, dt * 24), G.z += b / l * (.14 - f) * min(1, dt * 24); }
 }
 
 // ---------- rosto: pisca, mexe a orelha e acompanha o pescador com a cabeça quando está parado
 function mexeRostoGato(t, dt) {
-	const G = gato, o = G.o, dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz), a = volteia(Math.atan2(dx, dz) - G.giro), livre = !G.pulo && abs(G.v) < .1, quieto = (1 - G.j.enrola) * (1 - G.j.lambe) * (1 - G.j.estica), peixe = G.fila?.[0]?.peixes && G.j.senta > .5, olha_ = peixe ? .55 * sin(t * .37) + .2 * sin(t * .9) : livre && d < 3.4 && abs(a) < 1.7 ? limita(a, entre(.85, .5, G.mimo)) * (1 - .5 * G.encosta) * quieto : 0, sobe = peixe ? .3 + .1 * sin(t * .53) : G.pulo ? G.sobeQuer || 0 : livre && (olha_ || abs(a) < .1) ? .22 * suave(3.4, 1, d) * quieto - G.y * .25 * quieto : 0;
-	sentindoCarinho(t, dt); G.olha += (olha_ - G.olha) * (1 - exp(-dt * 3.2)), G.sobe = (G.sobe || 0) + (sobe - (G.sobe || 0)) * (1 - exp(-dt * (G.pulo ? 9 : 3))); G.pisca -= dt, G.pisca < -.17 && (G.pisca = 2.2 + 3 * Math.random()), G.orelha -= dt, G.orelha < -.26 && (G.orelha = 3 + 5 * Math.random(), G.qual = Math.random() < .5 ? "E" : "D");
-	const tras = molaVai(G.orelhas, max(G.corre * .8, G.pulo?.fase === "voa" ? .7 : 0), 3, .8, dt); for (const [l, s] of [["E", 1], ["D", -1]]) { const q = G.qual === l && G.orelha < 0 ? sin(-G.orelha / .26 * PI) : 0; giraOsso("orelha" + l, -.12 * q - .5 * tras, s * (.5 * q + .45 * tras), -s * (.1 * q + .16 * tras)); }
-	uOlhoGato.value.x = max(G.pisca < 0 ? sin(-G.pisca / .17 * PI) : 0, suave(.4, .75, G.mimo), suave(.25, .6, G.j.enrola), suave(.45, .8, G.j.estica), suave(.4, .8, G.j.lambe), G.j.deita > .9 && G.jq === "enrola" ? suave(0, .1, G.ju.enrola) : 0), uOlhoGato.value.z = limita(G.olha * .9 + G.w * .12, 1), uOlhoGato.value.y += (max(G.pulo ? 1 : 0, entre(.7, 1, uLar.uAcesa.value)) - uOlhoGato.value.y) * min(1, dt * 6 + (dt ? 0 : 1)); // no escuro e na hora do pulo a pupila cresce
+	const G = gato, o = G.o, naBoia = G.onde === "barco" && G.fila?.[0]?.boia && boia.visible ? rumoDaBoia() : null, dx = G.ele.x - G.x, dz = G.ele.z - G.z, d = naBoia ? 2 : Math.hypot(dx, dz), a = volteia((naBoia ? naBoia[0] : Math.atan2(dx, dz)) - G.giro), longe_ = G.meu ? 3.4 : 7, livre = !G.pulo && abs(G.v) < .1, quieto = (1 - G.j.enrola) * (1 - G.j.lambe) * (1 - G.j.estica), peixe = G.fila?.[0]?.peixes && G.j.senta > .5, olha_ = peixe ? .55 * sin(t * .37) + .2 * sin(t * .9) : livre && d < longe_ && abs(a) < 1.7 ? limita(a, entre(.85, .5, G.mimo)) * (1 - .5 * G.encosta) * quieto : 0, sobe = peixe ? .3 + .1 * sin(t * .53) : G.pulo ? G.sobeQuer || 0 : naBoia ? -.12 * quieto : livre && (olha_ || abs(a) < .1) ? .22 * suave(longe_, 1, d) * quieto - (foraDeCasa() ? 0 : G.y * .25 * quieto) : 0;
+	sentindoCarinho(t, dt); G.olha += (olha_ - G.olha) * (1 - exp(-dt * 3.2)), G.sobe = (G.sobe || 0) + (sobe - (G.sobe || 0)) * (1 - exp(-dt * (G.pulo ? 9 : 3))); G.pisca -= dt, G.pisca < -.17 && (G.pisca = 2.2 + 3 * Math.random()), G.orelha -= dt, G.orelha < -.26 && (G.orelha = G.chuvaNele > .1 || G.molhado > .3 ? .15 + 1.1 * Math.random() ** 2 : 3 + 5 * Math.random(), G.qual = Math.random() < .5 ? "E" : "D");
+	const tras = molaVai(G.orelhas, max(G.corre * .8, G.pulo?.fase === "voa" ? .7 : 0, .42 * G.encolhe, G.onde === "barco" ? .45 * viagem.vel : 0), 3, .8, dt); for (const [l, s] of [["E", 1], ["D", -1]]) { const q = G.qual === l && G.orelha < 0 ? sin(-G.orelha / .26 * PI) * (G.molhado > .2 ? 1.5 * abs(sin(G.orelha * 24)) + .3 : 1) : 0, m = orelhaMole(s); giraOsso("orelha" + l, -.12 * q - .5 * tras - .3 * abs(m), s * (.5 * q + .45 * tras + .5 * m), -s * (.1 * q + .16 * tras) - .55 * m); }
+	uOlhoGato.value.x = max(G.pisca < 0 ? sin(-G.pisca / .17 * PI) : 0, suave(.4, .75, G.mimo), suave(.25, .6, G.j.enrola), suave(.45, .8, G.j.estica), suave(.4, .8, G.j.lambe), G.sacode && G.sacode.tipo !== "pata" ? forcaDaSacudida(G.sacode) : 0, .3 * G.encolhe, .55 * G.come, G.j.deita > .9 && G.jq === "enrola" ? suave(0, .1, G.ju.enrola) : 0), uOlhoGato.value.z = limita(G.olha * .9 + G.w * .12, 1), uOlhoGato.value.y += (max(G.pulo ? 1 : 0, entre(.7, 1, lar.dentro ? uLar.uAcesa.value : tempo.escuro)) - uOlhoGato.value.y) * min(1, dt * 6 + (dt ? 0 : 1)); // no escuro e na hora do pulo a pupila cresce
 }
 function poseDoGato(t, dt) { // junta tudo: passada ou pulo, molejo do corpo, coluna, pernas e rabo
-	const G = gato; lar.tGato = t; let c = G.pulo ? mexePulo(t, dt) : null; if (!c) { c = mexePatas(dt); G.pousou > 0 && (G.pousou -= dt); G.agacha = 0; const h = PATAS.reduce((s, p) => s + chaoDoGato(p.x, p.z), 0) / 4; G.y += (h - G.y) * (1 - exp(-dt * 14)); }
-	if (G.mimo > .01) c.inc += .1 * G.nasCostas - .035 * G.encosta * (1 - G.nasCostas), c.alt += .004 * G.encosta + .006 * G.nasCostas, c.pesc -= .1 * G.encosta * (1 - G.nasCostas), c.queixo = -.12 * G.encosta * (1 - G.nasCostas), c.rola += .025 * sin(t * 2.6) * G.amassa; mexeJeito(dt), somaJeito(c, t);
+	const G = gato; lar.tGato = t; if (G.onde === "ilha") G.base = G.em || G.pulo ? null : mapaDoGato().alturaEm(G.x, G.z); let c = G.pulo ? mexePulo(t, dt) : null; if (!c) { c = mexePatas(dt); G.pousou > 0 && (G.pousou -= dt); G.agacha = 0; const h = PATAS.reduce((s, p) => s + chaoDoGato(p.x, p.z), 0) / 4; G.y += (h - G.y) * (1 - exp(-dt * (14 + (foraDeCasa() ? 9 * abs(G.v) : 0)))); }
+	if (G.mimo > .01) c.inc += .1 * G.nasCostas - .035 * G.encosta * (1 - G.nasCostas), c.alt += .004 * G.encosta + .006 * G.nasCostas, c.pesc -= .1 * G.encosta * (1 - G.nasCostas), c.queixo = -.12 * G.encosta * (1 - G.nasCostas), c.rola += .025 * sin(t * 2.6) * G.amassa; mexeJeito(dt), somaJeito(c, t), poseComendo(c, t), poseFora(c, dt);
 	const f = c.freq || (G.pousou > 0 ? 3.8 : 9), am = G.pousou > 0 || G.pulo?.bateu ? .62 : .9; for (const n_ of ["alt", "inc", "flex", "pesc", "avanca"]) c[n_] = molaVai(G[n_], c[n_] || 0, f, am, dt); c.alt = max(c.fundo ?? -.1, c.alt); mexeRostoGato(t, dt), poeCorpo(c, t, dt), poePernas(), mexeRabo(t, dt, c); G.raiz.position.set(G.x, G.y, G.z), G.raiz.rotation.y = G.giro;
 }
 // ---------- a cada quadro: decide, anda, faz a pose e só refaz a pele se estiver na frente da câmera
 function mexeGato(t, dt) {
-	const G = gato; if (!gatoNaCena()) return gatoAtrasado(dt); if (!G.plantou) G.plantou = true, plantaPatas(), G.y = chaoDoGato(G.x, G.z), G.foco.set(G.x, G.y, G.z); const n_ = max(1, Math.ceil(min(dt, .1) / .017)), h = min(dt, .1) / n_;
+	const G = gato; if (dt) arrumaGato(dt), percebePatinhas(); const na = gatoNaCena(); if (G.raiz) G.raiz.visible = na; if (!na) return foraDeCasa() || gatoAtrasado(dt); G.junto_ = lar.dentro || aPe.ligado === (G.onde === "ilha"); if (G.junto_) G.ele.set(aPe.x, aPe.y, aPe.z); else aPe.gente.raiz.parent.updateWorldMatrix(true, false), G.raiz.parent.updateWorldMatrix(true, false), G.ele.set(aPe.x, aPe.y, aPe.z).applyMatrix4(aPe.gente.raiz.parent.matrixWorld).applyMatrix4(G.raiz.parent.matrixWorld.clone().invert()); if (dt) anotaPassos(), molhaGato(t, dt), mexeComida(t, dt); if (!G.plantou) G.plantou = true, plantaPatas(), G.y = chaoDoGato(G.x, G.z), G.foco.set(G.x, G.y, G.z); const n_ = max(1, Math.ceil(min(dt, .1) / .017)), h = min(dt, .1) / n_;
 	for (let i = 0; i < n_; i++) dt && (pensa(h), deslocaGato(h)), poseDoGato(t - (n_ - 1 - i) * h, h);
-	const dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz) || 1, r = .34; if (d < r && !G.em && !G.pulo && aPe.y < .4 && !aPe.senta) { if (G.v < .1) aPe.x += dx / d * (r - d), aPe.z += dz / d * (r - d); else { const f = (r - d) * (1 - exp(-dt * 9)); G.x -= dx / d * f, G.z -= dz / d * f; } }
-	G.foco.lerp(V3(G.x, G.y, G.z), dt ? 1 - exp(-dt * 6) : 1); const p = V3(G.x, G.y + .25, G.z).applyMatrix4(lar.aqui.modelo.matrixWorld), f = camera.getWorldDirection(V3()); p.sub(camera.position); const l = p.length(); if (!G.vestido || l < 3 || p.dot(f) > l * .4) vesteGato(), G.vestido = true;
+	const dx = aPe.x - G.x, dz = aPe.z - G.z, d = Math.hypot(dx, dz) || 1, r = .34; if (d < r && G.junto_ && G.onde !== "barco" && !G.em && !G.pulo && abs(aPe.y - G.y) < .4 && !aPe.senta && !bordo.fase) { if (G.v < .1) aPe.x += dx / d * (r - d), aPe.z += dz / d * (r - d); else { const f = (r - d) * (1 - exp(-dt * 9)); G.x -= dx / d * f, G.z -= dz / d * f; } }
+	G.foco.lerp(V3(G.x, G.y, G.z), dt ? 1 - exp(-dt * 6) : 1); const p = V3(G.x, G.y + .25, G.z).applyMatrix4(G.raiz.parent.matrixWorld), f = camera.getWorldDirection(V3()); p.sub(camera.position); const l = p.length(); if (!G.vestido || l < 3 || p.dot(f) > l * .4 && (l < 45 || roda(t, .2) < dt)) vesteGato(), G.vestido = true;
 }
 
 // ======================================================== gatinho parado: sentar, se lamber, deitar, dormir enroladinho e se espreguiçar
@@ -16652,10 +16661,10 @@ function raboNoChao(t) {
 }
 
 // ======================================================== entre a casa e o porão: ele vai junto. Dormindo, fica onde está e aparece mais tarde
-const cenaDoGato = () => gato.onde === "porao" ? porao.regiao : lar.regiao;
+const cenaDoGato = () => gato.onde === "porao" ? porao.regiao : gato.onde === "ilha" ? gato.regiao : gato.onde === "barco" ? { modelo: conves } : lar.regiao;
 const DEGRAU_GATO = { nome: "degrau", x: 0, y: 0, z: 0, giro: PI, de: [0, 0], alto: () => DEGRAU_GATO.y };
 function mudaGato(onde, x, z, giro, em = null) {
-	const G = gato; if (!G.pronto) return; G.onde = onde; cenaDoGato().modelo.add(G.raiz); Object.assign(G, { x, z, giro, gq: giro, em, y: em ? em.y : 0, v: 0, w: 0, vq: 0, pulo: null, jq: null, plantou: false, vestido: false, fila: [], atras: 0 }); for (const n_ in G.ju) G.ju[n_] = G.j[n_] = 0;
+	const G = gato; if (!G.pronto) return; G.onde = onde; cenaDoGato().modelo.add(G.raiz); Object.assign(G, { x, z, giro, gq: giro, em, y: em ? em.y : 0, v: 0, w: 0, vq: 0, pulo: null, jq: null, plantou: false, vestido: false, fila: [], atras: 0, sacode: null, comida: null, come: 0 }); for (const n_ in G.ju) G.ju[n_] = G.j[n_] = 0;
 }
 function gatoDesce(ja) { // chega pela escada: para num degrau, no canto, e pula para o chão depois que o pescador passa
 	const { degrau: [dy, dz], sai } = VAO_ESCADA, L = DEGRAU_GATO, [X, Z] = PORAO.meio, x = PORAO.xs - .44; Object.assign(L, { x, y: 3 * dy, z: Z - sai + dz * 2.5, de: [x + .05, Z - sai - .62] }); mudaGato("porao", x, L.z, PI, L); gato.fila = [{ espera: ja ? .5 : 2.1 }, { desce: 1 }, { vai: [x + 1.2, Z - 2], v: PASSO_GATO.trota }, { espera: 2 }];
@@ -16690,20 +16699,20 @@ function andaNoCarinho(c, dt) { // no lugar do andar
 	const A = rotina.A, G = gato, S = A.S, x = S.x - aPe.x, z = S.z - aPe.z, d = Math.hypot(x, z), forca = Math.hypot(c.x, c.y), alvo_ = Math.atan2(G.x - aPe.x, G.z - aPe.z), vira = (v) => { aPe.giro = volteia(aPe.giro + limita(volteia(alvo_ - aPe.giro) * (1 - exp(-dt * v)), dt * 8)); }; aPe.querPular = 0; A.f += dt;
 	if (A.fase === "vai") {
 		if (forca > .5 && A.f > .25 || A.f > 5) return paraCarinho(); if (d < .05) { caminha(0, 0, false, dt), vira(12); if (abs(volteia(alvo_ - aPe.giro)) < .12 && aPe.ritmo < .2 && abs(volteia(A.giroGato - G.giro)) < .3 && abs(G.v) < .05) {
-			A.fase = "baixa", A.f = 0, G.vendo = true, G.elDele = aPe.el, G.el = .2; const p = V3(entre(G.x, aPe.x, .45), G.y + .5, entre(G.z, aPe.z, .45)), a = alvo_ + PI, l = [1.95 * A.lado, 1.6 * A.lado, 2.3 * A.lado, 1.3 * A.lado, -1.6 * A.lado, -1.2 * A.lado, 1 * A.lado].map((e) => [min(1.9, chaoLivre(p, a + e, 2)), a + e]); G.az = (l.find((q) => q[0] > 1.75) || l.sort((p, q) => q[0] - p[0])[0])[1]; } }
+			A.fase = "baixa", A.f = 0, G.vendo = true, G.elDele = aPe.el, G.el = .2; const p = V3(entre(G.x, aPe.x, .45), G.y + .5, entre(G.z, aPe.z, .45)), a = alvo_ + PI, l = [1.95 * A.lado, 1.6 * A.lado, 2.3 * A.lado, 1.3 * A.lado, -1.6 * A.lado, -1.2 * A.lado, 1 * A.lado].map((e) => [min(1.9, livrePerto(p, a + e, 2)), a + e]); G.az = (l.find((q) => q[0] > 1.75) || l.sort((p, q) => q[0] - p[0])[0])[1]; } }
 		else { const v = min(1, .25 + d * 2.4) / d; caminha(x * v, z * v, false, dt); } return;
 	}
 	aPe.az = volteia(aPe.az + c.ox), caminha(0, 0, false, dt), vira(9); if (A.fase !== "sobe") aPe.el = G.elDele, G.az = volteia(G.az - c.ox), G.el = limita(G.el + c.oy - .535, .515) + .535; if (A.fase === "baixa" && A.f > CARINHO.desce) A.fase = "faz", A.f = 0;
-	if (A.fase === "faz" && forca > .5) paraCarinho(); if (A.fase === "sobe" && A.f > CARINHO.levanta) rotina.A = null, G.fila = depoisDoCarinho();
+	if (A.fase === "faz" && (forca > .5 || !G.meu && A.h > CARINHO.volta * 2.1)) paraCarinho(); if (A.fase === "sobe" && A.f > CARINHO.levanta) rotina.A = null, G.meu ? G.fila = depoisDoCarinho() : adota();
 }
 const pontoDoGato = (i) => { const [o, x, y, z] = LINHA_CARINHO[i], c = OSSOS[o][1]; return V3(x - c[0], y - c[1] + CARINHO.palma, z - c[2]).applyMatrix4(matGato[o]); };
 function noLugarDaMao(h) { // h: 0 = testa, 5 = fim das costas. Devolve o ponto nas medidas da casa
 	const G = gato, i = min(LINHA_CARINHO.length - 2, floor(h)), u = h - i, p = [max(0, i - 1), i, i + 1, min(LINHA_CARINHO.length - 1, i + 2)].map(pontoDoGato), q = V3(...["x", "y", "z"].map((e) => { const [a, b, c, d] = p.map((v) => v[e]); return b + .5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a))); })), [x, z] = praFora(q.x, q.z, G.giro); return V3(G.x + x, G.y + q.y, G.z + z);
 }
 function poseNoCarinho(t, dt) { // o corpo dele: abaixa, inclina, olha para o gatinho e leva a mão
-	const A = rotina.A, G = gato, B_ = aPe.gente, f = A.f; if (A.fase === "vai") return; const w = A.w = A.fase === "baixa" ? suave(0, CARINHO.desce * .85, f) : A.fase === "faz" ? 1 : A.w0 * (1 - suave(.08, CARINHO.levanta, f)), chao_ = 1 - suave(.1, .5, G.y), mao = A.fase === "baixa" ? suave(.2, CARINHO.desce, f) : A.fase === "faz" ? 1 : A.w0 * (1 - suave(0, .42, f));
+	const A = rotina.A, G = gato, B_ = aPe.gente, f = A.f; if (A.fase === "vai") return; const w = A.w = A.fase === "baixa" ? suave(0, CARINHO.desce * .85, f) : A.fase === "faz" ? 1 : A.w0 * (1 - suave(.08, CARINHO.levanta, f)), chao_ = 1 - suave(.1, .5, G.y - (lar.dentro ? 0 : aPe.y)), mao = A.fase === "baixa" ? suave(.2, CARINHO.desce, f) : A.fase === "faz" ? 1 : A.w0 * (1 - suave(0, .42, f));
 	if (A.fase === "faz") A.h += dt; const fim = G.em ? 2.6 : A.h > CARINHO.volta * 2 ? 5 : 3.2, u = A.h / CARINHO.volta % 1, toca = suave(0, .08, u) * (1 - suave(.66, .76, u)), vai = suave(.04, .7, u), volta = suave(.72, .99, u), h = fim * vai * (1 - volta); if (!u || A.fimAntes === undefined || u < .02) A.fimAntes = fim;
-	const p = noLugarDaMao(min(5, A.fimAntes * vai * (1 - volta))); p.y += .075 * sin(PI * suave(.7, 1, u)) + (1 - mao) * .12; A.encosta = mao > .95 ? toca : 0, A.onde = h;
+	const p = noLugarDaMao(min(5, A.fimAntes * vai * (1 - volta))); p.y += .075 * sin(PI * suave(.7, 1, u)) + (1 - mao) * .12; const da = maoDoPeixe(p); A.encosta = mao > .95 && !da ? toca : 0, A.onde = h;
 	const joelho = chao_ * w; if (joelho > .01) ajoelha(B_, joelho); B_.tronco.rotation.x += entre(.36, .5, chao_) * w, B_.tronco.rotation.z += .02 * sin(A.h * 2.7) * w; B_.cabeca.rotation.x += entre(.05, -.08, chao_) * w, B_.cabeca.rotation.z += .09 * A.lado * w; B_.raiz.updateWorldMatrix(true, true);
 	const T_ = B_.tronco, no = (q) => T_.worldToLocal(B_.raiz.parent.localToWorld(q)); levaMao(B_.bracos[1], no(p), V3(-1, .75, -.1), mao, .3);
 	if (!rotina.item) { const s = sin(aPe.giro), c = cos(aPe.giro); levaMao(B_.bracos[0], V3(.27, entre(.28, .2, chao_), .42), V3(1, .1, -.5), w * .9); } // a outra mão descansa no joelho
@@ -16720,6 +16729,231 @@ function sentindoCarinho(t, dt) {
 	const G = gato, A = noCarinho(), on = A && (A.fase === "faz" || A.fase === "baixa" && A.f > .5), l = (v) => 1 - exp(-dt * v); G.mimo += ((on ? 1 : 0) - G.mimo) * l(on ? 2.2 : 1.3), G.encosta += ((on ? A.encosta || 0 : 0) - G.encosta) * l(8);
 	G.nasCostas += ((on ? (A.encosta || 0) * suave(2.6, 4.8, A.onde || 0) : 0) - G.nasCostas) * l(7), G.amassa += ((on && !G.em && A.h > CARINHO.volta * 2.5 || on && G.em && A.h > CARINHO.volta * 1.4 ? 1 - G.j.deita : 0) - G.amassa) * l(2);
 }
+
+// ======================================================== gatinho fora de casa: perdido na ilha, adotado, seguindo o pescador e viajando no barco
+// Ele nunca é comprado. Está escondido num canto da ilha; quem não achar até o 12º dia encontra ele sentado na porta de casa.
+// Adotado, a pergunta ao sair de casa decide se ele vai junto. Fora, ele segue o rastro do pescador, então passa por onde o pescador passou.
+// onde: "casa", "porao", "ilha" (medidas da ilha) ou "barco" (medidas do convés, veja tripula.js). As medidas têm todas o mesmo tamanho.
+Object.assign(gato, { meu: true, junto: false, desde: 0, canto: 0, naPorta: false, comeu: -99, regiao: null, nave: null, fora: 0, chuvaNele: 0, ele: V3(), segue: { on: false, espera: 0, refaz: 0, lado: 1, preso: 0, aim: null, resta: 0 } });
+const DIA_DA_PORTA = 12, rastroDele = [], foraDeCasa = () => gato.onde === "ilha" || gato.onde === "barco";
+// cantos onde ele pode estar perdido: [x, z, para onde olha, de onde vêm as patinhas na areia]
+const CANTOS_GATO = [[7.6, -107.4, 1.2, [17.6, -102.6]], [58.2, -122.6, 2.6, [47, -123.4]], [70.4, -72.6, -.6, [66.5, -80.4]], [89.6, -97.4, -1.9, [81, -96.6]]];
+
+// ---------- o chão da ilha para ele: longe de parede, da água e das beiradas altas. É feito aos poucos, junto com o resto da ilha
+function* folgaDaIlha(M) {
+	const { nx, nz, chao, tipo, sobre, terra } = M, D = new Float32Array(nx * nz).fill(9);
+	for (let i = 0; i < nx; i++) { if (i % 24 === 23) yield; for (let j = 0; j < nz; j++) { const q = i * nz + j; if (i < 2 || j < 2 || i >= nx - 2 || j >= nz - 2 || tipo[q] & 1 || sobre[q] > .16) { D[q] = 0; continue; } if (!(tipo[q] & 2) && terra.aguaEm(M.x0 + (i + .5) * CELULA, M.z0 + (j + .5) * CELULA) < .14) { D[q] = 0; continue; } const h = chao[q]; if (abs(h - chao[q + 1]) > .17 || abs(h - chao[q - 1]) > .17 || abs(h - chao[q + nz]) > .17 || abs(h - chao[q - nz]) > .17) D[q] = 0; } }
+	for (const s of [1, -1]) for (let a = 1; a < nx - 1; a++) { if (a % 60 === 59) yield; for (let b = 1; b < nz - 1; b++) { const i = s > 0 ? a : nx - 1 - a, j = s > 0 ? b : nz - 1 - b, q = i * nz + j; D[q] = min(D[q], D[q - s] + .1, D[q - s * nz] + .1, D[q - s * nz - s] + .1414, D[q - s * nz + s] + .1414); } } M.folgaGato = D;
+}
+const pisoFirme = (x, z) => { const h = gato.regiao.chaoAPe.mapa.alturaEm(x, z), b = gato.base; return b != null && h < b - .2 ? b : h; }; // na beirada, a pata que passaria do cais não afunda
+const mapaDoGato = () => gato.onde === "ilha" ? gato.regiao.chaoAPe.mapa : lar.aqui.chaoAPe.mapa;
+let fazendoGato; function fazGato(prazo) { if (gato.pronto) return true; fazendoGato ??= criaGato(); const fim = performance.now() + prazo; while (!gato.pronto && !fazendoGato.next().done && performance.now() < fim); return gato.pronto; }
+const retoFora = (ax, az, bx, bz, f) => { const n_ = Math.ceil(Math.hypot(bx - ax, bz - az) / .08), f0 = folgaEm(ax, az) - .03; for (let i = 1; i <= n_; i++) if (folgaEm(entre(ax, bx, i / n_), entre(az, bz, i / n_)) < min(f, max(.02, f0) + i * .03)) return false; return true; }; // quem já está encostado numa beirada pode sair dela
+const naVista = (x, y, z, pai) => { const p = V3(x, y + .2, z).applyMatrix4(pai.matrixWorld), d = p.distanceTo(camera.position); p.project(camera); return p.z < 1 && abs(p.x) < 1.12 && abs(p.y) < 1.2 && d < 90; };
+
+// ---------- os lugares dele em cada barco, nas medidas do desenho do barco. No Clássico ele vai em cima da proa; nos de cabine passeia pelo convés da frente
+const LUGAR_NO_BARCO = [{ proa: [1.5, 0] }, { caixa: [.98, 2.3, -.78, .06], pousa: [1.2, -.6], fica: [2.05, -.42] }, { caixa: [1.08, 2.75, -.92, .06], pousa: [1.3, -.72], fica: [2.45, -.52] }];
+const escDoBarco = () => B.tam / ESCALA, chaoDoBarco = (x, z) => { const e = escDoBarco(); return pisoDoBarco(x / e, z / e) * e; };
+const PROA_GATO = { nome: "proa", x: 0, y: 0, z: 0, giro: PI / 2, de: [0, 0], alto: () => PROA_GATO.y };
+function medeProa() { // a altura da tábua da frente do Clássico sai do próprio desenho
+	const [px, pz] = LUGAR_NO_BARCO[0].proa, v = V3(), inv = barco.boat.matrixWorld.clone(), T = [V3(), V3(), V3()]; barco.boat.updateMatrixWorld(true), inv.copy(barco.boat.matrixWorld).invert(); let y = .6;
+	barco.boat.traverse((o) => { if (!o.isMesh || o.parent && aPe.gente && [o, o.parent].includes(aPe.gente.raiz)) return; let p = o, meu_ = false; while (p && p !== barco.boat) meu_ ||= p === conves || p === barco.homem || p === barco.varaDele || !p.visible, p = p.parent; if (meu_) return; const a = o.geometry.attributes.position, ix = o.geometry.index, n_ = ix ? ix.count : a.count, M = inv.clone().multiply(o.matrixWorld);
+		for (let i = 0; i < n_; i += 3) { T.forEach((q, e) => q.fromBufferAttribute(a, ix ? ix.getX(i + e) : i + e).applyMatrix4(M)); const [A, B_, C] = T, d = (B_.x - A.x) * (C.z - A.z) - (C.x - A.x) * (B_.z - A.z); if (abs(d) < 1e-7) continue; const u = ((px - A.x) * (C.z - A.z) - (C.x - A.x) * (pz - A.z)) / d, w = ((B_.x - A.x) * (pz - A.z) - (px - A.x) * (B_.z - A.z)) / d; if (u < 0 || w < 0 || u + w > 1) continue; const h = A.y + u * (B_.y - A.y) + w * (C.y - A.y); if (h > y && h < 1.5) y = h; } });
+	const e = escDoBarco(); Object.assign(PROA_GATO, { x: px * e, z: pz * e, y: y * e, barco });
+}
+const naNave = () => { if (conves.parent !== barco.boat) barco.boat.add(conves); if (!qual && PROA_GATO.barco !== barco) medeProa(); return LUGAR_NO_BARCO[qual]; };
+function poeNoBarco() { const L = naNave(), e = escDoBarco(); qual ? mudaGato("barco", L.fica[0] * e, L.fica[1] * e, PI / 2) : mudaGato("barco", PROA_GATO.x, PROA_GATO.z, PI / 2, PROA_GATO); gato.nave = barco, gato.fila = [{ jeito: "senta", por: 6 }]; }
+
+// ---------- passa de um cenário para o outro no meio do movimento, sem sair do lugar
+function trocaDeChao(onde) {
+	const G = gato, de = G.raiz.parent, para = onde === "barco" ? conves : G.regiao.modelo; de.updateWorldMatrix(true, false), para.updateWorldMatrix(true, false); const inv = para.matrixWorld.clone().invert(), leva = (x, y, z) => V3(x, y, z).applyMatrix4(de.matrixWorld).applyMatrix4(inv), a = leva(0, 0, 0), b = leva(0, 0, 1), dg = Math.atan2(b.x - a.x, b.z - a.z);
+	for (const o of [G, ...PATAS]) { const p = leva(o.x, o.y, o.z); o.x = p.x, o.y = p.y, o.z = p.z; } for (const p of PATAS) p.de.copy(leva(p.de.x, p.de.y, p.de.z)), p.g = volteia(p.g + dg), p.dg = volteia(p.dg + dg); G.giro = volteia(G.giro + dg), G.gq = volteia(G.gq + dg), G.onde = onde, G.nave = onde === "barco" ? barco : null, para.add(G.raiz);
+}
+const doConves = (x, z, y) => { const p = V3(x, y ?? (qual ? chaoDoBarco(x, z) : PROA_GATO.y), z); return gato.regiao.modelo.worldToLocal(conves.localToWorld(p)); };
+const TABUA = { nome: "convés", giro: 0, alto: (x, z) => { const p = conves.worldToLocal(gato.regiao.modelo.localToWorld(V3(x, 1, z))); return doConves(p.x, p.z).y; } }; // o convés visto da ilha, com o barco balançando
+function beiraDoCais() { // onde ele pula para o barco, e onde cai lá dentro
+	const L = naNave(), e = escDoBarco(), [dx, dz] = L.proa || L.pousa; conves.updateWorldMatrix(true, false); const D = doConves(dx * e, dz * e), V = aPe.regiao.chaoAPe.vaga, [px, pz, py] = portaDe(), g = V.giro + bordo.lado * PI / 2, ax = sin(g), az = cos(g); let s = limita((D.x - px) * ax + (D.z - pz) * az, 1.3); if (abs(s) < .55) s = s < 0 ? -.55 : .55;
+	let x = px + ax * s, z = pz + az * s; for (let i = 0; i < 8 && folgaEm(x, z) < .2; i++) x -= sin(V.giro) * .08, z -= cos(V.giro) * .08; return { x, z, y: py, D };
+}
+const faltaGato = () => { const G = gato; return G.pronto && G.meu && G.junto && G.onde === "ilha"; }; // o barco espera ele entrar
+
+// ---------- seguir: vai direto quando dá; se não, pelo rastro do pescador, pulando os degraus que ele pulou
+function anotaPassos() {
+	const R = rastroDele, u = R.at(-1), a = aPe; if (!a.ligado || lar.dentro || bordo.fase || a.ar || a.senta) return; const d = u ? Math.hypot(a.x - u.x, a.z - u.z) : 9; if (d < .2) return; if (d > 2) R.length = 0; R.push({ x: a.x, z: a.z, y: a.y, ok: folgaEm(a.x, a.z) > .15 }); if (R.length > 90) R.shift();
+}
+function voltaPerto() { // ficou preso ou muito longe: reaparece no rastro, atrás do pescador, só fora da vista
+	const G = gato, R = rastroDele, pai = G.regiao.modelo; if (naVista(G.x, G.y, G.z, pai)) return false; const boa = (x, z) => { const d = Math.hypot(x - aPe.x, z - aPe.z); return d > 1.8 && d < 9 && folgaEm(x, z) > .2 && !naVista(x, G.regiao.chaoAPe.mapa.alturaEm(x, z), z, pai); }; let q = null; for (let i = R.length - 1; i >= 0 && !q; i--) if (R[i].ok && boa(R[i].x, R[i].z)) q = R[i];
+	for (let i = 0; i < 24 && !q; i++) { const a = i * 2.4, r = 2.2 + i * .2, x = aPe.x + sin(a) * r, z = aPe.z + cos(a) * r; if (boa(x, z) && retoFora(x, z, aPe.x, aPe.z, .1)) q = { x, z }; } if (!q) return false; const m = G.molhado; mudaGato("ilha", q.x, q.z, Math.atan2(aPe.x - q.x, aPe.z - q.z)); G.molhado = m, G.segue.on = true, G.segue.preso = 0; return true;
+}
+function chegouPerto() { // o pescador parou: ele escolhe o que fazer ali do lado
+	const G = gato, q = Math.random(), s = (n_, a, b) => ({ jeito: n_, por: sorteia(a, b) }), olha = { vira: Math.atan2(aPe.x - G.x, aPe.z - G.z) }; if (aPe.senta || varaOcupa()) return [{ vira: aPe.giro + sorteia(-.3, .3) }, s("senta", 9, 18), ...(q < .5 ? [s("deita", 14, 30)] : [{ jeito: "lambe", por: LIMPEZA - .1 }, s("senta", 6, 14)])];
+	return q < .3 ? [{ espera: sorteia(1.5, 3) }, olha, s("senta", 4, 9)] : q < .8 ? [olha, s("senta", 4, 10)] : [{ espera: sorteia(3, 5) }];
+}
+function segueEle(dt, d, anda_) { // devolve true enquanto está indo atrás dele
+	const G = gato, S = G.segue, R = rastroDele, nivel = abs(aPe.y - G.y) < .45 || aPe.ar; if (!S.on) { S.espera = d > (anda_ > .5 ? 1.35 : 2.5) || !nivel ? S.espera - dt : .22; if (S.espera > 0) return false; S.on = true, S.refaz = 0, S.preso = 0, G.fila = []; }
+	if (anda_ < .3 && d < 1.3 && nivel && !S.salta) { S.on = false, S.espera = .3, G.fila = chegouPerto(); return false; }
+	if ((S.refaz -= dt) <= 0) { // escolhe para onde olhar agora
+		S.refaz = .12; S.aim = null; S.agua = false; const f = anda_ > .3 ? [aPe.vx / anda_, aPe.vz / anda_] : [(aPe.x - G.x) / d, (aPe.z - G.z) / d], lado = (G.x - aPe.x) * f[1] - (G.z - aPe.z) * f[0]; if (abs(lado) > .35) S.lado = Math.sign(lado); const c = anda_ > .3 ? [[-.5, .55 * S.lado], [-.5, -.55 * S.lado], [-.9, 0]] : [[-.95, 0], [-.8, .5 * S.lado]];
+		if (nivel && d < 7) for (const [a, b] of c) { const x = aPe.x + f[0] * a + f[1] * b, z = aPe.z + f[1] * a - f[0] * b; if (folgaEm(x, z) > .16 && retoFora(G.x, G.z, x, z, .12)) { S.aim = [x, z], S.resta = Math.hypot(x - G.x, z - G.z), S.direto = true; break; } }
+		if (!S.aim) { S.direto = false; let j = -1; for (let a = R.length - 1; a >= 0; a--) if (R[a].ok && Math.hypot(R[a].x - G.x, R[a].z - G.z) < 5 && abs(R[a].y - G.y) < 1.2 && retoFora(G.x, G.z, R[a].x, R[a].z, .12)) { j = a; break; }
+			const perto = j >= 0 && Math.hypot(R[j].x - G.x, R[j].z - G.z) < .3; if (j >= 0 && !perto) S.aim = [R[j].x, R[j].z], S.resta = Math.hypot(R[j].x - G.x, R[j].z - G.z) + (R.length - 1 - j) * .22;
+			else { let b = -1; for (let a = R.length - 1; a > j; a--) { const q = R[a], l = Math.hypot(q.x - G.x, q.z - G.z); if (q.ok && l > .25 && l < 1.5 && abs(q.y - G.y) < 1.15) { b = a; break; } }
+				const ult = R.filter((q) => q.ok).at(-1), via = (b < 0 || abs(R[b].y - G.y) < .25) && ult && Math.hypot(ult.x - G.x, ult.z - G.z) > .4 && (S.tenta = (S.tenta || 0) - .12) <= 0 ? caminhoDoGato([G.x, G.z], [ult.x, ult.z]) : null; if (via) G.fila = [], S.via = via, S.vi = 0; else if (b >= 0) { const q = R[b]; if (Math.hypot(q.x - aPe.x, q.z - aPe.z) > .45) { G.jq = null; if (emPe()) comecaPulo(V3(q.x, chaoDoGato(q.x, q.z, null), q.z), null, Math.atan2(q.x - G.x, q.z - G.z)), G.pulo.rapido = true; else G.pressa_ = true; return true; } S.agua = true; }
+				else if (!S.via) S.agua = true, S.tenta = max(S.tenta, 1); } }
+		if (S.aim) S.via = null; }
+	if (S.via) { const V = S.via; while (S.vi < V.length - 1 && Math.hypot(V[S.vi][0] - G.x, V[S.vi][1] - G.z) < .22) S.vi++; S.aim = V[S.vi], S.resta = 1 + V.length - S.vi; if (S.vi === V.length - 1 && Math.hypot(S.aim[0] - G.x, S.aim[1] - G.z) < .25) S.via = null, S.tenta = 1; }
+	if (d > 11 || S.preso > 2.4 && d > 2.4) { S.sumiu = (S.sumiu || 0) + dt; if (S.sumiu > .2 && voltaPerto()) { S.sumiu = 0; return true; } } else S.sumiu = 0;
+	if (!S.aim) { S.preso += dt; if (S.agua) { G.gq = Math.atan2(aPe.x - G.x, aPe.z - G.z); if (abs(volteia(G.gq - G.giro)) < .2 || G.jq) G.jq = "senta", G.gq = G.giro; } return true; } // o pescador entrou na água ou subiu onde ele não vai: espera sentado, olhando
+	G.jq = null; if (!emPe()) { G.pressa_ = true, G.gq = G.giro; return true; }
+	const ex = S.aim[0] - G.x, ez = S.aim[1] - G.z, l = Math.hypot(ex, ez), junto_ = S.direto && l < .4 && anda_ > .3; G.gq = junto_ ? Math.atan2(aPe.vx + ex * .8, aPe.vz + ez * .8) : Math.atan2(ex, ez); { const dx = aPe.x - G.x, dz = aPe.z - G.z; if (d < .85 && dx * sin(G.gq) + dz * cos(G.gq) > .25 && !junto_) G.gq += (dx * cos(G.gq) - dz * sin(G.gq) > 0 ? -1 : 1) * suave(.85, .4, d) * 1.1; } // não passa por baixo dos pés dele
+	const e = volteia(G.gq - G.giro), quer_ = junto_ ? max(.2, anda_ + (ex * sin(G.gq) + ez * cos(G.gq)) * 1.2) : anda_ * .9 + (S.resta - .1) * 1.7; G.vq = max(.25, min(PASSO_FORA.corre, quer_, anda_ < .3 ? sqrt(2 * 2.6 * max(0, S.resta - .03)) + .1 : 9)) * max(abs(e) < 1.2 ? .22 : .04, cos(e)) ** 1.2; S.preso = G.v < .1 ? S.preso + dt : max(0, S.preso - dt * 2); return true;
+}
+const PASSO_FORA = { corre: 4.5, acelera: 5.5, freia: 7.5 };
+
+// ---------- entrar e sair do barco junto com ele
+function embarcaGato(dt) {
+	const G = gato, F = bordo.fase, C = beiraDoCais(), l = Math.hypot(C.x - G.x, C.z - G.z), pode = F === "chega" || F === "senta" || F === "casa" || F === "firma" && !qual; G.jq = null; if (!emPe()) { G.pressa_ = true, G.gq = G.giro; return; } G.fila = [], G.segue.on = false;
+	if (l > .17) { const S = G.segue; if ((S.refaz -= dt) <= 0 || !S.via) S.refaz = .6, S.via = retoFora(G.x, G.z, C.x, C.z, .12) ? [[C.x, C.z]] : caminhoDoGato([G.x, G.z], [C.x, C.z]) || [[C.x, C.z]], S.vi = 0; const V = S.via; while (S.vi < V.length - 1 && Math.hypot(V[S.vi][0] - G.x, V[S.vi][1] - G.z) < .22) S.vi++; const [x, z] = V[S.vi]; G.gq = Math.atan2(x - G.x, z - G.z); const e = volteia(G.gq - G.giro); if (S.vi === V.length - 1 && l < .3 && G.v < .12) return pode && pulaPraDentro(C); G.vq = min(PASSO_FORA.corre, sqrt(2 * 2.4 * max(0, l - .1)) + .16) * max(abs(e) < 1.2 ? .2 : 0, cos(e)); return; }
+	G.gq = Math.atan2(C.D.x - G.x, C.D.z - G.z); if (pode && G.v < .15) pulaPraDentro(C);
+}
+function pulaPraDentro(C) { const G = gato; G.segue.via = null; comecaPulo(C.D.clone(), TABUA, Math.atan2(C.D.x - G.x, C.D.z - G.z)); G.pulo.alto = .16, G.pulo.vivo = () => beiraDoCais().D, G.pulo.fim = () => { trocaDeChao("barco"), G.em = qual ? null : PROA_GATO, G.fila = qual ? [{ espera: .5 }, { vai: LUGAR_NO_BARCO[qual].fica.map((v) => v * escDoBarco()), v: PASSO_GATO.anda }, { vira: PI / 2 }, { jeito: "senta", por: 9 }] : [{ espera: .4 }, { vira: PI / 2 }, { jeito: "senta", por: 9 }]; }; }
+function desembarcaGato(dt) { // o pescador já está no cais
+	const G = gato, L = naNave(), e = escDoBarco(); if (qual) { const [x, z] = L.pousa.map((v) => v * e), l = Math.hypot(x - G.x, z - G.z); if (l > .2) { if (!G.fila[0]?.sai) G.fila = [{ vai: [x, z], v: PASSO_GATO.trota, sai: 1 }]; return filaDoGato(dt, 9, 0, 0, 0); } }
+	G.fila = [], G.jq = null, G.gq = G.giro; if (!emPe()) { G.pressa_ = true; return; } if (G.v > .1) return; G.regiao = aPe.regiao; const onde_ = G.onde; G.onde = "ilha"; const C = beiraDoCais(); G.onde = onde_; if (Math.hypot(aPe.x - C.x, aPe.z - C.z) < .5) return;
+	trocaDeChao("ilha"), G.em = TABUA; comecaPulo(V3(C.x, G.regiao.chaoAPe.mapa.alturaEm(C.x, C.z), C.z), null, Math.atan2(C.x - G.x, C.z - G.z)), G.pulo.alto = .16, G.pulo.rapido = true;
+}
+
+// ---------- o que ele faz no barco: olha a boia, vai de cara no vento, se lambe, dorme. Nunca atrapalha
+let vez_barco = 0;
+function vontadeNoBarco() {
+	const G = gato, F = G.fila, s = (n_, a, b) => F.push({ jeito: n_, por: sorteia(a, b) }), L = naNave(), e = escDoBarco(), anda_ = abs(leme.v) > 2.5 || !!bordo.rota, ruim = tempo.chuva > .3, q = ["olha", "banho", "olha", "passeia", "deita", "olha", "cochila"][vez_barco++ % 7];
+	if (anda_) { if (qual && Math.hypot(G.x - L.fica[0] * e, G.z - L.fica[1] * e) > .25) F.push({ vai: L.fica.map((v) => v * e), v: PASSO_GATO.anda }); F.push({ vira: PI / 2 }), s(ruim || q === "deita" || q === "cochila" ? "deita" : "senta", 8, 16); return; }
+	if (qual && (q === "passeia" || q === "olha" && Math.random() < .5)) { const [a, b, c, d] = L.caixa; F.push({ vai: q === "olha" ? L.fica.map((v) => v * e) : [sorteia(a, b) * e, sorteia(c, d) * e], v: PASSO_GATO.anda }); }
+	if (q === "cochila" && !ruim) return s("deita", 2, 4), s("enrola", 20, 45), s("deita", .6, 1.4), F.push({ jeito: "estica", por: 2.2 }); if (q === "deita") return F.push({ vira: PI / 2 + sorteia(-.4, .4) }), s("deita", 12, 24); if (q === "banho" && !ruim) return s("senta", 1.5, 2.5), F.push({ jeito: "lambe", por: LIMPEZA * 2 - .1 }), s("senta", 2, 4);
+	F.push({ vira: "boia" }, { jeito: "senta", por: sorteia(9, 18), boia: 1 });
+}
+const rumoDaBoia = () => { const p = conves.worldToLocal(boia.getWorldPosition(V3())); return [Math.atan2(p.x - gato.x, p.z - gato.z), Math.hypot(p.x - gato.x, p.z - gato.z)]; };
+
+// ---------- perdido: fica no cantinho dele, e olha quando alguém chega perto
+const cantinhoDele = () => { const G = gato; if (G.naPorta) { const P = G.regiao.chaoAPe.porta, a = P.giro; return [P.x + sin(a) * .62 + cos(a) * .62, P.z + cos(a) * .62 - sin(a) * .62, a + PI + .35]; } return CANTOS_GATO[G.canto % CANTOS_GATO.length]; };
+function vontadePerdido(d) {
+	const G = gato, F = G.fila, [x, z, g] = cantinhoDele(), s = (n_, a, b) => F.push({ jeito: n_, por: sorteia(a, b) }); if (Math.hypot(G.x - x, G.z - z) > .5) F.push({ vai: [x, z], v: PASSO_GATO.anda }); if (d < 4.5) return F.push({ vira: Math.atan2(aPe.x - G.x, aPe.z - G.z) }), s("senta", 3, 5);
+	F.push({ vira: g + sorteia(-.4, .4) }); const q = Math.random(); if (q < .45) s("senta", 5, 11); else if (q < .75) s("senta", 1, 2), F.push({ jeito: "lambe", por: LIMPEZA - .1 }), s("senta", 1, 3); else s("deita", 8, 16);
+}
+function vontadeNaIlha() { // o pescador parou: ele explora ali em volta, sem se afastar
+	const G = gato, F = G.fila, P = PASSO_GATO, s = (n_, a, b) => F.push({ jeito: n_, por: sorteia(a, b) }), q = Math.random(), chove = tempo.chuva > .3, perto = () => { for (let i = 0; i < 20; i++) { const a = sorteia(-PI, PI), r = sorteia(.9, 2.1), x = G.ele.x + sin(a) * r, z = G.ele.z + cos(a) * r; if (folgaEm(x, z) > .25 && abs(mapaDoGato().alturaEm(x, z) - G.y) < .5 && retoFora(G.x, G.z, x, z, .15)) return [x, z]; } return null; };
+	if (aPe.senta || varaOcupa()) { if (q < .3) { const p = perto(); p && F.push({ vai: p, v: P.anda }); } F.push({ vira: aPe.giro + sorteia(-.5, .5) }); return q < .6 || chove ? s("senta", 8, 18) : q < .8 ? (s("deita", 3, 6), s("enrola", 20, 40), s("deita", 1, 2), F.push({ jeito: "estica", por: 2.2 })) : (s("senta", 1, 2), F.push({ jeito: "lambe", por: LIMPEZA * 2 - .1 })); }
+	if (q < .45) { const p = perto(); if (p) F.push({ vai: p, v: Math.random() < .3 ? P.trota : P.anda }); F.push({ espera: sorteia(.8, 2) }); } else if (q < .7 || chove) s("senta", 4, 10); else if (q < .85) s("senta", 1, 2), F.push({ jeito: "lambe", por: LIMPEZA - .1 }), s("senta", 1, 3); else if (q < .93) F.push({ salto: 1 }), F.push({ espera: 1.5 }); else s("deita", 8, 16);
+}
+function poseFora(c, dt) { // o corpo acompanha a ladeira, se equilibra no balanço do barco e se encolhe na chuva
+	const G = gato, l = 1 - exp(-dt * 9); let sobe = 0, lado = 0; if (G.onde === "ilha" && !G.pulo) { const f = (a) => PATAS.filter((p) => p.frente === a).reduce((s, p) => s + chaoDoGato(p.x, p.z), 0) / 2; sobe = limita(Math.atan2(f(true) - f(false), .2), .6); }
+	else if (G.onde === "barco" && conves.parent) { const u = V3(0, 1, 0).applyMatrix4(conves.matrixWorld.clone().setPosition(0, 0, 0).transpose()).normalize(), s = sin(G.giro), q = cos(G.giro); lado = (u.x * q - u.z * s) * .6, sobe = -(u.x * s + u.z * q) * .6; }
+	G.ladeira = (G.ladeira || 0) + (sobe - (G.ladeira || 0)) * (dt ? l : 1), G.banda = (G.banda || 0) + (lado - (G.banda || 0)) * (dt ? l : 1); c.inc -= G.ladeira * (G.onde === "ilha" ? .88 : 1), c.rola -= G.banda; const e = G.encolhe; c.alt -= .012 * e, c.pesc += .16 * e, c.queixo = (c.queixo || 0) + .1 * e; if (G.sacode?.corpo && G.sacode.t) c.alt -= .012, c.pesc += .12;
+}
+function pensaFora(dt, d, anda_) { // devolve true quando já decidiu tudo
+	const G = gato; if (G.sacode?.corpo && !G.pulo) { G.jq = null, G.gq = G.giro; return true; }
+	if (!G.meu) { if (d < 4 && !G.viu && G.fila[0]?.jeito !== "senta") G.viu = true, G.fila = [{ vira: Math.atan2(aPe.x - G.x, aPe.z - G.z) }, { jeito: "senta", por: 6 }]; if (d > 6) G.viu = false; return false; }
+	if (G.onde === "barco") { if (aPe.ligado && !bordo.fase && !trocando) { desembarcaGato(dt); return true; } return false; } if (bordo.fase && G.junto) { embarcaGato(dt); return true; } return segueEle(dt, d, anda_);
+}
+function adota() {
+	const G = gato; G.meu = G.junto = true, G.naPorta = false, G.segue.on = false, G.fila = [{ espera: .6 }, { jeito: "senta", por: 2.5 }], patinhas.dica = 0, limpaPatinhas(); recado("O gatinho agora é seu. Ele vai com você"), sente("feliz", 3), dizTeste(), guarda();
+}
+
+// ---------- onde ele tem que estar: entra e sai junto, sem nunca ficar para trás
+function poePerdido() { const G = gato, R = G.regiao; if (!R?.chaoAPe?.pronta) return false; G.onde = "ilha"; let [x, z, g] = cantinhoDele(); for (let r = .1, a = 0; folgaEm(x, z) < .24 && r < 3; a += 1.1, r += .03) x = cantinhoDele()[0] + sin(a) * r, z = cantinhoDele()[1] + cos(a) * r; mudaGato("ilha", x, z, g); G.fila = [{ jeito: "senta", por: 5 }]; G.posto = R, G.naPorta || espalhaPatinhas(); return true; }
+function poePertoDele(lado = 1) { // do lado do pescador, no chão livre mais perto
+	const G = gato; G.regiao = lar.dentro ? lar.ilha : aPe.regiao, G.onde = "ilha"; const g = aPe.giro; let bom = [aPe.x, aPe.z]; for (const [a, r] of [[1.35 * lado, .75], [-1.35 * lado, .75], [2 * lado, .8], [-2 * lado, .8], [PI, .85], [.9, .9], [-.9, .9], [PI, 1.3], [1.6, 1.2], [-1.6, 1.2]]) { const x = aPe.x + sin(g + a) * r, z = aPe.z + cos(g + a) * r; if (folgaEm(x, z) > .18 && abs(mapaDoGato().alturaEm(x, z) - aPe.y) < .3) { bom = [x, z]; break; } }
+	mudaGato("ilha", ...bom, g), G.fila = [{ espera: 1.2 }], G.segue.on = false, G.segue.espera = .4, rastroDele.length = 0;
+}
+function arrumaGato(dt) { // chamado a cada quadro, em qualquer lugar
+	const G = gato, R = G.regiao ||= REGIOES.find((r) => r.chaoAPe?.porta); G.fora -= dt;
+	if (!G.meu) { if (!G.naPorta && tempo.dia - G.desde >= DIA_DA_PORTA - 1 && G.pronto && R?.chaoAPe.pronta && !(rotina.A && noCarinho())) { const P = R.chaoAPe.porta; if (lar.dentro || !aPe.ligado && bordo.cais > 60 || aPe.ligado && !naVista(P.x, P.y, P.z, R.modelo) && (G.posto !== R || !naVista(G.x, G.y, G.z, R.modelo))) G.naPorta = true, G.posto = null, limpaPatinhas(), dizTeste(); }
+		if (R && G.pronto && G.posto !== R) { if (!G.posto && tempo.dia - G.desde >= DIA_DA_PORTA - 1) G.naPorta = true; poePerdido(); } return; }
+	if (G.junto && !G.pronto && !lar.dentro) fazGato(4); if (!G.junto || lar.dentro || !G.pronto || trocando) return; if (!aPe.ligado) { if (G.onde !== "barco") poeNoBarco(); else if (G.nave !== barco) poeNoBarco(); } else if (!foraDeCasa()) aPe.regiao.chaoAPe.pronta && poePertoDele(); else if (G.onde === "barco" && G.nave !== barco) poeNoBarco();
+}
+function gatoEntraEmCasa() { const G = gato; if (!G.pronto || !G.meu || !foraDeCasa()) return; const [x, z, g] = LAR.chega; mudaGato("casa", x + .75, z - .1, g); G.fila = [{ espera: G.molhado > .25 ? 2.4 : .6 }, { vai: [.6, 1.2], v: PASSO_GATO.anda }, { espera: 1.5 }]; if (G.molhado > .25) G.falta = .5; }
+function gatoSaiDeCasa() { const G = gato; if (!G.pronto || !G.meu || !G.junto) return; const m = G.molhado; poePertoDele(); G.molhado = m; }
+// a pergunta na porta
+function perguntaSaida() { for (const [id, v] of [["bLeva", true], ["bFica", false]]) $(id).toggleAttribute("aria-current", gato.junto === v); abre("levar"), focaMenu(); }
+function escolheSaida(junto) { gato.junto = junto, abre(); trocaCenario("Voltando para a ilha", async () => saiDoLar()); }
+
+// ---------- guardar e lembrar
+const gatoSalvo = () => { const G = gato; return { meu: G.meu, junto: G.junto, desde: G.desde, canto: G.canto, naPorta: G.naPorta, comeu: G.comeu, porao: G.onde === "porao" }; };
+function lembraGato(g) {
+	const G = gato; if (!g || typeof g !== "object") return perdeGato(); const n_ = (v, p) => Number.isFinite(v) ? v : p; Object.assign(G, { meu: g.meu === true, junto: g.junto === true, desde: floor(min(tempo.dia, n_(g.desde, tempo.dia))), canto: floor(max(0, n_(g.canto, 0))) % CANTOS_GATO.length, naPorta: g.naPorta === true, comeu: n_(g.comeu, -99) }); if (!G.meu) G.onde = "ilha", G.junto = false;
+}
+function perdeGato(porta) { Object.assign(gato, { meu: false, junto: false, desde: porta ? tempo.dia - DIA_DA_PORTA + 1 : tempo.dia, canto: floor(Math.random() * CANTOS_GATO.length), naPorta: false, posto: null, onde: "ilha", viu: false }); if (gato.raiz) gato.raiz.removeFromParent(); }
+function testaGato() { // só na versão de teste: perdido, na porta de casa, ou com você
+	const G = gato, q = G.meu ? "perdido" : tempo.dia - G.desde >= DIA_DA_PORTA - 1 ? "seu" : "porta"; if (rotina.A) return; q === "seu" ? (G.meu = true, G.junto = true, G.naPorta = false, G.onde = "ilha", limpaPatinhas(), lar.dentro ? gatoEntraEmCasa() : G.onde = "nada") : (perdeGato(q === "porta")); dizTeste(), GUARDA.falta = min(GUARDA.falta, .5);
+}
+const dizTeste = () => { const G = gato; $("bGato").textContent = "Gatinho: " + (G.meu ? "é seu" : tempo.dia - G.desde >= DIA_DA_PORTA - 1 ? "na porta de casa" : "perdido na ilha"); };
+
+// ======================================================== gatinho na chuva, patinhas na areia e o peixinho
+// Na chuva o pelo escurece de cima para baixo e gruda no corpo, a orelhinha treme, ele sacode a pata e, de tempos em tempos, se chacoalha inteiro e espirra água.
+// Embaixo de telhado, copa de árvore ou dentro de casa ele seca sozinho. É só charme: nunca adoece nem reclama.
+const CHUVA_GATO = { molha: 8, seca: 36, corpo: 1.5, cabeca: .75, pata: 1.1, freq: 5.4 };
+Object.assign(gato, { molhado: 0, falta: 4, sacode: null, encolhe: 0, comida: null, come: 0, lambeBico: 0 });
+function molhaGato(t, dt) {
+	const G = gato, c = tempo.chuva, seco_ = G.onde === "ilha" ? G.regiao.chaoAPe.mapa.cobertoEm(G.x, G.z) : G.onde === "barco" ? 0 : 1, nele = G.chuvaNele = c > .08 && !seco_ ? c : 0, l = (v) => 1 - exp(-dt * v); G.molhado = nele ? min(1, G.molhado + dt * nele / CHUVA_GATO.molha) : max(0, G.molhado - dt * (c > .08 && foraDeCasa() ? .4 : 1) / CHUVA_GATO.seca); uPeloM.value = suave(0, 1, G.molhado); G.encolhe += ((nele ? 1 : 0) * (1 - .6 * G.mov) - G.encolhe) * l(1.4);
+	const S = G.sacode; if (S) { if (S.t || !S.corpo || emPe() && abs(G.v) < .06) S.t += dt; if (S.t > .2 && S.tipo !== "pata") espirra(t, dt, S); if (S.t > CHUVA_GATO[S.tipo]) { if (S.corpo) G.molhado *= nele ? .8 : .62; G.sacode = null; } if (G.pulo) G.sacode = null; return; }
+	if (G.molhado < .28 || G.pulo || noCarinho() || G.comida || G.j.enrola > .1) return; if ((G.falta -= dt) > 0) return; const q = Math.random(), anda_ = abs(G.v) > .15, tipo = anda_ || noChao() ? "cabeca" : G.antesSacode === "corpo" && nele ? q < .5 ? "cabeca" : "pata" : "corpo"; G.antesSacode = tipo, G.sacode = { t: 0, tipo, corpo: tipo === "corpo" }, G.falta = nele ? sorteia(2.6, 6) : sorteia(2.5, 4.5);
+}
+const forcaDaSacudida = (S, atraso = 0) => { const T = CHUVA_GATO[S.tipo], t = S.t - atraso; return suave(0, .16, t) * (1 - suave(T - .55, T - .12, t)); };
+function sacodeOssosAntes() { sacodeOssos(true); }
+function sacodeOssos(corpo) { // a volta começa na cabeça e desce pela coluna até o rabo
+	const S = gato.sacode, o = gato.o; if (!S || S.tipo === "pata") return; const w = 2 * PI * CHUVA_GATO.freq * S.t, g = (i, amp) => amp * forcaDaSacudida(S, i * .1) * sin(w - i * .75), c = S.corpo ? 1 : 0, q = g(3, .3) * c, l = g(2, .38) * c, p = g(1, .4) * c, h = g(0, c ? .75 : .6); if (corpo) { o.quadril.rotation.z += q, o.lombo.rotation.z += l - q, o.peito.rotation.z += p - l; return; } o.pescoco.rotation.z += (h - p) * .45, o.cabeca.rotation.z += (h - p) * .55, o.cabeca.rotation.x += .16 * forcaDaSacudida(S);
+}
+function sacodeRabo() { const S = gato.sacode; if (S?.corpo) for (let i = 0; i < 8; i++) gato.o["rabo" + i].rotateY(.2 * forcaDaSacudida(S, .4) * sin(2 * PI * CHUVA_GATO.freq * S.t - 2.6 - i * .6)); }
+const orelhaMole = (s) => { const S = gato.sacode; return S && S.tipo !== "pata" ? forcaDaSacudida(S) * (.35 + .55 * sin(2 * PI * CHUVA_GATO.freq * S.t - 1.1 + s * .5)) : 0; };
+function pataMolhada(p, F) { // levanta a pata da frente e sacode
+	const S = gato.sacode; if (S?.tipo !== "pata" || !p.frente || p.s > 0 || !p.pisa) return 0; const T = CHUVA_GATO.pata, w = suave(0, .22, S.t) * (1 - suave(T - .25, T, S.t)), r = sin(S.t * 50) * suave(.2, .3, S.t) * (1 - suave(T - .4, T - .25, S.t)); F.y += .06 * w, F.z += .035 * w + .006 * r, F.x += .009 * r; return w * (.75 + .45 * r);
+}
+// ---------- gotas que voam quando ele se chacoalha
+const GOTAS = 120, gotas = { i: 0, resto: 0, malha: peleInstancia(GOTAS, ["aOnde", "aVai"], material(`attribute vec4 aOnde,aVai; varying vec2 vU; varying float vA; void main(){ float d=uT-aOnde.w; vec3 v=aVai.xyz-vec3(0.,6.2*d,0.), p=aOnde.xyz+aVai.xyz*d-vec3(0.,3.1*d*d,0.); vec4 w=modelMatrix*vec4(p,1.); vec3 W=mat3(modelMatrix)*v; vec4 q=viewMatrix*w; vec2 s=(viewMatrix*vec4(W,0.)).xy; float l=length(s); s=l>.001?s/l:vec2(0.,1.); float T=aVai.w; q.xy+=s*uv.y*T*(1.+min(l*.16,1.6))+vec2(-s.y,s.x)*uv.x*T; vU=uv; vA=1.-smoothstep(.3,.55,d); gl_Position=d<0.||d>.55?vec4(2.,2.,2.,1.):projectionMatrix*q; }`,
+	`varying vec2 vU; varying float vA; void main(){ float r=length(vU), a=(1.-smoothstep(.55,1.,r))*vA; if(a<.02) discard; gl_FragColor=vec4(mix(mix(${hex("#d5f2f7")},vec3(1.),smoothstep(.5,.1,length(vU-vec2(-.2,.3)))),${hex("#8fb6cf")},uEscuro*.7),a*.85);${FIM}}`, { depthWrite: false }), 6.8) };
+function espirra(t, dt, S) {
+	const G = gato, f = forcaDaSacudida(S, S.corpo ? .1 : 0), D = gotas.malha.dados, pai = G.raiz.parent; if (gotas.malha.parent !== pai) pai.add(gotas.malha); gotas.malha.visible = true; gotas.resto += dt * f * (S.corpo ? 130 : 55) * (.35 + .65 * G.molhado); const s = sin(G.giro), c = cos(G.giro);
+	while (gotas.resto > 1) { gotas.resto--; const o = S.corpo ? ["cabeca", "peito", "lombo", "quadril"][floor(Math.random() * 4)] : "cabeca", e = matGato[o].elements, a = sorteia(-1, 1) * 1.9, r = o === "cabeca" ? .06 : .07, x = e[12] + sin(a) * r, y = e[13] + cos(a) * r + (o === "cabeca" ? .05 : 0), z = e[14] + sorteia(-.05, .05), v = sorteia(.5, 1.5), vx = sin(a) * v, vy = cos(a) * v * .8 + .5, vz = sorteia(-.35, .35), q = gotas.i * 4; D.aOnde.array.set([G.x + s * z + c * x, G.y + y, G.z + c * z - s * x, t - Math.random() * dt], q), D.aVai.array.set([s * vz + c * vx, vy, c * vz - s * vx, sorteia(.01, .021)], q), gotas.i = (gotas.i + 1) % GOTAS; }
+	D.aOnde.needsUpdate = D.aVai.needsUpdate = true;
+}
+
+// ---------- patinhas na areia: marcam por onde ele passou, e uma trilha antiga leva até onde ele está perdido
+const PATINHAS = 200, TRILHA_PATAS = 72, patinhas = { i: TRILHA_PATAS, dica: 0, pontos: [], malha: peleInstancia(PATINHAS, ["aOnde", "aComo"], material(`attribute vec4 aOnde,aComo; varying vec2 vU; varying float vA; void main(){ float id=uT-aComo.x, s=sin(aOnde.w), c=cos(aOnde.w); vec2 q=uv*.052, d=vec2(c,-s)*q.x+vec2(s,c)*q.y; vec4 w=modelMatrix*vec4(aOnde.xyz+vec3(d.x,.01-(aComo.z*d.x+aComo.w*d.y),d.y),1.); vU=uv; float l=length(w.xyz-uCam); vA=(aComo.y>0.?1.-smoothstep(aComo.y*.5,aComo.y,id):1.+aComo.y*.55)*smoothstep(46.,28.,l); gl_Position=id<0.||aComo.y>0.&&id>aComo.y||aOnde.y<-50.?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*w; }`,
+	`varying vec2 vU; varying float vA; float dedo(vec2 p,vec2 c,vec2 r){ return (length((p-c)/r)-1.)*min(r.x,r.y); } void main(){ vec2 p=vec2(abs(vU.x),vU.y); float e=min(dedo(p,vec2(0.,-.3),vec2(.44,.36)),min(dedo(p,vec2(.2,.42),vec2(.17,.25)),dedo(p,vec2(.58,.12),vec2(.17,.24)))); float w=fwidth(vU.x)*1.2+.03, den=1.-smoothstep(-w,w,e); gl_FragColor=vec4(mix(vec3(1.),mix(vec3(.72,.65,.57),vec3(.6,.52,.44),smoothstep(-.16,0.,e)),den*vA),1.); }`, { depthWrite: false, blending: 5, blendEquation: 100, blendSrc: 200, blendDst: 202, blendEquationAlpha: 100, blendSrcAlpha: 200, blendDstAlpha: 201, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), 2.53) };
+const naAreia = (M, x, z) => M.altoDoPiso(x, z) <= M.terra.chaoEm(x, z) && M.sobreEm(x, z) < .02 && M.terra.aguaEm(x, z) - M.terra.areia(x, z) < -.15;
+function gravaPatinha(R, i, x, z, giro, nasce, vida) { const M = R.chaoAPe.mapa, e = .06, D = patinhas.malha.dados; if (patinhas.malha.parent !== R.modelo) R.modelo.add(patinhas.malha); D.aOnde.array.set([x, M.alturaEm(x, z), z, giro], i * 4), D.aComo.array.set([nasce, vida, -(M.alturaEm(x + e, z) - M.alturaEm(x - e, z)) / (2 * e), -(M.alturaEm(x, z + e) - M.alturaEm(x, z - e)) / (2 * e)], i * 4), D.aOnde.needsUpdate = D.aComo.needsUpdate = true, patinhas.malha.visible = true; }
+function marcaPatinha(p) { const G = gato; if (G.onde !== "ilha" || !naAreia(mapaDoGato(), p.x, p.z)) return; gravaPatinha(G.regiao, patinhas.i, p.x, p.z, p.g, U.uT.value, 26); if (++patinhas.i >= PATINHAS) patinhas.i = TRILHA_PATAS; }
+function limpaPatinhas() { const D = patinhas.malha.dados.aOnde; for (let i = 0; i < TRILHA_PATAS; i++) D.array[i * 4 + 1] = -99; D.needsUpdate = true, patinhas.pontos = []; }
+function espalhaPatinhas() { // a trilha até o cantinho dele, com uma curva de quem veio cheirando tudo
+	const G = gato, R = G.regiao, M = R.chaoAPe.mapa, [x1, z1, , [x0, z0]] = CANTOS_GATO[G.canto % CANTOS_GATO.length]; limpaPatinhas(); patinhas.dica = 1; const L = Math.hypot(x1 - x0, z1 - z0), nx = -(z1 - z0) / L, nz = (x1 - x0) / L, em = (u) => { const b = .55 * sin(u * 9) + .3 * sin(u * 17 + 1); return [entre(x0, x1, u) + nx * b, entre(z0, z1, u) + nz * b]; }; let n_ = 0;
+	for (let s = 0; s < L - .5 && n_ < TRILHA_PATAS; s += .145) { const u = s / L, [x, z] = em(u), [a, b] = em(u + .01), g = Math.atan2(a - x, b - z), lado = n_ % 2 ? .038 : -.038, X = x + cos(g) * lado, Z = z - sin(g) * lado; if (M.sobreEm(X, Z) > .02 || M.altoDoPiso(X, Z) > M.terra.chaoEm(X, Z) || M.terra.aguaEm(X, Z) < .1) continue; gravaPatinha(R, n_, X, Z, g, -99, naAreia(M, X, Z) ? 0 : -1), n_++; if (n_ % 6 === 0) patinhas.pontos.push([X, Z]); }
+}
+function percebePatinhas() { if (patinhas.dica !== 1 || !aPe.ligado || lar.dentro || gato.meu) return; for (const [x, z] of patinhas.pontos) if (Math.hypot(x - aPe.x, z - aPe.z) < 2.6) { patinhas.dica = 2, recado("Patinhas? Tem um bichinho por aqui"); return; } }
+
+// ---------- dar um peixinho: sai do viveiro o mais comum e mais leve, nunca um marcado ou raro
+const FOME = 6; // horas do jogo entre um peixinho e outro
+const peixinhoDele = () => { let bom = -1; viveiro.forEach((p, i) => { if (p.marcado || p.raro > 1) return; const o = viveiro[bom]; if (!o || p.raro < o.raro || p.raro === o.raro && p.kg < o.kg) bom = i; }); return bom; };
+const podeDarPeixe = () => { const G = gato, A = noCarinho(); return !!A && A.fase === "faz" && A.h > .5 && !G.comida && !G.em && emPe() && G.meu && horaTotal() - G.comeu >= FOME && peixinhoDele() >= 0; };
+let peixinho; function fazPeixinho() { const g = J.grupo(), m = massa(77); m.em(0, 0, 0, () => m.bola(.017, .032, .068, "#6fa9c4", { n: 11, q: 0, onde: (d) => d[2] < 0 ? 1 - .25 * d[2] * d[2] : 1 })), m.em(0, -.006, .004, () => m.bola(.0165, .026, .06, "#e6f1ee", { n: 10, q: 0 })); for (const s of [-1, 1]) m.em(0, s * .017, -.083, () => m.bola(.004, .022, .013, "#4f8fb0", { n: 7, q: 0 }), { rx: s * .6 }), m.em(s * .0145, .008, .047, () => m.bola(.004, .007, .007, "#13222c", { n: 7, q: 0 })); m.em(0, .032, -.005, () => m.bola(.003, .012, .024, "#4f8fb0", { n: 6, q: 0 })); const q = poe(m.geo(), J.pele.material, 5, g); q.layers.enable(1); return g; }
+function daPeixinho() { const G = gato, i = peixinhoDele(); if (i < 0) return; const [p] = viveiro.splice(i, 1); G.comeu = horaTotal(), G.comida = { t: 0, nome: p.nome, largou: false }, peixinho ||= fazPeixinho(), guarda(); }
+const ONDE_COME = .27;
+function pratoDele() { const G = gato, x = G.x + sin(G.giro) * ONDE_COME, z = G.z + cos(G.giro) * ONDE_COME; return V3(x, chaoDoGato(x, z) + .018, z); }
+function maoDoPeixe(p) { // no carinho, a mão busca o peixe no bolso e põe na frente dele
+	const C = gato.comida; if (!C || C.t > 1.75) return 0; const g = aPe.giro, bolso = V3(aPe.x - cos(g) * .3 + sin(g) * .12, aPe.y + .5, aPe.z + sin(g) * .3 + cos(g) * .12), c = C.prato || pratoDele(); c.y += .03; const q = bolso.lerp(c, suave(.5, 1.15, C.t)); q.y += .06 * sin(PI * suave(.5, 1.15, C.t)); c.y -= .03; p.lerp(q, suave(0, .4, C.t) * (1 - suave(1.35, 1.75, C.t))); C.mao = p.clone(); return 1;
+}
+function mexeComida(t, dt) {
+	const G = gato, C = G.comida; G.lambeBico = max(0, G.lambeBico - dt); if (!C) { G.come += (0 - G.come) * (1 - exp(-dt * 5)); if (peixinho?.parent) peixinho.removeFromParent(); return; } C.t += dt; const u = C.t; if (!C.largou && !noCarinho() && u < 1.2) C.t = 1.2;
+	if (!C.prato || u < 1.15) C.prato = pratoDele(); if (u >= 1.2) C.largou = true; if (peixinho.parent !== G.raiz.parent) G.raiz.parent.add(peixinho); peixinho.visible = u > .42; const m = C.largou || !C.mao ? C.prato : C.mao, deita_ = suave(1, 1.2, u), resta = u < 2.7 ? 1 : u < 3.6 ? .74 : u < 4.5 ? .45 : 0; C.resta = entre(C.resta ?? 1, resta, 1 - exp(-dt * 16)); peixinho.position.copy(m), C.largou || (peixinho.position.y -= .03); peixinho.rotation.set(0, G.giro + 1.2, deita_ * 1.5), peixinho.scale.setScalar(max(.001, C.resta)); if (C.resta < .02) peixinho.visible = false;
+	const quer = u > 1.3 && u < 5.1 ? 1 : 0; G.come += (quer - G.come) * (1 - exp(-dt * 4.2)); if (u > 5.1 && !C.disse) C.disse = true, G.lambeBico = 1.7, recado("Ele adorou o peixinho"), sente("feliz", 2); if (u > 6.2) G.comida = null;
+}
+function poseComendo(c, t) { const G = gato, w = G.come; if (G.lambeBico > 0) G.lingua = max(G.lingua, 1.3 * max(0, sin((1.7 - G.lambeBico) * 11)) * suave(0, .2, G.lambeBico)); if (w < .003) return; const m = sin(t * 13) * suave(.8, 1, w); c.alt -= .045 * w, c.inc += .34 * w, c.flex -= .14 * w, c.pesc += (1.25 + .06 * m) * w, c.queixo = (c.queixo || 0) + (.34 + .09 * m) * w, c.cabecaY = (c.cabecaY || 0) + .1 * sin(t * 2.3) * w, c.avanca = (c.avanca || 0) + .01 * w; }
+
+// ---------- a câmera do carinho do lado de fora: a mesma vista de casa, desviando de morro e parede
+function filmaGatoFora(dt) {
+	const G = gato, V = VISTA_GATO; G.visto = dt >= 1 ? +G.vendo : G.visto + limita(+G.vendo - G.visto, dt * 1.7); const v = suave(0, 1, G.visto); if (!v) return; const W = aPe.regiao.modelo.matrixWorld, w_ = .42, o = V3(entre(G.foco.x, aPe.x, w_), G.foco.y + V.alvo, entre(G.foco.z, aPe.z, w_)), q = min(V.dist, livreAte(o, G.az, G.el, V.dist)), ce = cos(G.el), p = V3(o.x + sin(G.az) * ce * q, o.y + sin(G.el) * q, o.z + cos(G.az) * ce * q); p.y = max(p.y, aPe.mapa.alturaEm(p.x, p.z) + .3);
+	const olha_ = camera.getWorldDirection(V3()).multiplyScalar(aPe.dist * ESCALA).add(camera.position); camera.position.lerp(p.applyMatrix4(W), v), camera.lookAt(olha_.lerp(o.applyMatrix4(W), v)), camera.updateMatrixWorld(), U.uCam.value.copy(camera.position);
+}
+const livrePerto = (p, az, cheio) => lar.dentro ? chaoLivre(p, az, cheio) : livreAte(p, az, .2, cheio);
 
 // ======================================================== rotina: as pequenas coisas do dia. Café, fruta, cama, guarda-roupa, armário e a cadeira de praia
 // Nada disto dá vantagem no jogo: é para viver com calma. Não há botão novo: tudo sai pela ação da tela (A no controle, E no teclado) ou pela mochila.
@@ -17886,7 +18120,7 @@ function ondeEsta() { // só anota o lugar quando ele está firme: nem no meio d
 }
 function guarda() {
 	if (!GUARDA.liga || GUARDA.apagou) return; ondeEsta(); GUARDA.falta = GUARDA.cada; const m = mochila;
-	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, oficial: !VERSAO_DE_TESTE, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva(), bolsa: bolsaSalva(), bau: bau.coisas, feitos: feitosSalvos(), viveiro: viveiro.map(peixeSalvo), aquario: { nivel: aquario.nivel, sujo: aquario.sujo, peixes: aquario.peixes.map((p) => peixeSalvo(p.info)) } })); } catch { }
+	try { localStorage.setItem(GUARDA.nome, JSON.stringify({ v: 1, oficial: !VERSAO_DE_TESTE, hora: tempo.hora, dia: tempo.dia, seg: tempo.seg, barco: qual, lugar: GUARDA.lugar, peixes: [...m.peixes.values()], conchas: m.conchas, total: m.total, perfeitas: m.perfeitas, maior: m.maior && { ...m.maior, foto: undefined }, levados: [...levados], rotina: rotinaSalva(), bolsa: bolsaSalva(), bau: bau.coisas, feitos: feitosSalvos(), viveiro: viveiro.map(peixeSalvo), gato: gatoSalvo(), aquario: { nivel: aquario.nivel, sujo: aquario.sujo, peixes: aquario.peixes.map((p) => peixeSalvo(p.info)) } })); } catch { }
 }
 // a foto fica à parte: só é gravada quando muda
 function guardaFoto(f) { if (!GUARDA.liga || GUARDA.apagou) return; try { f ? localStorage.setItem(GUARDA.nome + "-foto", f) : localStorage.removeItem(GUARDA.nome + "-foto"); } catch { } }
@@ -17897,7 +18131,7 @@ function lembra() { // lê e confere: guardado estragado é ignorado, sem travar
 		tempo.hora = num_(g.hora, 0, 23.999, tempo.hora), tempo.dia = floor(num_(g.dia, 0, 1e6, 0)), tempo.seg = num_(g.seg, 0, 1e9, 0); mochila.total = floor(num_(g.total, 0, 1e9, 0)), mochila.perfeitas = floor(num_(g.perfeitas, 0, 1e9, 0));
 		for (const c in mochila.conchas) mochila.conchas[c] = floor(num_(g.conchas?.[c], 0, 1e9, 0)); for (const p of g.peixes || []) if (typeof p?.nome === "string" && PEIXES_CONHECIDOS.has(p.nome)) mochila.peixes.set(p.nome, { ...PEIXES_CONHECIDOS.get(p.nome), kg: num_(p.kg, 0, 1e5, 0), n: floor(num_(p.n, 1, 1e9, 1)) }); for (const l of g.levados || []) if (Array.isArray(l) && Number.isFinite(l[1])) levados.set(String(l[0]), l[1]);
 		{ let M = null; for (const p of mochila.peixes.values()) if (!M || p.kg > M.kg) M = { nome: p.nome, kg: p.kg, raro: p.raro, dia: 0, foto: null }; const q = g.maior; if (M && q?.nome === M.nome && abs(q.kg - M.kg) < 1e-6) { M.dia = floor(num_(q.dia, 0, 1e6, 0)); const f = localStorage.getItem(GUARDA.nome + "-foto"); if (f?.startsWith("data:image/jpeg;base64,")) M.foto = f; } mochila.maior = M; }
-		lembraRotina(g.rotina), lembraBolsa(g.bolsa), lembraBau(g.bau), lembraAquario(g), lembraFeitos(g.feitos); const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
+		lembraRotina(g.rotina), lembraBolsa(g.bolsa), lembraBau(g.bau), lembraAquario(g), lembraFeitos(g.feitos), lembraGato(g.gato); const l = g.lugar, bom = l && [l.S, l.L, l.g].every(Number.isFinite); return { barco: floor(num_(g.barco, 0, BARCOS.length - 1, 0)), lugar: bom ? l : null };
 	} catch { return null; }
 }
 const PEIXES_CONHECIDOS = new Map(CARDUME.flat().map((p) => [p.nome, p]));
@@ -18004,7 +18238,7 @@ function quadro(t, dt, seco) {
 	boiando.updateMatrixWorld(true), U.uMDentro.value.copy(barco.boat.matrixWorld).invert(), barco.boat.localToWorld(luzB.set(...B.luz)), U.uLamp.value.copy(luzB), halo.position.copy(luzB), halo.visible = U.uForcaLamp.value > .01;
 	const lc = barco.boat.getObjectByName("chalana-lamp"); if (lc) lc.children[1].visible = !(lc.children[2].visible = halo.visible);
 	mexeChuva(), respingo.visible = v > .02;
-	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt, c); else { if (c.ox || c.oy) quer.az -= c.ox, quer.el += c.oy, olhou.ha = 0; convidaVara(); } if (bordo.rota) convida({ txt: bordo.pressa > 1 ? "" : "Ir mais rápido" }); mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : bordo.rota ? cameraDeBordo(dt) : posicionaCamera(dt); mexeAnel();
+	nada(t); mexeRoupas(seco ? 0 : dt); if (aPe.ligado) andar(t, seco ? 0 : dt, c); else { if (c.ox || c.oy) quer.az -= c.ox, quer.el += c.oy, olhou.ha = 0; convidaVara(); } if (bordo.rota) convida({ txt: bordo.pressa > 1 ? "" : "Ir mais rápido" }); mexeGato(t, seco ? 0 : dt), mexeRosto(t, seco ? 0 : dt, seco); aPe.ligado ? cameraAPe(seco ? 1 : dt) : bordo.rota ? cameraDeBordo(dt) : posicionaCamera(dt); mexeAnel();
 	const by = boia.position.y + .34, ex = boia.position.x, ez = boia.position.z, bar = (.28 + .05 * sin(t * 2)) * naAgua * naAgua;
 	linhaAr((k, p) => aPe.ligado ? linhaDaVara(k, p) : p.set(entre(ponta.x, ex, k), entre(ponta.y, by, k) - sin(PI * k) * bar, entre(ponta.z, ez, k)));
 
@@ -18021,10 +18255,10 @@ function quadro(t, dt, seco) {
 
 // ======================================================== mapa, hora e clima
 const $ = (id) => document.getElementById(id), HORAS = { amanhecer: 6.1, dia: 9.35, tarde: 14, entardecer: 17.75, noite: 21 };
-const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"], ["roupas"], ["dormir"], ["armario"], ["aquario"], ["bau"], ["loja"], ["varas"], ["trofeu"]];
+const PAINEIS = [["pausa", "bPausa"], ["mapa", "bMapa"], ["mochila", "bMochila"], ["clima", "bClima"], ["graficos", "bGraficos"], ["rosto", "bRosto"], ["roupas"], ["dormir"], ["armario"], ["aquario"], ["bau"], ["loja"], ["varas"], ["trofeu"], ["levar"]];
 function abre(id) { if (id && document.pointerLockElement) document.exitPointerLock(); let algum = false; for (const [p, b] of PAINEIS) { const v = p === id && $(p).hidden; algum ||= v; $(p).hidden = !v, $(b)?.setAttribute("aria-expanded", v); } if (algum && id === "mapa") abreCarta(); if (algum && id === "mochila") mostraMochila(); if (algum && id === "roupas") pintaRoupas(); if (algum && id === "armario") pintaArmario(); if (algum && id === "aquario") pintaAquario(); if (algum && id === "bau") pintaBau(); if (algum && id === "loja") pintaLoja(); if (algum && id === "varas") pintaVaras(); pausado = algum && (id === "pausa" || pausado), redesenha = 3, document.body.classList.toggle("pausado", pausado); if (!algum) foca(); }
 for (const e of [$("moedas").firstChild, ...document.querySelectorAll("[data-moeda]")]) e.innerHTML = ICONE.moeda; $("lRoupas").onclick = (e) => { const b = e.target.closest("[data-roupa]"); if (!b) return; veste(+b.dataset.roupa), corpo.estica.v += 1.1, sente("feliz", 1.8), GUARDA.falta = min(GUARDA.falta, .5); for (const q of $("lRoupas").children) q.setAttribute("aria-pressed", q === b); };
-for (const b of document.querySelectorAll("[data-fecha]")) b.onclick = () => abre(); $("aquario").addEventListener("click", mexeNoAquario), $("bau").addEventListener("click", mexeNoBau), $("loja").addEventListener("click", mexeNaLoja), $("varas").addEventListener("click", mexeNaLoja); $("trofeu").addEventListener("click", (e) => { const b = e.target.closest("[data-tr]"); if (b) trocaTrofeu(+b.dataset.tr); else if (e.target.closest("#bSala")) favorita(); }); { const b = $("bTeste"); b.hidden = !VERSAO_DE_TESTE, VERSAO_DE_TESTE || ($("bBarco").hidden = true), b.onclick = () => { bolsa.infinito = !bolsa.infinito, pintaContador(), GUARDA.falta = min(GUARDA.falta, .5); }; } $("bDorme").onclick = dorme, $("bAcordado").onclick = () => { abre(), levanta(); }, $("mochila").addEventListener("click", (e) => { const s_ = e.target.closest("[data-marca]"), b = e.target.closest("[data-cadeira]"); if (s_) viveiro[+s_.dataset.marca].marcado = !viveiro[+s_.dataset.marca].marcado, mostraMochila(), focaMenu(), GUARDA.falta = min(GUARDA.falta, .5); if (b) cadeiraAberta() ? fechaCadeira() : abreCadeira() && abre(); });
+for (const b of document.querySelectorAll("[data-fecha]")) b.onclick = () => abre(); $("aquario").addEventListener("click", mexeNoAquario), $("bau").addEventListener("click", mexeNoBau), $("loja").addEventListener("click", mexeNaLoja), $("varas").addEventListener("click", mexeNaLoja); $("trofeu").addEventListener("click", (e) => { const b = e.target.closest("[data-tr]"); if (b) trocaTrofeu(+b.dataset.tr); else if (e.target.closest("#bSala")) favorita(); }); { const b = $("bTeste"); b.hidden = !VERSAO_DE_TESTE, VERSAO_DE_TESTE || ($("bBarco").hidden = true), b.onclick = () => { bolsa.infinito = !bolsa.infinito, pintaContador(), GUARDA.falta = min(GUARDA.falta, .5); }; } $("bLeva").onclick = () => escolheSaida(true), $("bFica").onclick = () => escolheSaida(false), $("bGato").hidden = !VERSAO_DE_TESTE, $("bGato").onclick = testaGato, $("bDorme").onclick = dorme, $("bAcordado").onclick = () => { abre(), levanta(); }, $("mochila").addEventListener("click", (e) => { const s_ = e.target.closest("[data-marca]"), b = e.target.closest("[data-cadeira]"); if (s_) viveiro[+s_.dataset.marca].marcado = !viveiro[+s_.dataset.marca].marcado, mostraMochila(), focaMenu(), GUARDA.falta = min(GUARDA.falta, .5); if (b) cadeiraAberta() ? fechaCadeira() : abreCadeira() && abre(); });
 $("bPausa").onclick = () => abre("pausa"), $("bMochila").onclick = () => abre("mochila"), $("bContinua").onclick = () => abre(); for (const b of document.querySelectorAll("[data-abre]")) b.onclick = () => { abre(b.dataset.abre), focaMenu(); }; document.addEventListener("click", () => { redesenha = 3; });
 $("bMapa").onclick = () => abre("mapa"), $("bClima").onclick = () => abre("clima"), $("bGraficos").onclick = () => abre("graficos");
 $("ctVai").onclick = () => partePara(papel.r), $("ctFecha").onclick = () => abre(); for (const e of document.querySelectorAll("[data-desenho]")) e.innerHTML = desenhoDe(e.dataset.desenho);
@@ -18049,7 +18283,7 @@ $("graficos").addEventListener("click", (e) => { const b = e.target.closest("but
 // tecla F: tira e põe tudo de uma vez, para comparar com o visual simples
 let guardado; const filtraOuNao = () => { guardado ? (Object.assign(Q, guardado), guardado = null) : (guardado = { ...Q }, Object.assign(Q, NIVEIS.leve, { nivel: Q.nivel, nitidez: Q.nitidez, brilho: "nao", grao: "nao" })), aplica(); };
 painelRosto();
-const lembrado = lembra(); lembrado || presenteia(), aPe.gente = criaPescador(), mede_roupa(aPe.gente), rotina.roupa && veste(rotina.roupa), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
+const lembrado = lembra(); if (!lembrado && GUARDA.liga) perdeGato(); if (pedido.has("gato")) { const q = pedido.get("gato"); q === "junto" ? gato.junto = true : perdeGato(q === "porta"); if (q !== "junto" && q !== "porta") gato.canto = +q || 0; } dizTeste(); lembrado || presenteia(), aPe.gente = criaPescador(), mede_roupa(aPe.gente), rotina.roupa && veste(rotina.roupa), criaRespingo(), trocaBarco(num("barco", lembrado?.barco || 0)), liga(girar), aplica();
 if (pedido.has("limpo")) document.body.classList.add("limpo");
 marca();
 if (pedido.has("r")) [viagem.S, viagem.L] = NO_MAR[roda(Math.round(+pedido.get("r")), 12)]; if (pedido.has("mar")) [viagem.S, viagem.L] = pedido.get("mar").split(",").map(Number); if (pedido.has("lado")) viagem.L += num("lado"); if (pedido.has("rumo")) bordo.g = num("rumo") * GRAU, quer.az = cam.az = bordo.g - RUMO_PESCA; // ?r= (região) ou ?mar=x,z e &lado= &rumo= põem o barco num ponto certo

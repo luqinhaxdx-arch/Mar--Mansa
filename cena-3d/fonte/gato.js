@@ -78,6 +78,7 @@ function pesosDoGato(P, I) {
 
 // ---------- pintura: laranja com listras suaves, manchinhas brancas, peito e luvinhas brancas, olhos azuis
 const TINTA_GATO = { claro: "#f7b163", laranja: "#ee9440", listra: "#cf6a26", branco: "#fff6e6", rosa: "#f0a196", nariz: "#e07f78", olho: ["#1f6fc4", "#4fb4ee", "#b5ecff"], risco: "#3a2420", bigode: "#fffaf0" };
+const uPeloM = { value: 0 }; // quanto o pelo está molhado
 const uOlhoGato = { value: V3(0, .75, 0) }; // quanto a pálpebra fechou, pupila (0 fina, 1 redonda) e para que lado olha
 const GLSL_GATO = `
 float mancha(vec3 r,vec3 c,vec3 t){ vec3 q=(r-c)/t; return 1.-length(q); }
@@ -104,10 +105,11 @@ vec3 olhoDeGato(vec2 u,vec3 lido,out float lustro){ float q=length(u), palpebra=
 `;
 const peleGato = (() => {
 	const m = J.pele.material.clone(), f = J.pele.material.fragmentShader, corte = f.lastIndexOf("void main(){"), corpo_ = f.slice(corte + 12).replaceAll("vCor", "cr").replace("if(dot(N,V)<0.) N=-N;", "").replace("uFantasma<1.&&", "false&&"); // malha fechada: virar a normal na beirada deixava risquinhos escuros
-	m.uniforms = { ...J.pele.material.uniforms, uOlhoGato };
-	m.vertexShader = J.pele.material.vertexShader.replace("void main(){", "attribute vec3 aRep,aRepN,aTipo; varying vec3 vR,vRn,vT; void main(){ vR=aRep; vRn=aRepN; vT=aTipo;");
-	m.fragmentShader = f.slice(0, corte) + `uniform vec3 uOlhoGato; varying vec3 vR,vRn,vT; ${GLSL_GATO} void main(){ float lu=0.; vec3 cr=vT.x<.5?pelo(vR,normalize(vRn),vT.y,vT.z):vT.x<1.5?olhoDeGato(vR.xy,${hex(TINTA_GATO.laranja)},lu):vCor;
-		` + corpo_.replace("c=nevoa(c,", `if(vT.x<.5) c+=cr*(.1*pow(1.-abs(dot(N,V)),2.2)*(.5+.5*N.y)); else if(lu>0.) c=mix(c,cr*(.62+.38*(1.-uEscuro)),lu*.75)+lu*pow(max(0.,dot(N,normalize(uLuz+V))),60.)*.25; c=nevoa(c,`);
+	m.uniforms = { ...J.pele.material.uniforms, uOlhoGato, uPeloM };
+	m.vertexShader = J.pele.material.vertexShader.replace("void main(){", "attribute vec3 aRep,aRepN,aTipo; varying vec3 vR,vRn,vT; void main(){ vR=aRep; vRn=aRepN; vT=aTipo;").replace("vec4(position,1.)", "vec4(position-normal*(aTipo.x<.5?uPeloM*(aTipo.y>=0.?.0085:aRep.y>.29&&aRep.z>.1?.0025:.0065):0.),1.)").replace("uniform float uEspelho;", "uniform float uEspelho,uPeloM;");
+	m.fragmentShader = f.slice(0, corte) + `uniform vec3 uOlhoGato; uniform float uPeloM; varying vec3 vR,vRn,vT; ${GLSL_GATO} void main(){ float lu=0.; vec3 cr=vT.x<.5?pelo(vR,normalize(vRn),vT.y,vT.z):vT.x<1.5?olhoDeGato(vR.xy,${hex(TINTA_GATO.laranja)},lu):vCor; float mo=0.;
+		if(vT.x<.5&&uPeloM>0.){ float tufo=ruido(vec2(vR.z*64.+vR.x*20.,vR.y*22.+vR.x*46.)), pano=tufo*.45+ruido(vR.zy*13.+vR.x*9.)*.25+(.5+.5*normalize(vN).y)*.3; mo=smoothstep(.95-uPeloM*1.25,1.15-uPeloM*1.25,pano); cr=mix(cr,pow(max(cr,0.),vec3(1.38))*(.5+.28*smoothstep(.25,.75,tufo)),mo); } // molhado: mais escuro e em tufos
+		` + corpo_.replaceAll("uMolhado", "0.").replace("c=nevoa(c,", `c+=mo*(pow(max(0.,dot(N,normalize(uLuz+V))),26.)*.2*so+uCeu[1]*.13*pow(1.-abs(dot(N,V)),3.)*max(0.,N.y*.6+.4)); if(vT.x<.5) c+=cr*(.1*pow(1.-abs(dot(N,V)),2.2)*(.5+.5*N.y)); else if(lu>0.) c=mix(c,cr*(.62+.38*(1.-uEscuro)),lu*.75)+lu*pow(max(0.,dot(N,normalize(uLuz+V))),60.)*.25; c=nevoa(c,`);
 	return m;
 })();
 
@@ -145,10 +147,10 @@ function vesteGato() {
 const giraOsso = (o, x = 0, y = 0, z = 0) => gato.o[o].rotation.set(x, y, z);
 // ---------- a câmera do carinho (carinho.js): chega nos dois, e quem joga gira em volta com o mouse ou o analógico
 const VISTA_GATO = { dist: 1.85, alvo: .5, el: [.02, 1.05], perto: 1.5 };
-const gatoNaCena = () => lar.dentro && gato.pronto && gato.onde === (lar.porao ? "porao" : "casa");
+const gatoNaCena = () => { const G = gato; if (!G.pronto || !G.raiz.parent) return false; if (lar.dentro) return G.onde === (lar.porao ? "porao" : "casa"); if (G.onde === "barco") return G.nave === barco; return G.onde === "ilha" && G.regiao.modelo.visible && V3(G.x, G.y, G.z).applyMatrix4(G.regiao.modelo.matrixWorld).distanceTo(camera.position) < 170; };
 function gatoPerto() { // o convite: fazer carinho
-	const A = noCarinho(), G = gato; if (A) return A.fase === "faz" ? { gato: true, d: 0, txt: "Parar" } : null; if (!gatoNaCena() || G.pulo || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto()) return null; const dx = G.x - aPe.x, dz = G.z - aPe.z, d = Math.hypot(dx, dz);
-	return d < VISTA_GATO.perto && abs(volteia(Math.atan2(dx, dz) - aPe.giro)) < 1.3 ? { gato: true, d, txt: "Fazer carinho", marca: [G.x, G.y + .62, G.z] } : null;
+	const A = noCarinho(), G = gato; if (A) return A.fase === "faz" ? podeDarPeixe() ? { gato: true, da: true, d: 0, txt: "Dar peixinho" } : G.comida ? null : { gato: true, d: 0, txt: "Parar" } : null; if (!gatoNaCena() || G.pulo || aPe.ar || aPe.senta || rotina.A || rotina.sono || painelAberto() || G.onde === "barco" || bordo.fase || varaOcupa() || !lar.dentro && (G.segue.on || abs(G.y - aPe.y) > .5)) return null; const dx = G.x - aPe.x, dz = G.z - aPe.z, d = Math.hypot(dx, dz);
+	return d < VISTA_GATO.perto && abs(volteia(Math.atan2(dx, dz) - aPe.giro)) < (lar.dentro || !G.meu ? 1.3 : .9) ? { gato: true, d: lar.dentro || !G.meu ? d : d + 1, txt: G.meu ? "Fazer carinho" : "Adotar o gatinho", marca: [G.x, G.y + .62, G.z] } : null;
 }
 const filmaGato = LAR.filma = (c, olho, W, dt) => {
 	const G = gato, V = VISTA_GATO, w_ = .42, o = V3(entre(G.foco.x, aPe.x, w_), G.foco.y, entre(G.foco.z, aPe.z, w_)); G.visto = dt >= 1 ? +G.vendo : G.visto + limita(+G.vendo - G.visto, dt * 1.7); const v = suave(0, 1, G.visto); if (!v) return;

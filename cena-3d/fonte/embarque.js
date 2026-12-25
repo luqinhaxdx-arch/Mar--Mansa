@@ -6,7 +6,7 @@ const bordo = { fase: null, t: 0, piso: null, casa: 0, tam: 1, cam: 0, rota: nul
 const RUMO_PESCA = -.22, SAI = 4.4, BANCO = ASSENTO; // rumo do barco parado e quanto ele se afasta de lado (unidades do mundo)
 
 // ---------- a ilha é preparada aos poucos enquanto ele pesca, para nada engasgar quando for descer
-function* preparaIlha(R) { const C = R.chaoAPe; yield* montaDePerto(R); C.pecas.push([C.mais.P, C.mais.I]); yield; C.mapa = yield* mapaDeAndar(R); C.pecas = [], C.mais = null; C.pronta = true, C.aquece = [...R.deperto.children, ...R.costa.fina]; }
+function* preparaIlha(R) { const C = R.chaoAPe; yield* montaDePerto(R); C.pecas.push([C.mais.P, C.mais.I]); yield; C.mapa = yield* mapaDeAndar(R); yield* folgaDaIlha(C.mapa); while (!fazGato(4)) yield; C.pecas = [], C.mais = null; C.pronta = true, C.aquece = [...R.deperto.children, ...R.costa.fina]; }
 function prontaIlha(R, prazo) { const C = R.chaoAPe; if (!C || C.pronta) return; C.obra ??= preparaIlha(R); const fim = performance.now() + prazo; do { if (C.obra.next().done) { C.obra = null; return; } } while (performance.now() < fim); }
 
 // cada peça aparece por um só quadro, bem longe, para a placa de vídeo já conhecer todas quando ele chegar perto
@@ -69,7 +69,7 @@ function pisaNaIlha() { // o barco encostou: ele ainda está sentado, com a vara
 // ---------- os passos dele entre o cais e o banco do barco
 const doBarco = (x, y, z) => aPe.regiao.modelo.worldToLocal(barco.boat.localToWorld(V3(x, y, z)));
 function barcoPerto() { const V = aPe.regiao.chaoAPe.vaga; if (!V?.porta || bordo.fase || aPe.ar || aPe.senta || varaOcupa() || cata.A) return null; const [px, pz, py] = portaDe(), d = Math.hypot(px - aPe.x, pz - aPe.z); return d < k(3.4) && abs(py - aPe.y) < k(.5) ? { barco: true, d, txt: "Entrar no barco" } : null; }
-function entraNoBarco() { if (!barcoPerto()) return; Object.assign(bordo, { fase: "anda", t: 0, casa: 0, tam: 1, piso: null }); corpo.gesto = null; }
+function entraNoBarco() { if (!barcoPerto()) return; Object.assign(bordo, { fase: "anda", t: 0, espera: 0, casa: 0, tam: 1, piso: null }); corpo.gesto = null; }
 const pisoLiso = (y) => ({ lisoEm: () => y, alturaEm: () => y, sobreEm: () => 0, terra: aPe.mapa?.terra }), noBarco = (y) => { bordo.piso = pisoLiso(y); };
 function mexeBordo(c, dt) {
 	const b = bordo, V = aPe.regiao.chaoAPe.vaga, [px, pz, py] = portaDe(), Q_ = B.bordo, l_ = bordo.lado, proa = volteia(V.giro + l_ * PI / 2), forca = Math.hypot(c.x, c.y), quer_ = forca > .4 || c.pula, vira_ = (g, v) => { aPe.giro = volteia(aPe.giro + limita(volteia(g - aPe.giro) * (1 - exp(-dt * v)), dt * 8)); return abs(volteia(g - aPe.giro)) < .1; };
@@ -101,7 +101,7 @@ function mexeBordo(c, dt) {
 	else if (b.fase === "firma") { aPe.x = cai.x, aPe.z = cai.z, aPe.y = cai.y, noBarco(cai.y); if (b.t > .26) b.fase = Q_.borda ? "chega" : "senta", b.t = 0; }
 	else if (b.fase === "chega") { if (passeia(false, V.giro + l_ * PI / 4)) b.fase = "senta", b.t = 0; }
 	else if (b.fase === "senta") { S || (aPe.senta = S = { A: {}, w: 0, fase: "bordo", t: 0, quieto: 0 }); sentaOuLevanta(b.t / 1.3, false); if (b.t > 1.02 && !b.empurra) b.empurra = true, b.desce.v -= .16, b.rola.v += .06; if (b.t > 1.3) b.pose = null, b.empurra = false, b.fase = "casa", b.t = 0, corpo.estica.v -= .5, b.desce.v -= .12, vara.estado !== "segura" && muda("pega"); }
-	else if (b.fase === "casa") { b.casa = suave(.1, 1, b.t), vaiSenta(1); if (b.t > 1.15) return assumeBarco(); }
+	else if (b.fase === "casa") { b.casa = suave(.1, 1, b.t), vaiSenta(1); if (b.t > 1.15) { if (faltaGato() && (b.espera = (b.espera || 0) + dt) < 9) b.t = 1.15; else return assumeBarco(); } }
 	else if (b.fase === "solta") { b.casa = 1 - suave(.1, .85, b.t), vaiSenta(1); if (b.t > .2 && vara.estado === "segura") muda("guarda"); if (b.t > .95) b.fase = "levanta", b.t = 0; }
 	else if (b.fase === "levanta") { sentaOuLevanta(b.t / 1.25, true); if (b.t > .36 && !b.empurra) b.empurra = true, b.desce.v -= .2 * Q_.peso, b.rola.v -= .16 * Q_.peso; if (b.t > 1.25) b.pose = null, b.empurra = false, b.fase = Q_.borda ? "volta" : "sobe", b.t = 0, b.yc = undefined, b.giro0 = aPe.giro, aPe.senta = null; }
 	else if (b.fase === "volta") { if (passeia(true, V.giro + PI)) b.fase = "sobe", b.t = 0, b.giro0 = aPe.giro; }

@@ -45,10 +45,10 @@ function raboNoChao(t) {
 }
 
 // ======================================================== entre a casa e o porão: ele vai junto. Dormindo, fica onde está e aparece mais tarde
-const cenaDoGato = () => gato.onde === "porao" ? porao.regiao : lar.regiao;
+const cenaDoGato = () => gato.onde === "porao" ? porao.regiao : gato.onde === "ilha" ? gato.regiao : gato.onde === "barco" ? { modelo: conves } : lar.regiao;
 const DEGRAU_GATO = { nome: "degrau", x: 0, y: 0, z: 0, giro: PI, de: [0, 0], alto: () => DEGRAU_GATO.y };
 function mudaGato(onde, x, z, giro, em = null) {
-	const G = gato; if (!G.pronto) return; G.onde = onde; cenaDoGato().modelo.add(G.raiz); Object.assign(G, { x, z, giro, gq: giro, em, y: em ? em.y : 0, v: 0, w: 0, vq: 0, pulo: null, jq: null, plantou: false, vestido: false, fila: [], atras: 0 }); for (const n_ in G.ju) G.ju[n_] = G.j[n_] = 0;
+	const G = gato; if (!G.pronto) return; G.onde = onde; cenaDoGato().modelo.add(G.raiz); Object.assign(G, { x, z, giro, gq: giro, em, y: em ? em.y : 0, v: 0, w: 0, vq: 0, pulo: null, jq: null, plantou: false, vestido: false, fila: [], atras: 0, sacode: null, comida: null, come: 0 }); for (const n_ in G.ju) G.ju[n_] = G.j[n_] = 0;
 }
 function gatoDesce(ja) { // chega pela escada: para num degrau, no canto, e pula para o chão depois que o pescador passa
 	const { degrau: [dy, dz], sai } = VAO_ESCADA, L = DEGRAU_GATO, [X, Z] = PORAO.meio, x = PORAO.xs - .44; Object.assign(L, { x, y: 3 * dy, z: Z - sai + dz * 2.5, de: [x + .05, Z - sai - .62] }); mudaGato("porao", x, L.z, PI, L); gato.fila = [{ espera: ja ? .5 : 2.1 }, { desce: 1 }, { vai: [x + 1.2, Z - 2], v: PASSO_GATO.trota }, { espera: 2 }];
