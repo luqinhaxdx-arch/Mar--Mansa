@@ -91,13 +91,13 @@ function pulaCoelho(B, x, z, jeito, emenda) {
 }
 function mexeCoelho(B, dt) {
 	const H = B.pulo; if (!H) { B.ladeira = ladeiraEm(B, B.x, B.z, B.giro); return; } H.t += dt; const u = min(1, H.t / H.T), h = u * u * (3 - 2 * u) + (H.v0 * u * (1 - u) ** 2) - H.v1 * u * u * (1 - u), w = suave(.05, .7, u);
-	B.x = entre(H.x0, H.X, h), B.z = entre(H.z0, H.Z, h), B.y = entre(H.y0, H.Y, h), B.giro = volteia(H.g0 + volteia(H.g1 - H.g0) * w), B.ladeira = entre(H.l0, H.l1, w); if (u >= 1) { H.pes.forEach((d, i) => Object.assign(B.pes[i], { x: d.X, y: d.Y, z: d.Z, g: d.G })); B.pulo = null; }
+	B.x = entre(H.x0, H.X, h), B.z = entre(H.z0, H.Z, h), B.y = entre(H.y0, H.Y, h), B.giro = volteia(H.g0 + volteia(H.g1 - H.g0) * w), B.ladeira = entre(H.l0, H.l1, w); if (u >= 1) { H.pes.forEach((d, i) => { Object.assign(B.pes[i], { x: d.X, y: d.Y, z: d.Z, g: d.G }); marcaBicho(B, +PATAS_COELHO[i].frente, d.X, d.Z, d.G); }); B.pulo = null; }
 }
 
 // ---------- a cabecinha: come, olha, passeia perto da toca; com gente ou gato por perto, levanta a orelha e foge em zigue-zague
 const RUMOS = [0, .3, -.3, .65, -.65, 1.05, -1.05, 1.5, -1.5, 2, -2, 2.6, -2.6];
-function rumoLivre(B, g, L, manso) { // a direção livre mais perto da que ele quer; manso: só na grama e sem ladeira forte
-	for (const a of RUMOS) { const q = g + a, s = sin(q), c = cos(q), x = B.x + s * L, z = B.z + c * L; if (B.folga(x, z) < .2 || B.folga(B.x + s * L * .5, B.z + c * L * .5) < .16 || abs(B.chao(x, z) - B.y) > (manso ? .45 : .8) * L || manso && !B.grama(x, z)) continue; return [x, z, q]; } return null;
+function rumoLivre(B, g, L, manso) { // a direção livre mais perto da que ele quer; manso: só na grama ou na areia seca perto dela, sem ladeira forte
+	for (const a of RUMOS) { const q = g + a, s = sin(q), c = cos(q), x = B.x + s * L, z = B.z + c * L; if (B.folga(x, z) < .2 || B.folga(B.x + s * L * .5, B.z + c * L * .5) < .16 || abs(B.chao(x, z) - B.y) > (manso ? .45 : .8) * L || manso && !B.passeia(x, z)) continue; return [x, z, q]; } return null;
 }
 const pulinho = (B, g, jeito, emenda, L = PULO_COELHO[jeito][0]) => { const manso = jeito === "calmo", q = rumoLivre(B, g, L, manso) || rumoLivre(B, g, L * .5, false); if (!q) return false; pulaCoelho(B, q[0], q[1], jeito, emenda); return true; };
 function entraNaToca(B) { const T = B.toca, b = T.boca; if (Math.hypot(B.x - b[0], B.z - b[1]) > .2) pulaCoelho(B, b[0], b[1], "ligeiro", true); else B.humor = "entrando", pulaCoelho(B, T.x, T.z, "ligeiro", false), B.pulo.h = .02; }
@@ -116,6 +116,6 @@ function pensaCoelho(B, dt, perigo) { // perigo: [distância, x, z, quanto assus
 	if (B.anda > 0) { B.anda--; const g = Math.atan2(B.alvo[0] - B.x, B.alvo[1] - B.z), l = Math.hypot(B.alvo[0] - B.x, B.alvo[1] - B.z); if (l < .25 || !pulinho(B, g, "calmo", false, min(l, PULO_COELHO.calmo[0] * (.8 + .4 * Math.random())))) B.anda = 0; B.pausa = Math.random() < .3 ? .5 : .06; return; }
 	if (B.pausa > 0) { B.pausa -= dt; return; } B.resta -= dt; if (B.jeito === "come") { if (B.morde < -.6) B.morde = 1 + 1.6 * Math.random(); } else if (B.jeito === "senta" && B.boca < -2.5) B.boca = 1.5 + 2 * Math.random();
 	if (B.resta > 0) return; const q = Math.random(), noite = tempo.escuro > .5, fica = (j, a, b) => { B.jeito = j, B.resta = a + (b - a) * Math.random(); };
-	if (q < .3) { fica("come", 4, 9); if (Math.random() < .6) { const g = B.giro + (Math.random() - .5) * 1.4; pulinho(B, g, "calmo", false, .2); } } else if (q < .4) fica("empe", 2.2, 4.5); else if (q < .52) fica("limpa", 3, 5.5); else if (q < (noite ? .8 : .62)) fica("deita", 9, 22); else if (q < .85) fica("senta", 3, 7);
-	else { fica("senta", .4, 1.2); for (let i = 0; i < 12; i++) { const a = Math.random() * 6.28, r = 1 + 4.5 * Math.random(), x = T.boca[0] + sin(a) * r, z = T.boca[1] + cos(a) * r; if (B.folga(x, z) > .3 && B.grama(x, z)) { B.alvo = [x, z], B.anda = 9; break; } } }
+	if (q < .3 && B.grama(B.x, B.z)) { fica("come", 4, 9); if (Math.random() < .6) { const g = B.giro + (Math.random() - .5) * 1.4; pulinho(B, g, "calmo", false, .2); } } else if (q < .4) fica("empe", 2.2, 4.5); else if (q < .52) fica("limpa", 3, 5.5); else if (q < (noite ? .8 : .6)) fica("deita", 9, 22); else if (q < (noite ? .87 : .72)) fica("senta", 3, 7);
+	else { fica("senta", .4, 1.2); for (let i = 0; i < 12; i++) { const a = Math.random() * 6.28, r = 1 + 4.5 * Math.random(), x = T.boca[0] + sin(a) * r, z = T.boca[1] + cos(a) * r; if (B.folga(x, z) > .3 && B.passeia(x, z)) { B.alvo = [x, z], B.anda = 9; break; } } }
 }

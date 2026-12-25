@@ -22,8 +22,8 @@ const fr = Math.fround, sorteJS = (x, y) => { x = fr(x * 123.34), y = fr(y * 456
 const ruidoGL = (x, y) => { const i = floor(x), j = floor(y); let s = x - i, t = y - j; s = s * s * (3 - 2 * s), t = t * t * (3 - 2 * t); return entre(entre(sorteJS(i, j), sorteJS(i + 1, j), s), entre(sorteJS(i, j + 1), sorteJS(i + 1, j + 1), s), t); };
 const filaJS = (x, y) => U.uOnda.value[0] + (ruidoGL(x * .022, y * .022) - .5) * 1.5 + .15 * sin(x * .09 + y * .07), tamOndaJS = (n_, x, y) => { n_ = roda(n_, 64); return entre(.5, 1, sorteJS(n_ * .37, 3)) * (.55 + .75 * ruidoGL(x * .04 + n_ * 5.3, y * .04 + n_ * 5.3)); };
 // altura da água em cima do chão, em metros (negativa = seco)
-function aguaEmCima(x, z, chao) {
-	const R = aPe.regiao, T = aPe.mapa.terra, e = T.passo; if (!R.costa) return -9; const d = T.aguaEm(x, z); if (d > 4) return -9;
+function aguaEmCima(x, z, chao, dela) { // dela: a ilha, quando quem pisa não é o pescador
+	const R = dela || aPe.regiao, T = (dela ? dela.chaoAPe.mapa : aPe.mapa).terra, e = T.passo; if (!R.costa) return -9; const d = T.aguaEm(x, z); if (d > 4) return -9;
 	const s = -d / max(.6, Math.hypot(T.aguaEm(x - e, z) - T.aguaEm(x + e, z), T.aguaEm(x, z - e) - T.aguaEm(x, z + e)) / (2 * e)) * ESCALA, fo = R.costa.abrigo(x, z), w = V3(x, 0, z).applyMatrix4(R.modelo.matrixWorld), mx = w.x + U.uVi.value.x, mz = w.z + U.uVi.value.z, ag = tempo.agitado, te = U.uHora.value.z;
 	const H = (.18 + 1.05 * ag + .75 * te) * fo, sb = 3 + 7 * ag + 4.5 * te, F0 = filaJS(mx, mz), F = F0 + max(s, -3) / 12, n_ = floor(F), a = (F - n_) * 12, y = 12 - a, env = (s > sb ? entre(1, .5, (s - sb) / (RASO - sb)) : entre(.2, 1, max(0, s) / sb)) * suave(-2.5, 0, s);
 	const n0 = floor(F0), tau = F0 - n0, r = (.12 + .27 * ag + .3 * te) * entre(.5, 1, fo) * (1 + (ruidoGL(mx * .28, mz * .28) - .5) * .7), lev = tamOndaJS(n0, mx, mz) * r * (tau < .28 ? sin(tau / .28 * 1.5708) : 1 - suave(.28, 1, tau)) * exp(-max(s, 0) / 6);

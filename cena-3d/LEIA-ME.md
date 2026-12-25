@@ -93,7 +93,11 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `bicho.js` | a oficina dos animais: transforma uma ficha (ossos, formas, pintura) em bicho de pele única, com esqueleto e sombrinha, na mesma técnica do gatinho |
 | `coelho.js` | o coelho: modelo, três pelagens, gestos, pulo, fuga em zigue-zague e a entrada na toca |
 | `gaivotas.js` | a gaivota: modelo, gestos parada, andar na areia, decolar, voar em curva, frear e pousar |
-| `fauna.js` | quem mora em cada ilha (`R.fauna`): tocas, poleiros, quem assusta quem, chuva, noite e a corridinha do gatinho |
+| `caranguejo.js` | o caranguejo: modelo, oito pernas que pisam sem escorregar, gestos das garras e o buraco na areia |
+| `borboletas.js` | a borboleta: seis cores, bater de asas, voo de flor em flor e pouso que balança com a flor |
+| `pombinha.js` | a pombinha: modelo, gestos e o bando que voa e pousa junto (pose e voo vêm de `gaivotas.js`) |
+| `marcas.js` | pegadas dos bichos na areia, cada um com a sua; a onda e o tempo apagam |
+| `fauna.js` | quem mora em cada ilha (`R.fauna`): tocas, buracos, flores, poleiros, quem assusta quem, chuva, noite e a corridinha do gatinho |
 | `vasos.js` | os 8 vasos em volta da casa: escolher a semente, plantar, regar, crescer com os dias, florir, murchar sem água e a chuva que rega |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
 | `cafe.js` | o cafezinho das ilhas: garrafa, canequinha, a animação de servir e a conquista |
