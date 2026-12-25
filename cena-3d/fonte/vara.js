@@ -64,14 +64,14 @@ function criaRespingo() {
 }
 const uForcaAnel = { value: 0 }, jogaGotas = (p) => { uGota.value.copy(p), uGotaT.value = 0; };
 const noMundo = (x, y, z) => V3(x, y, z).applyMatrix4(aPe.regiao.modelo.matrixWorld);
-const tonaDagua = (x, z) => { if (aPe.regiao.lago && noLago(x, z)) return noMundo(x, LAGO.y, z); const w = noMundo(x, 0, z), a = aguaEmCima(x, z, 0); w.y = altura(w.x, w.z) + max(0, a); return w; };
+const tonaDagua = (x, z) => { if (aPe.regiao.lago && noLago(x, z)) return noMundo(x, LAGO.y, z); if (naPoca(x, z)) return noMundo(x, aPe.regiao.poca.y, z); const w = noMundo(x, 0, z), a = aguaEmCima(x, z, 0); w.y = altura(w.x, w.z) + max(0, a); return w; };
 
 // ---------- onde dá para lançar: para onde a câmera olha, depois para os lados
 // a pé só se pesca da beira da ilha: em cima de tábua (cais, rampa, varanda) a vara fica nas costas
 const naTabua = () => { const y = aPe.mapa ? aPe.mapa.altoDoPiso(aPe.x, aPe.z) : -9; return y > -1 && y >= aPe.mapa.terra.chaoEm(aPe.x, aPe.z); };
 function pegaVara() { if (lar.dentro) recado("A vara fica guardada enquanto ele está em casa"); else if (naTabua()) recado("No cais não dá para pescar. Vá até a beira da ilha"); else if (!achaAgua()) recado("Chegue mais perto da água para pescar"); else muda("pega"); }
 function achaAgua() {
-	const L_ = aguaDoLago(); if (L_) return L_; const M = aPe.mapa, T = M.terra, b = U.uBarco.value; if (aPe.y > k(3.6) || !T || naTabua()) return null;
+	const L_ = aguaDoLago() || aguaDaPoca(); if (L_) return L_; const M = aPe.mapa, T = M.terra, b = U.uBarco.value; if (aPe.y > k(3.6) || !T || naTabua()) return null;
 	const preso_ = pescaSentado(); for (const base of preso_ ? [aPe.giro] : [aPe.az + PI, aPe.giro]) for (const o of [0, .22, -.22, .45, -.45, .75, -.75]) { if (preso_ && abs(o) > .5) continue; // da cadeira ele só lança para a frente
 		const a = base + o, s = sin(a), q = cos(a), livre = livreAte(V3(aPe.x, aPe.y + k(2.3), aPe.z), a, 0, k(8.6)) * ESCALA;
 		for (const d of [8.6, 7.8, 7, 6.2, 5.4, 4.6]) { if (d > livre + .3) continue; const x = aPe.x + s * k(d), z = aPe.z + q * k(d); if (T.aguaEm(x, z) > -.7 || M.altoDoPiso(x, z) > -1 || M.altoDoPiso(x + .4, z) > -1 || M.altoDoPiso(x - .4, z) > -1 || M.altoDoPiso(x, z + .4) > -1 || M.altoDoPiso(x, z - .4) > -1) continue; const w = noMundo(x, 0, z); if (Math.hypot(w.x - b.x, w.z - b.y) < B.meia[0] + 1) continue;
@@ -85,7 +85,7 @@ function usaVara() {
 	if (!aPe.ligado || bordo.fase || sentouPreso() || aPe.ar || cata.A || rotina.A) return; const V = vara;
 	if (V.estado === "costas") return pegaVara(); if (V.estado === "espera" && noTreino()) return voa("Espere a boia afundar", 0, boia.position); if (V.estado === "espera" && V.t > .6) return muda("recolhe");
 	if (V.estado === "belisca" && noTreino()) return fisgaNoLago(V.t / V.prazo);
-	if (V.estado === "belisca") { const nota = notaDe(V.t / V.prazo); voa(anotaNota(nota), nota, boia.position), V.info = { ...sorteiaPescado(nota, true), nota }, V.vez++; muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = peixeDoTipo(corpoDoPeixe(V.info)), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
+	if (V.estado === "belisca") { const nota = notaDe(V.t / V.prazo); voa(anotaNota(nota), nota, boia.position), V.info = { ...sorteiaPescado(nota, V.alvo.poca ? "poca" : true), nota }, V.vez++; muda("fisga"), sente("esforco", .8), jogaGotas(V.boia), V.peixe = peixeDoTipo(corpoDoPeixe(V.info)), V.dura = (2.4 + 1.5 * acaso(V.vez + 3)) * (1 + .9 * V.peixe.peso); return; }
 	if (V.estado === "segura") { const A = achaAgua(); if (A) V.alvo = A, V.mira = pescaSentado() ? aPe.giro : A.giro, V.vista = 1, muda("arma"), sente("concentrado", .5), A.lago && (treino.seguidas = 0); }
 }
 function limpaMaos() { const V = vara; V.estado = "costas", V.t = V.tira = V.colo = 0, Object.assign(V.v, POSES.segura, { abre: 0 }), V.alvo = V.mira = V.agua = null; for (const p of peixesDele) if (p) p.g.visible = false; V.peixe = null, uForcaAnel.value = 0, uGotaT.value = 9; cata.A = null; aPe.regiao?.chaoAPe.achados && voltaAchados(aPe.regiao); convidaVara(); }
@@ -102,7 +102,7 @@ function mexeVara(t, dt) {
 	const V = vara, G = aPe.gente, S = aPe.senta; if (!V.g) criaVara(G.tronco); V.t += dt; uGotaT.value += dt; let e = V.estado; const T_ = V.t;
 	// passagem de um momento para o outro
 	if (e === "pega" && (V.tira = min(1, V.tira + dt / DURA.pega)) >= 1) { muda("segura"); if (treino.quer) treino.quer = false, usaVara(); } else if (e === "guarda" && T_ > .22 && (V.tira = max(0, V.tira - dt / (DURA.guarda - .22))) <= 0) muda("costas");
-	else if (e === "segura" && aPe.ligado && !aPe.ar && naTabua()) muda("guarda");
+	else if (e === "segura" && aPe.ligado && !aPe.ar && (naTabua() || (V.longe = V.agua || S ? 0 : (V.longe || 0) + dt) > 1.2)) V.longe = 0, muda("guarda"); // longe da água ela volta sozinha para as costas
 	else if (e === "arma" && T_ > DURA.arma && abs(volteia(V.mira - aPe.giro)) < .25) muda("lanca"), V.de.copy(V.boia), V.verga.v = -9;
 	else if (e === "lanca" && T_ > DURA.lanca) muda("espera"), jogaGotas(tonaDagua(V.alvo.x, V.alvo.z)), V.morde = V.alvo.lago ? mordeNoLago() : (3.2 + 4.6 * acaso(floor(t * 7) + V.vez)) * pressaIsca();
 	else if (e === "espera" && T_ > V.morde) muda("belisca"), V.prazo = (1.24 + 1.41 * Math.random()) * folgaLinha(); else if (e === "belisca" && T_ > V.prazo && V.alvo.lago) treino.seguidas = 0, voa("Escapou!", 0, boia.position), muda("espera"), V.morde = mordeNoLago(), sente("decepcionado", 1.2); else if (e === "belisca" && T_ > V.prazo) pescaria.combo = 0, voa("Escapou!", 0, boia.position), muda("recolhe"), sente("decepcionado", 2.6);

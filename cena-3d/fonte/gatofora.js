@@ -13,8 +13,8 @@ function* folgaDaIlha(M) {
 	for (let i = 0; i < nx; i++) { if (i % 24 === 23) yield; for (let j = 0; j < nz; j++) { const q = i * nz + j; if (i < 2 || j < 2 || i >= nx - 2 || j >= nz - 2 || tipo[q] & 1 || sobre[q] > .16) { D[q] = 0; continue; } if (!(tipo[q] & 2) && terra.aguaEm(M.x0 + (i + .5) * CELULA, M.z0 + (j + .5) * CELULA) < .14) { D[q] = 0; continue; } const h = chao[q]; if (abs(h - chao[q + 1]) > .17 || abs(h - chao[q - 1]) > .17 || abs(h - chao[q + nz]) > .17 || abs(h - chao[q - nz]) > .17) D[q] = 0; } }
 	for (const s of [1, -1]) for (let a = 1; a < nx - 1; a++) { if (a % 60 === 59) yield; for (let b = 1; b < nz - 1; b++) { const i = s > 0 ? a : nx - 1 - a, j = s > 0 ? b : nz - 1 - b, q = i * nz + j; D[q] = min(D[q], D[q - s] + .1, D[q - s * nz] + .1, D[q - s * nz - s] + .1414, D[q - s * nz + s] + .1414); } } M.folgaGato = D;
 }
-const pisoFirme = (x, z) => { const h = gato.regiao.chaoAPe.mapa.alturaEm(x, z), b = gato.base; return b != null && h < b - .2 ? b : h; }; // na beirada, a pata que passaria do cais não afunda
-const mapaDoGato = () => gato.onde === "ilha" ? gato.regiao.chaoAPe.mapa : lar.aqui.chaoAPe.mapa;
+const pisoFirme = (x, z) => { const h = mapaDoGato().alturaEm(x, z), b = gato.base; return b != null && h < b - .2 ? b : h; }; // na beirada, a pata que passaria do cais não afunda
+const mapaDoGato = () => gato.onde === "ilha" ? gato.cima && gato.regiao.chaoAPe.cima || gato.regiao.chaoAPe.mapa : lar.aqui.chaoAPe.mapa;
 let fazendoGato; function fazGato(prazo) { if (gato.pronto) return true; fazendoGato ??= criaGato(); const fim = performance.now() + prazo; while (!gato.pronto && !fazendoGato.next().done && performance.now() < fim); return gato.pronto; }
 const retoFora = (ax, az, bx, bz, f) => { const n_ = Math.ceil(Math.hypot(bx - ax, bz - az) / .08), f0 = folgaEm(ax, az) - .03; for (let i = 1; i <= n_; i++) if (folgaEm(entre(ax, bx, i / n_), entre(az, bz, i / n_)) < min(f, max(.02, f0) + i * .03)) return false; return true; }; // quem já está encostado numa beirada pode sair dela
 const naVista = (x, y, z, pai) => { const p = V3(x, y + .2, z).applyMatrix4(pai.matrixWorld), d = p.distanceTo(camera.position); p.project(camera); return p.z < 1 && abs(p.x) < 1.12 && abs(p.y) < 1.2 && d < 90; };
@@ -47,11 +47,11 @@ const faltaGato = () => { const G = gato; return G.pronto && G.meu && G.junto &&
 
 // ---------- seguir: vai direto quando dá; se não, pelo rastro do pescador, pulando os degraus que ele pulou
 function anotaPassos() {
-	const R = rastroDele, u = R.at(-1), a = aPe; if (!a.ligado || lar.dentro || bordo.fase || a.ar || a.senta) return; const d = u ? Math.hypot(a.x - u.x, a.z - u.z) : 9; if (d < .2) return; if (d > 2) R.length = 0; R.push({ x: a.x, z: a.z, y: a.y, ok: folgaEm(a.x, a.z) > .15 }); if (R.length > 90) R.shift();
+	const R = rastroDele, u = R.at(-1), a = aPe; if (!a.ligado || lar.dentro || bordo.fase || a.ar || a.senta) return; const d = u ? Math.hypot(a.x - u.x, a.z - u.z) : 9; if (d < .2) return; if (d > 2) R.length = 0; R.push({ x: a.x, z: a.z, y: a.y, ok: folgaNoMapa(a.mapa, a.x, a.z) > .15 }); if (R.length > 90) R.shift();
 }
 function voltaPerto() { // ficou preso ou muito longe: reaparece no rastro, atrás do pescador, só fora da vista
-	const G = gato, R = rastroDele, pai = G.regiao.modelo; if (naVista(G.x, G.y, G.z, pai)) return false; const boa = (x, z) => { const d = Math.hypot(x - aPe.x, z - aPe.z); return d > 1.8 && d < 9 && folgaEm(x, z) > .2 && !naVista(x, G.regiao.chaoAPe.mapa.alturaEm(x, z), z, pai); }; let q = null; for (let i = R.length - 1; i >= 0 && !q; i--) if (R[i].ok && boa(R[i].x, R[i].z)) q = R[i];
-	for (let i = 0; i < 24 && !q; i++) { const a = i * 2.4, r = 2.2 + i * .2, x = aPe.x + sin(a) * r, z = aPe.z + cos(a) * r; if (boa(x, z) && retoFora(x, z, aPe.x, aPe.z, .1)) q = { x, z }; } if (!q) return false; const m = G.molhado; mudaGato("ilha", q.x, q.z, Math.atan2(aPe.x - q.x, aPe.z - q.z)); G.molhado = m, G.segue.on = true, G.segue.preso = 0; return true;
+	const G = gato, R = rastroDele, pai = G.regiao.modelo, andar_ = G.cima; if (naVista(G.x, G.y, G.z, pai)) return false; G.cima = noAltoDaLoja(); const boa = (x, z) => { const d = Math.hypot(x - aPe.x, z - aPe.z); return d > 1.8 && d < 9 && folgaEm(x, z) > .2 && !naVista(x, mapaDoGato().alturaEm(x, z), z, pai); }; let q = null; for (let i = R.length - 1; i >= 0 && !q; i--) if (R[i].ok && abs(R[i].y - aPe.y) < 1.6 && boa(R[i].x, R[i].z)) q = R[i];
+	for (let i = 0; i < 24 && !q; i++) { const a = i * 2.4, r = 2.2 + i * .2, x = aPe.x + sin(a) * r, z = aPe.z + cos(a) * r; if (boa(x, z) && retoFora(x, z, aPe.x, aPe.z, .1)) q = { x, z }; } if (!q) { G.cima = andar_; return false; } const m = G.molhado; mudaGato("ilha", q.x, q.z, Math.atan2(aPe.x - q.x, aPe.z - q.z)); G.molhado = m, G.segue.on = true, G.segue.preso = 0; return true;
 }
 function chegouPerto() { // o pescador parou: ele escolhe o que fazer ali do lado
 	const G = gato, q = Math.random(), s = (n_, a, b) => ({ jeito: n_, por: sorteia(a, b) }), olha = { vira: Math.atan2(aPe.x - G.x, aPe.z - G.z) }; if (aPe.senta || varaOcupa()) return [{ vira: aPe.giro + sorteia(-.3, .3) }, s("senta", 9, 18), ...(q < .5 ? [s("deita", 14, 30)] : [{ jeito: "lambe", por: LIMPEZA - .1 }, s("senta", 6, 14)])];
@@ -66,7 +66,7 @@ function segueEle(dt, d, anda_) { // devolve true enquanto está indo atrás del
 		if (!S.aim) { S.direto = false; let j = -1; for (let a = R.length - 1; a >= 0; a--) if (R[a].ok && Math.hypot(R[a].x - G.x, R[a].z - G.z) < 5 && abs(R[a].y - G.y) < 1.2 && retoFora(G.x, G.z, R[a].x, R[a].z, .12)) { j = a; break; }
 			const perto = j >= 0 && Math.hypot(R[j].x - G.x, R[j].z - G.z) < .3; if (j >= 0 && !perto) S.aim = [R[j].x, R[j].z], S.resta = Math.hypot(R[j].x - G.x, R[j].z - G.z) + (R.length - 1 - j) * .22;
 			else { let b = -1; for (let a = R.length - 1; a > j; a--) { const q = R[a], l = Math.hypot(q.x - G.x, q.z - G.z); if (q.ok && l > .25 && l < 1.5 && abs(q.y - G.y) < 1.15) { b = a; break; } }
-				const ult = R.filter((q) => q.ok).at(-1), via = (b < 0 || abs(R[b].y - G.y) < .25) && ult && Math.hypot(ult.x - G.x, ult.z - G.z) > .4 && (S.tenta = (S.tenta || 0) - .12) <= 0 ? caminhoDoGato([G.x, G.z], [ult.x, ult.z]) : null; if (via) G.fila = [], S.via = via, S.vi = 0; else if (b >= 0) { const q = R[b]; if (Math.hypot(q.x - aPe.x, q.z - aPe.z) > .45) { G.jq = null; if (emPe()) comecaPulo(V3(q.x, chaoDoGato(q.x, q.z, null), q.z), null, Math.atan2(q.x - G.x, q.z - G.z)), G.pulo.rapido = true; else G.pressa_ = true; return true; } S.agua = true; }
+				const outro = !!G.cima !== noAltoDaLoja() && G.regiao.chaoAPe.loja, ult = outro ? { x: outro.passa[+!G.cima][0], z: outro.passa[+!G.cima][1] } : R.filter((q) => q.ok).at(-1), via = (b < 0 || abs(R[b].y - G.y) < .25) && ult && Math.hypot(ult.x - G.x, ult.z - G.z) > .4 && (S.tenta = (S.tenta || 0) - .12) <= 0 ? caminhoDoGato([G.x, G.z], [ult.x, ult.z]) : null; if (via) G.fila = [], S.via = via, S.vi = 0; else if (b >= 0) { const q = R[b]; if (Math.hypot(q.x - aPe.x, q.z - aPe.z) > .45) { G.jq = null; if (emPe()) comecaPulo(V3(q.x, chaoDoGato(q.x, q.z, null), q.z), null, Math.atan2(q.x - G.x, q.z - G.z)), G.pulo.rapido = true; else G.pressa_ = true; return true; } S.agua = true; }
 				else if (!S.via) S.agua = true, S.tenta = max(S.tenta, 1); } }
 		if (S.aim) S.via = null; }
 	if (S.via) { const V = S.via; while (S.vi < V.length - 1 && Math.hypot(V[S.vi][0] - G.x, V[S.vi][1] - G.z) < .22) S.vi++; S.aim = V[S.vi], S.resta = 1 + V.length - S.vi; if (S.vi === V.length - 1 && Math.hypot(S.aim[0] - G.x, S.aim[1] - G.z) < .25) S.via = null, S.tenta = 1; }
@@ -88,7 +88,7 @@ function pulaPraDentro(C) { const G = gato; G.segue.via = null; comecaPulo(C.D.c
 function desembarcaGato(dt) { // o pescador já está no cais
 	const G = gato, L = naNave(), e = escDoBarco(); if (qual) { const [x, z] = L.pousa.map((v) => v * e), l = Math.hypot(x - G.x, z - G.z); if (l > .2) { if (!G.fila[0]?.sai) G.fila = [{ vai: [x, z], v: PASSO_GATO.trota, sai: 1 }]; return filaDoGato(dt, 9, 0, 0, 0); } }
 	G.fila = [], G.jq = null, G.gq = G.giro; if (!emPe()) { G.pressa_ = true; return; } if (G.v > .1) return; G.regiao = aPe.regiao; const onde_ = G.onde; G.onde = "ilha"; const C = beiraDoCais(); G.onde = onde_; if (Math.hypot(aPe.x - C.x, aPe.z - C.z) < .5) return;
-	trocaDeChao("ilha"), G.em = TABUA; comecaPulo(V3(C.x, G.regiao.chaoAPe.mapa.alturaEm(C.x, C.z), C.z), null, Math.atan2(C.x - G.x, C.z - G.z)), G.pulo.alto = .16, G.pulo.rapido = true;
+	G.cima = false, trocaDeChao("ilha"), G.em = TABUA; comecaPulo(V3(C.x, G.regiao.chaoAPe.mapa.alturaEm(C.x, C.z), C.z), null, Math.atan2(C.x - G.x, C.z - G.z)), G.pulo.alto = .16, G.pulo.rapido = true;
 }
 
 // ---------- o que ele faz no barco: olha a boia, vai de cara no vento, se lambe, dorme. Nunca atrapalha
@@ -128,9 +128,9 @@ function adota() {
 }
 
 // ---------- onde ele tem que estar: entra e sai junto, sem nunca ficar para trás
-function poePerdido() { const G = gato, R = G.regiao; if (!R?.chaoAPe?.pronta) return false; G.onde = "ilha"; let [x, z, g] = cantinhoDele(); for (let r = .1, a = 0; folgaEm(x, z) < .24 && r < 3; a += 1.1, r += .03) x = cantinhoDele()[0] + sin(a) * r, z = cantinhoDele()[1] + cos(a) * r; mudaGato("ilha", x, z, g); G.fila = [{ jeito: "senta", por: 5 }]; G.posto = R, G.naPorta || espalhaPatinhas(); return true; }
+function poePerdido() { const G = gato, R = G.regiao; if (!R?.chaoAPe?.pronta) return false; G.onde = "ilha", G.cima = false; let [x, z, g] = cantinhoDele(); for (let r = .1, a = 0; folgaEm(x, z) < .24 && r < 3; a += 1.1, r += .03) x = cantinhoDele()[0] + sin(a) * r, z = cantinhoDele()[1] + cos(a) * r; mudaGato("ilha", x, z, g); G.fila = [{ jeito: "senta", por: 5 }]; G.posto = R, G.naPorta || espalhaPatinhas(); return true; }
 function poePertoDele(lado = 1) { // do lado do pescador, no chão livre mais perto
-	const G = gato; G.regiao = lar.dentro ? lar.ilha : aPe.regiao, G.onde = "ilha"; const g = aPe.giro; let bom = [aPe.x, aPe.z]; for (const [a, r] of [[1.35 * lado, .75], [-1.35 * lado, .75], [2 * lado, .8], [-2 * lado, .8], [PI, .85], [.9, .9], [-.9, .9], [PI, 1.3], [1.6, 1.2], [-1.6, 1.2]]) { const x = aPe.x + sin(g + a) * r, z = aPe.z + cos(g + a) * r; if (folgaEm(x, z) > .18 && abs(mapaDoGato().alturaEm(x, z) - aPe.y) < .3) { bom = [x, z]; break; } }
+	const G = gato; G.regiao = lar.dentro ? lar.ilha : aPe.regiao, G.onde = "ilha", G.cima = noAltoDaLoja(); const g = aPe.giro; let bom = [aPe.x, aPe.z]; for (const [a, r] of [[1.35 * lado, .75], [-1.35 * lado, .75], [2 * lado, .8], [-2 * lado, .8], [PI, .85], [.9, .9], [-.9, .9], [PI, 1.3], [1.6, 1.2], [-1.6, 1.2]]) { const x = aPe.x + sin(g + a) * r, z = aPe.z + cos(g + a) * r; if (folgaEm(x, z) > .18 && abs(mapaDoGato().alturaEm(x, z) - aPe.y) < .3) { bom = [x, z]; break; } }
 	mudaGato("ilha", ...bom, g), G.fila = [{ espera: 1.2 }], G.segue.on = false, G.segue.espera = .4, rastroDele.length = 0;
 }
 function arrumaGato(dt) { // chamado a cada quadro, em qualquer lugar

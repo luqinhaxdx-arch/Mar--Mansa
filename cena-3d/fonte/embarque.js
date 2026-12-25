@@ -6,7 +6,7 @@ const bordo = { fase: null, t: 0, piso: null, casa: 0, tam: 1, cam: 0, rota: nul
 const RUMO_PESCA = -.22, SAI = 4.4, BANCO = ASSENTO; // rumo do barco parado e quanto ele se afasta de lado (unidades do mundo)
 
 // ---------- a ilha é preparada aos poucos enquanto ele pesca, para nada engasgar quando for descer
-function* preparaIlha(R) { const C = R.chaoAPe; yield* montaDePerto(R); C.pecas.push([C.mais.P, C.mais.I]); yield; C.mapa = yield* mapaDeAndar(R); yield* folgaDaIlha(C.mapa); while (!fazGato(4)) yield; C.pecas = [], C.mais = null; C.pronta = true, C.aquece = [...R.deperto.children, ...R.costa.fina]; }
+function* preparaIlha(R) { const C = R.chaoAPe; yield* montaDePerto(R); C.pecas.push([C.mais.P, C.mais.I]); yield; C.mapa = yield* mapaDeAndar(R); yield* folgaDaIlha(C.mapa); if (C.cima) { C.cima = yield* mapaDeAndar(R, C.cima); yield* folgaDaIlha(C.cima); } if (C.loja) arrumaBauDaLoja(R); arrumaCafe(R); while (!fazGato(4)) yield; C.pecas = [], C.mais = null; C.pronta = true, C.aquece = [...R.deperto.children, ...R.costa.fina]; }
 function prontaIlha(R, prazo) { const C = R.chaoAPe; if (!C || C.pronta) return; C.obra ??= preparaIlha(R); const fim = performance.now() + prazo; do { if (C.obra.next().done) { C.obra = null; return; } } while (performance.now() < fim); }
 
 // cada peça aparece por um só quadro, bem longe, para a placa de vídeo já conhecer todas quando ele chegar perto

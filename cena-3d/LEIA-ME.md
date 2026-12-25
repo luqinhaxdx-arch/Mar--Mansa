@@ -67,8 +67,10 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `vara.js` | vara, pesca da praia, peixe na mão e pegar conchas e estrelas |
 | `embarque.js` | entrar e sair do barco com movimento, atracar e preparo da ilha aos poucos |
 | `enseada.js` | as Ilhas do Norte: casinha, farol, cais, praia, bosque e ilhotas em volta |
+| `tronco.js` | madeira maciça: o tronco da praia, com raiz, galhos e corte, e o barquinho em construção |
 | `floravelas.js` | a vegetação que só existe na Enseada das Velas: veleira, leque, vergada, lírio-vela, flâmula, almofada e a Vela-mãe |
-| `enseadavelas.js` | a Enseada das Velas: baía, velaria, cais, barcos ancorados, vila na ilhota, o que muda de perto e os lugares para animais |
+| `velaria.js` | a casa das velas: térreo, escada, segundo andar, a troca de andar e o baú com moedas e a Concha-vela |
+| `enseadavelas.js` | a Enseada das Velas: baía, casa das velas, cais, barcos ancorados, vila na ilhota, o que muda de perto e os lugares para animais |
 | `regioes.js` | as 12 regiões (`monta`), veleiros, luz dos faróis e a viagem |
 | `raso.js` | mapa do que é sólido em cada região, para o barco não atravessar |
 | `caminho.js` | acha por onde o barco passa entre as ilhas, de qualquer ponto do mar até a região escolhida |
@@ -90,6 +92,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `gatomolha.js` | o gatinho na chuva (molhar, se chacoalhar, gotas), as patinhas no chão, o peixinho e a câmera do carinho na ilha |
 | `vasos.js` | os 8 vasos em volta da casa: escolher a semente, plantar, regar, crescer com os dias, florir, murchar sem água e a chuva que rega |
 | `rotina.js` | o dia dele: café, frutas, roupas, armário da cozinha e a cadeira de praia |
+| `cafe.js` | o cafezinho das ilhas: garrafa, canequinha, a animação de servir e a conquista |
 | `sono.js` | deitar, dormir e levantar da cama |
 | `porao.js` | o porão: tamanhos, paredes, escada, luz da água, descer e subir |
 | `moveisporao.js` | móveis e enfeites do porão |
@@ -102,8 +105,8 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `limpeza.js` | o aquário que suja e a limpeza |
 | `frota.js` | barcos amarrados na enseada e as fotos deles na loja |
 | `computador.js` | o computador, a loja e a parede das varas |
-| `trofeus.js` | as dez famílias de troféus, a estante do porão e a prateleira da sala (metas em `FAMILIAS`) |
-| `laguinho.js` | o laguinho perto da casa e o treino da fisgada (lugar e tamanho em `LAGO`) |
+| `trofeus.js` | as onze famílias de troféus, a estante do porão e a prateleira da sala (metas em `FAMILIAS`) |
+| `laguinho.js` | o laguinho perto da casa e o treino da fisgada (lugar e tamanho em `LAGO`), e a pesca nas poças da maré (`R.poca`) |
 | `chama.js` | botão da ação em cima do objeto e as bolinhas do que está perto |
 | `guarda.js` | salvar e lembrar |
 | `cena.js` | câmera, quadro a quadro e botões |
@@ -215,5 +218,13 @@ Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças
 
 A segunda é a Enseada das Velas (`enseadavelas.js` e `floravelas.js`). As outras 10 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `baiaDasVelas(R, o)` e chame em `monta`.
 Cada ilha feita à mão preenche: `R.modelo`, `R.costa`, `R.chaoAPe` (se der para andar), `R.verde`, `R.luzes`, `R.sombra` (caixa e altura da sombra de perto), `R.montaPerto` (mato e conchas de perto), `R.mexe` (o que balança), `R.arvore` (árvore dela na carta) e `R.lugares` (cantos guardados para animais e lendas).
+
+**Café em toda ilha (`cafe.js`):** preencha `R.cafe = { garrafa, caneca, pe: [x, z], giro, cor, lado }`: onde ficam as duas peças, onde ele para, para onde olha e a cor da caneca em `CORES_CANECA`. O tampo da mesa fica na altura de .73 do chão. O resto (servir, tomar, guardar e contar para o troféu) já vem pronto.
+
+**Casa com segundo andar:** `R.chaoAPe` é o andar de baixo e `R.chaoAPe.cima` o de cima, com a sala em `sala` e a escada nos dois. `trocaDeAndar()` passa de um mapa para o outro no meio da escada, e o gato faz o mesmo. Exemplo em `andaresDaVelaria()`.
+
+**Baú de tesouro:** cada ilha pode ter um, que abre uma vez só. O que já foi aberto fica em `tesouros`; a concha de cada ilha tem o nome em `NOME_TESOURO`.
+
+**Planta nunca em cima de objeto:** `semPlanta()` em `enseadavelas.js` mantém o mato longe do tronco, do barquinho, da casa e da poça.
 
 Fotos: etapa 1 em `fotos/`, etapa 2 em `fotos/etapa-2/` (antes do visual Ultra), visual Ultra em `fotos/ultra/`, Ilhas do Norte de perto em `fotos/ilhas-do-norte/`.

@@ -9,7 +9,7 @@ const concha_ = (t) => mochila.conchas[t] + bau.coisas[t]; // as da prateleira c
 
 // ---------- modelos: caixa oca, cintas de ferro, tampa em arco e o recheio
 function caixaDeBau(m, w, h, d, c) { const e = .05, c2 = "#5f3f29"; for (const s of [-1, 1]) m.em(0, 0, s * (d - e) / 2, () => m.bloco(w, h, e, c, .018)), m.em(s * (w - e) / 2, 0, 0, () => m.bloco(e, h, d - .02, c, .018)); m.em(0, -h / 2 + e / 2, 0, () => m.bloco(w - .04, e, d - .04, c2, .004, { q: 0 })); }
-const cintaDeBau = (m, w, h, d) => { for (const s of [-1, 1]) m.em(0, 0, s * (d / 2 - .012), () => m.bloco(w, h, .024, TOM.ferro, .01)); };
+function cintaDeBau(m, w, h, d) { for (const s of [-1, 1]) m.em(0, 0, s * (d / 2 - .012), () => m.bloco(w, h, .024, TOM.ferro, .01)); }
 function tampaDeBau(m, B, c, cintas) { // meia cana deitada, com a cara oca para baixo
 	const r = B.fundo, l = B.w / 2 + .02; m.em(B.x, B.y, B.z, () => { m.em(0, 0, 0, () => m.em(0, 0, 0, () => { m.torno([[.001, -l], [r, -l], [r, l], [.001, l]], c, 18, { arco: PI }), m.torno([[r - .035, -l + .04], [r - .035, l - .04]], "#6f4a30", 18, { arco: PI }); for (const x of cintas) m.torno([[r, x - .042], [r + .014, x - .04], [r + .014, x + .04], [r, x + .042]], TOM.ferro, 18, { arco: PI }); }, { rz: PI / 2 }), { rx: -PI / 2 });
 		for (const s of [-1, 1]) m.em(0, .012, s * (r - .018), () => m.bloco(2 * l, .03, .036, TOM.madeiras[2], .008)); m.em(0, -.02, r + .012, () => { m.bloco(.14, .17, .035, TOM.latao, .015), m.em(0, -.02, .02, () => m.bloco(.018, .06, .01, TOM.escura, .003)); }); });
@@ -47,7 +47,7 @@ function mexeTampas(dt) { // a tampa sobe e desce sozinha atrás do que ele est�
 }
 
 // ---------- o painel: o que está no baú e o que está com ele. Um toque passa um de cada vez
-function comEle() { const I = rotina.item, L = ["estrela", "concha", "buzio"].filter((k_) => mochila.conchas[k_]).map((k_) => ({ id: k_, n: mochila.conchas[k_] })); if (I && I.tipo === "caneca") L.push({ id: "caneca" + I.cor, n: 1, nao: I.resta ? "Tome o café antes" : "" }); else if (I) L.push({ id: I.tipo, n: 1, nao: I.resta < GOLES[I.tipo] ? "Já mordida" : "" }); if (rotina.cadeira.tem) L.push({ id: "cadeira", n: 1 }); return L; }
+function comEle() { const I = rotina.item, L = ["estrela", "concha", "buzio"].filter((k_) => mochila.conchas[k_]).map((k_) => ({ id: k_, n: mochila.conchas[k_] })); if (I && I.tipo === "caneca") L.push({ id: "caneca" + I.cor, n: 1, nao: I.resta ? "Tome o café antes" : I.cor > 2 ? "É da ilha" : "" }); else if (I) L.push({ id: I.tipo, n: 1, nao: I.resta < GOLES[I.tipo] ? "Já mordida" : "" }); if (rotina.cadeira.tem) L.push({ id: "cadeira", n: 1 }); return L; }
 function noBau() { const C = bau.coisas, L = ["estrela", "concha", "buzio", "maca", "banana"].filter((k_) => C[k_]).map((k_) => ({ id: k_, n: C[k_], nao: GOLES[k_] && rotina.item ? "Mão ocupada" : "" })); for (const c of C.caneca) L.push({ id: "caneca" + c, n: 1, nao: rotina.item ? "Mão ocupada" : "" }); if (C.cadeira) L.push({ id: "cadeira", n: 1 }); return L; }
 const tipoDe = (id) => id.startsWith("caneca") ? "caneca" : id, iconeDe = (id) => id.startsWith("caneca") ? ICONE.caneca.replaceAll("VAR", CORES_CANECA[+id.slice(6)]) : ICONE[id];
 const coisaCard = (o, acao_) => `<button type="button" class="coisa" data-${acao_}="${o.id}"${o.nao ? " disabled" : ""}>${iconeDe(o.id)}<b>${NOME_COISA[tipoDe(o.id)]}</b>${o.nao ? `<small>${o.nao}</small>` : ""}${o.n > 1 ? `<em>×${o.n}</em>` : ""}</button>`;

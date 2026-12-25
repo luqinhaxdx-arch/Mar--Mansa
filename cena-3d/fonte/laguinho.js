@@ -58,6 +58,12 @@ function aguaDoLago() { // na beira do laguinho a vara mira o meio dele
 	if (pertoDoLago() > 1.05 || atrasDoPlacar()) return null; const dx = LAGO.x - aPe.x, dz = LAGO.z - aPe.z, d = Math.hypot(dx, dz) || 1, s = dx / d, q = dz / d, giro = Math.atan2(dx, dz); if (pescaSentado() && abs(volteia(giro - aPe.giro)) > .5) return null;
 	return { lago: true, x: LAGO.x + s * .25, z: LAGO.z + q * .25, giro, d: (d + .25) * ESCALA, bx: LAGO.x - s * 1.6, bz: LAGO.z - q * 1.6 };
 }
+// poça da maré das ilhas (R.poca): aqui é pesca de verdade, só que de peixinho pequeno. Vale quando ele está na beira e virado para ela
+function aguaDaPoca() {
+	const P = aPe.regiao?.poca; if (!P || lar.dentro) return null; const dx = P.x - aPe.x, dz = P.z - aPe.z, d = Math.hypot(dx, dz) || 1, giro = Math.atan2(dx, dz), torto = (a) => abs(volteia(giro - a)); if (d > P.r + 1.75 || abs(aPe.y - P.y) > .9 || (pescaSentado() ? torto(aPe.giro) > .5 : min(torto(aPe.giro), torto(aPe.az + PI)) > 1)) return null;
+	const s = dx / d, q = dz / d; return { poca: true, x: P.x + s * .2, z: P.z + q * .2, giro, d: (d + .2) * ESCALA, bx: P.x - s * (P.r - .35), bz: P.z - q * (P.r - .35) };
+}
+const naPoca = (x, z) => { const P = aPe.regiao?.poca; return !!P && Math.hypot(x - P.x, z - P.z) < P.r + .1; };
 function lagoPerto() {
 	const d = pertoDoLago(); if (d > .95 || atrasDoPlacar() || aPe.ar || aPe.senta || cata.A || rotina.A || varaOcupa() || painelAberto()) return null; const dx = LAGO.x - aPe.x, dz = LAGO.z - aPe.z, l = Math.hypot(dx, dz); if (abs(volteia(Math.atan2(dx, dz) - aPe.giro)) > 1.5) return null;
 	return { lago: true, d: max(0, d), txt: "Treinar a fisgada", marca: [LAGO.x - dx / l * 1.5, LAGO.y + .55, LAGO.z - dz / l * 1.5] };
