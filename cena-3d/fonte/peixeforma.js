@@ -6,7 +6,7 @@ const curvaDe = (P) => { // passa pelos pontos sem criar barriga entre eles
 	const n = P.length, h = [], m = [], g = [0]; for (let i = 0; i + 1 < n; i++) h.push(P[i + 1][0] - P[i][0]), m.push((P[i + 1][1] - P[i][1]) / h[i]); g[0] = m[0], g[n - 1] = m[n - 2]; for (let i = 1; i + 1 < n; i++) g[i] = m[i - 1] * m[i] <= 0 ? 0 : 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / m[i - 1] + (h[i] + 2 * h[i - 1]) / m[i]);
 	return (x) => { if (x <= P[0][0]) return P[0][1]; if (x >= P[n - 1][0]) return P[n - 1][1]; let i = 0; while (x > P[i + 1][0]) i++; const s = (x - P[i][0]) / h[i], a = s * s * (3 - 2 * s); return P[i][1] * (1 - a) + P[i + 1][1] * a + h[i] * (g[i] * s * (1 - s) * (1 - s) - g[i + 1] * s * s * (1 - s)); };
 };
-const APERTO = 1.35, ANEIS = 52, GOMOS_P = 17, TELA_P = [640, 224];
+const APERTO = 1.35, ANEIS_P = 52, GOMOS_ = 17, TELA_P = [640, 224];
 // ---------- corpo
 function corpoDe(E) { // devolve ponto(t, v, lado): v = 0 nas costas e 1 na barriga, contando pela volta
 	const c = curvaDe(E.cima), b = curvaDe(E.baixo), l = curvaDe(E.larg), C = E.corpo || .82, nariz = E.nariz || .045, [sp, sq] = E.secao || [.92, 0], G = E.guelra;
@@ -19,8 +19,8 @@ function corpoDe(E) { // devolve ponto(t, v, lado): v = 0 nas costas e 1 na barr
 }
 const novaPeca = () => ({ P: [], N: [], U: [], M: [], C: [], I: [] });
 function pontoP(o, p, n, u, m, c) { o.P.push(...p), o.N.push(...n), o.U.push(...u), o.M.push(...m), o.C.push(...c); return o.P.length / 3 - 1; }
-function moldaCorpo(o, F) {
-	const L = 2 * GOMOS_P, base = o.P.length / 3, B1 = [1, 1, 1], M0 = [0, 0, 0];
+function moldaCorpo(o, F, menor) {
+	const ANEIS = menor ? 28 : ANEIS_P, GOMOS_P = menor ? 10 : GOMOS_, L = 2 * GOMOS_P, base = o.P.length / 3, B1 = [1, 1, 1], M0 = [0, 0, 0];
 	for (let i = 0; i <= ANEIS; i++) { const s = i / ANEIS, t = max(1e-4, s ** APERTO); for (let j = 0; j < L; j++) { const lado = j < GOMOS_P ? 1 : -1, v = (lado > 0 ? j : L - j) / GOMOS_P, p = F.ponto(t, v, v === 0 || v === 1 ? 0 : lado); let n = v === 0 ? [0, 1, 0] : v === 1 ? [0, -1, 0] : F.vira(t, v, lado); if (v === 0 || v === 1) { const e = .006, q = v ? -1 : 1, f = (x) => F.meio(x) + q * F.alto(x), dy = (f(min(1, t + e)) - f(max(0, t - e))) / (F.X(min(1, t + e)) - F.X(max(0, t - e))); n = um([-dy * q, q, 0]); } if (!i) n = [1, 0, 0]; pontoP(o, p, n, [s, v, 0], M0, B1); } }
 	for (let i = 0; i < ANEIS; i++) for (let j = 0; j < L; j++) { const a = base + i * L + j, b = base + i * L + (j + 1) % L; o.I.push(a, b, a + L, b, b + L, a + L); }
 	const c = pontoP(o, [F.X(1) - .004, F.meio(1), 0], [-1, 0, 0], [1, .5, 0], M0, B1), u = base + ANEIS * L; for (let j = 0; j < L; j++) o.I.push(c, u + j, u + (j + 1) % L);
@@ -63,9 +63,9 @@ function moldaArraia(o, E) {
 const misto = (a, b, k_) => { k_ = k_ < 0 ? 0 : k_ > 1 ? 1 : k_; return [a[0] + (b[0] - a[0]) * k_, a[1] + (b[1] - a[1]) * k_, a[2] + (b[2] - a[2]) * k_]; };
 const bolinha = (p, x, y, r, m = .25) => 1 - suave(r * (1 - m), r * (1 + m), Math.hypot(p.x - x, p.y - y));
 function* pintaPele(E, F, troca) {
-	const [L, A] = TELA_P, tl = document.createElement("canvas"); tl.width = L, tl.height = A; const cx = tl.getContext("2d"), im = cx.createImageData(L, A), D = im.data, K = {}; for (const k_ in E.cores) K[k_] = rgb(troca?.[k_] || E.cores[k_]);
+	const [L, A] = E.tela_ || TELA_P.map((q) => E.menor ? q / 2 : q), cada = Math.ceil(9e3 / L), tl = document.createElement("canvas"); tl.width = L, tl.height = A; const cx = tl.getContext("2d"), im = cx.createImageData(L, A), D = im.data, K = {}; for (const k_ in E.cores) K[k_] = rgb(troca?.[k_] || E.cores[k_]);
 	const bo = E.boca, ol = E.olho, vo = F && F.vDe(ol.d), po = F && F.ponto(ol.t, vo, 1), es = E.escama;
-	for (let j = 0; j < A; j++) { if (j % 14 === 13) yield; for (let i = 0; i < L; i++) {
+	for (let j = 0; j < A; j++) { if (j % cada === cada - 1) yield; for (let i = 0; i < L; i++) {
 		const s = (i + .5) / L, v = (j + .5) / A, o = (j * L + i) * 4; let c, br;
 		if (E.arraia) { const cima = v < .5, z = E.arraia.asa * ((cima ? v : v - .5) * 2) ** 1.5; c = E.pinta({ c: s, z, x: entre(E.arraia.f(z), E.arraia.g(z), s), cima, K }), br = c[3] || 0; }
 		else {
@@ -81,13 +81,13 @@ function* pintaPele(E, F, troca) {
 	cx.putImageData(im, 0, 0); const T = new J.Texture(tl); T.flipY = false, T.generateMipmaps = true, T.minFilter = 1008, T.magFilter = 1006, T.anisotropy = 8, T.needsUpdate = true; return T;
 }
 // ---------- junta tudo. Feito uma vez por espécie, aos poucos, só quando ela aparece
-function* montaPeixe(E) {
-	if (E.pronto) return E; const o = novaPeca(); let F = null;
+function* montaPeixe(E, menor) { // menor: pintura com metade do tamanho, para os peixes pequenos do aquário grande. Na pescaria ela é refeita inteira
+	if (E.pronto && !(E.menor && !menor)) return E; E.menor = !!menor && !E.tela_; const o = novaPeca(); let F = null;
 	if (E.arraia) E.arraia.f = curvaDe(E.arraia.frente), E.arraia.g = curvaDe(E.arraia.tras), moldaArraia(o, E);
-	else { F = corpoDe(E), moldaCorpo(o, F); yield; const v = F.vDe(E.olho.d); for (const s of [1, -1]) { const ol = E.olho; if (ol.lugar) { moldaOlho(o, [ol.lugar[0], ol.lugar[1], s * ol.lugar[2]], um([ol.para[0], ol.para[1], s * ol.para[2]]), ol.r, ol.alto); continue; } const p = F.ponto(E.olho.t, v, s), n = um(F.vira(E.olho.t, v, s).map((q, i) => q * .55 + (i === 2 ? s * .6 : i ? .02 : .08))); moldaOlho(o, p, n, E.olho.r, E.olho.alto); } for (const [q, f] of E.nadadeiras) MOLDES_P[q](o, F, f); E.extra?.(o, F); }
-	yield; E.tela = yield* pintaPele(E, F); const g = geometria(o.P, o.I, { normal: [o.N, 3], color: [o.C, 3], aU: [o.U, 3], aMexe: [o.M, 3] }); g.computeBoundingSphere(), E.geo = g, E.pronto = true; return E;
+	else { F = corpoDe(E), moldaCorpo(o, F, E.menor); yield; const v = F.vDe(E.olho.d); for (const s of [1, -1]) { const ol = E.olho; if (ol.lugar) { moldaOlho(o, [ol.lugar[0], ol.lugar[1], s * ol.lugar[2]], um([ol.para[0], ol.para[1], s * ol.para[2]]), ol.r, ol.alto); continue; } const p = F.ponto(E.olho.t, v, s), n = um(F.vira(E.olho.t, v, s).map((q, i) => q * .55 + (i === 2 ? s * .6 : i ? .02 : .08))); moldaOlho(o, p, n, E.olho.r, E.olho.alto); } for (const [q, f] of E.nadadeiras) MOLDES_P[q](o, F, f); E.extra?.(o, F); }
+	yield; const g = E.geo = geometria(o.P, o.I, { normal: [o.N, 3], color: [o.C, 3], aU: [o.U, 3], aMexe: [o.M, 3] }); g.computeBoundingSphere(); E.tela = yield* pintaPele(E, F), E.pronto = true; return E; // o corpo fica pronto antes da pintura: a silhueta na água já usa ele
 }
-const correPeixe = (E) => { if (!E.pronto) for (const _ of montaPeixe(E)); return E; };
+const correPeixe = (E) => { if (!E.pronto || E.menor) for (const _ of montaPeixe(E)); return E; };
 // ---------- nado: a onda corre do meio para o rabo. nado = [fase, força, dobra, nadadeiras]; jeito = [quanto só o rabo mexe, ondas no corpo]
 const GLSL_NADO = `attribute vec3 aU,aMexe; uniform vec2 uJeito; varying vec3 vU;
 void nada(inout vec3 q,inout vec3 n,vec4 k){ float r=clamp(.5-q.x,0.,1.5), a=k.y*pow(r,uJeito.x), f=k.x-r*uJeito.y, da=k.y*uJeito.x*pow(max(r,.001),uJeito.x-1.);

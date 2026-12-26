@@ -9,8 +9,8 @@ const PRECOS = {
 	linha: [[25, 150], [150, 500], [350, 1500], [700, 4000], [1200, 10000]], // do jogo
 	molinete: [[20, 120], [120, 400], [300, 1200], [600, 3500], [1000, 9000]], // do jogo
 	gelo: Array.from({ length: 150 }, (_, i) => [500, Math.round(300 * 1.18 ** i)]), // do jogo
-	limpar: [30, 70], // aprovado: aquário pequeno e grande
-	aquario: [0, 500], // aprovado: o que custa chegar a cada tamanho
+	limpar: [30, 70, 150, 300, 600], // os dois primeiros aprovados; os três do salão são proposta, falta o dono aprovar
+	aquario: [0, 500, 4000, 20000, 80000], // o que custa chegar a cada tamanho. Aprovado até 500; os três do salão são proposta, falta o dono aprovar
 	varas: [0, 150, 400, 1000], // aprovado: Tradicional, Bambu, Coral, Estelar
 	cascos: [0, 250, 250, 250, 400, 600] // aprovado: Clássico, Oceano, Cereja, Menta, Pôr do sol, Meia-noite
 };

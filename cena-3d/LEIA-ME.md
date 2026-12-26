@@ -34,10 +34,10 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
 - **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais.
 - **Peixe fisgado:** na água só aparece a silhueta, no tamanho e na forma dele. Quando sai, o modelo 3D gira no ar com nome, comprimento, peso e valor, e cai na caixa do barco. Peixe pesado briga mais e puxa a linha: o mesmo botão X segura. Ninguém perde peixe.
-- **Manchas de pesca:** cada região tem lugares marcados no mar: cardume (espuma e gaivotas), água funda (azul escuro) e pedras com algas. Cada peixe tem lugar, hora e clima preferidos, e os raros só saem com tudo certo. As manchas mudam de lugar a cada 6 horas do jogo.
+- **Manchas de pesca:** cada região tem lugares marcados no mar: cardume (espuma e gaivotas), água funda (azul escuro) e pedras com algas. Cada peixe tem lugar, hora e clima preferidos, e os raros só saem com tudo certo. As manchas mudam de lugar a cada 6 horas do jogo. O Grande Azul é diferente: um lugar só, sempre no mesmo canto do mar, longe das ilhas, onde vive o tubarão-baleia.
 - **Tubarões:** depois do show no ar ele volta para a água e nada manso ao lado do barco, até ser vendido. Barco parado, ele dá voltas por perto.
 - **Aquário ou venda:** na mochila, ou na tela que abre ao atracar, cada peixe tem "Aquário" e "Vender". Os escolhidos vão para a água quando ele desce ao porão.
-- **Porão e aquário:** a porta do corredor da casa desce. Perto do vidro, o botão abre a lista para pôr e tirar peixes.
+- **Porão e aquário:** a porta do corredor da casa desce. Perto do vidro, o botão abre a lista para pôr e tirar peixes. São cinco tamanhos. Do terceiro em diante, uma parede do porão vira um arco de pedra e abre o salão. No último, o tanque tem 60 m de ponta a ponta e cabe um peixe de cada espécie, até o tubarão-baleia.
 - **Moedas:** o peixe rende moedas quando é vendido. Com a caixa cheia, o mais comum é vendido sozinho. Peixe raro, espécie nova, fisgada boa e barco maior rendem mais.
 - **Baús:** o do pé da cama e o do porão abrem e guardam as mesmas coisas (conchas, frutas, canecas e a cadeira).
 - **Aquário que suja:** só enquanto se joga. Os peixes nunca morrem. Limpar custa moedas.
@@ -113,6 +113,7 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `sono.js` | deitar, dormir e levantar da cama |
 | `porao.js` | o porão: tamanhos, paredes, escada, luz da água, descer e subir |
 | `moveisporao.js` | móveis e enfeites do porão |
+| `salao.js` | o salão dos três aquários maiores: arco, paredes, câmera, recife, e como os peixes nadam no tanque grande |
 | `aquario.js` | o tanque, os peixes nadando, o viveiro do barco e o painel |
 | `icones.js` | desenhos da loja e do baú |
 | `papel.js` | desenho da carta náutica, feito a partir das ilhas de verdade (cores em `TINTA_DA_TERRA`) |
@@ -145,7 +146,7 @@ node cena-3d/fonte/fotos.mjs                        # refaz as fotos de cena-3d/
 - Para ligar a viagem do jogo (etapa 3): `viaja(número da região)` começa e `viagem.etapa` diz em que pé está.
 
 No endereço: `?r=6` região (0 a 11), `&h=21` hora, `&clima=tempestade`, `&indo=10` já navegando há 10 s, `&az=180&el=20&dist=17`
-câmera, `&barco=1`, `&brilho=nao` (ou `suave`, `forte`), `&grao=nao`, `&q=leve` (ou `medio`, `alto`, `ultra`) e cada ajuste pelo nome que está em `qualidade.js` (ex.: `&volume=nao`), `&luneta=-18&fov=9` olha as ilhas de perto, `?porao=x,z,giro` já dentro do porão (`&nivel=1` com o aquário maior), `&parado&limpo` para fotos iguais, `&raio` e `?medir` (tempo de cada quadro no título da aba).
+câmera, `&barco=1`, `&brilho=nao` (ou `suave`, `forte`), `&grao=nao`, `&q=leve` (ou `medio`, `alto`, `ultra`) e cada ajuste pelo nome que está em `qualidade.js` (ex.: `&volume=nao`), `&luneta=-18&fov=9` olha as ilhas de perto, `?porao=x,z,giro` já dentro do porão (`&nivel=0` a `4` para o tamanho do aquário), `&parado&limpo` para fotos iguais, `&raio` e `?medir` (tempo de cada quadro no título da aba).
 
 **Só a superfície (decisão do dono, 22/12/2026):** o jogo 3D não mostra embaixo d'água, em nenhum ângulo. Sem linha de
 corte e sem vista do fundo; a câmera desce até quase a horizontal, mas fica sempre acima das ondas. Os peixes

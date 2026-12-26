@@ -15,10 +15,12 @@ const HABITO = [
 	"Badejo P;Cangulo P;Peixe-pedra Pd;Peixe-escorpião Pa;Peixe-dragão Enx;Peixe-pescador Enf",
 	"Biquara C;Peixe-porco P;Cocoroca P;Sargo Pd;Garoupa Pa;Peixe-sabão Bf",
 	"Salema C;Pirajica P;Corcoroca-listrada P;Baiacu Bd;Peixe-bandeira Pd;Peixe-borboleta-de-cobre Pt;Peixe-leão Pa",
-	"Trilha-amarela B;Maria-da-toca B;Peixe-lápis-do-mar P;Peixe-fogo Pd;Peixe-falcão Pd"
+	"Trilha-amarela B;Maria-da-toca B;Peixe-lápis-do-mar P;Peixe-fogo Pd;Peixe-falcão Pd",
+	"Tubarão-baleia Edl"
 ].join(";").split(";").map((q) => q.split(" "));
 const LUGAR_PEIXE = { C: "cardume", E: "água funda", P: "pedras e algas", B: "praia e poça" }, QUANDO_PEIXE = { d: "só de dia", t: "fim da tarde", n: "só à noite", a: "mar agitado", x: "tempestade", f: "neblina", l: "céu limpo" };
 { const H = new Map(HABITO); for (const p of CARDUME.flat()) { const h = H.get(p.nome) || "C"; p.onde = h[0], p.quando = h.slice(1); } }
+const MAR_ABERTO = CARDUME[REGIOES.length], ondeTxt = (p) => MAR_ABERTO.includes(p) ? "Grande Azul" : LUGAR_PEIXE[p.onde]; // os que não são de ilha nenhuma
 const quandoTxt = (p) => p.quando ? [...p.quando].map((c) => QUANDO_PEIXE[c]).join(" e ") : "sempre";
 const AGORA = {
 	d: () => tempo.noite < .5 && !AGORA.t() && tempo.hora > 6.4, t: () => tempo.hora > 12 && tempo.entardecer > .38, n: () => tempo.noite >= .5,
@@ -30,7 +32,7 @@ const podeAgora = (p) => [...p.quando].every((c) => AGORA[c]());
 const ESPERA_NA = { C: .55, E: .85, P: .85 }, teste_ = { peixe: null };
 function chancesDe(nota, praia) { // [[peixe, peso]]; separado do sorteio para poder conferir as contas
 	const f = nota === 4 ? 2 * (1 + .1 * min(10, max(0, pescaria.combo - 1))) : nota === 3 ? 1.5 : 1, g = f * sorteMolinete(nota), P = [100, 26 * f, 9 * g, 7 * g], onde = praia ? "B" : manchaAqui()?.tipo;
-	const serve = (p) => !praia || (praia === "poca" ? p.de < .2 && p.raro < 2 : p.de < 1.5 && p.raro < 3), T = CARDUME[regiaoAgora.id].filter(serve), L = T.filter((p) => podeAgora(p) && (p.quando.length < 2 || p.onde === onde)), n = [0, 0, 0, 0]; if (!L.length) L.push(...T.filter((p) => !p.raro)), L.length || L.push(T[0]); for (const p of L) n[p.raro]++;
+	const serve = (p) => !praia || (praia === "poca" ? p.de < .2 && p.raro < 2 : p.de < 1.5 && p.raro < 3), T = [...CARDUME[regiaoAgora.id], ...(!praia && manchaAqui()?.grande ? MAR_ABERTO : [])].filter(serve), L = T.filter((p) => podeAgora(p) && (p.quando.length < 2 || p.onde === onde)), n = [0, 0, 0, 0]; if (!L.length) L.push(...T.filter((p) => !p.raro)), L.length || L.push(T[0]); for (const p of L) n[p.raro]++;
 	return L.map((p) => [p, P[p.raro] / n[p.raro] * (p.onde === onde ? 1 : praia ? .5 : onde ? [.4, .35, .15, 0][p.raro] : [1, .6, .2, 0][p.raro])]);
 }
 function sorteiaPescado(nota, praia) {
@@ -40,6 +42,8 @@ function sorteiaPescado(nota, praia) {
 
 // ---------- onde elas ficam: sorteadas por região e por época, no mapa do mar
 const MANCHA = { C: { r: 8, vao: [24, 99], longe: [45, 210], n: 2, nome: "Cardume agitado" }, E: { r: 16, vao: [30.5, 99], longe: [110, 300], n: 2, nome: "Água funda", largo: 24 }, P: { r: 9, vao: [10.5, 20], longe: [30, 260], n: 2, nome: "Pedras e algas" } }, TIPOS_MANCHA = "CEP";
+// o Grande Azul: uma mancha só no mar inteiro, no canto mais longe de todas as ilhas. Não muda de lugar. É onde vive o tubarão-baleia
+const GRANDE_FUNDO = { tipo: "E", grande: true, S: 1430, L: 940, r: 44, ver: 0, id: 7, regiao: -1 }, nomeDaMancha = (m) => m.grande ? "Grande Azul" : MANCHA[m.tipo].nome;
 const manchas = { mapa: new Map(), aqui: null, avisou: null, perto: [] };
 const epoca = () => floor((tempo.dia * 24 + tempo.hora) / 6);
 function sorteiaManchas(R, e) {
@@ -52,8 +56,9 @@ function mexeManchas(dt) {
 	const M = manchas, e = epoca(), f = frente(bordo.g), boiaX = bordo.x + f[0] * (B.linha + 1), boiaZ = bordo.z + f[1] * (B.linha + 1); M.perto.length = 0;
 	for (const R of REGIOES) { if (!R.raso || distancia(R) > 760) { if (distancia(R) > 900) M.mapa.delete(R.id); continue; } let q = M.mapa.get(R.id); if (!q) M.mapa.set(R.id, q = { e, L: sorteiaManchas(R, e) }); else if (q.e !== e && !(M.aqui?.regiao === R.id) && !linhaFora()) { q.some = true; if (q.L.every((m) => m.ver < .01)) q.e = e, q.some = false, q.L = sorteiaManchas(R, e); } // não some debaixo de quem está pescando nela
 		for (const m of q.L) { [m.x, m.z] = naCenaMar(m.S, m.L), m.d = Math.hypot(m.x - bordo.x, m.z - bordo.z), m.ver += ((q.some ? 0 : 1) - m.ver) * (1 - exp(-dt * 1.4)); if (m.d < 420) M.perto.push(m); } }
+	{ const m = GRANDE_FUNDO; [m.x, m.z] = naCenaMar(m.S, m.L), m.d = Math.hypot(m.x - bordo.x, m.z - bordo.z); if (m.d < 420) m.ver += (1 - m.ver) * (1 - exp(-dt * 1.4)), M.perto.push(m); else m.ver = 0; }
 	M.perto.sort((a, b) => a.d - b.d); M.aqui = aPe.ligado ? null : M.perto.find((m) => m.ver > .4 && Math.hypot(m.x - boiaX, m.z - boiaZ) < m.r + 2.5) || null;
-	if (M.aqui && M.avisou !== M.aqui && !bordo.rota) M.avisou = M.aqui, recado(MANCHA[M.aqui.tipo].nome); else if (!M.aqui && M.avisou && !(M.avisou.d < M.avisou.r + 25)) M.avisou = null;
+	if (M.aqui && M.avisou !== M.aqui && !bordo.rota) M.avisou = M.aqui, recado(nomeDaMancha(M.aqui)); else if (!M.aqui && M.avisou && !(M.avisou.d < M.avisou.r + 25)) M.avisou = null;
 	const u = U.uMancha.value; for (let i = 0; i < 3; i++) { const m = M.perto[i]; u[i * 4 + 2] = 0; if (m && m.d < 420) u[i * 4] = m.x, u[i * 4 + 1] = m.z, u[i * 4 + 2] = m.r, u[i * 4 + 3] = TIPOS_MANCHA.indexOf(m.tipo) + 1 + min(.98, m.ver); }
 	vesteManchas();
 }
@@ -104,10 +109,10 @@ function nevoaDoDia(dia, h) { const s = J.sorteio(dia * 613 + 77); s(), s(); con
 
 // ---------- só na versão de teste: escolher o próximo peixe e levar o barco até uma mancha
 function pintaTeste() {
-	const bt = (n_, t, s = "", on = false) => `<button type="button" data-prox="${n_}" aria-pressed="${on}">${t}${s ? `<small>${s}</small>` : ""}</button>`; $("tsLista").innerHTML = bt("", "Sorteio normal", "", !teste_.peixe) + REGIOES.map((R) => { const L = CARDUME[R.id].filter((p) => temModelo(p.nome)); return L.length ? `<h3>${R.nome}</h3>${L.map((p) => bt(p.nome, p.nome, `${LUGAR_PEIXE[p.onde]} · ${quandoTxt(p)}`, teste_.peixe === p)).join("")}` : ""; }).join("");
-	for (const b of $("tsMancha").children) b.disabled = aPe.ligado || !manchas.perto.some((m) => m.tipo === b.dataset.mancha);
+	const bt = (n_, t, s = "", on = false) => `<button type="button" data-prox="${n_}" aria-pressed="${on}">${t}${s ? `<small>${s}</small>` : ""}</button>`; $("tsLista").innerHTML = bt("", "Sorteio normal", "", !teste_.peixe) + [...REGIOES, { nome: "Mar aberto", id: REGIOES.length }].map((R) => { const L = CARDUME[R.id].filter((p) => temModelo(p.nome)); return L.length ? `<h3>${R.nome}</h3>${L.map((p) => bt(p.nome, p.nome, `${ondeTxt(p)} · ${quandoTxt(p)}`, teste_.peixe === p)).join("")}` : ""; }).join("");
+	for (const b of $("tsMancha").children) b.disabled = aPe.ligado || b.dataset.mancha !== "G" && !manchas.perto.some((m) => m.tipo === b.dataset.mancha);
 }
 function mexeNoTeste(e) {
-	const b = e.target.closest("[data-prox],[data-mancha]"); if (!b || b.disabled) return; if (b.dataset.mancha) { const m = manchas.perto.find((q) => q.tipo === b.dataset.mancha); if (!m || !noLeme()) return; const [fx, fz] = frente(bordo.g), d = B.linha + 1; Object.assign(leme, { v: 0, w: 0, wx: 0, wz: 0 }), deslizaMundo(m.x - fx * d, m.z - fz * d), abre(); return; }
+	const b = e.target.closest("[data-prox],[data-mancha]"); if (!b || b.disabled) return; if (b.dataset.mancha) { const m = b.dataset.mancha === "G" ? GRANDE_FUNDO : manchas.perto.find((q) => q.tipo === b.dataset.mancha); if (!m || !noLeme()) return; const [fx, fz] = frente(bordo.g), d = B.linha + 1; Object.assign(leme, { v: 0, w: 0, wx: 0, wz: 0 }), deslizaMundo(m.x - fx * d, m.z - fz * d), abre(); return; }
 	teste_.peixe = PEIXES_CONHECIDOS.get(b.dataset.prox) || null, recado(teste_.peixe ? `Agora só vem ${teste_.peixe.nome}` : "Sorteio normal"), pintaTeste();
 }

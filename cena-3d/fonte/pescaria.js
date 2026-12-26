@@ -14,13 +14,14 @@ const CARDUME = [ // por região: nome, raridade, menor e maior peso em quilos. 
 	"Badejo 0 1.3 10;Cangulo 0 .19 1.71;Peixe-pedra 1 .21 2.5;Peixe-escorpião 2 .1 2.1;Peixe-dragão 3 .05 .56;Peixe-pescador 3 .18 7",
 	"Biquara 0 .12 1.3;Peixe-porco 0 .3 2.2;Cocoroca 0 .14 .85;Sargo 1 .25 2.12;Garoupa 2 1.8 28.8;Peixe-sabão 2 .18 1.29",
 	"Salema 0 .26 1.4;Pirajica 0 .32 4.1;Corcoroca-listrada 0 .1 .82;Baiacu 1 .23 2.3;Peixe-bandeira 1 .04 .51;Peixe-borboleta-de-cobre 1 .06 .42;Peixe-leão 2 .18 1.3",
-	"Trilha-amarela 0 .13 .72;Maria-da-toca 0 .025 .18;Peixe-lápis-do-mar 0 .04 .28;Peixe-fogo 1 .02 .25;Peixe-falcão 1 .08 .39"
+	"Trilha-amarela 0 .13 .72;Maria-da-toca 0 .025 .18;Peixe-lápis-do-mar 0 .04 .28;Peixe-fogo 1 .02 .25;Peixe-falcão 1 .08 .39",
+	"Tubarão-baleia 3 7000 19000" // mar aberto: num lugar só, no Grande Azul (GRANDE_FUNDO, em manchas.js)
 ].map((l) => l.split(";").map((p) => { const q = p.split(" "); return { nome: q[0], raro: +q[1], de: +q[2], ate: +q[3] }; }));
 const notaDe = (r) => { const d = abs(r - .55); return r < 0 || r >= 1 ? 0 : d <= .1 ? 4 : d <= .24 ? 3 : 2; }, FALA = { 4: "Fisgada perfeita!", 3: "Boa fisgada!", 2: "Fisgou!" };
 const pescaria = { e: "livre", t: 0, dur: 0, auto: false, combo: 0, peixe: null, info: null, espera: 0, erros: 0, ponta: V3(), de: V3(), perto: 0 };
 const linhaFora = () => pescaria.e === "lanca" || pescaria.e === "espera" || pescaria.e === "morde" || pescaria.e === "puxa" || pescaria.e === "recolhe", podeGuiar = () => pescaria.e === "livre" || pescaria.e === "mostra", passaPesca = (e, dur = 0) => { pescaria.e = e, pescaria.t = 0, pescaria.dur = dur; };
 const mochila = { peixes: new Map(), conchas: { estrela: 0, concha: 0, buzio: 0 }, total: 0, perfeitas: 0, maior: null }; // maior: { nome, kg, raro, dia, foto }, para o quadro da casa
-const pesoTxt = (kg) => kg < 1 ? `${Math.max(1, Math.round(kg * 1000))} g` : `${kg.toFixed(kg < 10 ? 2 : 1).replace(".", ",")} kg`;
+const pesoTxt = (kg) => kg >= 1000 ? `${(kg / 1000).toFixed(kg < 1e4 ? 1 : 0).replace(".", ",")} ${kg < 1950 ? "tonelada" : "toneladas"}` : kg < 1 ? `${Math.max(1, Math.round(kg * 1000))} g` : `${kg.toFixed(kg < 10 ? 2 : 1).replace(".", ",")} kg`;
 function guardaPeixe(p) { const nova = !mochila.peixes.has(p.nome), m = mochila.peixes.get(p.nome) || { ...PEIXES_CONHECIDOS.get(p.nome) ?? p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p); p.nova = nova, p.vale = valorDoPeixe(p, nova), poeNoViveiro(p); pesca_.novos++, mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
 const COR_PEIXE = (nome) => { let h = 7; for (const c of nome) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
 const corpoDoPeixe = (p) => p.kg > 9 ? 3 : [0, 1, 2, 4, 5, 6][COR_PEIXE(p.nome) % 6]; // modelo de enfeite: a cor é sempre a mesma para cada espécie

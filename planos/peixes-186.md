@@ -288,9 +288,11 @@ Entram além dos 20 de cada ilha. Os marcados com * são novos; os outros 14 vê
 | Cação-anjo * | 1,5 m | raro | Enseada Verde | praia e poça | só à noite |
 | Tubarão-zebra * | 2,2 m | raro | Recifes do Norte | pedras e algas | só de dia |
 | Tubarão-azul | 3 m | raro | Ilhas do Norte, Costa Leste, Ilhas do Sul, Costa da Bruma | água funda | só à noite |
-| Tubarão-baleia | 12 m | lendário | mar aberto, num lugar só, longe das ilhas | água funda | só de dia e céu limpo |
+| Tubarão-baleia | 12 m | lendário | mar aberto, num lugar só, longe das ilhas | água funda (Grande Azul) | só de dia e céu limpo |
 
-## O aquário do tubarão-baleia (proposta)
+Na cena o tubarão-baleia está como épico, porque o nível lendário ainda não existe no jogo.
+
+## O aquário do tubarão-baleia (feito em 25/12/2026, preços a aprovar)
 
 - É o último tamanho e cabe um de cada um dos 186 juntos, no tamanho real.
 - O tubarão-baleia, com 12 m, é a medida: tanque de uns 60 m de comprimento, 30 m de largura e 14 m de altura. O maior de hoje tem 5,7 m por 3,1 m.
