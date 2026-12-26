@@ -93,15 +93,15 @@ function* montaPorao(nivel) {
 }
 const precisaPorao = () => !porao.pronto || porao.nivel !== aquario.nivel;
 const montaPoraoJa = () => { if (!precisaPorao()) return; const o = montaPorao(aquario.nivel); while (!o.next().done); };
-async function montaPoraoAosPoucos() { if (precisaPorao()) { const o = montaPorao(aquario.nivel); let fim_ = false; while (!fim_) { const ate = performance.now() + 14; while (!fim_ && performance.now() < ate) fim_ = o.next().done; await espera(0); } } if (!porao.aquecido) porao.aquecido = true, await motor.compileAsync?.(porao.cena, camera); }
+async function montaPoraoAosPoucos() { if (precisaPorao()) { const o = montaPorao(aquario.nivel); let fim_ = false; while (!fim_) { const ate = performance.now() + 14; while (!fim_ && performance.now() < ate) fim_ = o.next().done; await espera(0); } } soltaPeixes(); { const o = carregaTanque(); let fim_ = false; while (!fim_) { const ate = performance.now() + 14; while (!fim_ && performance.now() < ate) fim_ = o.next().done; await espera(0); } } if (!porao.aquecido) porao.aquecido = true, await motor.compileAsync?.(porao.cena, camera); }
 
 // ---------- descer, subir e a chegada
 function entraNoPorao(x, z, giro) {
 	montaPoraoJa(), fechaCadeira(), lar.porao = lar.dentro = true, lar.planta = PORAO, lar.aqui = porao.regiao, aPe.lado = 0; const salvo = x !== undefined; poeEle(porao.regiao, ...(salvo ? [x, z, giro] : PORAO.chega)); if (salvo && (abs(aPe.x) > PORAO.meio[0] || abs(aPe.z) > PORAO.meio[1] || !cabe(aPe.mapa, aPe.x, aPe.z, aPe.y, k(JEITO.raio) - .02))) poeEle(porao.regiao, ...PORAO.chega);
 	aPe.el = PORAO.cam.el, camera.near = .12, camera.far = 160, porao.olha = 0, porao.filme = 0, porao.chegando = 0, arrumaCardume(); cameraLar(1), avisa();
 }
-function saiDoPorao() { fechaCadeira(), aPe.gente.raiz.visible = true, trof.olha = 0, lar.porao = false, lar.planta = LAR, lar.aqui = lar.regiao, aPe.lado = 0, U.uAguaLuz.value[3] = 0, abre(), poeEle(lar.regiao, LAR.porao[0], LAR.porao[1] + 2.05, 0), aPe.el = LAR.cam.el, gatoVaiJunto(false), cameraLar(1), vista.nova = true, avisa(); }
-function descePorao() { return trocaCenario("Descendo ao porão", async () => { await montaPoraoAosPoucos(), entraNoPorao(); aPe.z = PORAO.meio[1] + .3, aPe.y = chaoDele(aPe.mapa), aPe.hAntes = undefined, porao.chegando = 1.35, porao.filme = porao.vistos++ ? 0 : 4.4, gatoVaiJunto(true), cameraLar(1); }); }
+function saiDoPorao() { esvaziaTanque(); fechaCadeira(), aPe.gente.raiz.visible = true, trof.olha = 0, lar.porao = false, lar.planta = LAR, lar.aqui = lar.regiao, aPe.lado = 0, U.uAguaLuz.value[3] = 0, abre(), poeEle(lar.regiao, LAR.porao[0], LAR.porao[1] + 2.05, 0), aPe.el = LAR.cam.el, gatoVaiJunto(false), cameraLar(1), vista.nova = true, avisa(); }
+function descePorao() { return trocaCenario("Descendo ao porão", async () => { levaProAquario(); await montaPoraoAosPoucos(), entraNoPorao(); aPe.z = PORAO.meio[1] + .3, aPe.y = chaoDele(aPe.mapa), aPe.hAntes = undefined, porao.chegando = 1.35, porao.filme = porao.vistos++ ? 0 : 4.4, gatoVaiJunto(true), cameraLar(1); }); }
 // perto da escada: o botão. Quem sobe os primeiros degraus também vai para a casa
 function escadaPerto() { const d = Math.hypot(aPe.x - PORAO.porta[0], aPe.z - PORAO.porta[1]); return d < k(2.2) && !porao.chegando && !(porao.filme > 0) ? { porta: true, d, txt: "Subir para a casa" } : null; }
 // vistas especiais da câmera: a primeira chegada mostra o porão inteiro, e cuidando do aquário ela enquadra o tanque ao lado do painel

@@ -20,9 +20,9 @@ const semFim = () => VERSAO_DE_TESTE && bolsa.infinito, tenho = (v) => semFim() 
 const comPonto = (v) => Math.round(v).toLocaleString("pt-BR"), moedasTxt = (v) => `${comPonto(v)} ${v === 1 ? "moeda" : "moedas"}`;
 // melhorias na pesca, iguais às do jogo
 const pressaIsca = () => 1 / (1 + .09 * bolsa.nivel.isca), folgaLinha = () => 1 + .2 * bolsa.nivel.linha, sorteMolinete = (nota) => 1 + (nota === 4 ? 1 : nota === 3 ? .5 : 0) * (bolsa.nivel.molinete ? 16 + 4 * bolsa.nivel.molinete : 0) / 100;
-function pagaPeixe(p, nova) { // devolve quantas moedas ele rendeu
+function valorDoPeixe(p, nova) { // quantas moedas ele vale. O dinheiro só entra quando ele é vendido (pescada.js)
 	const v = VALE_PEIXE[p.raro] * (p.nota === 4 ? 2 * (1 + min(10, max(0, pescaria.combo - 1)) / 10) : p.nota === 3 ? 1.5 : 1) * (1 + .25 * bolsa.nivel.gelo) * (aPe.ligado ? 1 : VALE_BARCO[qual]) + bolsa.sobra;
-	let n_ = floor(v + 1e-9); bolsa.sobra = v - n_; if (!n_) n_ = 1, bolsa.sobra = 0; if (nova) n_ += VALE_NOVA[p.raro]; bolsa.moedas += n_; return n_;
+	let n_ = floor(v + 1e-9); bolsa.sobra = v - n_; if (!n_) n_ = 1, bolsa.sobra = 0; if (nova) n_ += VALE_NOVA[p.raro]; return n_;
 }
 function gasta(v) { if (!tenho(v)) { recado(`Faltam ${moedasTxt(v - bolsa.moedas)}`); return false; } if (!semFim()) bolsa.moedas -= v; contador.mostra = bolsa.moedas, contador.pula = 1, pintaContador(), GUARDA.falta = min(GUARDA.falta, .5); return true; }
 

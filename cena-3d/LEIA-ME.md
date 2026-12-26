@@ -33,8 +33,10 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
   sombra nos cantos, reflexo das ilhas e serras na água, partículas (fumaça, respingos, folhas, vaga-lumes) e raios de luz.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
 - **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais.
-- **Porão e aquário:** a porta do corredor da casa desce. Todo peixe pescado cai no viveiro do barco; perto do vidro, o botão abre a lista para escolher quais vão nadar.
-- **Moedas:** todo peixe rende moedas na hora. Peixe raro, espécie nova, fisgada boa e barco maior rendem mais.
+- **Peixe fisgado:** na água só aparece a silhueta, no tamanho e na forma dele. Quando sai, o modelo 3D gira no ar com nome, comprimento, peso e valor, e cai na caixa do barco. Peixe pesado briga mais e puxa a linha: o mesmo botão X segura. Ninguém perde peixe.
+- **Aquário ou venda:** na mochila, ou na tela que abre ao atracar, cada peixe tem "Aquário" e "Vender". Os escolhidos vão para a água quando ele desce ao porão.
+- **Porão e aquário:** a porta do corredor da casa desce. Perto do vidro, o botão abre a lista para pôr e tirar peixes.
+- **Moedas:** o peixe rende moedas quando é vendido. Com a caixa cheia, o mais comum é vendido sozinho. Peixe raro, espécie nova, fisgada boa e barco maior rendem mais.
 - **Baús:** o do pé da cama e o do porão abrem e guardam as mesmas coisas (conchas, frutas, canecas e a cadeira).
 - **Aquário que suja:** só enquanto se joga. Os peixes nunca morrem. Limpar custa moedas.
 - **Computador do porão:** abre a Loja do Porto, com melhorias, varas, barcos e cores de barco. As varas compradas ficam na parede, onde ele troca de vara. Os barcos comprados ficam amarrados na enseada, e o escolhido vai para a vaga dourada.
@@ -78,6 +80,9 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `tripula.js` | o pescador da ilha dentro do barco: banco, cabine e vara apoiada no convés |
 | `vaga.js` | retângulo de luz ao lado do cais, quem está dentro dele e o caminho curto de atracar e sair |
 | `pescaria.js` | pesca no barco, manual e automática, hora certa e mochila |
+| `pescada.js` | a briga, a silhueta na água, o peixe girando no ar, a caixa no convés e a escolha entre aquário e venda |
+| `peixeforma.js` | a oficina dos peixes: corpo, olho, nadadeiras, pintura e nado |
+| `peixes.js` | uma ficha por espécie (`PEIXE3D`): forma, cores, pintura e comprimento de 1 kg (`um`) |
 | `controle.js` | botões do controle, menus pelo controle e pausa |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
 | `vida.js` | gaivotas, chuva e respingos |
@@ -223,6 +228,8 @@ Andar, colisão e sentar são os mesmos da ilha: o mapa sai das próprias peças
 **Botões (`controle.js`):** os números ficam em `BOTOES`, com o jeito padrão (Xbox) e o genérico. Os botões principais foram escolhidos pelo dono: não trocar sem perguntar.
 
 **Pesca (`pescaria.js`):** a hora certa está em `notaDe()`, com as mesmas contas do jogo de hoje. Peixes por região em `CARDUME`.
+
+**Peixes em 3D (`peixes.js`):** cada espécie tem uma ficha só dela, e `metrosDe()` dá o comprimento de verdade pelo peso. No aquário uma medida da cena é um metro; no mar, `METRO`. No ar, perto da câmera, a diferença entre pequeno e grande é um pouco menor, para a sardinha não sumir. O modelo do peixe fisgado é montado aos poucos durante a briga (`montagem`) e só os últimos quatro ficam na memória da placa de vídeo. Os do aquário entram no carregamento do porão e saem com ele (`carregaTanque`, `esvaziaTanque`). Espécie sem ficha usa o corpo antigo.
 
 A segunda é a Enseada das Velas (`enseadavelas.js` e `floravelas.js`). As outras 10 continuam na oficina antiga (`ilhas.js`) até a vez delas. Para fazer a próxima, copie o jeito de `baiaDasVelas(R, o)` e chame em `monta`.
 Cada ilha feita à mão preenche: `R.modelo`, `R.costa`, `R.chaoAPe` (se der para andar), `R.verde`, `R.luzes`, `R.sombra` (caixa e altura da sombra de perto), `R.montaPerto` (mato e conchas de perto), `R.mexe` (o que balança), `R.arvore` (árvore dela na carta) e `R.lugares` (cantos guardados para animais e lendas).

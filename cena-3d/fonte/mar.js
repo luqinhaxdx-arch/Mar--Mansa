@@ -96,7 +96,7 @@
 }
 
 // ======================================================== peixes em silhueta
-const peixes = [];
+const peixes = []; let vulto; // vulto: a sombra do peixe fisgado, guiada por pescada.js
 {
 	const corpo = [[.5, .008], [.46, .05], [.38, .095], [.24, .14], [.08, .155], [-.08, .135], [-.22, .095], [-.34, .05], [-.41, .028]];
 	const molde = (alto, fino, tubarao) => {
@@ -135,6 +135,7 @@ const peixes = [];
 	for (let i = 0; i < 7; i++) cria(alto, .34 + r() * .14, { raio: 3.4 + r() * 1.1, fundo: 1.2 + r() * .8, vel: -.19, fase: 6.6 + r() * .6, alto: .1, seed: r() * 9 });
 	for (let i = 0; i < 4; i++) cria(comum, 1.2 + r() * .5, { raio: 7.5 + r() * 3, fundo: 3.4 + r() * 1.6, vel: -.085, fase: i * 1.6 + r(), alto: .25, seed: r() * 9 });
 	cria(grande, 3.1, { raio: 9.5, fundo: 5.4, vel: .062, fase: 3.6, alto: .4, seed: 1 }), cria(grande, 4.6, { raio: 13, fundo: 7, vel: -.04, fase: 1.1, alto: .5, seed: 5 });
+	cria(comum, 1, {}), vulto = peixes.pop(), vulto.malha.visible = false;
 }
 function nada(t) {
 	for (const p of peixes) {
