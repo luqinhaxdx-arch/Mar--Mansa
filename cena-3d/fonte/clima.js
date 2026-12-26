@@ -20,8 +20,8 @@ function passaTempo(dt, seco) {
 	if (tempo.hora >= 24) tempo.hora -= 24, tempo.dia++;
 	const c = J.climaDoJogo(tempo.seg, 7429869, (tempo.hora - 7) * 15e4), h = tempo.hora;
 	tempo.noite = c.night, tempo.entardecer = c.dusk;
-	const manha = suave(4.6, 6.2, h) * (1 - suave(8.2, 9.2, h)) * (tempo.dia % 5 === 1 ? .8 : 0);
-	const [t, m, a, v] = NO_CLIMA[tempo.modo] || [c.storm, c.sea, c.shower, manha];
+	const manha = suave(4.6, 6.2, h) * (1 - suave(8.2, 9.2, h)) * (tempo.dia % 5 === 1 ? .8 : 0), brumas = max(manha, nevoaDoDia(tempo.dia, h));
+	const [t, m, a, v] = NO_CLIMA[tempo.modo] || [c.storm, c.sea, c.shower, brumas * (1 - c.storm)];
 	const s = seco ? 1 : 1 - exp(-dt * .55), naRegiao = (regiaoAgora.nevoa || 0) * (1 - suave(300, 520, distancia(regiaoAgora)));
 	tempo.temporal += (t - tempo.temporal) * s, tempo.agitado += (m - tempo.agitado) * s, tempo.chuva += (a - tempo.chuva) * s;
 	tempo.nevoa += (max(v, naRegiao * (1 - tempo.temporal * .6)) - tempo.nevoa) * s;

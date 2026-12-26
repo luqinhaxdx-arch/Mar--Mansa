@@ -14,7 +14,7 @@ function lembraAquario(g) {
 function presenteia() { aquario.peixes = doGuardado(PRESENTE.map(([nome, kg]) => ({ nome, kg }))).map((info) => ({ info })); }
 // entra um peixe no viveiro. Cheio, o mais comum e mais leve é vendido; raro e marcado ficam
 function poeNoViveiro(p) {
-	viveiro.push({ nome: p.nome, raro: p.raro, kg: p.kg, vale: p.vale, marcado: false }); if (viveiro.length <= CABE_VIVEIRO) return; let pior = -1; viveiro.forEach((q, i) => { if (q.marcado || q.raro > 1) return; const o = viveiro[pior]; if (!o || q.raro < o.raro || q.raro === o.raro && q.kg < o.kg) pior = i; });
+	viveiro.push(p.tubaP = { nome: p.nome, raro: p.raro, kg: p.kg, vale: p.vale, marcado: false }); if (viveiro.length <= CABE_VIVEIRO) return; let pior = -1; viveiro.forEach((q, i) => { if (q.marcado || q.raro > 1) return; const o = viveiro[pior]; if (!o || q.raro < o.raro || q.raro === o.raro && q.kg < o.kg) pior = i; });
 	if (pior < 0) viveiro.forEach((q, i) => { if (!q.marcado && (pior < 0 || q.raro < viveiro[pior].raro || q.raro === viveiro[pior].raro && q.kg < viveiro[pior].kg)) pior = i; }); { const q = viveiro[pior < 0 ? viveiro.length - 1 : pior]; recado(`Caixa cheia: ${q.nome} foi vendido`), vende([q]); }
 }
 
@@ -166,7 +166,7 @@ function tanquePerto() {
 	let bom, md = 1e9; ladosDoTanque(.02, (u, v) => { const q = Math.hypot(u - aPe.x, v - aPe.z); if (q < md) md = q, bom = [u, 1.02, v]; }); return { tanque: true, d, txt: "Cuidar do aquário", marca: bom };
 }
 function cuidaDoTanque() { porao.olha = max(porao.olha, .003), abre("aquario"), focaMenu(); }
-const linhaDePeixe = (p, botoes) => `<li style="--cor:${COR_RARO[p.raro]}"><i></i><b>${p.nome}</b><span>${RARO[p.raro]} · ${PORTES[porteDe(p.kg)][0].toLowerCase()} · ${comprimentoTxt(p.nome, p.kg)} · ${pesoTxt(p.kg)}</span><div>${botoes}</div></li>`;
+const linhaDePeixe = (p, botoes) => `<li style="--cor:${COR_RARO[p.raro]}"><i></i><b>${p.nome}</b><span>${RARO[p.raro]} · ${PORTES[porteDe(p.kg)][0].toLowerCase()} · ${comprimentoTxt(p.nome, p.kg)} · ${pesoTxt(p.kg)}${ehTubarao(p.nome) && viveiro.includes(p) ? " · nadando ao lado do barco" : ""}</span><div>${botoes}</div></li>`;
 function pintaAquario() {
 	const P = PLANOS[aquario.nivel], cheio = aquario.peixes.length >= P.cabe, prox = PLANOS[aquario.nivel + 1]; $("aqConta").textContent = `${aquario.peixes.length} de ${P.cabe} peixes · cabem ${P.porte ? "até os " : "os "}${PORTES[P.porte][2]}`;
 	$("aqDentro").innerHTML = aquario.peixes.map((p, i) => linhaDePeixe(p.info, `<button type="button" data-tira="${i}">Tirar</button>`)).join("") || "<p>Nenhum peixe ainda. Escolha um da caixa.</p>"; $("aqVivConta").textContent = `Na caixa do barco · ${viveiro.length} de ${CABE_VIVEIRO}`;

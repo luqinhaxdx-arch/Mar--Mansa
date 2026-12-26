@@ -34,6 +34,8 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Qualidade:** quatro níveis prontos e 11 ajustes separados no botão "Gráficos". A escolha não fica guardada ao fechar.
 - **Pesca:** manual, com o anel que fecha e a hora certa do jogo de hoje, ou automática. A automática só existe no barco; na praia é sempre na mão. A pé só se pesca da beira da ilha, nunca em cima do cais.
 - **Peixe fisgado:** na água só aparece a silhueta, no tamanho e na forma dele. Quando sai, o modelo 3D gira no ar com nome, comprimento, peso e valor, e cai na caixa do barco. Peixe pesado briga mais e puxa a linha: o mesmo botão X segura. Ninguém perde peixe.
+- **Manchas de pesca:** cada região tem lugares marcados no mar: cardume (espuma e gaivotas), água funda (azul escuro) e pedras com algas. Cada peixe tem lugar, hora e clima preferidos, e os raros só saem com tudo certo. As manchas mudam de lugar a cada 6 horas do jogo.
+- **Tubarões:** depois do show no ar ele volta para a água e nada manso ao lado do barco, até ser vendido. Barco parado, ele dá voltas por perto.
 - **Aquário ou venda:** na mochila, ou na tela que abre ao atracar, cada peixe tem "Aquário" e "Vender". Os escolhidos vão para a água quando ele desce ao porão.
 - **Porão e aquário:** a porta do corredor da casa desce. Perto do vidro, o botão abre a lista para pôr e tirar peixes.
 - **Moedas:** o peixe rende moedas quando é vendido. Com a caixa cheia, o mais comum é vendido sozinho. Peixe raro, espécie nova, fisgada boa e barco maior rendem mais.
@@ -41,7 +43,7 @@ A roda do mouse aproxima e afasta; F tira e põe o brilho; H esconde os botões.
 - **Aquário que suja:** só enquanto se joga. Os peixes nunca morrem. Limpar custa moedas.
 - **Computador do porão:** abre a Loja do Porto, com melhorias, varas, barcos e cores de barco. As varas compradas ficam na parede, onde ele troca de vara. Os barcos comprados ficam amarrados na enseada, e o escolhido vai para a vaga dourada.
 - **Só fora de casa:** a vara some ao entrar e volta ao sair; a cadeira de mochila só abre do lado de fora.
-- **Versão de teste:** moedas infinitas e nada exige peixes pescados. Em Pausa, "Moedas: infinitas" troca para contar de verdade. **No lançamento:** trocar `VERSAO_DE_TESTE` para `false` em `fonte/moedas.js` e montar de novo. Os botões de teste somem e todos começam do zero, mesmo quem tiver progresso salvo do teste. "Testar barco" troca o barco sem comprar.
+- **Versão de teste:** moedas infinitas e nada exige peixes pescados. Em Pausa, "Moedas: infinitas" troca para contar de verdade, e "Escolher o peixe" faz o próximo peixe ser o que você quiser. **No lançamento:** trocar `VERSAO_DE_TESTE` para `false` em `fonte/moedas.js` e montar de novo. Os botões de teste somem e todos começam do zero, mesmo quem tiver progresso salvo do teste. "Testar barco" troca o barco sem comprar.
 - **Não tem (é das próximas etapas):** som, pets, bichos visitantes e lendas.
 
 ## Para quem for continuar
@@ -81,8 +83,10 @@ Os arquivos de `fonte/` são juntados nesta ordem e dividem os mesmos nomes:
 | `vaga.js` | retângulo de luz ao lado do cais, quem está dentro dele e o caminho curto de atracar e sair |
 | `pescaria.js` | pesca no barco, manual e automática, hora certa e mochila |
 | `pescada.js` | a briga, a silhueta na água, o peixe girando no ar, a caixa no convés e a escolha entre aquário e venda |
+| `manchas.js` | onde, quando e com que clima cada peixe aparece (`HABITO`), o sorteio, as manchas no mar, a neblina de alguns dias e o painel "Escolher o peixe" |
 | `peixeforma.js` | a oficina dos peixes: corpo, olho, nadadeiras, pintura e nado |
 | `peixes.js` | uma ficha por espécie (`PEIXE3D`): forma, cores, pintura e comprimento de 1 kg (`um`) |
+| `tubaroes.js` | as fichas dos tubarões e o nado ao lado do barco (`COMPANHIA`) |
 | `controle.js` | botões do controle, menus pelo controle e pausa |
 | `barco.js` | barco, pescador, lampião e linha de pesca |
 | `vida.js` | gaivotas, chuva e respingos |

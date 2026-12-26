@@ -2,14 +2,14 @@
 // A hora certa é a regra do jogo de hoje: o anel de fora encolhe e alinha com o de dentro em .55 da mordida.
 // Peixes, raridades e pesos também são os do jogo. Quanto cada peixe paga está em moedas.js.
 const RARO = ["Comum", "Incomum", "Raro", "Épico"], COR_RARO = ["#cfe6e4", "#8fe08a", "#6fc3ff", "#d9a2ff"];
-const CARDUME = [ // por região: nome, raridade, menor e maior peso em quilos. Tubarões, arraias e gigantes ficam para a pesca completa
-	"Sardinha 0 .08 .31;Cavalinha 0 .29 1.7;Carapau 0 .2 1.42;Palombeta 0 .05 .6;Peixe-espada 0 .3 3;Bonito 1 1.4 8.1;Agulha-preta 1 .24 1.74;Atum-branco 1 4 31;Olhete 1 2 30;Cavala-wahoo 2 3 42;Raia-chita 2 5 100;Peixe-lua 3 50 900",
+const CARDUME = [ // por região: nome, raridade, menor e maior peso em quilos. Onde e quando cada um aparece: manchas.js
+	"Sardinha 0 .08 .31;Cavalinha 0 .29 1.7;Carapau 0 .2 1.42;Palombeta 0 .05 .6;Peixe-espada 0 .3 3;Bonito 1 1.4 8.1;Agulha-preta 1 .24 1.74;Atum-branco 1 4 31;Olhete 1 2 30;Cavala-wahoo 2 3 42;Raia-chita 2 5 100;Peixe-lua 3 50 900;Tubarão-lixa 2 40 150",
 	"Tainha 0 .43 4.8;Manjuba 0 .03 .13;Savelha 0 .12 .8;Peixe-rei 0 .03 .4;Robalo 1 .87 9.6;Xaréu 1 2 27;Bagre-marinho 1 .39 5.7;Barracuda 2 2.2 21.4",
 	"Corvina 0 .75 5.8;Betara 0 .11 1;Pampo 0 .43 4.3;Carapicu 0 .08 .36;Pargo 1 .5 6.2;Trilha 1 .17 .81;Cioba 1 .95 10;Dourado-do-mar 2 3.2 17.2",
 	"Peixe-agulha 0 .1 2.7;Espadarte-prata 0 .85 8;Peixe-voador 0 .13 .84;Guaivira 0 .38 4;Peixe-machadinha 1 .011 .13;Peixe-lanterna 1 .012 .18;Atum-patudo 2 12 153",
 	"Peixe-palhaço 0 .04 .24;Donzela-azul 0 .02 .11;Sargento 0 .04 .41;Budião-verde 0 .35 2.8;Peixe-borboleta 1 .05 .39;Peixe-papagaio 1 .65 7.8;Peixe-cirurgião-amarelo 1 .17 .63;Peixe-anjo 2 .32 1.55;Cirurgião-azul 2 .17 .83;Peixe-mandarim 3 .04 .11",
-	"Anchova 0 .8 6;Galo 0 .22 3;Linguado 0 .34 4.1;Peixe-morcego 1 .7 6.1;Peixe-sapo 1 .17 1.8;Namorado 2 1.14 16;Mero 2 23 340",
-	"Boga 0 .05 .43;Olho-de-cão 0 .16 1.1;Baiacu-mirim 0 .08 .5;Peixe-soldado 1 .25 1.3;Peixe-cofre 1 .18 1.6;Peixe-trombeta 1 .15 2.6;Peixe-unicórnio 2 .53 4.7;Peixe-víbora 2 .04 .42;Peixe-pinha 3 .04 .38",
+	"Anchova 0 .8 6;Galo 0 .22 3;Linguado 0 .34 4.1;Peixe-morcego 1 .7 6.1;Peixe-sapo 1 .17 1.8;Namorado 2 1.14 16;Mero 3 23 340;Tubarão-branco 3 350 1900",
+	"Boga 0 .05 .43;Olho-de-cão 0 .16 1.1;Baiacu-mirim 0 .08 .5;Peixe-soldado 1 .25 1.3;Peixe-cofre 1 .18 1.6;Peixe-trombeta 1 .15 2.6;Peixe-unicórnio 2 .53 4.7;Peixe-víbora 2 .04 .42;Peixe-pinha 3 .04 .38;Tubarão-martelo 2 90 450",
 	"Xerelete 0 .15 1.7;Parati 0 .17 1.55;Roncador 0 .09 .87;Vermelho-bico-doce 1 1.2 9.4;Peixe-cabra 1 .23 1.2",
 	"Badejo 0 1.3 10;Cangulo 0 .19 1.71;Peixe-pedra 1 .21 2.5;Peixe-escorpião 2 .1 2.1;Peixe-dragão 3 .05 .56;Peixe-pescador 3 .18 7",
 	"Biquara 0 .12 1.3;Peixe-porco 0 .3 2.2;Cocoroca 0 .14 .85;Sargo 1 .25 2.12;Garoupa 2 1.8 28.8;Peixe-sabão 2 .18 1.29",
@@ -20,11 +20,6 @@ const notaDe = (r) => { const d = abs(r - .55); return r < 0 || r >= 1 ? 0 : d <
 const pescaria = { e: "livre", t: 0, dur: 0, auto: false, combo: 0, peixe: null, info: null, espera: 0, erros: 0, ponta: V3(), de: V3(), perto: 0 };
 const linhaFora = () => pescaria.e === "lanca" || pescaria.e === "espera" || pescaria.e === "morde" || pescaria.e === "puxa" || pescaria.e === "recolhe", podeGuiar = () => pescaria.e === "livre" || pescaria.e === "mostra", passaPesca = (e, dur = 0) => { pescaria.e = e, pescaria.t = 0, pescaria.dur = dur; };
 const mochila = { peixes: new Map(), conchas: { estrela: 0, concha: 0, buzio: 0 }, total: 0, perfeitas: 0, maior: null }; // maior: { nome, kg, raro, dia, foto }, para o quadro da casa
-// que peixe veio: fisgada melhor e sequência de perfeitas puxam a sorte para os raros e os pesados
-function sorteiaPescado(nota, praia) {
-	const f = nota === 4 ? 2 * (1 + .1 * min(10, max(0, pescaria.combo - 1))) : nota === 3 ? 1.5 : 1, g = f * sorteMolinete(nota), P = [100, 26 * f, 6 * g, 2 * g], L = CARDUME[regiaoAgora.id].filter((p) => !praia || (praia === "poca" ? p.de < .2 && p.raro < 2 : p.de < 1.5 && p.raro < 3)), n = [0, 0, 0, 0]; for (const p of L) n[p.raro]++;
-	let s = Math.random() * L.reduce((a, p) => a + P[p.raro] / n[p.raro], 0); const p = L.find((q) => (s -= P[q.raro] / n[q.raro]) < 0) || L[0], teto = min(p.ate, praia === "poca" ? .35 : max(p.de * 3, praia ? 9 : 45)); return { ...p, kg: p.de + (teto - p.de) * Math.random() ** (nota === 4 ? 1.05 : 1.6) };
-}
 const pesoTxt = (kg) => kg < 1 ? `${Math.max(1, Math.round(kg * 1000))} g` : `${kg.toFixed(kg < 10 ? 2 : 1).replace(".", ",")} kg`;
 function guardaPeixe(p) { const nova = !mochila.peixes.has(p.nome), m = mochila.peixes.get(p.nome) || { ...PEIXES_CONHECIDOS.get(p.nome) ?? p, n: 0, kg: 0 }, recorde = m.n > 0 && p.kg > m.kg; m.n++, m.kg = max(m.kg, p.kg), mochila.peixes.set(p.nome, m), mochila.total++, anotaMaior(p); p.nova = nova, p.vale = valorDoPeixe(p, nova), poeNoViveiro(p); pesca_.novos++, mostraMochila(), GUARDA.falta = min(GUARDA.falta, .5); return recorde; }
 const COR_PEIXE = (nome) => { let h = 7; for (const c of nome) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
@@ -47,7 +42,7 @@ function acorda() { const p = pescaria; if (p.e === "espera" || p.e === "lanca" 
 function trocaAuto() { const p = pescaria; if (aPe.ligado || bordo.rota || viagem.etapa !== "pesca") return; p.auto = !p.auto, p.espera = 0, recado(p.auto ? "Pesca automática ligada" : "Pesca automática desligada"), rotulos(); }
 function mexePescaria(dt) {
 	const p = pescaria; uGotaT.value += aPe.ligado ? 0 : dt; if (!noLeme()) { if (p.e !== "livre") p.e = "livre"; if (p.peixe) p.peixe.g.visible = false; return; } p.t += p.e === "puxa" ? mexeLuta(p.t, dt, p.auto) : dt; const u = p.dur ? p.t / p.dur : 0;
-	if (p.e === "lanca" && u >= 1) passaPesca("espera", (3.6 + 6.4 * Math.random()) * pressaIsca()), jogaGotas(boia.position);
+	if (p.e === "lanca" && u >= 1) passaPesca("espera", (3.6 + 6.4 * Math.random()) * pressaIsca() * (ESPERA_NA[manchaAqui()?.tipo] || 1)), jogaGotas(boia.position);
 	else if (p.e === "espera" && u >= 1) passaPesca("morde", (1.24 + 1.41 * Math.random()) * folgaLinha()), p.sozinho = .72 + .2 * Math.random(), sente("surpreso", .9), jogaGotas(boia.position);
 	else if (p.e === "morde") { if (roda(p.t, .5) < dt) jogaGotas(boia.position); if (p.auto && u > p.sozinho) fisga(2); else if (u >= 1) p.combo = 0, voa("Escapou!", 0, boia.position), sente("decepcionado", 1.8), passaPesca("espera", 3 + 5 * Math.random()); }
 	else if (p.e === "puxa") { if (!luta.seg && roda(p.t, .62) < dt) jogaGotas(boia.position); if (u >= 1) luta.on = false, p.rec = guardaPeixe(p.info), p.cartao = p.caiu = false, show.de.copy(boia.position), jogaGotas(boia.position), passaPesca("mostra", SHOW.fim), sente("feliz", 2.8); }

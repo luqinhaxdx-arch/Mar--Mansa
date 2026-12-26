@@ -21,14 +21,14 @@ const VULTOS = { "Peixe-espada": [.35, .3], "Agulha-preta": [.35, .4], "Cavala-w
 const sombra_ = { x: 0, z: 0, giro: 0, ver: 0, fase: 0 };
 function mexeVulto(dt) {
 	const p = pescaria, na = luta.on && (aPe.ligado ? vara.estado === "briga" : p.e === "puxa"), o = sombra_, X = aPe.ligado ? vara.peixe : p.peixe, b = boia.position; o.ver += ((na ? 1 : 0) - o.ver) * (1 - exp(-dt * (na ? 5 : 14))); vulto.malha.visible = o.ver > .02 && !!X; if (!vulto.malha.visible) { o.x = b.x, o.z = b.z; return; }
-	const L = metrosDe(X.info.nome, X.info.kg) * METRO, [a, f] = VULTOS[X.info.nome] || [1, 1], dx = b.x - o.x, dz = b.z - o.z, v = dt ? Math.hypot(dx, dz) / dt : 0; o.x = b.x, o.z = b.z; if (v > .25) o.giro = volteia(o.giro + volteia(Math.atan2(-dz, dx) - o.giro) * (1 - exp(-dt * (7 - 4 * luta.e))));
+	vulto.malha.geometry = X.E?.tuba ? X.E.geo : vulto.geo; const L = metrosDe(X.info.nome, X.info.kg) * METRO, [a, f] = VULTOS[X.info.nome] || [1, 1], dx = b.x - o.x, dz = b.z - o.z, v = dt ? Math.hypot(dx, dz) / dt : 0; o.x = b.x, o.z = b.z; if (v > .25) o.giro = volteia(o.giro + volteia(Math.atan2(-dz, dx) - o.giro) * (1 - exp(-dt * (7 - 4 * luta.e))));
 	const s = luta.salto === null ? 0 : sin(PI * luta.salto / 1.05), m = vulto.malha; o.fase += dt * (5 + 2.5 * v / (.5 + L) + 8 * (luta.seg ? 1 : 0)); m.scale.set(L, L * a, L * f), m.position.set(b.x - cos(o.giro) * L * .42, b.y - .3 - .16 * L * a * (1 - .6 * s), b.z + sin(o.giro) * L * .42), m.rotation.y = o.giro, vulto.nado.set(o.fase, .16 / max(1, f), o.ver * 1.4);
 }
 
 // ---------- a briga
 const luta = { on: false, fila: [], seg: null, corre: 0, vCorre: 0, salto: null, erros: 0, dur: 1, e: 0 };
 function comecaLuta(kg) { // devolve quantos segundos dura, sem contar os puxões
-	const L = luta, e = L.e = esforcoDe(kg), n = e < .33 ? 0 : e < .58 ? 1 : e < .85 ? 2 : 3; L.fila = Array.from({ length: n }, (_, i) => (i + .75) / (n + .6)), Object.assign(L, { on: true, seg: null, corre: 0, vCorre: 0, salto: null, erros: 0, dur: 1.7 + .5 * Math.random() + 6 * e }); return L.dur;
+	const L = luta, e = L.e = esforcoDe(kg), m = Math.log10(max(1, kg / 100)), n = e < .33 ? 0 : e < .58 ? 1 : e < .85 ? 2 : 3 + Math.round(1.7 * m); L.fila = Array.from({ length: n }, (_, i) => (i + .75) / (n + .6)), Object.assign(L, { on: true, seg: null, corre: 0, vCorre: 0, salto: null, erros: 0, dur: 1.7 + .5 * Math.random() + 6 * e + 3.2 * m }); return L.dur;
 }
 function mexeLuta(t, dt, sozinho) { // devolve quanto a briga andou neste quadro
 	const L = luta; if (!L.on || !dt) return dt; const quer_ = L.seg ? 1 : 0; L.vCorre += ((quer_ - L.corre) * 26 - L.vCorre * 7) * dt, L.corre += L.vCorre * dt; if (L.salto !== null && (L.salto += dt) > 1.05) L.salto = null, jogaGotas(boia.position);
@@ -56,14 +56,14 @@ function lugarDoShow(de, info, alto) { // ponto na frente da câmera, do lado de
 }
 function mexeShow(t, dt) { // depois da câmera, com tudo no lugar
 	const p = pescaria, V = vara, terra = aPe.ligado, X = terra ? V.peixe : p.peixe, e = terra ? V.estado : p.e; if (!clarao) fazClarao(); mexeCaixa(t, dt); clarao.visible = false; { const m = X && (e === "mostra" || e === "sacola"); if (m !== show.tela) { show.tela = m, document.body.classList.toggle("mostra", !!m); if (!m) $("cartao").classList.remove("vista"); } }
-	mexeVulto(dt), adiantaPeixe(false); if (!X) return; X.g.visible = false;
+	mexeVulto(dt), mexeCompanhia(t, dt), adiantaPeixe(false); if (!X) return; X.g.visible = false;
 	if (e !== "mostra" && e !== "sacola") return; if (!X.cheio) { if (!montagem.obra) montagem.obra = enchePeixe(X); adiantaPeixe(true); } if (X.g.parent !== cena) cena.add(X.g);
 	const real = metrosDe(X.info.nome, X.info.kg) * METRO / X.comp, giroCam = Math.atan2(-camera.matrixWorld.elements[2], camera.matrixWorld.elements[0]), T = terra ? V.t + (e === "sacola" ? SHOW.vai : 0) : p.t, [A, L] = lugarDoShow(show.de, X.info, X.alto), sobe = suave(0, SHOW.sobe, T), vai = terra ? suave(SHOW.gira, SHOW.vai, T) : suave(SHOW.gira, SHOW.vai, T), q = X.g; q.visible = true;
-	const para_ = terra ? V.noPeixe : bocaDaCaixa(), cheio = L / X.comp, mini = terra ? min(real, 2.4 / X.comp) : min(real, .7 / X.comp) * .8;
+	const solta_ = !!X.E?.tuba && !terra, para_ = terra ? V.noPeixe : solta_ ? V3(show.de.x, show.de.y - .5 * real * X.comp * .3, show.de.z) : bocaDaCaixa(), cheio = L / X.comp, mini = solta_ ? real : terra ? min(real, 2.4 / X.comp) : min(real, .7 / X.comp) * .8;
 	q.position.lerpVectors(show.de, A, sobe), q.position.y += (1 - sobe) * sobe * 2.2 + .05 * sin(t * 2.1) * sobe * (1 - vai); if (vai) q.position.lerp(para_, vai), q.position.y += 1.5 * sin(PI * vai);
 	let tam = entre(min(real, cheio), cheio, sobe); tam = entre(tam, mini, suave(0, .85, vai)); if (terra && e === "sacola") tam *= 1 - suave(0, 1, V.t / DURA.sacola) * .97; else if (!terra) tam *= 1 - suave(SHOW.vai - .05, SHOW.vai + .18, T);
 	const volta_ = suave(SHOW.sobe * .7, SHOW.gira - .75, T), calma = 1 - .8 * suave(.5, 1.7, T); q.rotation.set((X.bate ? .82 : .1) * (1 - vai) + .05 * sin(t * 1.6), giroCam - .3 + 2 * PI * volta_, (1 - sobe) * 1.1 - vai * (1 - vai) * 3.2 + .05 * sin(t * 1.3)); q.scale.setScalar(max(.001, tam)); X.mexe(show.q += dt * entre(6, 22, calma), X.bate ? .01 : entre(.035, .11, calma), 0, X.bate ? entre(.1, .17, calma) : .25);
-	const f = suave(.2, .8, T) * (1 - suave(SHOW.gira - .1, SHOW.gira + .3, T)); if (f > .01) clarao.visible = true, clarao.position.copy(q.position).addScaledVector(V3().subVectors(q.position, camera.position).normalize(), L * .7), clarao.scale.setScalar(L * 1.05), uShow.uForcaShow.value = f * [.5, .75, 1.05, 1.35][X.info.raro], uShow.uCorShow.value.set(...tinta(COR_RARO[X.info.raro]));
+	if (solta_ && T > SHOW.vai) q.visible = false; const f = suave(.2, .8, T) * (1 - suave(SHOW.gira - .1, SHOW.gira + .3, T)); if (f > .01) clarao.visible = true, clarao.position.copy(q.position).addScaledVector(V3().subVectors(q.position, camera.position).normalize(), L * .7), clarao.scale.setScalar(L * 1.05), uShow.uForcaShow.value = f * [.5, .75, 1.05, 1.35][X.info.raro], uShow.uCorShow.value.set(...tinta(COR_RARO[X.info.raro]));
 }
 
 // ---------- a caixa do viveiro no convés: abre quando o peixe vem, balança quando ele cai dentro
@@ -74,7 +74,7 @@ function fazCaixa() {
 }
 function mexeCaixa(t, dt) {
 	const C = caixa; if (!C.g) fazCaixa(); const b = barco.boat, o = CAIXA[qual]; if (C.g.parent !== b) { b.add(C.g), C.g.scale.setScalar(1 / B.tam), C.g.position.set(o.x, pisoDoBarco(o.x, o.z) + .004, o.z), C.g.rotation.y = o.giro, C.corpo.visible = !o.propria; } // o barquinho já tem a caixa térmica dele
-	const p = pescaria, quer_ = !aPe.ligado && p.e === "mostra" ? suave(SHOW.gira - .5, SHOW.gira, p.t) * (1 - suave(SHOW.vai + .04, SHOW.vai + .2, p.t)) : 0; if (!aPe.ligado && p.e === "mostra" && p.t > SHOW.vai && !p.caiu) p.caiu = true, C.pula.v = -2.4, jogaGotas(bocaDaCaixa());
+	const p = pescaria, tuba = ehTubarao(p.info?.nome), quer_ = !tuba && !aPe.ligado && p.e === "mostra" ? suave(SHOW.gira - .5, SHOW.gira, p.t) * (1 - suave(SHOW.vai + .04, SHOW.vai + .2, p.t)) : 0; if (!aPe.ligado && p.e === "mostra" && p.t > SHOW.vai && !p.caiu) p.caiu = true, tuba ? (jogaGotas(show.de), chegaCompanhia(p.info.tubaP, show.de), recado(`${p.info.nome} vai nadando ao lado do barco`)) : (C.pula.v = -2.4, jogaGotas(bocaDaCaixa()));
 	C.tampa.rotation.x = -1.9 * max(0, molaVai(C.m, quer_, 3, .5, dt)); const s = molaVai(C.pula, 0, 3.2, .22, dt); C.corpo.scale.set(1 - .5 * s, 1 + s, 1 - .5 * s);
 }
 const bocaDaCaixa = () => caixa.g.localToWorld(V3(0, CAIXA[qual].propria ? .62 : .5, 0));
@@ -90,7 +90,7 @@ const soltos = () => viveiro.filter((p) => !p.marcado);
 const listaDoViveiro = () => viveiro.map((p, i) => [p, i]).sort(([a], [b]) => b.raro - a.raro || b.kg - a.kg).map(([p, i]) => linhaDePeixe(p, botoesDoPeixe(p, i))).join("");
 const vendeTudoTxt = () => { const L = soltos(), v = L.reduce((a, p) => a + valeDe(p), 0); return L.length ? `Vender ${L.length === viveiro.length ? "tudo" : "o resto"} ${ICONE.moeda}${comPonto(v)}` : ""; };
 function pintaPesca() {
-	const L = viveiro, a = vagasNoAquario(); $("peConta").textContent = L.length ? `${plural(L.length, "peixe", "peixes")} na caixa. ${a > 0 ? `${a === 1 ? "Cabe mais 1" : `Cabem mais ${a}`} no aquário.` : "O aquário está cheio."}` : "A caixa está vazia."; $("peLista").innerHTML = listaDoViveiro();
+	const L = viveiro, a = vagasNoAquario(); $("peConta").textContent = L.length ? `${plural(L.length, "peixe", "peixes")} com você. ${a > 0 ? `${a === 1 ? "Cabe mais 1" : `Cabem mais ${a}`} no aquário.` : "O aquário está cheio."}` : "A caixa está vazia."; $("peLista").innerHTML = listaDoViveiro();
 	const b = $("bVendeTudo"), txt = vendeTudoTxt(); b.hidden = !txt, b.innerHTML = txt, pesca_.novos = 0;
 }
 function mexeNaPesca(e) { // cliques nas linhas de peixe, na mochila e no painel do cais

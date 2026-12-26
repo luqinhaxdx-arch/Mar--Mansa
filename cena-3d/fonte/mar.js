@@ -12,7 +12,7 @@
 	const g = new J.BufferGeometry();
 	g.setAttribute("position", new J.Float32BufferAttribute(p, 3)), g.setIndex(id);
 	poe(g, material(`varying vec3 vP; void main(){ vP=position; vP.xz+=uCentro.xz; vP.y=malha(vP.xz); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`, `
-	${GLSL_SOMBRA} uniform sampler2D uReflexo; uniform float uReflexoBom; uniform vec3 uBarco,uCasco,uBoia,uAstro,uCorAstro,uCorAgua; uniform float uForcaAgua; uniform vec2 uTrilha[16]; varying vec3 vP;
+	${GLSL_SOMBRA} uniform sampler2D uReflexo; uniform float uReflexoBom; uniform vec3 uBarco,uCasco,uBoia,uAstro,uCorAstro,uCorAgua; uniform float uForcaAgua; uniform vec2 uTrilha[16]; uniform vec4 uMancha[3]; varying vec3 vP;
 	// linhas claras das cristas, como as faixas desenhadas do jogo, mas presas na água (não giram com a câmera)
 	float relevo(vec2 p,float esc){
 		vec2 q=p/esc; q+=.55*vec2(ruido(q*.7+uT*.05),ruido(q*.7+7.3-uT*.04));
@@ -47,6 +47,11 @@
 		// cristas brancas do mar agitado
 		if(uAgitado>.03){ float cr=ruido(M*vec2(.9,1.5)+uT*.25)*.45+ruido(M*3.7-uT*.4)*.33+ruido(M*9.-uT*.7)*.22, lim=mix(1.,.5,uAgitado);
 			c=mix(c,mix(${hex("#f2fff7")},${hex("#9fc3d6")},L),smoothstep(lim,lim+.09,al+cr*.5-.12)*smoothstep(.47,.53,cr)*.8*uAgitado*smoothstep(230.,90.,dist)); }
+		// manchas de pesca (manchas.js): cardume agitado, água funda, pedras e algas
+		for(int k=0;k<3;k++){ vec4 z=uMancha[k]; if(z.z<.5) continue; vec2 d=vP.xz-z.xy; float r=length(d)/z.z; if(r>1.5) continue; float tp=floor(z.w), dn=(1.-smoothstep(.6,1.,r+(ruido(M*.17+tp*9.)-.5)*.6))*fract(z.w)*1.02;
+			if(tp<1.5){ float ch=ruido(M*2.4+uT*vec2(1.1,-.8))*.5+ruido(M*5.7-uT*vec2(1.5,-1.2))*.32+ruido(M*11.+uT*2.1)*.18; c=mix(c,c*vec3(.62,.86,.95),dn*.55); float bo=smoothstep(.57,.645,ch+.1*dn-.05)*dn*smoothstep(260.,60.,dist); c=mix(c,mix(${hex("#f4fff8")},${hex("#8fb9cc")},L),bo*.72); }
+			else if(tp<2.5) c=mix(c,c*vec3(.2,.4,.62),dn*.82);
+			else { float mo=smoothstep(.4,.6,ruido(M*.5+3.)), m2=smoothstep(.45,.62,ruido(M*1.3)); c=mix(c,mix(${hex("#2c7a5c")},mix(${hex("#3c4a34")},${hex("#6d6a3a")},m2),mo)*(1.-.7*L),dn*(.38+.34*mo)); } }
 		// brilho do sol na água
 		vec2 S=normalize(uAstro.xz), D=-V.xz/dist; float lado=abs(S.x*D.y-S.y*D.x), frente=step(0.,dot(S,D));
 		float lg=.05+.12*smoothstep(150.,8.,dist), alvo=exp(-lado*lado/(lg*lg))*frente*smoothstep(.26,.1,e)*(1.-uHora.z*.93)*mix(1.,.8,uHora.x);
@@ -96,7 +101,7 @@
 }
 
 // ======================================================== peixes em silhueta
-const peixes = []; let vulto; // vulto: a sombra do peixe fisgado, guiada por pescada.js
+const peixes = []; let vulto, novoVulto; // vulto: a sombra do peixe fisgado, guiada por pescada.js
 {
 	const corpo = [[.5, .008], [.46, .05], [.38, .095], [.24, .14], [.08, .155], [-.08, .135], [-.22, .095], [-.34, .05], [-.41, .028]];
 	const molde = (alto, fino, tubarao) => {
@@ -123,9 +128,9 @@ const peixes = []; let vulto; // vulto: a sombra do peixe fisgado, guiada por pe
 		// só aparecem através da superfície: somem na vista rasante e quanto mais fundo, mais fracos
 		vec3 R=vP-uCam; float fundo=max(0.,-vP.y), a=smoothstep(.07,.34,-R.y/length(R))*.7*exp(-fundo*.17);
 		if(vP.y>altura(vP.xz)||a<.01) discard;
-		gl_FragColor=vec4(mix(${hex("#03384a")},${hex("#022538")},smoothstep(2.,8.,fundo))*(1.-.7*uEscuro),a*max(0.,1.-uVel*5.)*(1.-uNevoa*.5)*uNado.z);${FIM}}`;
-	const cria = (g, tam, o) => {
-		const m = material(vs, fs, { depthTest: true, depthWrite: false, stencilWrite: true, stencilFunc: 517, stencilRef: peixes.length + 1, stencilZPass: 7681, stencilFail: 7680, stencilZFail: 7680 });
+		gl_FragColor=vec4(mix(${hex("#03384a")},${hex("#022538")},smoothstep(2.,8.,fundo))*(1.-.7*uEscuro),a*(uNado.z<0.?1.:max(0.,1.-uVel*5.))*(1.-uNevoa*.5)*abs(uNado.z));${FIM}}`;
+	const cria = (g, tam, o, ref = peixes.length + 1) => {
+		const m = material(vs, fs, { depthTest: true, depthWrite: false, stencilWrite: true, stencilFunc: 517, stencilRef: ref, stencilZPass: 7681, stencilFail: 7680, stencilZFail: 7680 });
 		m.uniforms = { ...U, uNado: { value: new J.Vector3(0, .13, 1) } };
 		const malha = poe(g, m, 4); malha.scale.setScalar(tam); peixes.push({ malha, nado: m.uniforms.uNado.value, tam, ...o });
 	};
@@ -135,7 +140,7 @@ const peixes = []; let vulto; // vulto: a sombra do peixe fisgado, guiada por pe
 	for (let i = 0; i < 7; i++) cria(alto, .34 + r() * .14, { raio: 3.4 + r() * 1.1, fundo: 1.2 + r() * .8, vel: -.19, fase: 6.6 + r() * .6, alto: .1, seed: r() * 9 });
 	for (let i = 0; i < 4; i++) cria(comum, 1.2 + r() * .5, { raio: 7.5 + r() * 3, fundo: 3.4 + r() * 1.6, vel: -.085, fase: i * 1.6 + r(), alto: .25, seed: r() * 9 });
 	cria(grande, 3.1, { raio: 9.5, fundo: 5.4, vel: .062, fase: 3.6, alto: .4, seed: 1 }), cria(grande, 4.6, { raio: 13, fundo: 7, vel: -.04, fase: 1.1, alto: .5, seed: 5 });
-	cria(comum, 1, {}), vulto = peixes.pop(), vulto.malha.visible = false;
+	cria(comum, 1, {}), vulto = peixes.pop(), vulto.malha.visible = false, vulto.geo = comum; novoVulto = (g, ref) => { cria(g, 1, {}, ref); const v = peixes.pop(); v.malha.visible = false; return v; };
 }
 function nada(t) {
 	for (const p of peixes) {
